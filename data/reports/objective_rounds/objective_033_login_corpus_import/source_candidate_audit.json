@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "mode": "read_only_missing_target_source_audit",
+  "agent": "Explore subagent, independent of implementation",
+  "findings": {
+    "login": {
+      "status": "recoverable_from_existing_real_frames",
+      "directory": "data/reports/objective_rounds/objective_011_final_handoff/live_session",
+      "frames": 12,
+      "evidence": "login_input_barrier.json records real game window, login scene and frame list; six frames also have hashes in enter_game_report*.json",
+      "reason_previously_missing": "No corpus manifest existed and audit discovers manifests only under configured corpus roots."
+    },
+    "daily_training": {
+      "status": "blocked_missing_second_independent_group",
+      "manifest": "data/real_frames/daily_training_live_20261130/manifest.json",
+      "frames": 3,
+      "reason": "All accepted frames are near-duplicates in one independent group; no second distinct real target content found."
+    },
+    "sign_in": {
+      "status": "blocked_missing_real_target_frames",
+      "reason": "No real sign-in screen found; historical finding records that the daily activity list had no sign-in entry."
+    }
+  },
+  "excluded": [
+    "data/real_captures wrong-surface reports with captured=false and Qoder desktop OCR",
+    "fixture login/daily_training manifests",
+    "synthetic/mock dataset and GUI smoke images",
+    "activity/world frames mislabeled as sign-in"
+  ],
+  "conclusion": "Only login can be recovered without new game material; daily_training and sign_in remain externally blocked.",
+  "files_modified": false
+}

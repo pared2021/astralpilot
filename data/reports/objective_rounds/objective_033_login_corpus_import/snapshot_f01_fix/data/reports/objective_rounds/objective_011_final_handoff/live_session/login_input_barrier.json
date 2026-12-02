@@ -1,0 +1,58 @@
+{
+  "mode": "login_input_barrier_diagnosis",
+  "generated_at": "2026-11-29T15:53:58.716585+00:00",
+  "game_window": {
+    "hwnd": 5180558,
+    "title": "崩坏：星穹铁道",
+    "rect": [
+      0,
+      0,
+      1920,
+      1080
+    ],
+    "class": "UnityWndClass",
+    "version": "CNPRODWin4.7.0"
+  },
+  "game_launched_by_assistant": true,
+  "scene": "login (点击进入, account already authenticated: 登出 present)",
+  "synthetic_input_blocked_at_login": true,
+  "evidence": {
+    "SetCursorPos_return_when_game_foreground": 0,
+    "cursor_frozen_at": [
+      500,
+      1010
+    ],
+    "SendInput_absolute_move": "ineffective",
+    "PostMessage_click": "ignored (raw input)",
+    "methods_tried": [
+      "Win32Controller SendInput click",
+      "direct mouse_event click",
+      "SetCursorPos+click",
+      "center click",
+      "Enter key",
+      "BackgroundController PostMessage"
+    ],
+    "all_failed_to_enter": true
+  },
+  "interpretation": "HSR anti-cheat (mhyprot) blocks external synthetic mouse input at login screen; SetCursorPos returns 0 (access denied)",
+  "safety_decision": "NOT bypassing anti-cheat per safety boundary; stop synthetic login input (path elimination)",
+  "required_user_action": "user manually clicks 点击进入 to enter the game",
+  "after_entry_plan": "reassess in-game synthetic input; if allowed run bounded capture_real_mail_batch session for second independent group; if also blocked, fall back to user offline screenshot intake",
+  "input_controller_created": true,
+  "keyboard_mouse_input_sent": true,
+  "real_game_connected": true,
+  "frame_evidence": [
+    "frame_00_initial.png",
+    "frame_01_before_enter.png",
+    "frame_02_after_enter.png",
+    "frame_03_before_enter2.png",
+    "frame_04_after_enter2.png",
+    "frame_05_before_enter3.png",
+    "frame_06_after_enter3.png",
+    "frame_07_before_direct.png",
+    "frame_08_after_direct.png",
+    "frame_09_after_center_enter.png",
+    "frame_10_before_bg.png",
+    "frame_11_after_bg.png"
+  ]
+}

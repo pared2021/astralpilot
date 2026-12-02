@@ -1,0 +1,143 @@
+{
+  "id": "real_independent_corpus",
+  "requirement": "真实目标画面具备至少两个独立组",
+  "status": "failed",
+  "blocking": true,
+  "evidence": [
+    {
+      "path": "D:\\xiix\\assets\\real_capture_checklist.example.json",
+      "exists": true,
+      "bytes": 460,
+      "sha256": "1b1974745b09104617066ebb45c32434a30dcd0b6c2a7b53e542d56c607cfc03"
+    },
+    {
+      "path": "D:\\xiix\\data\\real_frames\\daily_reward_live_20261130\\manifest.json",
+      "exists": true,
+      "bytes": 1445,
+      "sha256": "a338d73a970babd3c6362ab4a1c38d78996ebb5267abedd0bf1d56c69d942ef2"
+    },
+    {
+      "path": "D:\\xiix\\data\\real_frames\\daily_training_live_20261130\\manifest.json",
+      "exists": true,
+      "bytes": 2025,
+      "sha256": "f2d442523d05f5596cadef1f76a146ed0d76e4ad14c0058d82e84a95ea218b90"
+    },
+    {
+      "path": "D:\\xiix\\data\\real_frames\\login_live_20261129\\manifest.json",
+      "exists": true,
+      "bytes": 20231,
+      "sha256": "9285a8eaf8001fc14e508c61a031349aeb35dabde11e2b76039200a2613a9d02"
+    },
+    {
+      "path": "D:\\xiix\\data\\real_frames\\mail_live_20261130\\manifest.json",
+      "exists": true,
+      "bytes": 1307,
+      "sha256": "4d60ce9b4a8e6b1aff5b3f1797771d5f87b5e337e2a836a078b2c3afae7d1d24"
+    },
+    {
+      "path": "D:\\xiix\\data\\real_frames\\main_menu_live_20261130\\manifest.json",
+      "exists": true,
+      "bytes": 1280,
+      "sha256": "351b77258526391d2534495d1f1ac07d7c83f4c392aa990dbfda4689004c775d"
+    },
+    {
+      "path": "D:\\xiix\\data\\real_frames\\map_live_20261130\\manifest.json",
+      "exists": true,
+      "bytes": 2694,
+      "sha256": "4fead8d25d0732f89554929ca7540a5129ddf7dd2a43493413555cf88deef4c9"
+    },
+    {
+      "path": "D:\\xiix\\data\\real_frames\\world_live_20261130\\manifest.json",
+      "exists": true,
+      "bytes": 2374,
+      "sha256": "0a50ace8add07b659f40933dabac0a1007a63f695bacd31314505d02c8f00704"
+    },
+    {
+      "path": "D:\\xiix\\data\\reports\\iteration139_real_world_sample\\corpus\\manifest.json",
+      "exists": true,
+      "bytes": 860,
+      "sha256": "89e68112ed5c01acbe2a2d5ddc8d2d2129d6431ddc549a6059f017e2191cb83b"
+    },
+    {
+      "path": "D:\\xiix\\data\\reports\\iteration139_real_world_sample\\corpus_final\\manifest.json",
+      "exists": true,
+      "bytes": 866,
+      "sha256": "068013473be430506c2d2ca54af65b1fe9bc0b95385f92710307e707514ec092"
+    },
+    {
+      "path": "D:\\xiix\\data\\reports\\iteration140_real_map_sample\\corpus\\manifest.json",
+      "exists": true,
+      "bytes": 847,
+      "sha256": "4ad820bcb5b310e30e9140caf85135f600fb7becacb78ab8dec71d2268d6a965"
+    },
+    {
+      "path": "D:\\xiix\\data\\reports\\iteration140_real_map_sample\\corpus_final\\manifest.json",
+      "exists": true,
+      "bytes": 853,
+      "sha256": "f0026378cdbd59a078b72d3f4318a7b7eb1d9be2db6e859ead0b3015f87fff94"
+    },
+    {
+      "path": "D:\\xiix\\data\\reports\\real_mail_capture\\session_a\\target_01\\corpus\\manifest.json",
+      "exists": true,
+      "bytes": 751,
+      "sha256": "a39d230ab78028ce6278d22a79eed39a51b87d89ffe5d83748523822172cdd63"
+    },
+    {
+      "path": "D:\\xiix\\data\\reports\\real_mail_capture\\session_a\\target_02\\corpus\\manifest.json",
+      "exists": true,
+      "bytes": 751,
+      "sha256": "0744f2d356d28ce4c73ff6af3f8b6f6069f42ec7fd9197e0f8034990926579d5"
+    },
+    {
+      "path": "D:\\xiix\\data\\reports\\real_mail_capture\\session_a\\target_03\\corpus\\manifest.json",
+      "exists": true,
+      "bytes": 751,
+      "sha256": "9f1d649fbb93a2a4bce9b5f482b282245043aacc0df89a1061cd998d126d2075"
+    },
+    {
+      "path": "D:\\xiix\\data\\reports\\real_mail_capture\\session_b\\target_01\\corpus\\manifest.json",
+      "exists": true,
+      "bytes": 751,
+      "sha256": "681db6860a9d794ed90f70e21b5084cab8f3cb6afb0afe4a015010baf1f75354"
+    },
+    {
+      "path": "D:\\xiix\\data\\reports\\real_mail_capture\\session_b\\target_02\\corpus\\manifest.json",
+      "exists": true,
+      "bytes": 751,
+      "sha256": "da8af973833c5d01d1028cf30eea912a1889e40e7d9f85a17a9ee08e62c951d4"
+    },
+    {
+      "path": "D:\\xiix\\data\\reports\\real_mail_capture\\session_b\\target_03\\corpus\\manifest.json",
+      "exists": true,
+      "bytes": 751,
+      "sha256": "f69ba92db41fd7c66cf46713669de311dde06cdfec6c9f3969e768e6fcebf5ed"
+    },
+    {
+      "path": "D:\\xiix\\data\\user_screenshot_imports\\mail_20261129_a\\mail\\corpus\\manifest.json",
+      "exists": true,
+      "bytes": 2326,
+      "sha256": "b0e5dc12127c922be8da1ef02dbe791a8ee4aa2d2b5fc8ffaf20f53e9c81c40d"
+    },
+    {
+      "path": "D:\\xiix\\data\\user_screenshot_imports\\mail_20261129_b\\mail\\corpus\\manifest.json",
+      "exists": true,
+      "bytes": 2326,
+      "sha256": "7b9c5617e3e19448f78f7d7eedee5c2e449ee8a28801db7afd2178e28d2aa144"
+    }
+  ],
+  "details": {
+    "manifests": 65,
+    "records_seen": 4291,
+    "valid_real_records": 45,
+    "real_unique_frames": 37,
+    "real_independent_groups": 19,
+    "targets_independent_covered": 6,
+    "targets_total": 8,
+    "independent_missing_targets": [
+      "daily_training",
+      "sign_in"
+    ],
+    "gate_passed": false,
+    "wall_ms": 1597.995
+  }
+}

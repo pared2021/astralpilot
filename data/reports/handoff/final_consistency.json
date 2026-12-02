@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-30T17:54:54.031948+00:00",
+  "passed": true,
+  "checks": {
+    "audit_not_complete": true,
+    "github_not_configured": true,
+    "github_audit_blocked": true,
+    "handoff_validation_passed": true,
+    "handoff_smoke_passed": true,
+    "last_round_passed": true,
+    "report_hash_matches": true,
+    "full_regression_1715": true,
+    "no_git_repository": true,
+    "no_commit_sha": true
+  },
+  "hashes": {
+    "data/reports/objective_completion_audit/report.json": "b01c34834b90c357efe7cb0c29a74ce8030f543a94ce745a2f670592c6d6c81d",
+    "data/reports/objective_completion_audit/run.json": "29e59512dd11bd57a1bcba4d6dd8183cb7faacb032e71fff8faac05c37fe3eab",
+    "data/reports/objective_completion_audit/pytest.log": "1ce8d5061b7ec396d68957a30939d1eb8067c0efd6ce40413afaf0b2af85f80c",
+    "data/reports/handoff/final_audit_cli.log": "a615dec458336e7d92e43ea573647c2dfacf79d154366405e75fcac59da967fe",
+    "data/reports/handoff/handoff_build.log": "28b272fc9a4eaa62e90bfddfe22a6b2ef7e7289d8fcc02017af15e8cb7952fe4",
+    "data/reports/handoff/handoff_verify.log": "cd3afbeffb657d51df84677b8087688630cb1f8b7f267e67dc8c2ea112111b94",
+    "data/reports/handoff/validation.json": "cd3afbeffb657d51df84677b8087688630cb1f8b7f267e67dc8c2ea112111b94",
+    "data/reports/objective_round_audit.json": "35fa9550d614d308245f1f3abeb642f32f8af665910212e4f9deadf2c57e9316",
+    "data/reports/objective_rounds.jsonl": "6ce4bb3430c3649e3fa6ee313f87e6c94dbd5a8af7a148fb120ff7f998437d52",
+    "data/reports/handoff/round_summary_github_sync_contract.md": "2e31adf6af87a58ea328380d71a2b7ed8e9f226b46566a55c9a6fb68f4922f1e",
+    "handoff.json": "d47b5fff61486ecde1990ede8f7e3a5a84769640074eb5539787f1f4e34ddfc4",
+    "HANDOFF.md": "e8b2e18db473d68d7f717f830b5790cc2b1214647e173731d589ec32ea9a411a",
+    "github_sync.json": "83f4b422156e9c1db8b7884a606eba7b13a0b61821e036549a1447f5390ecde7"
+  }
+}

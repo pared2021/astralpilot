@@ -1,0 +1,214 @@
+"""任务通用工具：语义化控件查找。
+
+**为什么不硬编码 template_id**：同类项目（M7A/OneDragon）把模板 id 与坐标写死在业务代码里，
+游戏一改版就全线崩溃。这里改为按"语义关键词"在**当前帧实际命中的锚点**里模糊查找：
+锚点的 label/text 来自素材库 metadata，业务代码只关心"点那个'一键领取'按钮"。
+"""
+
+from __future__ import annotations
+
+import re
+from typing import Iterable, Sequence
+
+from astralpilot.core.logger import get_logger
+from astralpilot.core.types import Action, Decision, Perception, Rect
+from astralpilot.perception.assets import AssetStore
+from astralpilot.tasks.base import TaskContext
+
+log = get_logger("tasks.common")
+
+_NUM = re.compile(r"-?\d+")
+
+
+def find_control(
+    ctx: TaskContext,
+    keywords: Sequence[str],
+    kinds: Sequence[str] = ("button",),
+    region: Rect | None = None,
+    exclude: Sequence[str] = (),
+    store: AssetStore | None = None,
+) -> tuple[int, int] | None:
+    """在当前帧里按语义关键词找可点击控件，返回逻辑坐标。
+
+    优先级：模板锚点(label/text 命中) > OCR 文本命中。
+    """
+    perc = ctx.perception
+    if perc is None:
+        return None
+    kws = [k for k in keywords if k]
+    exc = set(exclude or ())
+    # 控件类型优先级：标题/正文也会命中关键词（如"每日签到"标题 vs"签到"按钮），
+    # 但点标题没有反应。必须让 button 优先，否则机器人会反复点标题空转（实测 sign_in 卡 34 步）。
+    KIND_PRIORITY = {"button": 0, "icon": 1, "text": 2, "title": 3}
+
+    # 1) 模板锚点
+    cands: list[tuple[int, float, tuple[int, int]]] = []
+    for hit in perc.templates:
+        if region and not region.contains(*hit.rect.center):
+            continue
+        label = text = kind = ""
+        if store is not None:
+            try:
+                a = store.get(hit.template_id)
+                label, text, kind = a.label, a.text, a.kind
+            except Exception:  # noqa: BLE001
+                label, text, kind = "", "", "icon"
+        else:
+            tail = hit.template_id.split("/")[-1]
+            label, text, kind = tail, tail, "button"
+        blob = f"{label} {text} {hit.template_id}".lower()
+        if exc and any(e.lower() in blob for e in exc):
+            continue
+        if kinds and kind not in kinds and "button" not in kinds:
+            continue
+        if any(k.lower() in blob for k in kws):
+            cands.append((KIND_PRIORITY.get(kind, 4), -hit.score, hit.rect.center))
+    if cands:
+        cands.sort(key=lambda z: (z[0], z[1]))
+        return cands[0][2]
+
+    # 2) OCR 文本
+    for hit in perc.texts:
+        if region and not region.contains(*hit.rect.center):
+            continue
+        t = hit.text
+        if exc and any(e in t for e in exc):
+            continue
+        if any(k in t for k in kws):
+            return hit.rect.center
+    return None
+
+
+def click_control(ctx: TaskContext, keywords: Sequence[str], reason: str = "",
+                  exclude: Sequence[str] = (), region: Rect | None = None,
+                  store: AssetStore | None = None) -> Decision | None:
+    pt = find_control(ctx, keywords, region=region, exclude=exclude, store=store)
+    if pt is None:
+        return None
+    return Decision(action=Action.click(pt[0], pt[1], reason=reason or f"点击 {'/'.join(keywords)}"),
+                    screen_id=ctx.screen_id, confidence=ctx.confidence,
+                    reason=reason or f"语义定位到 {'/'.join(keywords)}", source="task",
+                    task_id=ctx.task_id)
+
+
+#: 枢纽界面进入大世界的按钮文案：mock 用「开始探索」，正式服可能是「开始游戏」。
+KW_ENTER_WORLD = ["开始探索", "开始游戏", "点击进入", "进入世界"]
+
+
+KW_DIALOG_AUTO = ["自动", "加速", "auto"]
+KW_SKIP = ["跳过", "skip"]
+
+
+def advance_dialog(ctx: TaskContext, step_n: int, store: AssetStore | None = None,
+                   prefer_options: Sequence[str] = ()) -> Decision:
+    """对话推进：偏好选项 > 自动/加速 > 首个选项 > 点空白。
+
+    chest/farming 曾无 dialog 分支而落给 Q 策略：实测 seed=2 在 dialog 空转
+    234 帧烧穿步数上限（e2e 9/10），且能否逃出依赖策略随机探索 → 不可复现。
+    """
+    if prefer_options:
+        d = click_control(ctx, prefer_options, reason="选择偏好对话选项", store=store)
+        if d:
+            return d
+    if step_n % 6 == 1:
+        d = click_control(ctx, KW_DIALOG_AUTO, reason="开启对话自动/加速", store=store)
+        if d:
+            return d
+    perc = ctx.perception
+    if perc is not None:
+        opts = [h for h in perc.texts if h.rect.y > 620 and h.rect.x > 620 and len(h.text) >= 2]
+        if opts:
+            opts.sort(key=lambda h: (h.rect.y, h.rect.x))
+            t = opts[0]
+            return Decision(action=Action.click_rect(t.rect, reason=f"选择对话选项「{t.text[:14]}」"),
+                            screen_id=ctx.screen_id, confidence=ctx.confidence,
+                            reason=f"对话选项 {len(opts)} 个，选第一个", source="task",
+                            task_id=ctx.task_id, alternatives=[o.text[:14] for o in opts[1:4]])
+    return Decision(action=Action.click(960, 760, reason="推进对话"), screen_id=ctx.screen_id,
+                    confidence=ctx.confidence, reason=f"推进对话（第 {step_n} 轮）",
+                    source="task", task_id=ctx.task_id)
+
+
+def skip_cutscene(ctx: TaskContext, store: AssetStore | None = None) -> Decision:
+    d = click_control(ctx, KW_SKIP, reason="跳过过场动画", store=store)
+    if d:
+        return d
+    return Decision(action=Action.click(1795, 135, reason="点击右上角跳过"), screen_id=ctx.screen_id,
+                    confidence=ctx.confidence, reason="过场动画：点击右上角跳过",
+                    source="task", task_id=ctx.task_id)
+
+
+def enter_world(ctx: TaskContext, store: AssetStore | None = None,
+                reason: str = "进入大世界") -> Decision | None:
+    """从 main_menu 进入大世界；找不到按钮时返回 None，交由界面图寻路。
+
+    main_menu 上按 ESC 只会**打开** esc_menu，而 esc_menu 的返回是「回到打开它的界面」，
+    于是 main_menu→esc_menu→main_menu 死循环（实测三个任务各 18 帧震荡、目标达成 0%）。
+    """
+    return click_control(ctx, KW_ENTER_WORLD, reason=reason, store=store)
+
+
+def has_control(ctx: TaskContext, keywords: Sequence[str], store: AssetStore | None = None) -> bool:
+    return find_control(ctx, keywords, kinds=("button", "icon", "title", "text"), store=store) is not None
+
+
+def read_number(ctx: TaskContext, keywords: Sequence[str], region: Rect | None = None,
+                default: int | None = None) -> int | None:
+    """从 OCR 文本里读数字，例如 "活跃度 300/500" -> 300。"""
+    perc = ctx.perception
+    if perc is None:
+        return default
+    for hit in perc.texts:
+        if region and not region.contains(*hit.rect.center):
+            continue
+        if not any(k in hit.text for k in keywords):
+            continue
+        nums = _NUM.findall(hit.text.replace(",", "").replace("，", ""))
+        if nums:
+            try:
+                return int(nums[0])
+            except ValueError:
+                continue
+    # 退化：在关键词附近区域整块 OCR
+    if region is not None and perc.texts:
+        for hit in perc.texts:
+            if region.contains(*hit.rect.center):
+                nums = _NUM.findall(hit.text)
+                if nums:
+                    return int(nums[0])
+    return default
+
+
+def close_overlay(ctx: TaskContext, store: AssetStore | None = None) -> Decision | None:
+    """关闭各种结算/奖励弹窗。"""
+    return click_control(
+        ctx,
+        ["关闭", "确认", "确定", "领取", "继续", "知道了", "取消", "close", "confirm", "ok"],
+        reason="关闭弹窗/结算",
+        store=store,
+    )
+
+
+def press_back(ctx: TaskContext) -> Decision:
+    return Decision(action=Action.press("esc", reason="返回上一层"), screen_id=ctx.screen_id,
+                    confidence=ctx.confidence, reason="返回上一层", source="task", task_id=ctx.task_id)
+
+
+def wait_decision(seconds: float, reason: str, ctx: TaskContext) -> Decision:
+    return Decision(action=Action.wait_for(seconds, reason=reason), screen_id=ctx.screen_id,
+                    confidence=ctx.confidence, reason=reason, source="task", task_id=ctx.task_id)
+
+
+def seen(ctx: TaskContext, key: str) -> bool:
+    return bool(ctx.progress.get(key))
+
+
+def mark(ctx: TaskContext, key: str, value: object = True) -> None:
+    ctx.progress[key] = value
+
+
+def keywords_of(*groups: Iterable[str]) -> list[str]:
+    out: list[str] = []
+    for g in groups:
+        out.extend(g)
+    return out

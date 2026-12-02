@@ -1,0 +1,59 @@
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_dsa*
+id_ecdsa*
+id_ed25519*
+*token*
+*password*
+*passwd*
+*secret*
+*credential*
+.npmrc
+.pypirc
+.netrc
+.git-credentials
+
+# Python and tool caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+
+# Local environments and build outputs
+.venv/
+venv/
+env/
+node_modules/
+build/
+dist/
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# Large or private game artifacts require explicit review before upload
+assets/models/*.pt
+assets/models/*.pth
+assets/models/*.ckpt
+assets/models/*.onnx
+assets/models/*.npz
+data/user_screenshot_imports/
+data/dataset/
+data/jsonl_finetune_prod/
+*.mp4
+*.mkv
+*.avi
+*.mov
+*.webm

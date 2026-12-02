@@ -1,0 +1,618 @@
+{
+  "labels": [
+    "assign",
+    "battle",
+    "battle_victory",
+    "chest_reward",
+    "cutscene",
+    "daily_reward",
+    "daily_training",
+    "dialog",
+    "esc_menu",
+    "interact_prompt",
+    "mail",
+    "main_menu",
+    "map",
+    "network_error",
+    "phone_menu",
+    "popup",
+    "reward_popup",
+    "sign_in",
+    "stamina_farm",
+    "unknown",
+    "world"
+  ],
+  "num_labels": 21,
+  "params": 7785013,
+  "device": "cuda",
+  "best": {
+    "f1_macro": 0.97334,
+    "epoch": 10,
+    "acc": 0.93902
+  },
+  "val": {
+    "loss": 0.0936,
+    "acc": 0.93902,
+    "f1_macro": 0.97334,
+    "f1_micro": 0.96207,
+    "map": 0.99029,
+    "n": 246.0
+  },
+  "train": {
+    "loss": 0.07715,
+    "acc": 0.89965,
+    "f1_macro": 0.96602,
+    "n": 1714.0
+  },
+  "per_label_acc": {
+    "assign": 1.0,
+    "battle": 0.9333333333333333,
+    "battle_victory": 1.0,
+    "chest_reward": 1.0,
+    "cutscene": 1.0,
+    "daily_reward": 1.0,
+    "daily_training": 1.0,
+    "dialog": 1.0,
+    "esc_menu": 1.0,
+    "interact_prompt": 0.0,
+    "mail": 1.0,
+    "main_menu": 0.8,
+    "map": 1.0,
+    "network_error": 0.6363636363636364,
+    "phone_menu": 1.0,
+    "popup": 0.7272727272727273,
+    "reward_popup": 1.0,
+    "sign_in": 1.0,
+    "stamina_farm": 1.0,
+    "unknown": 1.0,
+    "world": 0.717948717948718
+  },
+  "confusion_top": [
+    [
+      "interact_prompt",
+      "world",
+      "11"
+    ],
+    [
+      "main_menu",
+      "popup",
+      "3"
+    ],
+    [
+      "battle",
+      "network_error",
+      "1"
+    ]
+  ],
+  "ood": {
+    "bank_size": 1960,
+    "feature_dim": 384,
+    "knn_q99": 0.048967599868774414,
+    "maha_q99": 27.14479637145996,
+    "temperature": 0.5,
+    "labels": [
+      "assign",
+      "battle",
+      "battle_victory",
+      "chest_reward",
+      "cutscene",
+      "daily_reward",
+      "daily_training",
+      "dialog",
+      "esc_menu",
+      "interact_prompt",
+      "mail",
+      "main_menu",
+      "map",
+      "network_error",
+      "phone_menu",
+      "popup",
+      "reward_popup",
+      "sign_in",
+      "stamina_farm",
+      "unknown",
+      "world"
+    ],
+    "k": 10,
+    "weights": [
+      0.45,
+      0.35,
+      0.2
+    ],
+    "threshold": 0.2739,
+    "calibrated_on": {
+      "in": 246,
+      "out": 37,
+      "target_fpr": 0.05,
+      "thr_fpr": 0.2033
+    }
+  },
+  "dataset": {
+    "total": 2241,
+    "train": 1958,
+    "val": 283,
+    "num_labels": 24,
+    "labels": [
+      "assign",
+      "battle",
+      "battle_victory",
+      "chest_reward",
+      "cutscene",
+      "daily_reward",
+      "daily_training",
+      "dialog",
+      "esc_menu",
+      "interact_prompt",
+      "loading",
+      "login",
+      "mail",
+      "main_menu",
+      "map",
+      "network_error",
+      "phone_menu",
+      "popup",
+      "reward_popup",
+      "sign_in",
+      "stamina_farm",
+      "story_complete",
+      "unknown",
+      "world"
+    ],
+    "multi_label_frames": 238,
+    "per_label": {
+      "assign": 80,
+      "battle": 106,
+      "battle_victory": 79,
+      "chest_reward": 79,
+      "cutscene": 79,
+      "daily_reward": 78,
+      "daily_training": 84,
+      "dialog": 78,
+      "esc_menu": 79,
+      "interact_prompt": 80,
+      "loading": 79,
+      "login": 87,
+      "mail": 79,
+      "main_menu": 108,
+      "map": 109,
+      "network_error": 79,
+      "phone_menu": 116,
+      "popup": 79,
+      "reward_popup": 79,
+      "sign_in": 79,
+      "stamina_farm": 79,
+      "story_complete": 78,
+      "unknown": 79,
+      "world": 244
+    },
+    "per_label_val": {
+      "assign": 11,
+      "battle": 15,
+      "battle_victory": 12,
+      "chest_reward": 11,
+      "cutscene": 11,
+      "daily_reward": 12,
+      "daily_training": 12,
+      "dialog": 12,
+      "esc_menu": 11,
+      "interact_prompt": 11,
+      "loading": 12,
+      "login": 13,
+      "mail": 12,
+      "main_menu": 15,
+      "map": 14,
+      "network_error": 11,
+      "phone_menu": 15,
+      "popup": 11,
+      "reward_popup": 11,
+      "sign_in": 11,
+      "stamina_farm": 11,
+      "story_complete": 12,
+      "unknown": 11,
+      "world": 39
+    },
+    "source_dirs": [
+      "D:\\xiix\\data\\dataset_merged\\iteration_1795289722811346900_odlx40g4"
+    ]
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.40339,
+      "val_loss": 0.78529,
+      "val_acc": 0.55691,
+      "val_f1_macro": 0.35697,
+      "val_f1_micro": 0.29856,
+      "val_mean_avg_prec": 0.73874,
+      "lr": 0.00010185185185185186,
+      "seconds": 604.801,
+      "confusion_top": [
+        [
+          "world",
+          "cutscene",
+          "17"
+        ],
+        [
+          "battle",
+          "battle_victory",
+          "12"
+        ],
+        [
+          "interact_prompt",
+          "cutscene",
+          "11"
+        ],
+        [
+          "stamina_farm",
+          "mail",
+          "7"
+        ],
+        [
+          "sign_in",
+          "mail",
+          "6"
+        ],
+        [
+          "reward_popup",
+          "chest_reward",
+          "6"
+        ],
+        [
+          "daily_training",
+          "mail",
+          "5"
+        ],
+        [
+          "chest_reward",
+          "battle_victory",
+          "5"
+        ]
+      ]
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.16657,
+      "val_loss": 0.34903,
+      "val_acc": 0.91463,
+      "val_f1_macro": 0.79744,
+      "val_f1_micro": 0.74631,
+      "val_mean_avg_prec": 0.97753,
+      "lr": 0.0002,
+      "seconds": 462.09,
+      "confusion_top": [
+        [
+          "interact_prompt",
+          "world",
+          "11"
+        ],
+        [
+          "main_menu",
+          "popup",
+          "2"
+        ],
+        [
+          "phone_menu",
+          "popup",
+          "2"
+        ],
+        [
+          "battle",
+          "network_error",
+          "2"
+        ],
+        [
+          "map",
+          "network_error",
+          "2"
+        ],
+        [
+          "phone_menu",
+          "main_menu",
+          "1"
+        ],
+        [
+          "main_menu",
+          "esc_menu",
+          "1"
+        ]
+      ]
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.06341,
+      "val_loss": 0.19917,
+      "val_acc": 0.91463,
+      "val_f1_macro": 0.94039,
+      "val_f1_micro": 0.91626,
+      "val_mean_avg_prec": 0.98329,
+      "lr": 0.0001923879532511287,
+      "seconds": 460.349,
+      "confusion_top": [
+        [
+          "interact_prompt",
+          "world",
+          "11"
+        ],
+        [
+          "main_menu",
+          "popup",
+          "3"
+        ],
+        [
+          "phone_menu",
+          "popup",
+          "3"
+        ],
+        [
+          "battle",
+          "network_error",
+          "3"
+        ],
+        [
+          "map",
+          "network_error",
+          "1"
+        ]
+      ]
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.03573,
+      "val_loss": 0.17174,
+      "val_acc": 0.93496,
+      "val_f1_macro": 0.9471,
+      "val_f1_micro": 0.92691,
+      "val_mean_avg_prec": 0.98445,
+      "lr": 0.00017071067811865476,
+      "seconds": 460.555,
+      "confusion_top": [
+        [
+          "interact_prompt",
+          "world",
+          "11"
+        ],
+        [
+          "main_menu",
+          "popup",
+          "3"
+        ],
+        [
+          "battle",
+          "network_error",
+          "2"
+        ]
+      ]
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.02549,
+      "val_loss": 0.1552,
+      "val_acc": 0.92683,
+      "val_f1_macro": 0.94642,
+      "val_f1_micro": 0.93,
+      "val_mean_avg_prec": 0.98836,
+      "lr": 0.000138268343236509,
+      "seconds": 468.593,
+      "confusion_top": [
+        [
+          "interact_prompt",
+          "world",
+          "11"
+        ],
+        [
+          "main_menu",
+          "popup",
+          "3"
+        ],
+        [
+          "battle",
+          "network_error",
+          "3"
+        ],
+        [
+          "unknown",
+          "network_error",
+          "1"
+        ]
+      ]
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.01886,
+      "val_loss": 0.12089,
+      "val_acc": 0.9187,
+      "val_f1_macro": 0.96238,
+      "val_f1_micro": 0.94737,
+      "val_mean_avg_prec": 0.99125,
+      "lr": 0.0001,
+      "seconds": 462.025,
+      "confusion_top": [
+        [
+          "interact_prompt",
+          "world",
+          "11"
+        ],
+        [
+          "main_menu",
+          "popup",
+          "3"
+        ],
+        [
+          "battle",
+          "network_error",
+          "3"
+        ],
+        [
+          "phone_menu",
+          "popup",
+          "2"
+        ],
+        [
+          "map",
+          "network_error",
+          "1"
+        ]
+      ]
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.01521,
+      "val_loss": 0.09971,
+      "val_acc": 0.93089,
+      "val_f1_macro": 0.96106,
+      "val_f1_micro": 0.94898,
+      "val_mean_avg_prec": 0.98841,
+      "lr": 6.173165676349103e-05,
+      "seconds": 461.274,
+      "confusion_top": [
+        [
+          "interact_prompt",
+          "world",
+          "11"
+        ],
+        [
+          "main_menu",
+          "popup",
+          "3"
+        ],
+        [
+          "battle",
+          "network_error",
+          "3"
+        ]
+      ]
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.01281,
+      "val_loss": 0.09539,
+      "val_acc": 0.93089,
+      "val_f1_macro": 0.97037,
+      "val_f1_micro": 0.95876,
+      "val_mean_avg_prec": 0.99004,
+      "lr": 2.9289321881345254e-05,
+      "seconds": 462.299,
+      "confusion_top": [
+        [
+          "interact_prompt",
+          "world",
+          "11"
+        ],
+        [
+          "main_menu",
+          "popup",
+          "3"
+        ],
+        [
+          "battle",
+          "network_error",
+          "3"
+        ]
+      ]
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.01209,
+      "val_loss": 0.09504,
+      "val_acc": 0.93902,
+      "val_f1_macro": 0.97037,
+      "val_f1_micro": 0.95876,
+      "val_mean_avg_prec": 0.99041,
+      "lr": 7.612046748871327e-06,
+      "seconds": 463.657,
+      "confusion_top": [
+        [
+          "interact_prompt",
+          "world",
+          "11"
+        ],
+        [
+          "main_menu",
+          "popup",
+          "3"
+        ],
+        [
+          "battle",
+          "network_error",
+          "1"
+        ]
+      ]
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.01219,
+      "val_loss": 0.0936,
+      "val_acc": 0.93902,
+      "val_f1_macro": 0.97334,
+      "val_f1_micro": 0.96207,
+      "val_mean_avg_prec": 0.99029,
+      "lr": 0.0,
+      "seconds": 463.742,
+      "confusion_top": [
+        [
+          "interact_prompt",
+          "world",
+          "11"
+        ],
+        [
+          "main_menu",
+          "popup",
+          "3"
+        ],
+        [
+          "battle",
+          "network_error",
+          "1"
+        ]
+      ]
+    }
+  ],
+  "checkpoint": "D:\\xiix\\assets\\models\\uinet.pt",
+  "onnx": "D:\\xiix\\assets\\models\\uinet.onnx",
+  "seconds": 5242.3,
+  "train_config": {
+    "epochs": 10,
+    "batch_size": 32,
+    "lr": 0.0002,
+    "weight_decay": 0.0001,
+    "warmup_epochs": 2,
+    "gamma": 1.5,
+    "device": "auto",
+    "num_workers": 0,
+    "seed": 0,
+    "base_channels": 32,
+    "embed_dim": 128,
+    "input_h": 256,
+    "input_w": 448,
+    "dropout": 0.25,
+    "val_ratio": 0.12,
+    "eval_every": 1,
+    "early_stop_patience": 8,
+    "out_dir": "D:\\xiix\\assets\\models",
+    "export_onnx": true,
+    "freeze_stem_epochs": 0
+  },
+  "open_set": {
+    "auroc": 1.0,
+    "fpr95": 0.0,
+    "fpr95_threshold": 0.3446,
+    "tpr95": 0.9459,
+    "holdout": [
+      "loading",
+      "login",
+      "story_complete"
+    ],
+    "n_in": 246,
+    "n_out": 37,
+    "in_mean": 0.1395,
+    "in_p95": 0.2033,
+    "out_mean": 0.6668,
+    "out_p05": 0.3446,
+    "threshold": 0.2739
+  },
+  "ood_holdout": [
+    "loading",
+    "login",
+    "story_complete"
+  ]
+}

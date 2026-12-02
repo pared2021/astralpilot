@@ -1,0 +1,17 @@
+github.com
+  ✓ Logged in to github.com account pared2021 (keyring)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+
+--- git repository probe ---
+fatal: not a git repository (or any of the parent directories): .git
+
+--- git remote probe ---
+fatal: not a git repository (or any of the parent directories): .git
+
+--- required files ---
+-rw-r--r-- 1 Administrator 197121  712 Dec  1 00:53 .gitignore
+-rw-r--r-- 1 Administrator 197121 1068 Dec  1 00:53 LICENSE
+-rw-r--r-- 1 Administrator 197121 1323 Dec  1 00:54 github_sync.json

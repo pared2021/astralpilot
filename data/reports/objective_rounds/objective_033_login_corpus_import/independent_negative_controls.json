@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "mode": "independent_negative_controls",
+  "reviewed_at": "2026-11-30T18:11:34.804410+00:00",
+  "isolated_temp_root": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\xiix_independent_033.Ix1bi9",
+  "project_sources_modified": false,
+  "commands": [
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python C:/Users/ADMINI~1/AppData/Local/Temp/xiix_independent_033.Ix1bi9/negative_controls.py",
+      "cwd": "D:/xiix",
+      "exit_code": 0,
+      "note": "Script completed; its three expected-rejection controls passed."
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python C:/Users/ADMINI~1/AppData/Local/Temp/xiix_independent_033.Ix1bi9/overwrite_collision_control.py",
+      "cwd": "D:/xiix",
+      "exit_code": 0,
+      "note": "Script completed and recorded a failed safety control; process exit 0 is not approval."
+    }
+  ],
+  "controls": [
+    {
+      "id": "tampered_copy_audit_rejected",
+      "expected": "audit rejects the tampered copied frame",
+      "temp_root": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\xiix_independent_033.Ix1bi9\\tamper_audit",
+      "tampered_frame": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\xiix_independent_033.Ix1bi9\\tamper_audit\\data\\real_frames\\login_live_20261129\\frame_00_initial.png",
+      "original_sha256": "d85b22c06f70cf20bb9c46904ee06154caa02041e58108b641e700e1fdc24680",
+      "tampered_sha256": "3a9d4068f90a85a900e5e419b23e2c1cdbc4cc2811552f9cd5cffd8ee0a6b3d3",
+      "coverage_valid_real_records": 11,
+      "coverage_error_count": 1,
+      "matching_hash_errors": [
+        {
+          "manifest": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\xiix_independent_033.Ix1bi9\\tamper_audit\\data\\real_frames\\login_live_20261129\\manifest.json",
+          "label": "login",
+          "path": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\xiix_independent_033.Ix1bi9\\tamper_audit\\data\\real_frames\\login_live_20261129\\frame_00_initial.png",
+          "source_kind": "window_capture",
+          "error": "ValueError: 画面 SHA-256 与 manifest 不一致",
+          "expected_sha256": "d85b22c06f70cf20bb9c46904ee06154caa02041e58108b641e700e1fdc24680",
+          "actual_sha256": "3a9d4068f90a85a900e5e419b23e2c1cdbc4cc2811552f9cd5cffd8ee0a6b3d3"
+        }
+      ],
+      "audit_real_corpus_details": {
+        "manifests": 1,
+        "records_seen": 12,
+        "valid_real_records": 11,
+        "real_unique_frames": 11,
+        "real_independent_groups": 3,
+        "targets_independent_covered": 1,
+        "targets_total": 8,
+        "independent_missing_targets": [
+          "main_menu",
+          "world",
+          "map",
+          "daily_training",
+          "daily_reward",
+          "mail",
+          "sign_in"
+        ],
+        "gate_passed": false,
+        "wall_ms": 848.6
+      },
+      "observed_rejection": true,
+      "passed": true
+    },
+    {
+      "id": "path_traversal_import_rejected",
+      "expected": "importer rejects ../outside.png",
+      "temp_root": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\xiix_independent_033.Ix1bi9\\path_traversal",
+      "frame_evidence": [
+        "../outside.png"
+      ],
+      "exception": {
+        "type": "ValueError",
+        "message": "历史帧文件名非法：'../outside.png'"
+      },
+      "out_dir_created": false,
+      "observed_rejection": true,
+      "passed": true
+    },
+    {
+      "id": "conflicting_historical_hash_import_rejected",
+      "expected": "importer rejects conflicting hashes for frame_00.png",
+      "temp_root": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\xiix_independent_033.Ix1bi9\\conflicting_hash",
+      "conflicting_sha256_values": [
+        "1111111111111111111111111111111111111111111111111111111111111111",
+        "2222222222222222222222222222222222222222222222222222222222222222"
+      ],
+      "exception": {
+        "type": "ValueError",
+        "message": "同一历史帧存在冲突哈希：frame_00.png"
+      },
+      "out_dir_created": false,
+      "observed_rejection": true,
+      "passed": true
+    },
+    {
+      "id": "out_report_frame_collision_not_rejected",
+      "expected": "importer rejects out_report colliding with a copied frame path",
+      "temp_root": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\xiix_independent_033.Ix1bi9\\overwrite_collision",
+      "out_report": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\xiix_independent_033.Ix1bi9\\overwrite_collision\\corpus\\frame_00.png",
+      "exception": null,
+      "import_returned": true,
+      "import_status": "imported",
+      "out_report_is_png": false,
+      "out_report_is_import_report_json": true,
+      "coverage_valid_real_records": 0,
+      "coverage_errors": [
+        {
+          "manifest": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\xiix_independent_033.Ix1bi9\\overwrite_collision\\corpus\\manifest.json",
+          "label": "login",
+          "path": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\xiix_independent_033.Ix1bi9\\overwrite_collision\\corpus\\frame_00.png",
+          "source_kind": "window_capture",
+          "error": "ValueError: 画面 SHA-256 与 manifest 不一致",
+          "expected_sha256": "5c9cfbbe2415aaf60d9963289ed3a9515159f00ab9df9be62169f2a31c6deaac",
+          "actual_sha256": "6002f41718f2f8a919f6a823aef9e8f8f4cfcd48e538a88e5ee6287698f5edce"
+        }
+      ],
+      "observed_rejection": false,
+      "integrity_violation": true,
+      "passed": false
+    }
+  ],
+  "all_passed": false,
+  "approved": false
+}

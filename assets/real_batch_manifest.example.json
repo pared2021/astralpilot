@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "mode": "user_screenshot_batch",
+  "example_only": true,
+  "batch_id": "replace-with-unique-batch-id",
+  "session_id": "replace-with-independent-session-id",
+  "material_type": "real",
+  "capture_type": "screenshot",
+  "collected_at": "2026-11-28T10:00:00Z",
+  "game_version": "replace-with-game-version",
+  "environment": {
+    "windows_version": "10.0.26340",
+    "dpi": 96,
+    "hdr": false,
+    "window_mode": "borderless",
+    "resolution": [1920, 1080],
+    "fps": null
+  },
+  "source": {
+    "collector": "replace-with-user-id",
+    "method": "manual_screenshot",
+    "task_intent": "mail"
+  },
+  "license": "user-provided-local-only",
+  "privacy": "contains_account_info",
+  "upload_allowed": false,
+  "user_attested_real": true,
+  "annotators": [
+    "annotator-a",
+    "annotator-b"
+  ],
+  "disagreements": [],
+  "frames": [
+    {
+      "path": "mail_a.png",
+      "label": "mail",
+      "captured_at": "2026-11-28T10:00:01Z",
+      "sha256": "optional-precomputed-sha256",
+      "annotations": [
+        {
+          "annotator": "annotator-a",
+          "label": "mail"
+        },
+        {
+          "annotator": "annotator-b",
+          "label": "mail"
+        }
+      ]
+    }
+  ]
+}

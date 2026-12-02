@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "mode": "objective_completion_audit_run",
+  "generated_at": "2026-11-29T01:03:52.955592+00:00",
+  "command": [
+    "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "scripts/audit_objective_completion.py",
+    "--root",
+    "D:/xiix",
+    "--out",
+    "D:/xiix/data/reports/objective_completion_audit/report_round13_fix_preview3.json"
+  ],
+  "exit_code": 1,
+  "status": "not_complete",
+  "report_path": "D:\\xiix\\data\\reports\\objective_completion_audit\\report_round13_fix_preview3.json",
+  "report_sha256": "ac2cc53b43262bc4c80d416a76888ea3ce90c9cbda3f36b74bba9e8026a04da6",
+  "pytest_log": null
+}

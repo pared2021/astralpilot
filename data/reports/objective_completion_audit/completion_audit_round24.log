@@ -1,0 +1,24 @@
+C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+
+[1;33m📢 Tips:[0m QFluentWidgets Pro is now released. Click [1;96mhttps://qfluentwidgets.com/pages/pro[0m to learn more about it.
+
+{
+  "status": "not_complete",
+  "summary": {
+    "checks_total": 17,
+    "passed": 13,
+    "partial": 1,
+    "failed": 2,
+    "blocked": 1,
+    "unverified": 0
+  },
+  "blocking_items": [
+    "runnable_round_delivery",
+    "real_independent_corpus",
+    "real_model_evaluation",
+    "real_task_closure"
+  ],
+  "report_path": "D:\\xiix\\data\\reports\\objective_completion_audit\\report.json",
+  "wall_ms": 241974.451
+}

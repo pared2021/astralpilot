@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "round_id": "objective_033_login_corpus_import",
+  "created_at": "2026-11-30T18:14:35.258312+00:00",
+  "snapshot_root": "data/reports/objective_rounds/objective_033_login_corpus_import/snapshot_f01_fix",
+  "files": [
+    {
+      "source_path": "scripts/import_historical_real_frames.py",
+      "snapshot_path": "data/reports/objective_rounds/objective_033_login_corpus_import/snapshot_f01_fix/scripts/import_historical_real_frames.py",
+      "bytes": 12553,
+      "sha256": "bb80212a7c968f145206aefe8696238cac05e2e144e32cd526795ccb5018b9bd"
+    },
+    {
+      "source_path": "tests/test_import_historical_real_frames.py",
+      "snapshot_path": "data/reports/objective_rounds/objective_033_login_corpus_import/snapshot_f01_fix/tests/test_import_historical_real_frames.py",
+      "bytes": 6027,
+      "sha256": "275680cd67ad7380bb43a58f718f0da3dcc49a0be248cd63cba8caa2f6ca20a9"
+    },
+    {
+      "source_path": "tests/test_objective_completion_audit.py",
+      "snapshot_path": "data/reports/objective_rounds/objective_033_login_corpus_import/snapshot_f01_fix/tests/test_objective_completion_audit.py",
+      "bytes": 86246,
+      "sha256": "9611236184554dd78f04cb441b2c5140ed099987dca1f306c2d45e44c12cef1c"
+    },
+    {
+      "source_path": "data/real_frames/login_live_20261129/manifest.json",
+      "snapshot_path": "data/reports/objective_rounds/objective_033_login_corpus_import/snapshot_f01_fix/data/real_frames/login_live_20261129/manifest.json",
+      "bytes": 20231,
+      "sha256": "9285a8eaf8001fc14e508c61a031349aeb35dabde11e2b76039200a2613a9d02"
+    },
+    {
+      "source_path": "data/reports/objective_rounds/objective_011_final_handoff/live_session/login_input_barrier.json",
+      "snapshot_path": "data/reports/objective_rounds/objective_033_login_corpus_import/snapshot_f01_fix/data/reports/objective_rounds/objective_011_final_handoff/live_session/login_input_barrier.json",
+      "bytes": 2063,
+      "sha256": "e565778b7c00136b7287f3f8ae4059eabe93da1a2c351eba8ba092c57f80dd3c"
+    },
+    {
+      "source_path": "data/reports/objective_rounds/objective_033_login_corpus_import/round_contract.json",
+      "snapshot_path": "data/reports/objective_rounds/objective_033_login_corpus_import/snapshot_f01_fix/data/reports/objective_rounds/objective_033_login_corpus_import/round_contract.json",
+      "bytes": 2029,
+      "sha256": "16dbab85ad00353e24276c08e309f7779a52ec5a0895811222a8ae88c7cb4a0b"
+    }
+  ],
+  "note": "F-01 fix: reject out_report colliding with any copied corpus frame before writing; adds regression test."
+}

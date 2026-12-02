@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "mode": "astralpilot_handoff_validation",
+  "generated_at": "2026-11-28T19:30:20.980165+00:00",
+  "root": "D:\\xiix",
+  "handoff_path": "D:\\xiix\\handoff.json",
+  "handoff_sha256": "581be474095c20a140b03ba1ee37b2ab97241ec48725b2944c4ca00d81c03b30",
+  "status": "passed",
+  "passed": true,
+  "required_fields_checked": 23,
+  "evidence_files_verified": 96,
+  "source_tree_recomputed": true,
+  "smoke": {
+    "requested": false,
+    "status": "not_run"
+  },
+  "errors": [],
+  "wall_ms": 241.837
+}

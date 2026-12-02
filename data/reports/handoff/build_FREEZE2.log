@@ -1,0 +1,10 @@
+C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+{
+  "status": "built",
+  "handoff_path": "D:\\xiix\\handoff.json",
+  "summary_path": "D:\\xiix\\HANDOFF.md",
+  "final_audit": "not_complete",
+  "evidence_files": 147,
+  "source_tree_sha256": "c91412563429bf4247abf09b6677019214254ae8573b09ecb2b6986f5d1e6bad"
+}

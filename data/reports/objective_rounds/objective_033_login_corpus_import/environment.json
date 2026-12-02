@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-11-30T18:05:26Z",
+  "project_root": "D:/xiix",
+  "platform": "Windows-11-10.0.26340-SP0",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "game_version": "CNPRODWin4.7.0",
+  "game_window_connected": false,
+  "input_controller_created": false,
+  "keyboard_mouse_input_sent": false,
+  "git_repository": false,
+  "github_sync_status": "not_configured",
+  "note": "Environment values are observed from the current execution host; historical DPI/HDR/window mode were not recorded and remain unknown."
+}

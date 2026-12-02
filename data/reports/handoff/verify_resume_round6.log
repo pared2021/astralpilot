@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "mode": "astralpilot_handoff_validation",
+  "generated_at": "2026-11-29T01:37:41.734587+00:00",
+  "root": "D:\\xiix",
+  "handoff_path": "D:\\xiix\\handoff.json",
+  "handoff_sha256": "7c81aac039f866becb44b0e3b9085a74383bd7996338063b0929ba306726b3e4",
+  "status": "passed",
+  "passed": true,
+  "required_fields_checked": 23,
+  "evidence_files_verified": 127,
+  "source_tree_recomputed": true,
+  "smoke": {
+    "requested": true,
+    "status": "passed",
+    "command": [
+      "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-m",
+      "astralpilot.cli",
+      "info"
+    ],
+    "exit_code": 0,
+    "log_path": "data/reports/handoff/smoke.log",
+    "log_sha256": "a16e43c7fae8f65a6c672183b24909f24934389ce480b2e77290123861fea27d"
+  },
+  "errors": [],
+  "wall_ms": 2628.452
+}

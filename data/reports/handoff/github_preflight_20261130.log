@@ -1,0 +1,23 @@
+=== gh auth status ===
+github.com
+  ✓ Logged in to github.com account pared2021 (keyring)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+
+=== git status --short ===
+fatal: not a git repository (or any of the parent directories): .git
+
+=== git remote -v ===
+fatal: not a git repository (or any of the parent directories): .git
+
+=== python ===
+Python 3.12.10
+
+=== git ===
+git version 2.55.0.windows.5
+
+=== files ===
+-rw-r--r-- 1 Administrator 197121  712 Dec  1 00:53 D:/xiix/.gitignore
+-rw-r--r-- 1 Administrator 197121 1068 Dec  1 00:53 D:/xiix/LICENSE

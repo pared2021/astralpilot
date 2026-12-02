@@ -1,0 +1,125 @@
+github.com
+  ✓ Logged in to github.com account pared2021 (keyring)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+
+--- git repository probe ---
+fatal: not a git repository (or any of the parent directories): .git
+
+--- git remote probe ---
+fatal: not a git repository (or any of the parent directories): .git
+
+--- required files ---
+-rw-r--r-- 1 Administrator 197121  712 Dec  1 00:53 .gitignore
+-rw-r--r-- 1 Administrator 197121 1068 Dec  1 00:53 LICENSE
+-rw-r--r-- 1 Administrator 197121 1323 Dec  1 00:54 github_sync.json
+
+--- sensitive path probe ---
+./.pytest_tmp_marvis/daily0/experience.db
+./.pytest_tmp_marvis/test_acceptance_reason_reports0/exp.db
+./.pytest_tmp_marvis/test_acceptance_reason_reports1/exp.db
+./.pytest_tmp_marvis/test_backups_are_unique_and_in0/exp.db
+./.pytest_tmp_marvis/test_busy_iteration_lock_has_n0/exp.db
+./.pytest_tmp_marvis/test_cli_alias_dry_run_overrid0/cli.db
+./.pytest_tmp_marvis/test_cli_alias_dry_run_overrid1/cli.db
+./.pytest_tmp_marvis/test_cli_closes_on_errors_and_0/cli.db
+./.pytest_tmp_marvis/test_cli_closes_on_errors_and_1/cli.db
+./.pytest_tmp_marvis/test_cli_closes_on_errors_and_2/cli.db
+./.pytest_tmp_marvis/test_cli_closes_on_errors_and_3/cli.db
+./.pytest_tmp_marvis/test_cli_iteration_defaults_re0/cli.db
+./.pytest_tmp_marvis/test_cli_iteration_defaults_re1/cli.db
+./.pytest_tmp_marvis/test_cli_iteration_defaults_re2/cli.db
+./.pytest_tmp_marvis/test_cli_requires_positive_int0/cli.db
+./.pytest_tmp_marvis/test_cli_requires_positive_int1/cli.db
+./.pytest_tmp_marvis/test_cli_requires_positive_int10/cli.db
+./.pytest_tmp_marvis/test_cli_requires_positive_int11/cli.db
+./.pytest_tmp_marvis/test_cli_requires_positive_int12/cli.db
+./.pytest_tmp_marvis/test_cli_requires_positive_int13/cli.db
+./.pytest_tmp_marvis/test_cli_requires_positive_int14/cli.db
+./.pytest_tmp_marvis/test_cli_requires_positive_int15/cli.db
+./.pytest_tmp_marvis/test_cli_requires_positive_int2/cli.db
+./.pytest_tmp_marvis/test_cli_requires_positive_int3/cli.db
+./.pytest_tmp_marvis/test_cli_requires_positive_int4/cli.db
+./.pytest_tmp_marvis/test_cli_requires_positive_int5/cli.db
+./.pytest_tmp_marvis/test_cli_requires_positive_int6/cli.db
+./.pytest_tmp_marvis/test_cli_requires_positive_int7/cli.db
+./.pytest_tmp_marvis/test_cli_requires_positive_int8/cli.db
+./.pytest_tmp_marvis/test_cli_requires_positive_int9/cli.db
+./.pytest_tmp_marvis/test_early_exit_preserves_labe0/exp.db
+./.pytest_tmp_marvis/test_early_exit_preserves_labe1/exp.db
+./.pytest_tmp_marvis/test_early_exit_preserves_labe2/exp.db
+./.pytest_tmp_marvis/test_early_exit_preserves_labe3/exp.db
+./.pytest_tmp_marvis/test_early_exit_preserves_labe4/exp.db
+./.pytest_tmp_marvis/test_early_exit_preserves_labe5/exp.db
+./.pytest_tmp_marvis/test_early_exit_preserves_labe6/exp.db
+./.pytest_tmp_marvis/test_early_exit_preserves_labe7/exp.db
+./.pytest_tmp_marvis/test_early_exit_preserves_labe8/exp.db
+./.pytest_tmp_marvis/test_early_exit_preserves_labe9/exp.db
+./.pytest_tmp_marvis/test_export_csv_failure_never_0/exp.db
+./.pytest_tmp_marvis/test_export_csv_failure_never_1/exp.db
+./.pytest_tmp_marvis/test_export_human_labels_jsonl0/experience.db
+./.pytest_tmp_marvis/test_export_human_labels_jsonl1/experience.db
+./.pytest_tmp_marvis/test_export_partial_image_writ0/exp.db
+./.pytest_tmp_marvis/test_export_partial_image_writ1/exp.db
+./.pytest_tmp_marvis/test_export_pending_jsonl_pres0/experience.db
+./.pytest_tmp_marvis/test_export_pending_jsonl_repo0/experience.db
+./.pytest_tmp_marvis/test_export_pending_jsonl_resp0/experience.db
+./.pytest_tmp_marvis/test_export_unique_files_csv_a0/exp.db
+./.pytest_tmp_marvis/test_failed_iteration_restores0/exp.db
+./.pytest_tmp_marvis/test_failed_iteration_restores1/exp.db
+./.pytest_tmp_marvis/test_failed_iteration_restores2/exp.db
+./.pytest_tmp_marvis/test_failed_iteration_restores3/exp.db
+./.pytest_tmp_marvis/test_failed_iteration_restores4/exp.db
+./.pytest_tmp_marvis/test_failed_iteration_restores5/exp.db
+./.pytest_tmp_marvis/test_failed_iteration_restores6/exp.db
+./.pytest_tmp_marvis/test_failed_rollback_reports_t0/exp.db
+./.pytest_tmp_marvis/test_failed_rollback_reports_t1/exp.db
+./.pytest_tmp_marvis/test_filtering_clears_selected0/experience.db
+./.pytest_tmp_marvis/test_gate_tolerances_minimums_0/exp.db
+./.pytest_tmp_marvis/test_gate_tolerances_minimums_1/exp.db
+./.pytest_tmp_marvis/test_gate_tolerances_minimums_2/exp.db
+./.pytest_tmp_marvis/test_gate_tolerances_minimums_3/exp.db
+./.pytest_tmp_marvis/test_gate_tolerances_minimums_4/exp.db
+./.pytest_tmp_marvis/test_gate_tolerances_minimums_5/exp.db
+./.pytest_tmp_marvis/test_gate_tolerances_minimums_6/exp.db
+./.pytest_tmp_marvis/test_history_failure_does_not_0/exp.db
+./.pytest_tmp_marvis/test_holdout_requires_open_met0/exp.db
+./.pytest_tmp_marvis/test_human_frame_paths_survive0/experience.db
+./.pytest_tmp_marvis/test_iteration_passes_frozen_h0/exp.db
+./.pytest_tmp_marvis/test_mark_labels_consumed_is_r0/exp.db
+./.pytest_tmp_marvis/test_merge_accepts_exporter_im0/exp.db
+./.pytest_tmp_marvis/test_merge_copy_failure_does_n0/exp.db
+./.pytest_tmp_marvis/test_merge_prefix_layout_rejec0/exp.db
+./.pytest_tmp_marvis/test_merge_preserves_same_clas0/exp.db
+./.pytest_tmp_marvis/test_merge_rejects_escaping_so0/exp.db
+./.pytest_tmp_marvis/test_onnx_export_failure_resto0/exp.db
+./.pytest_tmp_marvis/test_onnx_export_failure_resto1/exp.db
+./.pytest_tmp_marvis/test_onnx_export_failure_resto2/exp.db
+./.pytest_tmp_marvis/test_pending_filters_combine_a0/experience.db
+./.pytest_tmp_marvis/test_pending_table_database_fa0/experience.db
+./.pytest_tmp_marvis/test_pending_table_excludes_re0/experience.db
+./.pytest_tmp_marvis/test_pending_table_reports_mal0/experience.db
+./.pytest_tmp_marvis/test_read_only_stats_do_not_mo0/experience.db
+./.pytest_tmp_marvis/test_rejected_labels_are_not_p0/exp.db
+./.pytest_tmp_marvis/test_rollback_removes_artifact0/exp.db
+./.pytest_tmp_marvis/test_saved_export_uses_current0/experience.db
+./.pytest_tmp_marvis/test_saved_frames_restore_from0/experience.db
+./.pytest_tmp_marvis/test_selected_label_detail_sho0/experience.db
+./.pytest_tmp_marvis/test_selected_label_missing_fr0/experience.db
+./.pytest_tmp_marvis/test_success_trains_actual_mer0/exp.db
+./.pytest_tmp_marvis/test_version_record_failure_ro0/exp.db
+find: ‘./.pytest_tmp_root/pytest-of-Administrator’: Permission denied
+./data/bugfix5base.db
+./data/bugfix5finalbase.db
+./data/bugfix5finalnn.db
+./data/bugfix5nn.db
+./data/e2e_experience.db
+./data/experience.db
+./data/_dbg21/b.db
+./data/_dbg21/fresh.db
+./data/_diag_experience.db
+./data/_diag_nn.db
+./data/_diag_nn2.db
+./data/_test_daily.db

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "mode": "astralpilot_handoff_validation",
+  "generated_at": "2026-12-01T08:10:14.937161+00:00",
+  "root": "D:\\xiix",
+  "handoff_path": "D:\\xiix\\handoff.json",
+  "handoff_sha256": "01e88952d7d90f68abcb14eae9b948ff4d715276265f0477fe2d6737a590b3f2",
+  "status": "failed",
+  "passed": false,
+  "required_fields_checked": 24,
+  "evidence_files_verified": 178,
+  "source_tree_recomputed": true,
+  "smoke": {
+    "requested": false,
+    "status": "not_run"
+  },
+  "errors": [
+    "objective round audit failed on recomputation"
+  ],
+  "wall_ms": 566.018
+}

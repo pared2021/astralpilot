@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "D:\xiix\scripts\handoff.py", line 1105, in main
+    handoff = build_handoff(
+              ^^^^^^^^^^^^^^
+  File "D:\xiix\scripts\handoff.py", line 491, in build_handoff
+    report, run = _load_audit(root, audit_file, run_file)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\xiix\scripts\handoff.py", line 335, in _load_audit
+    raise ValueError("最终审计未包含已通过的全量回归")
+ValueError: 最终审计未包含已通过的全量回归

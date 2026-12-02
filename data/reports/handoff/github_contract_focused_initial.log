@@ -1,0 +1,9 @@
+.......................................Fs..                              [100%]
+================================== FAILURES ===================================
+______________ test_github_large_file_requires_lfs_and_approval _______________
+tests\test_objective_completion_audit.py:1839: in test_github_large_file_requires_lfs_and_approval
+    assert any("Git LFS" in error for error in errors)
+E   assert False
+E    +  where False = any(<generator object test_github_large_file_requires_lfs_and_approval.<locals>.<genexpr> at 0x000000001DAD97D0>)
+=========================== short test summary info ===========================
+FAILED tests/test_objective_completion_audit.py::test_github_large_file_requires_lfs_and_approval

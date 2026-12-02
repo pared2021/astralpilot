@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "round_id": "objective_033_login_corpus_import",
+  "hypothesis": "Existing historical login frames are real game captures omitted from the corpus only because no compliant manifest existed.",
+  "minimal_function": "Read-only import of the 12 historical login frames into a SHA-256/pHash manifest with provenance, privacy and upload restrictions.",
+  "raw_materials": [
+    "data/reports/objective_rounds/objective_011_final_handoff/live_session/login_input_barrier.json",
+    "data/reports/objective_rounds/objective_011_final_handoff/live_session/frame_00_initial.png .. frame_11_after_bg.png",
+    "data/reports/objective_rounds/objective_011_final_handoff/live_session/enter_game_report*.json"
+  ],
+  "success_criteria": [
+    "All 12 copied frames are byte-identical to sources and pass PNG/16:9 validation.",
+    "Manifest records SHA-256, pHash, source path, capture-time basis, game version, historical input evidence, privacy and upload_allowed=false.",
+    "Focused pytest and Ruff pass.",
+    "Independent agent reproduces hashes, tests, corpus audit and tamper negative controls with approved=true.",
+    "audit_real_corpus reports login independently covered and missing targets reduced to daily_training/sign_in."
+  ],
+  "failure_criteria": [
+    "Any source/copy hash mismatch or non-login frame accepted.",
+    "Path traversal, overwrite, conflicting hash or malformed PNG accepted.",
+    "Historical input evidence hidden or current import sends input.",
+    "Independent review rejects or corpus coverage does not improve."
+  ],
+  "independent_mechanism": "Independent Agent visual spot check, full hash recomputation, focused test/Ruff rerun, corpus audit rerun, and temporary-directory tamper negative controls.",
+  "safety": {
+    "learning_first": true,
+    "game_window_connected": false,
+    "input_controller_created": false,
+    "keyboard_mouse_input_sent": false,
+    "model_trained": false,
+    "github_repository_created": false,
+    "commit_or_push_performed": false
+  }
+}

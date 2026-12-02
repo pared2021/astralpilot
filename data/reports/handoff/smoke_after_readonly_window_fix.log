@@ -1,0 +1,221 @@
+C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+{
+  "python": "3.12.10",
+  "opencv": "4.13.0",
+  "numpy": "2.4.6",
+  "torch": "2.11.0+cu126",
+  "cuda": true,
+  "gpu": "NVIDIA GeForce RTX 3060 Ti",
+  "assets": {
+    "templates": 165,
+    "screens": 27,
+    "by_namespace": {
+      "mock": 140,
+      "real": 25
+    },
+    "missing_files": [],
+    "root": "D:\\xiix\\assets\\templates",
+    "logical": "1920x1080"
+  },
+  "model": {
+    "ready": true,
+    "backend": "torch",
+    "device": "cpu",
+    "num_labels": 21,
+    "labels": [
+      "assign",
+      "battle",
+      "battle_victory",
+      "chest_reward",
+      "cutscene",
+      "daily_reward",
+      "daily_training",
+      "dialog",
+      "esc_menu",
+      "interact_prompt",
+      "mail",
+      "main_menu",
+      "map",
+      "network_error",
+      "phone_menu",
+      "popup",
+      "reward_popup",
+      "sign_in",
+      "stamina_farm",
+      "unknown",
+      "world"
+    ],
+    "input": "448x256",
+    "ood": true,
+    "ood_error": "",
+    "ood_threshold": 0.27390000224113464,
+    "ood_bank": 1960,
+    "temperature": 0.5,
+    "params": {
+      "num_labels": 21,
+      "embed_dim": 128,
+      "base_channels": 32,
+      "input_h": 256,
+      "input_w": 448,
+      "dropout": 0.25,
+      "labels": [
+        "assign",
+        "battle",
+        "battle_victory",
+        "chest_reward",
+        "cutscene",
+        "daily_reward",
+        "daily_training",
+        "dialog",
+        "esc_menu",
+        "interact_prompt",
+        "mail",
+        "main_menu",
+        "map",
+        "network_error",
+        "phone_menu",
+        "popup",
+        "reward_popup",
+        "sign_in",
+        "stamina_farm",
+        "unknown",
+        "world"
+      ]
+    },
+    "avg_ms": 0.0,
+    "stats": {
+      "calls": 0,
+      "total_ms": 0.0,
+      "last_ms": 0.0,
+      "unknown": 0,
+      "errors": 0
+    }
+  },
+  "experience": {
+    "path": "D:\\xiix\\data\\experience.db",
+    "experience_rows": 1440,
+    "label_rows": 294,
+    "q_rows": 315,
+    "runs": 28,
+    "avg_reward": 0.2006,
+    "recent_runs": [
+      {
+        "run_id": "run_1795799372814",
+        "task_id": "daily",
+        "status": "failed",
+        "steps": 5,
+        "reward": 4.76,
+        "started": 1795799372.814501,
+        "finished": 1795799376.6814766
+      },
+      {
+        "run_id": "run_1795644951506",
+        "task_id": "daily",
+        "status": "failed",
+        "steps": 5,
+        "reward": 4.76,
+        "started": 1795644951.506465,
+        "finished": 1795644953.3651075
+      },
+      {
+        "run_id": "run_1795643606632",
+        "task_id": "daily",
+        "status": "failed",
+        "steps": 5,
+        "reward": 4.76,
+        "started": 1795643606.6324377,
+        "finished": 1795643608.5135524
+      },
+      {
+        "run_id": "run_1795643160016",
+        "task_id": "daily",
+        "status": "failed",
+        "steps": 5,
+        "reward": 4.76,
+        "started": 1795643160.0165174,
+        "finished": 1795643161.8611453
+      },
+      {
+        "run_id": "run_1795641988504",
+        "task_id": "daily",
+        "status": "failed",
+        "steps": 5,
+        "reward": 4.76,
+        "started": 1795641988.5046425,
+        "finished": 1795641990.4001706
+      },
+      {
+        "run_id": "run_1795641528203",
+        "task_id": "daily",
+        "status": "failed",
+        "steps": 5,
+        "reward": 4.76,
+        "started": 1795641528.203694,
+        "finished": 1795641530.0699217
+      },
+      {
+        "run_id": "run_1795623686495",
+        "task_id": "daily",
+        "status": "failed",
+        "steps": 5,
+        "reward": 4.76,
+        "started": 1795623686.4952302,
+        "finished": 1795623688.4319158
+      },
+      {
+        "run_id": "run_1795623452888",
+        "task_id": "daily",
+        "status": "failed",
+        "steps": 27,
+        "reward": 33.88,
+        "started": 1795623452.88888,
+        "finished": 1795623476.066601
+      },
+      {
+        "run_id": "run_1795500858194",
+        "task_id": "daily",
+        "status": "failed",
+        "steps": 27,
+        "reward": 33.88,
+        "started": 1795500858.1940217,
+        "finished": 1795500875.8413155
+      },
+      {
+        "run_id": "run_1795500681696",
+        "task_id": "daily",
+        "status": "failed",
+        "steps": 27,
+        "reward": 33.88,
+        "started": 1795500681.6966672,
+        "finished": 1795500699.5771003
+      }
+    ],
+    "labels": {
+      "total": 294,
+      "pending": 213,
+      "per_screen": {
+        "assign": 5,
+        "battle": 21,
+        "battle_victory": 2,
+        "daily_training": 6,
+        "dialog": 15,
+        "loading": 9,
+        "login": 27,
+        "mail": 11,
+        "main_menu": 8,
+        "map": 8,
+        "phone_menu": 15,
+        "reward_popup": 1,
+        "sign_in": 3,
+        "story_complete": 4,
+        "world": 159
+      },
+      "per_kind": {
+        "pseudo": 294
+      }
+    }
+  },
+  "game_window": null,
+  "screens_yaml": "D:\\xiix\\assets\\screens\\screens.yaml"
+}

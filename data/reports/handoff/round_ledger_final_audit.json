@@ -1,0 +1,867 @@
+{
+  "schema_version": 1,
+  "mode": "objective_completion_audit",
+  "generated_at": "2026-11-28T19:28:35.698830+00:00",
+  "root": "D:\\xiix",
+  "objective": "开发《崩坏：星穹铁道》自动化辅助工具，覆盖每日任务、主线推进、宝箱开启、锄大地；优先实现视觉识别自主判断神经网络与可交互 GUI，核心闭环为截图→图文识别→场景判断→键鼠模拟；先调研 3-5 个活跃同类项目并落地可复用代码，追踪固定窗口的版本演进与坑—修复链；每轮提供可运行代码、依赖、入口、测试、实测与错误闭环。",
+  "status": "not_complete",
+  "complete": false,
+  "checklist": [
+    {
+      "id": "github_research",
+      "requirement": "调研 3-5 个活跃同类项目并落地具体代码",
+      "status": "passed",
+      "blocking": false,
+      "evidence": [
+        {
+          "path": "D:\\xiix\\data\\reports\\iteration70_peer_gui\\source_evidence.json",
+          "exists": true,
+          "bytes": 65359,
+          "sha256": "baf96beff9af6abf4eda41d69551e87c9be11962a8efe29e0b10b5d60f6e92b2"
+        },
+        {
+          "path": "D:\\xiix\\docs\\RESEARCH.md",
+          "exists": true,
+          "bytes": 31756,
+          "sha256": "79d230410ae7593bd32f3f9cc4c3bb2f6f822c5aeedcad6b33d55f7d895d9934"
+        }
+      ],
+      "details": {
+        "valid_active_projects": 4,
+        "projects": [
+          "moesnow/March7thAssistant",
+          "OneDragon-Anything/StarRailOneDragon",
+          "LmeSzinc/StarRailCopilot",
+          "Shasnow/StarRailAssistant"
+        ],
+        "documented_projects": 4,
+        "rejected": [],
+        "recency_days": 90
+      }
+    },
+    {
+      "id": "peer_evolution_pitfalls",
+      "requirement": "固定窗口追踪版本演进、issue/PR/CI、修复、回归测试与坑—修复链",
+      "status": "passed",
+      "blocking": false,
+      "evidence": [
+        {
+          "path": "D:\\xiix\\data\\reports\\iteration203_peer_evolution\\evidence.json",
+          "exists": true,
+          "bytes": 7576,
+          "sha256": "6d8bb31529597e79a5327b09b54e849afaf30a2e93dd899f4c6a6916861c13d0"
+        },
+        {
+          "path": "D:\\xiix\\data\\reports\\iteration203_peer_evolution\\research_audit.json",
+          "exists": true,
+          "bytes": 6641,
+          "sha256": "f454d8205880f793bf1ba9df22243ab6ecdba70adabeb1f206e804b16fc1f2cf"
+        },
+        {
+          "path": "D:\\xiix\\data\\reports\\iteration203_peer_evolution\\findings\\star_rail_copilot.json",
+          "exists": true,
+          "bytes": 6038,
+          "sha256": "4092b1b0560ef2fb68874ec11a53a0d8f58fd20a10eb0973bd6d5a5cb3185f31"
+        },
+        {
+          "path": "D:\\xiix\\data\\reports\\iteration203_peer_evolution\\findings\\star_rail_assistant.json",
+          "exists": true,
+          "bytes": 7860,
+          "sha256": "64fdb6f551a65f27ca73249e7bbdc1f16242504f3f1341f1ccf03f59534511d5"
+        },
+        {
+          "path": "D:\\xiix\\data\\reports\\iteration203_peer_evolution\\findings\\march7th_assistant.json",
+          "exists": true,
+          "bytes": 7013,
+          "sha256": "584ed96d8976cdc9ab9d1522b64d1194e387c208bb6dc0de6f28a74a64ebf0c4"
+        },
+        {
+          "path": "D:\\xiix\\data\\reports\\iteration203_peer_evolution\\exclusions.json",
+          "exists": true,
+          "bytes": 1754,
+          "sha256": "cfb0f73e11e2f9a186443f95ff28ede9da617e95c6aae20ba1463772eccd9314"
+        }
+      ],
+      "details": {
+        "research_status": "passed",
+        "summary": {
+          "checks_total": 11,
+          "passed": 11,
+          "failed": 0,
+          "repositories": 4,
+          "active_repositories": 3,
+          "excluded_repositories": [
+            "OneDragon-Anything/StarRailOneDragon"
+          ],
+          "pitfall_chains": {
+            "confirmed": 3,
+            "suspected": 0,
+            "unverified": 0
+          },
+          "observed_local_validations": 3
+        },
+        "failed_checks": []
+      }
+    },
+    {
+      "id": "runnable_round_delivery",
+      "requirement": "每轮提供可运行代码、依赖、入口与测试",
+      "status": "partial",
+      "blocking": true,
+      "evidence": [
+        {
+          "path": "D:\\xiix\\data\\reports\\objective_rounds.jsonl",
+          "exists": true,
+          "bytes": 6833,
+          "sha256": "bd2aaeed2f8534babc8a1a7731b60aa167a525c8f5dfa77291c4acd1ea60ac3e"
+        },
+        {
+          "path": "D:\\xiix\\data\\reports\\handoff\\round_summary.md",
+          "exists": true,
+          "bytes": 12638,
+          "sha256": "c1d88305b478472edb27b21a53cdbf349a0061060087248f1df59408bbb0dc54"
+        },
+        {
+          "path": "D:\\xiix\\data\\reports\\handoff\\round_summary_peer_evolution.md",
+          "exists": true,
+          "bytes": 13860,
+          "sha256": "89cdfdecc06db99f48ac2722680ca8a08312e39df8ee7fe4e239ffe0f8253023"
+        },
+        {
+          "path": "D:\\xiix\\data\\reports\\handoff\\round_summary_preflight.md",
+          "exists": true,
+          "bytes": 9051,
+          "sha256": "53c29ea8eebbd78f4bbcc06446dbcb50e4ef5960e9a16fc5053d41cab15cb423"
+        },
+        {
+          "path": "D:\\xiix\\data\\reports\\handoff\\round_summary_round_ledger.md",
+          "exists": true,
+          "bytes": 9662,
+          "sha256": "794388277f42c0865b1aded7b116c577464485c6f234e357400c53ebabdd5c5c"
+        }
+      ],
+      "details": {
+        "scope": "rounds_started_after_objective_registration",
+        "round_audit_status": "partial",
+        "round_audit_passed": false,
+        "ledger_ok": true,
+        "rounds_total": 4,
+        "round_ids": [
+          "objective_001_controlled_handoff",
+          "objective_002_peer_evolution",
+          "objective_003_real_batch_preflight",
+          "objective_004_round_evidence_ledger"
+        ],
+        "historical_iteration_summaries_excluded": 56,
+        "gaps": [
+          "objective_001_controlled_handoff: legacy artifact hash unavailable: scripts/handoff.py",
+          "objective_001_controlled_handoff: legacy artifact hash unavailable: scripts/audit_objective_completion.py",
+          "objective_001_controlled_handoff: legacy artifact hash unavailable: astralpilot/cli.py",
+          "objective_001_controlled_handoff: legacy artifact hash unavailable: astralpilot/capture/window.py",
+          "objective_001_controlled_handoff: legacy artifact hash unavailable: astralpilot/memory/experience.py",
+          "objective_001_controlled_handoff: legacy artifact hash unavailable: tests/test_handoff.py",
+          "objective_001_controlled_handoff: legacy artifact hash unavailable: tests/test_cli_info.py",
+          "objective_001_controlled_handoff: legacy artifact hash unavailable: tests/test_window_matching.py",
+          "objective_001_controlled_handoff: legacy artifact hash unavailable: tests/test_experience_readonly.py",
+          "objective_001_controlled_handoff: legacy artifact hash unavailable: tests/test_objective_completion_audit.py",
+          "objective_002_peer_evolution: legacy artifact hash unavailable: scripts/research_peer_evolution.py",
+          "objective_002_peer_evolution: legacy artifact hash unavailable: scripts/validate_peer_scheduling.py",
+          "objective_002_peer_evolution: legacy artifact hash unavailable: scripts/validate_peer_config_refresh.py",
+          "objective_002_peer_evolution: legacy artifact hash unavailable: docs/RESEARCH.md",
+          "objective_002_peer_evolution: legacy artifact hash unavailable: tests/test_research_peer_evolution.py",
+          "objective_002_peer_evolution: legacy artifact hash unavailable: tests/test_peer_scheduling_validation.py",
+          "objective_002_peer_evolution: legacy artifact hash unavailable: tests/test_peer_config_refresh.py",
+          "objective_002_peer_evolution: legacy artifact hash unavailable: tests/test_real_mode_tools.py",
+          "objective_003_real_batch_preflight: legacy artifact hash unavailable: scripts/preflight_user_screenshot_batch.py",
+          "objective_003_real_batch_preflight: legacy artifact hash unavailable: scripts/import_user_screenshots.py",
+          "objective_003_real_batch_preflight: legacy artifact hash unavailable: scripts/audit_objective_completion.py",
+          "objective_003_real_batch_preflight: legacy artifact hash unavailable: assets/real_batch_manifest.example.json",
+          "objective_003_real_batch_preflight: legacy artifact hash unavailable: tests/test_preflight_user_screenshot_batch.py",
+          "objective_003_real_batch_preflight: legacy artifact hash unavailable: tests/test_import_user_screenshots.py",
+          "objective_003_real_batch_preflight: legacy artifact hash unavailable: tests/test_build_user_screenshot_dataset.py",
+          "objective_003_real_batch_preflight: legacy artifact hash unavailable: tests/test_evaluate_user_screenshot_imports.py",
+          "objective_003_real_batch_preflight: legacy artifact hash unavailable: tests/test_preflight_user_screenshot_training.py",
+          "objective_003_real_batch_preflight: legacy artifact hash unavailable: tests/test_objective_completion_audit.py"
+        ],
+        "errors": [],
+        "rounds_with_delivery_contract": 1,
+        "all_objective_rounds_proven": false
+      }
+    },
+    {
+      "id": "measured_error_closure",
+      "requirement": "每轮给出实测日志、评分与错误闭环",
+      "status": "passed",
+      "blocking": false,
+      "evidence": [
+        {
+          "path": "D:\\xiix\\data\\reports\\objective_rounds.jsonl",
+          "exists": true,
+          "bytes": 6833,
+          "sha256": "bd2aaeed2f8534babc8a1a7731b60aa167a525c8f5dfa77291c4acd1ea60ac3e"
+        },
+        {
+          "path": "D:\\xiix\\data\\reports\\handoff\\round_summary.md",
+          "exists": true,
+          "bytes": 12638,
+          "sha256": "c1d88305b478472edb27b21a53cdbf349a0061060087248f1df59408bbb0dc54"
+        },
+        {
+          "path": "D:\\xiix\\data\\reports\\handoff\\round_summary_peer_evolution.md",
+          "exists": true,
+          "bytes": 13860,
+          "sha256": "89cdfdecc06db99f48ac2722680ca8a08312e39df8ee7fe4e239ffe0f8253023"
+        },
+        {
+          "path": "D:\\xiix\\data\\reports\\handoff\\round_summary_preflight.md",
+          "exists": true,
+          "bytes": 9051,
+          "sha256": "53c29ea8eebbd78f4bbcc06446dbcb50e4ef5960e9a16fc5053d41cab15cb423"
+        },
+        {
+          "path": "D:\\xiix\\data\\reports\\handoff\\round_summary_round_ledger.md",
+          "exists": true,
+          "bytes": 9662,
+          "sha256": "794388277f42c0865b1aded7b116c577464485c6f234e357400c53ebabdd5c5c"
+        }
+      ],
+      "details": {
+        "scope": "rounds_started_after_objective_registration",
+        "round_audit_status": "partial",
+        "round_audit_passed": false,
+        "ledger_ok": true,
+        "rounds_total": 4,
+        "round_ids": [
+          "objective_001_controlled_handoff",
+          "objective_002_peer_evolution",
+          "objective_003_real_batch_preflight",
+          "objective_004_round_evidence_ledger"
+        ],
+        "historical_iteration_summaries_excluded": 56,
+        "gaps": [
+          "objective_001_controlled_handoff: legacy artifact hash unavailable: scripts/handoff.py",
+          "objective_001_controlled_handoff: legacy artifact hash unavailable: scripts/audit_objective_completion.py",
+          "objective_001_controlled_handoff: legacy artifact hash unavailable: astralpilot/cli.py",
+          "objective_001_controlled_handoff: legacy artifact hash unavailable: astralpilot/capture/window.py",
+          "objective_001_controlled_handoff: legacy artifact hash unavailable: astralpilot/memory/experience.py",
+          "objective_001_controlled_handoff: legacy artifact hash unavailable: tests/test_handoff.py",
+          "objective_001_controlled_handoff: legacy artifact hash unavailable: tests/test_cli_info.py",
+          "objective_001_controlled_handoff: legacy artifact hash unavailable: tests/test_window_matching.py",
+          "objective_001_controlled_handoff: legacy artifact hash unavailable: tests/test_experience_readonly.py",
+          "objective_001_controlled_handoff: legacy artifact hash unavailable: tests/test_objective_completion_audit.py",
+          "objective_002_peer_evolution: legacy artifact hash unavailable: scripts/research_peer_evolution.py",
+          "objective_002_peer_evolution: legacy artifact hash unavailable: scripts/validate_peer_scheduling.py",
+          "objective_002_peer_evolution: legacy artifact hash unavailable: scripts/validate_peer_config_refresh.py",
+          "objective_002_peer_evolution: legacy artifact hash unavailable: docs/RESEARCH.md",
+          "objective_002_peer_evolution: legacy artifact hash unavailable: tests/test_research_peer_evolution.py",
+          "objective_002_peer_evolution: legacy artifact hash unavailable: tests/test_peer_scheduling_validation.py",
+          "objective_002_peer_evolution: legacy artifact hash unavailable: tests/test_peer_config_refresh.py",
+          "objective_002_peer_evolution: legacy artifact hash unavailable: tests/test_real_mode_tools.py",
+          "objective_003_real_batch_preflight: legacy artifact hash unavailable: scripts/preflight_user_screenshot_batch.py",
+          "objective_003_real_batch_preflight: legacy artifact hash unavailable: scripts/import_user_screenshots.py",
+          "objective_003_real_batch_preflight: legacy artifact hash unavailable: scripts/audit_objective_completion.py",
+          "objective_003_real_batch_preflight: legacy artifact hash unavailable: assets/real_batch_manifest.example.json",
+          "objective_003_real_batch_preflight: legacy artifact hash unavailable: tests/test_preflight_user_screenshot_batch.py",
+          "objective_003_real_batch_preflight: legacy artifact hash unavailable: tests/test_import_user_screenshots.py",
+          "objective_003_real_batch_preflight: legacy artifact hash unavailable: tests/test_build_user_screenshot_dataset.py",
+          "objective_003_real_batch_preflight: legacy artifact hash unavailable: tests/test_evaluate_user_screenshot_imports.py",
+          "objective_003_real_batch_preflight: legacy artifact hash unavailable: tests/test_preflight_user_screenshot_training.py",
+          "objective_003_real_batch_preflight: legacy artifact hash unavailable: tests/test_objective_completion_audit.py"
+        ],
+        "errors": [],
+        "rounds_with_error_closure": 4,
+        "all_objective_rounds_proven": false
+      }
+    },
+    {
+      "id": "six_section_reports",
+      "requirement": "每轮输出固定六段式报告",
+      "status": "passed",
+      "blocking": false,
+      "evidence": [
+        {
+          "path": "D:\\xiix\\data\\reports\\objective_rounds.jsonl",
+          "exists": true,
+          "bytes": 6833,
+          "sha256": "bd2aaeed2f8534babc8a1a7731b60aa167a525c8f5dfa77291c4acd1ea60ac3e"
+        },
+        {
+          "path": "D:\\xiix\\data\\reports\\handoff\\round_summary.md",
+          "exists": true,
+          "bytes": 12638,
+          "sha256": "c1d88305b478472edb27b21a53cdbf349a0061060087248f1df59408bbb0dc54"
+        },
+        {
+          "path": "D:\\xiix\\data\\reports\\handoff\\round_summary_peer_evolution.md",
+          "exists": true,
+          "bytes": 13860,
+          "sha256": "89cdfdecc06db99f48ac2722680ca8a08312e39df8ee7fe4e239ffe0f8253023"
+        },
+        {
+          "path": "D:\\xiix\\data\\reports\\handoff\\round_summary_preflight.md",
+          "exists": true,
+          "bytes": 9051,
+          "sha256": "53c29ea8eebbd78f4bbcc06446dbcb50e4ef5960e9a16fc5053d41cab15cb423"
+        },
+        {
+          "path": "D:\\xiix\\data\\reports\\handoff\\round_summary_round_ledger.md",
+          "exists": true,
+          "bytes": 9662,
+          "sha256": "794388277f42c0865b1aded7b116c577464485c6f234e357400c53ebabdd5c5c"
+        }
+      ],
+      "details": {
+        "scope": "rounds_started_after_objective_registration",
+        "round_audit_status": "partial",
+        "round_audit_passed": false,
+        "ledger_ok": true,
+        "rounds_total": 4,
+        "round_ids": [
+          "objective_001_controlled_handoff",
+          "objective_002_peer_evolution",
+          "objective_003_real_batch_preflight",
+          "objective_004_round_evidence_ledger"
+        ],
+        "historical_iteration_summaries_excluded": 56,
+        "gaps": [
+          "objective_001_controlled_handoff: legacy artifact hash unavailable: scripts/handoff.py",
+          "objective_001_controlled_handoff: legacy artifact hash unavailable: scripts/audit_objective_completion.py",
+          "objective_001_controlled_handoff: legacy artifact hash unavailable: astralpilot/cli.py",
+          "objective_001_controlled_handoff: legacy artifact hash unavailable: astralpilot/capture/window.py",
+          "objective_001_controlled_handoff: legacy artifact hash unavailable: astralpilot/memory/experience.py",
+          "objective_001_controlled_handoff: legacy artifact hash unavailable: tests/test_handoff.py",
+          "objective_001_controlled_handoff: legacy artifact hash unavailable: tests/test_cli_info.py",
+          "objective_001_controlled_handoff: legacy artifact hash unavailable: tests/test_window_matching.py",
+          "objective_001_controlled_handoff: legacy artifact hash unavailable: tests/test_experience_readonly.py",
+          "objective_001_controlled_handoff: legacy artifact hash unavailable: tests/test_objective_completion_audit.py",
+          "objective_002_peer_evolution: legacy artifact hash unavailable: scripts/research_peer_evolution.py",
+          "objective_002_peer_evolution: legacy artifact hash unavailable: scripts/validate_peer_scheduling.py",
+          "objective_002_peer_evolution: legacy artifact hash unavailable: scripts/validate_peer_config_refresh.py",
+          "objective_002_peer_evolution: legacy artifact hash unavailable: docs/RESEARCH.md",
+          "objective_002_peer_evolution: legacy artifact hash unavailable: tests/test_research_peer_evolution.py",
+          "objective_002_peer_evolution: legacy artifact hash unavailable: tests/test_peer_scheduling_validation.py",
+          "objective_002_peer_evolution: legacy artifact hash unavailable: tests/test_peer_config_refresh.py",
+          "objective_002_peer_evolution: legacy artifact hash unavailable: tests/test_real_mode_tools.py",
+          "objective_003_real_batch_preflight: legacy artifact hash unavailable: scripts/preflight_user_screenshot_batch.py",
+          "objective_003_real_batch_preflight: legacy artifact hash unavailable: scripts/import_user_screenshots.py",
+          "objective_003_real_batch_preflight: legacy artifact hash unavailable: scripts/audit_objective_completion.py",
+          "objective_003_real_batch_preflight: legacy artifact hash unavailable: assets/real_batch_manifest.example.json",
+          "objective_003_real_batch_preflight: legacy artifact hash unavailable: tests/test_preflight_user_screenshot_batch.py",
+          "objective_003_real_batch_preflight: legacy artifact hash unavailable: tests/test_import_user_screenshots.py",
+          "objective_003_real_batch_preflight: legacy artifact hash unavailable: tests/test_build_user_screenshot_dataset.py",
+          "objective_003_real_batch_preflight: legacy artifact hash unavailable: tests/test_evaluate_user_screenshot_imports.py",
+          "objective_003_real_batch_preflight: legacy artifact hash unavailable: tests/test_preflight_user_screenshot_training.py",
+          "objective_003_real_batch_preflight: legacy artifact hash unavailable: tests/test_objective_completion_audit.py"
+        ],
+        "errors": [],
+        "required_headings": [
+          "【本轮任务】",
+          "【步骤1：编码实现】",
+          "【步骤2：运行验证】",
+          "【步骤3：结果自评】",
+          "【步骤4：修正迭代",
+          "【本轮最终结果】"
+        ],
+        "rounds_with_six_sections": 4,
+        "all_objective_rounds_proven": false
+      }
+    },
+    {
+      "id": "path_elimination",
+      "requirement": "连续两轮失败或无提升时淘汰备选技术路径",
+      "status": "passed",
+      "blocking": false,
+      "evidence": [
+        {
+          "path": "D:\\xiix\\data\\reports\\objective_rounds.jsonl",
+          "exists": true,
+          "bytes": 6833,
+          "sha256": "bd2aaeed2f8534babc8a1a7731b60aa167a525c8f5dfa77291c4acd1ea60ac3e"
+        },
+        {
+          "path": "D:\\xiix\\data\\reports\\handoff\\round_summary.md",
+          "exists": true,
+          "bytes": 12638,
+          "sha256": "c1d88305b478472edb27b21a53cdbf349a0061060087248f1df59408bbb0dc54"
+        },
+        {
+          "path": "D:\\xiix\\data\\reports\\handoff\\round_summary_peer_evolution.md",
+          "exists": true,
+          "bytes": 13860,
+          "sha256": "89cdfdecc06db99f48ac2722680ca8a08312e39df8ee7fe4e239ffe0f8253023"
+        },
+        {
+          "path": "D:\\xiix\\data\\reports\\handoff\\round_summary_preflight.md",
+          "exists": true,
+          "bytes": 9051,
+          "sha256": "53c29ea8eebbd78f4bbcc06446dbcb50e4ef5960e9a16fc5053d41cab15cb423"
+        },
+        {
+          "path": "D:\\xiix\\data\\reports\\handoff\\round_summary_round_ledger.md",
+          "exists": true,
+          "bytes": 9662,
+          "sha256": "794388277f42c0865b1aded7b116c577464485c6f234e357400c53ebabdd5c5c"
+        }
+      ],
+      "details": {
+        "scope": "rounds_started_after_objective_registration",
+        "round_audit_status": "partial",
+        "round_audit_passed": false,
+        "ledger_ok": true,
+        "rounds_total": 4,
+        "round_ids": [
+          "objective_001_controlled_handoff",
+          "objective_002_peer_evolution",
+          "objective_003_real_batch_preflight",
+          "objective_004_round_evidence_ledger"
+        ],
+        "historical_iteration_summaries_excluded": 56,
+        "gaps": [
+          "objective_001_controlled_handoff: legacy artifact hash unavailable: scripts/handoff.py",
+          "objective_001_controlled_handoff: legacy artifact hash unavailable: scripts/audit_objective_completion.py",
+          "objective_001_controlled_handoff: legacy artifact hash unavailable: astralpilot/cli.py",
+          "objective_001_controlled_handoff: legacy artifact hash unavailable: astralpilot/capture/window.py",
+          "objective_001_controlled_handoff: legacy artifact hash unavailable: astralpilot/memory/experience.py",
+          "objective_001_controlled_handoff: legacy artifact hash unavailable: tests/test_handoff.py",
+          "objective_001_controlled_handoff: legacy artifact hash unavailable: tests/test_cli_info.py",
+          "objective_001_controlled_handoff: legacy artifact hash unavailable: tests/test_window_matching.py",
+          "objective_001_controlled_handoff: legacy artifact hash unavailable: tests/test_experience_readonly.py",
+          "objective_001_controlled_handoff: legacy artifact hash unavailable: tests/test_objective_completion_audit.py",
+          "objective_002_peer_evolution: legacy artifact hash unavailable: scripts/research_peer_evolution.py",
+          "objective_002_peer_evolution: legacy artifact hash unavailable: scripts/validate_peer_scheduling.py",
+          "objective_002_peer_evolution: legacy artifact hash unavailable: scripts/validate_peer_config_refresh.py",
+          "objective_002_peer_evolution: legacy artifact hash unavailable: docs/RESEARCH.md",
+          "objective_002_peer_evolution: legacy artifact hash unavailable: tests/test_research_peer_evolution.py",
+          "objective_002_peer_evolution: legacy artifact hash unavailable: tests/test_peer_scheduling_validation.py",
+          "objective_002_peer_evolution: legacy artifact hash unavailable: tests/test_peer_config_refresh.py",
+          "objective_002_peer_evolution: legacy artifact hash unavailable: tests/test_real_mode_tools.py",
+          "objective_003_real_batch_preflight: legacy artifact hash unavailable: scripts/preflight_user_screenshot_batch.py",
+          "objective_003_real_batch_preflight: legacy artifact hash unavailable: scripts/import_user_screenshots.py",
+          "objective_003_real_batch_preflight: legacy artifact hash unavailable: scripts/audit_objective_completion.py",
+          "objective_003_real_batch_preflight: legacy artifact hash unavailable: assets/real_batch_manifest.example.json",
+          "objective_003_real_batch_preflight: legacy artifact hash unavailable: tests/test_preflight_user_screenshot_batch.py",
+          "objective_003_real_batch_preflight: legacy artifact hash unavailable: tests/test_import_user_screenshots.py",
+          "objective_003_real_batch_preflight: legacy artifact hash unavailable: tests/test_build_user_screenshot_dataset.py",
+          "objective_003_real_batch_preflight: legacy artifact hash unavailable: tests/test_evaluate_user_screenshot_imports.py",
+          "objective_003_real_batch_preflight: legacy artifact hash unavailable: tests/test_preflight_user_screenshot_training.py",
+          "objective_003_real_batch_preflight: legacy artifact hash unavailable: tests/test_objective_completion_audit.py"
+        ],
+        "errors": [],
+        "records_required": 0,
+        "all_applicable_paths_proven": true,
+        "not_applicable": true
+      }
+    },
+    {
+      "id": "four_task_implementation",
+      "requirement": "实现每日、主线、宝箱、锄大地四类任务",
+      "status": "passed",
+      "blocking": false,
+      "evidence": [
+        {
+          "path": "D:\\xiix\\astralpilot\\tasks\\daily.py",
+          "exists": true,
+          "bytes": 11067,
+          "sha256": "b27020b21e4414ba4dbf86656eb694641f1b9efa369635532ac2b23542b4f8d8"
+        },
+        {
+          "path": "D:\\xiix\\astralpilot\\tasks\\mainstory.py",
+          "exists": true,
+          "bytes": 10451,
+          "sha256": "189d1d27dbbe9515fa98caa931e825c92453d83791dd5637820532117a93a407"
+        },
+        {
+          "path": "D:\\xiix\\astralpilot\\tasks\\chest.py",
+          "exists": true,
+          "bytes": 9527,
+          "sha256": "83c6f9edae34cad80ee1edc7ee157c8df4da71292cf9bdf6787173f4fc9db568"
+        },
+        {
+          "path": "D:\\xiix\\astralpilot\\tasks\\farming.py",
+          "exists": true,
+          "bytes": 10580,
+          "sha256": "3deacf087461d77bb75003689764f5ae918b9990d146abb01a3dde5a02dca346"
+        },
+        {
+          "path": "D:\\xiix\\data\\reports\\e2e_nn_all_nn_all_exact_ocr_1795637741.json",
+          "exists": true,
+          "bytes": 29487,
+          "sha256": "2223b63d8acc0be48feec89dba1cc33fddd4b1fd118c447fa362150e3a4bdd87"
+        }
+      ],
+      "details": {
+        "tasks": {
+          "daily": {
+            "code_exists": true,
+            "mock_status": "success",
+            "mode": "mock"
+          },
+          "main_story": {
+            "code_exists": true,
+            "mock_status": "success",
+            "mode": "mock"
+          },
+          "chest": {
+            "code_exists": true,
+            "mock_status": "success",
+            "mode": "mock"
+          },
+          "farming": {
+            "code_exists": true,
+            "mock_status": "success",
+            "mode": "mock"
+          }
+        }
+      }
+    },
+    {
+      "id": "four_task_mock_e2e",
+      "requirement": "四任务具备可运行的合成端到端验证",
+      "status": "passed",
+      "blocking": false,
+      "evidence": [
+        {
+          "path": "D:\\xiix\\data\\reports\\e2e_nn_all_nn_all_exact_ocr_1795637741.json",
+          "exists": true,
+          "bytes": 29487,
+          "sha256": "2223b63d8acc0be48feec89dba1cc33fddd4b1fd118c447fa362150e3a4bdd87"
+        }
+      ],
+      "details": {
+        "results": {
+          "daily": {
+            "success": true,
+            "status": "success",
+            "steps": 50,
+            "mode": "mock"
+          },
+          "main_story": {
+            "success": true,
+            "status": "success",
+            "steps": 87,
+            "mode": "mock"
+          },
+          "chest": {
+            "success": true,
+            "status": "success",
+            "steps": 356,
+            "mode": "mock"
+          },
+          "farming": {
+            "success": true,
+            "status": "success",
+            "steps": 365,
+            "mode": "mock"
+          }
+        },
+        "real_game_closure": false
+      }
+    },
+    {
+      "id": "visual_neural_network",
+      "requirement": "实现视觉识别神经网络与 OOD 拒识",
+      "status": "passed",
+      "blocking": false,
+      "evidence": [
+        {
+          "path": "D:\\xiix\\assets\\models\\uinet.pt",
+          "exists": true,
+          "bytes": 31215659,
+          "sha256": "e03dde9f6ea58ed6a85e12a7d513391b4f7f53b1e35ab586962a4187034e45e7"
+        },
+        {
+          "path": "D:\\xiix\\assets\\models\\uinet.onnx",
+          "exists": true,
+          "bytes": 31133496,
+          "sha256": "12fdfef65dd501ea318aea87d3c23e92d758fbc1b69e239cc4102eade42a1c2b"
+        },
+        {
+          "path": "D:\\xiix\\assets\\models\\uinet_ood.npz",
+          "exists": true,
+          "bytes": 4213265,
+          "sha256": "3979f5dc45ce18a7732121a44f3a2141f498fa5ab69a0d3e2c6a5f766b6031a5"
+        },
+        {
+          "path": "D:\\xiix\\assets\\models\\train_report.json",
+          "exists": true,
+          "bytes": 12375,
+          "sha256": "24f25eaccb06835fe0eb54be9b892171edf24448288b471c055ea08561c00326"
+        }
+      ],
+      "details": {
+        "num_labels": 21,
+        "dataset_total": 2241,
+        "ood_threshold": 0.2739,
+        "metrics_scope": "synthetic_validation"
+      }
+    },
+    {
+      "id": "interactive_gui",
+      "requirement": "提供可交互 GUI 与可见窗口证据",
+      "status": "passed",
+      "blocking": false,
+      "evidence": [
+        {
+          "path": "D:\\xiix\\astralpilot\\gui\\app.py",
+          "exists": true,
+          "bytes": 9837,
+          "sha256": "37ff580ca18a42d88485aab4c583c1d2c75aef9528c245dc9c6c151e437826d9"
+        },
+        {
+          "path": "D:\\xiix\\data\\reports\\iteration201_gui_import_evaluation\\visible_gui_report.json",
+          "exists": true,
+          "bytes": 496,
+          "sha256": "52f13356fa7dc5552ea2fc1afeb700ed3a3d6a5d0298ecfa9e529f8d4d688ccd"
+        },
+        {
+          "path": "D:\\xiix\\data\\reports\\iteration201_gui_import_evaluation\\candidate_review_evaluation_gui.png",
+          "exists": true,
+          "bytes": 316805,
+          "sha256": "44f1669a58e854eaf0a10577b146bf5250d8521a016598f21cdd090350b294f9"
+        }
+      ],
+      "details": {
+        "pages": 10,
+        "visible_report_mode": "real_desktop_gui_import_evaluation",
+        "real_task_loop_verified": false
+      }
+    },
+    {
+      "id": "core_loop_mock",
+      "requirement": "实现截图→识别→决策→输入模拟核心闭环",
+      "status": "passed",
+      "blocking": false,
+      "evidence": [
+        {
+          "path": "D:\\xiix\\astralpilot\\capture\\window.py",
+          "exists": true,
+          "bytes": 19876,
+          "sha256": "aac5d29d5ad661be1c5ddcbc9ccf8e4da99a9fce65075dd892802047830251c4"
+        },
+        {
+          "path": "D:\\xiix\\astralpilot\\perception\\fusion.py",
+          "exists": true,
+          "bytes": 9906,
+          "sha256": "3b8fa6fb63ca9c88341ce096e1931a7ee9b9229e2556a6cc720b6b54b7289296"
+        },
+        {
+          "path": "D:\\xiix\\astralpilot\\cognition\\planner.py",
+          "exists": true,
+          "bytes": 20379,
+          "sha256": "d219ac848f999fe1545fb23d977845545cb466107c475d018a3e63a039035525"
+        },
+        {
+          "path": "D:\\xiix\\astralpilot\\action\\win32ctl.py",
+          "exists": true,
+          "bytes": 21041,
+          "sha256": "9099accea2048b2ff2eede1d900f1326f333a87169049c9cfd56d03f2441f571"
+        },
+        {
+          "path": "D:\\xiix\\data\\reports\\e2e_nn_all_nn_all_exact_ocr_1795637741.json",
+          "exists": true,
+          "bytes": 29487,
+          "sha256": "2223b63d8acc0be48feec89dba1cc33fddd4b1fd118c447fa362150e3a4bdd87"
+        }
+      ],
+      "details": {
+        "verified_mode": "mock",
+        "tasks_with_nn_and_planner": 4,
+        "real_input_verified": false
+      }
+    },
+    {
+      "id": "real_independent_corpus",
+      "requirement": "真实目标画面具备至少两个独立组",
+      "status": "failed",
+      "blocking": true,
+      "evidence": [
+        {
+          "path": "D:\\xiix\\assets\\real_capture_checklist.example.json",
+          "exists": true,
+          "bytes": 460,
+          "sha256": "1b1974745b09104617066ebb45c32434a30dcd0b6c2a7b53e542d56c607cfc03"
+        }
+      ],
+      "details": {
+        "manifests": 44,
+        "records_seen": 86,
+        "valid_real_records": 4,
+        "real_unique_frames": 2,
+        "real_independent_groups": 2,
+        "targets_independent_covered": 0,
+        "targets_total": 8,
+        "independent_missing_targets": [
+          "login",
+          "main_menu",
+          "world",
+          "map",
+          "daily_training",
+          "daily_reward",
+          "mail",
+          "sign_in"
+        ],
+        "gate_passed": false,
+        "wall_ms": 164.756
+      }
+    },
+    {
+      "id": "human_confirmed_imports",
+      "requirement": "具有用户显式确认并成功导入的真实候选或截图",
+      "status": "failed",
+      "blocking": true,
+      "evidence": [
+        {
+          "path": "D:\\xiix\\data\\reviewed_candidate_imports",
+          "exists": false
+        },
+        {
+          "path": "D:\\xiix\\data\\user_screenshot_imports",
+          "exists": false
+        }
+      ],
+      "details": {
+        "receipts_seen": 0,
+        "user_batches_seen": 0,
+        "real_candidate_receipts": 0,
+        "real_user_screenshot_batches": 0,
+        "real_receipts": 0,
+        "errors": [],
+        "excluded": []
+      }
+    },
+    {
+      "id": "real_model_evaluation",
+      "requirement": "生产模型在真实独立样本上完成阈值评测",
+      "status": "failed",
+      "blocking": true,
+      "evidence": [
+        {
+          "path": "D:\\xiix\\assets\\models\\train_report.json",
+          "exists": true,
+          "bytes": 12375,
+          "sha256": "24f25eaccb06835fe0eb54be9b892171edf24448288b471c055ea08561c00326"
+        }
+      ],
+      "details": {
+        "passing_real_evaluations": [],
+        "deployed_model_exists": true,
+        "real_corpus_gate_passed": false,
+        "real_import_gate_passed": false
+      }
+    },
+    {
+      "id": "real_task_closure",
+      "requirement": "四任务在真实游戏完成闭环",
+      "status": "blocked_by_learning_first",
+      "blocking": true,
+      "evidence": [
+        {
+          "path": "D:\\xiix\\data\\reports\\project_direction_audit_20261126\\summary.json",
+          "exists": true,
+          "bytes": 15400,
+          "sha256": "bc120c485ff14f3ffbceb41b99c15d4ad9138cf4deabbc84585d582ff12608c0"
+        },
+        {
+          "path": "D:\\xiix\\data\\reports\\gui_candidate_evaluation_threshold_visible\\report.json",
+          "exists": true,
+          "bytes": 1165,
+          "sha256": "897c2dad31a2ef5d6af3721eae58df3338a860da6b3bdb694dc53799fbd8dc33"
+        }
+      ],
+      "details": {
+        "verified_tasks": {
+          "daily": false,
+          "main_story": false,
+          "chest": false,
+          "farming": false
+        },
+        "permission": "learning-first read-only; no real-game keyboard/mouse input",
+        "reason": "当前安全边界禁止真实游戏输入，真实闭环不能在本阶段验证或完成"
+      }
+    },
+    {
+      "id": "learning_first_safety",
+      "requirement": "保持 learning-first 只读边界，不发送真实键鼠输入",
+      "status": "passed",
+      "blocking": false,
+      "evidence": [
+        {
+          "path": "D:\\xiix\\data\\reports\\iteration201_gui_import_evaluation\\visible_gui_report.json",
+          "exists": true,
+          "bytes": 496,
+          "sha256": "52f13356fa7dc5552ea2fc1afeb700ed3a3d6a5d0298ecfa9e529f8d4d688ccd"
+        },
+        {
+          "path": "D:\\xiix\\data\\reports\\gui_candidate_evaluation_threshold_visible\\report.json",
+          "exists": true,
+          "bytes": 1165,
+          "sha256": "897c2dad31a2ef5d6af3721eae58df3338a860da6b3bdb694dc53799fbd8dc33"
+        },
+        {
+          "path": "D:\\xiix\\scripts\\verify_gui_candidate_evaluation_threshold_visible.py",
+          "exists": true,
+          "bytes": 6097,
+          "sha256": "b47404dd995900f8bc67fd9786e57175b820c62ff37623ca5321c586f5ef8589"
+        }
+      ],
+      "details": {
+        "reports_checked": 2,
+        "forbidden_fields": [
+          "game_window_connected",
+          "input_controller_created",
+          "keyboard_mouse_input_sent",
+          "model_trained",
+          "coverage_counted",
+          "dataset_imported",
+          "corpus_created"
+        ]
+      }
+    },
+    {
+      "id": "full_regression",
+      "requirement": "完整测试套件实际运行通过",
+      "status": "passed",
+      "blocking": false,
+      "evidence": [
+        {
+          "path": "D:\\xiix\\data\\reports\\objective_completion_audit\\pytest.log",
+          "exists": true,
+          "bytes": 2316,
+          "sha256": "2fc77f8c1d5434e15de5f28ea935d7505c9489242ca99c6e7498fcf04367d731"
+        }
+      ],
+      "details": {
+        "command": "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -m pytest",
+        "exit_code": 0,
+        "summary": "1439 passed, 4 skipped, 1 warning in 172.40s (0:02:52)",
+        "wall_seconds": 174.787
+      }
+    }
+  ],
+  "checklist_sha256": "be682df719e4728fa4c3fe7db0eb7cc881dd1abcb1197ceb0e25ff2234df4688",
+  "summary": {
+    "checks_total": 17,
+    "passed": 12,
+    "partial": 1,
+    "failed": 3,
+    "blocked": 1,
+    "unverified": 0
+  },
+  "blocking_items": [
+    "runnable_round_delivery",
+    "real_independent_corpus",
+    "human_confirmed_imports",
+    "real_model_evaluation",
+    "real_task_closure"
+  ],
+  "wall_ms": 175399.956,
+  "safety": {
+    "game_window_connected": false,
+    "input_controller_created": false,
+    "keyboard_mouse_input_sent": false,
+    "dataset_imported": false,
+    "model_trained": false,
+    "coverage_counted": false
+  },
+  "report_path": "D:\\xiix\\data\\reports\\objective_completion_audit\\report.json"
+}

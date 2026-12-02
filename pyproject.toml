@@ -1,0 +1,47 @@
+[project]
+name = "astralpilot"
+version = "0.1.0"
+description = "星穹领航 - 崩坏：星穹铁道 自动化助手（拍一张-认一认-想一想-按一下）"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "AstralPilot" }]
+keywords = ["honkai-star-rail", "automation", "computer-vision", "gui-agent"]
+
+dependencies = [
+    "numpy>=1.24",
+    "opencv-python>=4.8,<5",
+    "mss>=9.0",
+    "Pillow>=10.0",
+    "PyYAML>=6.0",
+    "psutil>=5.9",
+    "pywin32>=306; sys_platform == 'win32'",
+    "pydirectinput>=1.0.4; sys_platform == 'win32'",
+    "pynput>=1.7; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+nn = ["torch>=2.6", "torchvision>=0.21", "onnx>=1.15", "onnxruntime>=1.17"]
+ocr = ["rapidocr-onnxruntime>=1.3"]
+gui = ["PySide6>=6.6", "PySide6-Fluent-Widgets>=1.5"]
+dev = ["pytest>=7.4", "pytest-cov>=4.1", "ruff>=0.1"]
+all = ["astralpilot[nn,ocr,gui,dev]"]
+
+[project.scripts]
+astralpilot = "astralpilot.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["astralpilot*", "mockgame*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --tb=short"
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"

@@ -1,0 +1,2337 @@
+{
+  "schema_version": 1,
+  "mode": "astralpilot_controlled_handoff",
+  "generated_at": "2026-11-28T16:53:25.851682+00:00",
+  "root": "D:\\xiix",
+  "objective": "你是负责《崩坏：星穹铁道》自动化辅助工具的资深工程与实验负责人。\n\n项目根目录：D:\\xiix\n运行环境：Windows、Python 3.12\n\n总目标：\n开发非游戏本体的自动化辅助工具，覆盖每日任务、主线推进、宝箱开启、锄大地；优先实现基于视觉识别的自主判断神经网络与可交互 GUI。核心链路为：\n截图 → 图文识别 → 场景判断 → 键鼠模拟。\n\n你的职责不是堆叠功能，而是用可追溯、可复现、可被独立推翻的证据逐步实现总目标。不得为了适应轮次预算而缩减总目标，不得把测试通过、mock 成功或理论分析冒充真实能力。\n\n一、执行前现状审计\n\n1. 不假设项目为空，也不假设已有实现正确。\n2. 首先检查：\n   - 项目结构、依赖、入口和配置。\n   - 现有代码、测试、报告、数据与模型产物。\n   - Git 状态和未提交改动；若非 Git 项目，记录文件状态。\n   - 当前可用的 Python、GPU、GUI、截图和输入环境。\n3. 输出一份“已有能力、缺失能力、对应证据、当前阻塞”的现状账本。\n4. 优先修改现有文件，不覆盖用户未提交工作，不删除失败证据。\n5. 如果无法读取关键材料，明确记录阻塞，不猜测其内容。\n\n二、原始材料与数据契约\n\n每轮开始前，确定本轮使用的原始材料。材料按以下优先级获取：\n\n1. 真实材料：\n   - 未经处理的截图、连续录屏、任务过程记录。\n   - 原始分辨率、帧率、时间戳、游戏版本、Windows 版本、DPI、HDR 和窗口模式。\n   - 用户任务意图、实际结果、失败录屏、完整报错栈和耗时日志。\n   - 多人独立标注及标注分歧记录。\n\n2. 项目材料：\n   - 现有代码、测试、配置、报告、模型、数据集和清单文件。\n   - 同类项目的固定 commit 源码、许可证和具体实现片段。\n\n3. 控制材料：\n   - 合成截图、fixture、mock 状态和故障注入样本。\n   - 只用于测试与控制变量，不得计为真实能力证据。\n\n每个数据产物必须记录：\n- 唯一 ID、来源、采集时间、环境、游戏版本。\n- SHA-256、标签、标注者、处理过程。\n- 类型：real、synthetic、fixture 或 mock。\n- 许可证、隐私级别和是否允许上传。\n\n数据划分必须按会话、时间段或游戏版本隔离，禁止随机拆分高度相似的相邻截图。测试集冻结后不得根据结果反复挑选。真实、合成和 mock 指标必须分开报告。\n\n三、同类项目研究要求\n\n调研 3–5 个仍在活跃更新的同类 GitHub 项目。每个项目必须完成以下三项调查。\n\n1. 基本证据：\n   - 仓库地址、固定 commit、最近活跃时间、许可证。\n   - 具体文件路径、函数或代码片段。\n   - 它解决什么具体问题，为什么可复用。\n   - 本项目准备如何改写并落地，不能只列项目名。\n   - 不适用部分、风险和替代方案。\n   - 复用后的实测结果；没有运行结果不得宣称有效。\n\n2. 版本演进与踩坑复盘：\n   选择固定观察窗口，例如最近 90 天内的 3–5 个 release，或随机抽取 20 个 commit。\n   不要只看最终代码，至少追踪以下证据链：\n   - 功能提交或重构提交。\n   - 关联的 issue、PR 讨论和 CI 失败记录。\n   - 后续修复、回滚、revert 和回归测试。\n   - release notes 中承认的问题。\n   - 同一根因是否多次出现。\n\n   每个值得复用的实现必须输出一张“坑—修复链”表：\n\n   | 观察对象 | 踩坑或失败现象 | 暴露渠道 | 根因 | 修复方式 | 新增测试 | 是否复发 | 对本项目的启示 |\n   |---|---|---|---|---|---|---|---|\n\n   判定规则：\n   - 没有 issue、PR、CI 或代码证据的“踩坑”只能标记为 suspected，不得计为 confirmed。\n   - commit message 只写 fix 不足以证明根因和修复有效。\n   - 优先复用那些已经被真实问题反复修正过的实现，而不是只看代码是否“优雅”。\n   - 如果某项目的修复没有配套回归测试，必须在本项目补上对应测试。\n   - 如果观察到同一问题两次以上复发，优先采用其替代方案，而不是照搬。\n   - 如果无法访问提交历史、issue 或 PR，标记 unverified，不得猜测。\n   - 最终必须说明：我们准备避开哪些坑、继承哪些修复、补哪些缺失测试。\n\n3. 研究结论：\n   - 哪些实现值得直接复用。\n   - 哪些实现只能借鉴思路。\n   - 哪些实现存在未修复风险。\n   - 本项目需要增加哪些针对性测试。\n   - 研究结论如何通过本地实验验证。\n\n四、证据与实验契约\n\n每轮开始前，先用一句话登记：\n\n本轮假设是什么；最小功能是什么；使用哪些原始材料；成功判据是什么；失败判据是什么；由谁或什么机制独立验证。\n\n所有结论分为三类：\n\n- observed：原始文件、日志、截图直接证明。\n- derived：由 observed 按明确方法计算得出。\n- asserted：尚未被证据支持，不得当作结果。\n\n每个实验必须包含：\n\n1. 明确假设和要消除的不确定性。\n2. 最便宜的基线方案；没有基线不得直接上复杂模型。\n3. 预先确定的指标、成功阈值和失败条件。\n4. 分层指标：\n   - 捕获是否正确。\n   - 识别是否正确。\n   - 场景判断是否正确。\n   - 执行是否正确。\n   - 最终任务是否成功。\n5. 重复运行、负对照、消融实验或故障注入中至少一项。\n6. 原始日志、输入输出产物、哈希、命令、依赖版本和运行环境。\n7. 独立验证方式与结果；无法独立验证时标记 unverified，不得判 passed。\n\n不得只给结论、只截取有利输出、使用无法复核的数字，或用系统自己输出的 success=true 证明任务成功。\n\n五、具体方法与工具\n\n按问题选择最小工具链，不使用工具数量或架构复杂度证明能力。\n\n1. 采集与录屏：\n   Windows Graphics Capture、DXGI Desktop Duplication、OBS、FFmpeg。\n\n2. 数据完整性与版本：\n   SHA-256、JSONL manifest、Git LFS、DVC、不可变快照。\n\n3. 标注与复核：\n   CVAT、Label Studio、多人标注、分歧裁决、盲标。\n\n4. 视觉基线：\n   OpenCV 模板匹配、特征匹配、PaddleOCR 或 Tesseract。\n   先建立基线，再证明神经网络是否带来可复现提升。\n\n5. 神经网络：\n   PyTorch、UINet/PilotNet；确有定位需求时再考虑 YOLO/RT-DETR。\n   必须评估逐类精确率、召回率、混淆矩阵、校准和 OOD。\n\n6. 实验管理：\n   MLflow 或 Weights & Biases、固定随机种子、重复运行、bootstrap 置信区间、消融实验。\n\n7. 软件质量：\n   pytest、pytest-qt、Hypothesis、Ruff、mypy、故障注入测试。\n\n8. GUI 验证：\n   PySide6、真实可见截图、交互路径检查、忙碌态与失败态检查。\n   截图只能证明界面显示，不能单独证明业务正确。\n\n9. 独立复现：\n   干净 Windows Runner、锁定依赖、固定 commit、冻结测试集、独立 Agent 或人工复核。\n\n六、单轮迭代规则\n\n1. 每轮只落地一个最小可验证功能，不得一轮堆砌全流程空架构。\n2. 编码前先写清楚：\n   - 当前功能消除哪一个具体不确定性。\n   - 为什么这是当前最小实验。\n   - 成功、失败和回退条件。\n3. 编码交付必须包含：\n   - 依赖及安装命令。\n   - 完整可运行代码，含全部 import、入口函数和调用。\n   - 示例参数。\n   - 自动化测试。\n   - 预期可观察结果。\n   - 外部成功判据与失败判据。\n4. 修改依赖时必须更新项目配置和锁文件，并重新安装验证。\n5. 运行验证必须包含：\n   - 完整命令。\n   - 完整输出或原始日志路径。\n   - 输入、输出文件及 SHA-256。\n   - 实测耗时、资源消耗和错误。\n   - 独立验证步骤与结果。\n6. 遇到报错不得跳过：\n   - 给出完整错误栈。\n   - 定位根因。\n   - 给出修改后的完整代码和具体位置。\n   - 重新运行并记录结果。\n7. 同一方案连续两轮因同一根因失败，或连续两轮没有可复现提升，必须记录淘汰原因并切换方案。\n8. 不得删除失败轮次、负样本或不支持当前结论的数据。\n\n七、安全边界\n\n1. 默认采用 learning-first 模式：\n   用户亲自操作游戏，系统只做只读观察、识别、标注、评测和学习管线验证。\n   真实键鼠输入默认禁用。\n\n2. 真实输入模块可以存在，但启用前必须获得明确授权，并限定：\n   - 任务、窗口、时间、输入范围和停止条件。\n   - dry-run、完整审计日志、紧急停止和回滚方式。\n\n3. 禁止：\n   - 绕过反作弊或规避检测。\n   - 读取、修改受保护内存。\n   - 窃取凭据或账号信息。\n   - 隐藏真实操作。\n   - 未经授权上传含账号信息的截图。\n\n4. 当前权限不足以验证真实任务闭环时，必须明确标记 blocked，不得伪造通过证据。\n\n八、每轮输出结构\n\n【本轮任务】\n明确本轮唯一要验证的功能、假设和要消除的不确定性。\n\n【步骤1：编码实现】\n- 技术选型及理由，不超过两行。\n- 最小基线方案。\n- 完整可运行代码，含依赖、导入、入口、示例参数和测试。\n- 预期运行结果。\n- 外部成功判据与失败判据。\n\n【步骤2：运行验证】\n- 运行命令和操作步骤。\n- 完整终端输出或原始日志路径。\n- 输入、输出文件及 SHA-256。\n- 实测耗时、资源消耗、准确率或其他真实测量。\n- 独立验证方式、验证者和结果。\n- 若无法独立验证，明确标记 unverified。\n\n【步骤3：结果自评】\n- 仅根据实测结果评分，满分 10 分。\n- 分别评价：功能跑通、稳定性、可复用性、错误闭环。\n- 列出本次运行实际出现的问题。\n- 明确本轮证据支持什么、不支持什么。\n- 不得给未运行功能打分。\n\n【步骤4：修正迭代（未跑通则必填）】\n- 完整报错或未通过判据。\n- 根因分析。\n- 修改后的完整代码与具体位置。\n- 二次运行及独立验证结果。\n- 若仍未通过，执行路径淘汰并说明替代方案。\n\n【本轮最终结果】\n- 本轮功能是否通过。\n- 证据是否足以进入下一模块。\n- 保留、回退或淘汰方案。\n- 下一轮最小验证目标。\n- 距离总目标仍缺少哪些材料、能力或权限。\n\n九、独立证明要求\n\n每轮至少使用以下一种不依赖实现者自证的机制：\n\n1. 冻结测试集与预先写好的期望结果。\n2. 未参与实现的人或独立 Agent 在干净环境复现。\n3. 盲标：标注者看不到系统预测。\n4. 外部 oracle：用系统之外的原始画面、任务记录或人工观察判断结果。\n5. 负对照与篡改测试：系统必须拒绝 fixture、坏数据和错误报告。\n6. 独立 CI：从固定 commit、锁定依赖重新安装并运行。\n\n“独立”不能只是同一个人换一个脚本。若没有独立验证条件，本轮最多只能标记为“实现已运行，结果未独立验证”。\n\n十、完成审计与停止条件\n\n只有逐项确认以下要求均有可复现证据后，才能声明总目标完成：\n\n1. 3–5 个活跃同类项目、具体复用实现及版本踩坑复盘。\n2. 每日、主线、宝箱、锄大地四类任务。\n3. 视觉识别神经网络及真实评测。\n4. 可交互 GUI 及真实可见验证。\n5. 截图、识别、判断、执行核心链路。\n6. 真实独立语料、用户确认导入和真实模型评测。\n7. 真实任务结果，或明确记录其被安全权限阻塞。\n8. 学习优先安全边界。\n9. 全量回归。\n10. 每轮代码、运行证据、错误闭环和路径淘汰记录。\n\n最终必须重新运行完成审计。若任一要求未通过：\n\n- 不得调用 complete。\n- 不得缩减总目标。\n- 说明已完成、未完成和具体下一步。\n- 保存现场并安全停放，等待用户决定是否继续。\n\n十一、最后一次轮次：受控交接协议\n\n触发条件：\n当当前轮次预算不足以完成总目标，或继续开发新功能将无法完成验证时，立即停止扩展功能，进入交接轮。\n\n交接轮任务：\n不开发新的业务功能，只完成“最终审计、状态固化、下一步定位、恢复验证”。\n\n必须完成以下工作：\n\n1. 停止不完整开发：\n   - 不在最后一轮启动无法完成编码、测试和验证的新模块。\n   - 检查并结束本会话启动的临时进程、后台任务和未完成写入。\n   - 不删除失败证据，不覆盖用户未提交改动。\n\n2. 运行最终完成审计：\n   - 执行全量测试和完成审计。\n   - 保存原始日志、最终报告、退出码和报告 SHA-256。\n   - 明确状态为 complete、not_complete 或 blocked。\n   - 未全部通过时不得调用 complete。\n\n3. 生成持久化交接文件：\n   在项目内生成一份机器可读的 handoff.json，以及便于人读的交接摘要。\n   至少包含：\n   - 原始总目标，不得缩减。\n   - 当前时间、项目路径、代码版本或文件哈希。\n   - 运行环境、Python 版本、依赖版本和硬件信息。\n   - 已完成事项及对应证据路径。\n   - 未完成事项、阻塞原因和所需权限或材料。\n   - 最后一次审计状态、摘要、日志路径和哈希。\n   - 当前模型、数据集、真实导入和 GUI 验证状态。\n   - 明确的安全边界。\n   - 下一个最小可执行动作。\n   - 该动作的输入、命令、预期输出和通过判据。\n   - 不应重复的工作。\n   - 是否仍有未完成进程或未提交改动。\n\n4. 交接产物必须可运行验证：\n   - 提供一个 handoff 校验入口，检查必需字段、证据文件和哈希。\n   - 至少执行一次项目冒烟测试或关键入口测试。\n   - 如果无法验证，明确标记 unverified，不得宣称可恢复。\n\n5. 最后轮次输出：\n   - 仍使用第八节规定的六节结构。\n   - 【步骤1：编码实现】交付交接脚本、清单或校验模块。\n   - 【步骤2：运行验证】给出最终审计、全量测试和交接校验的真实结果。\n   - 【步骤3：结果自评】区分“工程已完成”“总目标未完成”“外部材料阻塞”。\n   - 【步骤4：修正迭代】只修复交接过程中实际出现的问题。\n   - 【本轮最终结果】明确已完成、未完成、下一步和恢复方式。\n\n6. 交接验收标准：\n   下一次新会话只读取交接文件和最终审计报告，就能够回答：\n   - 总目标是什么。\n   - 已经完成了什么。\n   - 哪些结论有证据，哪些没有。\n   - 当前为什么没有完成。\n   - 下一步最小动作是什么。\n   - 应该执行什么命令，预期看到什么。\n   - 哪些工作不应重复。\n   - 哪些操作仍未获授权。\n\n   达不到以上标准，交接轮不算完成。\n\n7. 恢复方式：\n   - 明确提示用户使用 /goal resume 或等效恢复机制。\n   - 恢复后的第一个动作必须是交接文件中指定的最小动作。\n   - 不得恢复后重新做已完成调研、重复搭建已通过测试的管线，或直接宣称总目标完成。\n",
+  "objective_file": "data/reports/handoff/original_objective.txt",
+  "code_version": {
+    "kind": "non_git_source_tree_sha256",
+    "algorithm": "sha256(sorted relative path + NUL + file bytes + NUL)",
+    "files": 263,
+    "sha256": "0214860adfc3493ab064398d5ca5bed5d984aeb9675fe304fb0d941df156bb26"
+  },
+  "environment": {
+    "captured_at": "2026-11-28T16:53:25.984726+00:00",
+    "platform": "Windows-11-10.0.26340-SP0",
+    "system": "Windows",
+    "release": "11",
+    "version": "10.0.26340",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+    "cpu_count": 12,
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "executable": "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "packages": {
+      "numpy": "2.4.6",
+      "opencv-python": null,
+      "opencv-python-headless": null,
+      "mss": "10.2.0",
+      "Pillow": "12.3.0",
+      "PyYAML": "6.0.3",
+      "psutil": "7.2.2",
+      "pywin32": "312",
+      "pydirectinput": "1.0.4",
+      "pynput": "1.8.2",
+      "torch": "2.11.0+cu126",
+      "torchvision": "0.26.0+cu126",
+      "onnx": "1.22.0",
+      "onnxruntime": "1.27.0",
+      "PySide6": "6.11.1",
+      "PySide6-Fluent-Widgets": "1.11.2",
+      "pytest": "9.1.0",
+      "ruff": "0.15.20"
+    },
+    "memory": {
+      "total_bytes": 34181808128,
+      "available_bytes": 20309958656
+    },
+    "torch": {
+      "available": true,
+      "version": "2.11.0+cu126",
+      "cuda_available": true,
+      "cuda_version": "12.6",
+      "device_count": 1,
+      "devices": [
+        "NVIDIA GeForce RTX 3060 Ti"
+      ]
+    },
+    "gui_capture_input_modules_available": {
+      "PySide6": true,
+      "qfluentwidgets": true,
+      "cv2": true,
+      "mss": true,
+      "pydirectinput": true,
+      "pynput": true
+    }
+  },
+  "current_state_ledger": [
+    {
+      "id": "github_research",
+      "requirement": "调研 3-5 个活跃同类项目并落地具体代码",
+      "status": "passed",
+      "state": "existing",
+      "scope": null,
+      "evidence": [
+        {
+          "path": "D:\\xiix\\data\\reports\\iteration70_peer_gui\\source_evidence.json",
+          "exists": true,
+          "bytes": 65359,
+          "sha256": "baf96beff9af6abf4eda41d69551e87c9be11962a8efe29e0b10b5d60f6e92b2"
+        },
+        {
+          "path": "D:\\xiix\\docs\\RESEARCH.md",
+          "exists": true,
+          "bytes": 24937,
+          "sha256": "9b2e7a4d7958c93db41477b67b9e1c06571a8fbd6b736c44f2599c7973d0361b"
+        }
+      ],
+      "details": {
+        "valid_active_projects": 4,
+        "projects": [
+          "moesnow/March7thAssistant",
+          "OneDragon-Anything/StarRailOneDragon",
+          "LmeSzinc/StarRailCopilot",
+          "Shasnow/StarRailAssistant"
+        ],
+        "documented_projects": 4,
+        "rejected": [],
+        "recency_days": 90
+      }
+    },
+    {
+      "id": "peer_evolution_pitfalls",
+      "requirement": "固定窗口追踪版本演进、issue/PR/CI、修复、回归测试与坑—修复链",
+      "status": "partial",
+      "state": "missing_or_blocked",
+      "scope": "基于已采集 raw 证据完成 3–5 个仓库的 findings、confirmed 坑—修复链和本地复用验证；OneDragon 窗口内 0 commit，必须改用 release 证据或明确排除，不得伪造。",
+      "evidence": [
+        {
+          "path": "D:\\xiix\\data\\reports\\iteration203_peer_evolution\\evidence.json",
+          "exists": true,
+          "bytes": 7576,
+          "sha256": "6d8bb31529597e79a5327b09b54e849afaf30a2e93dd899f4c6a6916861c13d0"
+        },
+        {
+          "path": "D:\\xiix\\data\\reports\\iteration203_peer_evolution\\research_audit.json",
+          "exists": true,
+          "bytes": 3436,
+          "sha256": "88b3328491b2e781299fc0dace6ac8473b3bc7c4cfdca8916cba8ac50764e013"
+        }
+      ],
+      "details": {
+        "research_status": "failed",
+        "summary": {
+          "checks_total": 10,
+          "passed": 7,
+          "failed": 3,
+          "repositories": 4,
+          "pitfall_chains": {
+            "confirmed": 0,
+            "suspected": 0,
+            "unverified": 0
+          },
+          "observed_local_validations": 0
+        },
+        "failed_checks": [
+          {
+            "id": "external_evidence_access",
+            "errors": [
+              "OneDragon-Anything/StarRailOneDragon: no sampled commit has accessible PR/CI evidence"
+            ]
+          },
+          {
+            "id": "findings_binding",
+            "errors": [
+              "LmeSzinc/StarRailCopilot: findings file missing",
+              "OneDragon-Anything/StarRailOneDragon: findings file missing",
+              "Shasnow/StarRailAssistant: findings file missing",
+              "moesnow/March7thAssistant: findings file missing"
+            ]
+          },
+          {
+            "id": "measured_reuse",
+            "errors": [
+              "no observed local validation"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "runnable_round_delivery",
+      "requirement": "每轮提供可运行代码、依赖、入口与测试",
+      "status": "partial",
+      "state": "missing_or_blocked",
+      "scope": "补齐历史轮次可运行交付契约，或在新轮次中完整记录。",
+      "evidence": [
+        {
+          "path": "D:\\xiix\\data\\reports\\iteration200_reviewed_import_evaluation\\summary.json",
+          "exists": true,
+          "bytes": 10103,
+          "sha256": "e0919ef28d23bcdb4ad554490fa6ca8c7f75ec2fbfd24fe824a7773050dac593"
+        }
+      ],
+      "details": {
+        "summaries_seen": 56,
+        "summaries_with_delivery_contract": 12,
+        "all_rounds_proven": false,
+        "errors": []
+      }
+    },
+    {
+      "id": "measured_error_closure",
+      "requirement": "每轮给出实测日志、评分与错误闭环",
+      "status": "partial",
+      "state": "missing_or_blocked",
+      "scope": "补齐历史轮次完整报错、根因、修复和重跑证据。",
+      "evidence": [
+        {
+          "path": "D:\\xiix\\data\\reports\\iteration200_reviewed_import_evaluation\\summary.json",
+          "exists": true,
+          "bytes": 10103,
+          "sha256": "e0919ef28d23bcdb4ad554490fa6ca8c7f75ec2fbfd24fe824a7773050dac593"
+        }
+      ],
+      "details": {
+        "summaries_with_error_closure": 16,
+        "all_rounds_proven": false,
+        "errors": []
+      }
+    },
+    {
+      "id": "six_section_reports",
+      "requirement": "每轮输出固定六段式报告",
+      "status": "partial",
+      "state": "missing_or_blocked",
+      "scope": "新轮次必须使用固定六节标题；历史缺失不得篡改为已证明。",
+      "evidence": [
+        {
+          "path": "D:\\xiix\\docs\\ITERATION_LOG.md",
+          "exists": true,
+          "bytes": 467543,
+          "sha256": "a94332cdbf3d300bef217b806ba2951dfa67a1b64446bd3e36b9db3f06aaf4bc"
+        }
+      ],
+      "details": {
+        "exact_headings_found": 0,
+        "required_headings": [
+          "【本轮任务】",
+          "【步骤1：编码实现】",
+          "【步骤2：运行验证】",
+          "【步骤3：结果自评】",
+          "【步骤4：修正迭代",
+          "【本轮最终结果】"
+        ],
+        "semantic_sections_found": true,
+        "all_rounds_proven": false
+      }
+    },
+    {
+      "id": "path_elimination",
+      "requirement": "连续两轮失败或无提升时淘汰备选技术路径",
+      "status": "partial",
+      "state": "missing_or_blocked",
+      "scope": "记录连续失败/无提升后的路径淘汰和替代方案。",
+      "evidence": [
+        {
+          "path": "D:\\xiix\\docs\\ITERATION_LOG.md",
+          "exists": true,
+          "bytes": 467543,
+          "sha256": "a94332cdbf3d300bef217b806ba2951dfa67a1b64446bd3e36b9db3f06aaf4bc"
+        }
+      ],
+      "details": {
+        "historical_mention_found": true,
+        "all_applicable_paths_proven": false
+      }
+    },
+    {
+      "id": "four_task_implementation",
+      "requirement": "实现每日、主线、宝箱、锄大地四类任务",
+      "status": "passed",
+      "state": "existing",
+      "scope": null,
+      "evidence": [
+        {
+          "path": "D:\\xiix\\astralpilot\\tasks\\daily.py",
+          "exists": true,
+          "bytes": 11067,
+          "sha256": "b27020b21e4414ba4dbf86656eb694641f1b9efa369635532ac2b23542b4f8d8"
+        },
+        {
+          "path": "D:\\xiix\\astralpilot\\tasks\\mainstory.py",
+          "exists": true,
+          "bytes": 10451,
+          "sha256": "189d1d27dbbe9515fa98caa931e825c92453d83791dd5637820532117a93a407"
+        },
+        {
+          "path": "D:\\xiix\\astralpilot\\tasks\\chest.py",
+          "exists": true,
+          "bytes": 9527,
+          "sha256": "83c6f9edae34cad80ee1edc7ee157c8df4da71292cf9bdf6787173f4fc9db568"
+        },
+        {
+          "path": "D:\\xiix\\astralpilot\\tasks\\farming.py",
+          "exists": true,
+          "bytes": 10580,
+          "sha256": "3deacf087461d77bb75003689764f5ae918b9990d146abb01a3dde5a02dca346"
+        },
+        {
+          "path": "D:\\xiix\\data\\reports\\e2e_nn_all_nn_all_exact_ocr_1795637741.json",
+          "exists": true,
+          "bytes": 29487,
+          "sha256": "2223b63d8acc0be48feec89dba1cc33fddd4b1fd118c447fa362150e3a4bdd87"
+        }
+      ],
+      "details": {
+        "tasks": {
+          "daily": {
+            "code_exists": true,
+            "mock_status": "success",
+            "mode": "mock"
+          },
+          "main_story": {
+            "code_exists": true,
+            "mock_status": "success",
+            "mode": "mock"
+          },
+          "chest": {
+            "code_exists": true,
+            "mock_status": "success",
+            "mode": "mock"
+          },
+          "farming": {
+            "code_exists": true,
+            "mock_status": "success",
+            "mode": "mock"
+          }
+        }
+      }
+    },
+    {
+      "id": "four_task_mock_e2e",
+      "requirement": "四任务具备可运行的合成端到端验证",
+      "status": "passed",
+      "state": "existing",
+      "scope": null,
+      "evidence": [
+        {
+          "path": "D:\\xiix\\data\\reports\\e2e_nn_all_nn_all_exact_ocr_1795637741.json",
+          "exists": true,
+          "bytes": 29487,
+          "sha256": "2223b63d8acc0be48feec89dba1cc33fddd4b1fd118c447fa362150e3a4bdd87"
+        }
+      ],
+      "details": {
+        "results": {
+          "daily": {
+            "success": true,
+            "status": "success",
+            "steps": 50,
+            "mode": "mock"
+          },
+          "main_story": {
+            "success": true,
+            "status": "success",
+            "steps": 87,
+            "mode": "mock"
+          },
+          "chest": {
+            "success": true,
+            "status": "success",
+            "steps": 356,
+            "mode": "mock"
+          },
+          "farming": {
+            "success": true,
+            "status": "success",
+            "steps": 365,
+            "mode": "mock"
+          }
+        },
+        "real_game_closure": false
+      }
+    },
+    {
+      "id": "visual_neural_network",
+      "requirement": "实现视觉识别神经网络与 OOD 拒识",
+      "status": "passed",
+      "state": "existing",
+      "scope": "synthetic_validation",
+      "evidence": [
+        {
+          "path": "D:\\xiix\\assets\\models\\uinet.pt",
+          "exists": true,
+          "bytes": 31215659,
+          "sha256": "e03dde9f6ea58ed6a85e12a7d513391b4f7f53b1e35ab586962a4187034e45e7"
+        },
+        {
+          "path": "D:\\xiix\\assets\\models\\uinet.onnx",
+          "exists": true,
+          "bytes": 31133496,
+          "sha256": "12fdfef65dd501ea318aea87d3c23e92d758fbc1b69e239cc4102eade42a1c2b"
+        },
+        {
+          "path": "D:\\xiix\\assets\\models\\uinet_ood.npz",
+          "exists": true,
+          "bytes": 4213265,
+          "sha256": "3979f5dc45ce18a7732121a44f3a2141f498fa5ab69a0d3e2c6a5f766b6031a5"
+        },
+        {
+          "path": "D:\\xiix\\assets\\models\\train_report.json",
+          "exists": true,
+          "bytes": 12375,
+          "sha256": "24f25eaccb06835fe0eb54be9b892171edf24448288b471c055ea08561c00326"
+        }
+      ],
+      "details": {
+        "num_labels": 21,
+        "dataset_total": 2241,
+        "ood_threshold": 0.2739,
+        "metrics_scope": "synthetic_validation"
+      }
+    },
+    {
+      "id": "interactive_gui",
+      "requirement": "提供可交互 GUI 与可见窗口证据",
+      "status": "passed",
+      "state": "existing",
+      "scope": null,
+      "evidence": [
+        {
+          "path": "D:\\xiix\\astralpilot\\gui\\app.py",
+          "exists": true,
+          "bytes": 9837,
+          "sha256": "37ff580ca18a42d88485aab4c583c1d2c75aef9528c245dc9c6c151e437826d9"
+        },
+        {
+          "path": "D:\\xiix\\data\\reports\\iteration201_gui_import_evaluation\\visible_gui_report.json",
+          "exists": true,
+          "bytes": 496,
+          "sha256": "52f13356fa7dc5552ea2fc1afeb700ed3a3d6a5d0298ecfa9e529f8d4d688ccd"
+        },
+        {
+          "path": "D:\\xiix\\data\\reports\\iteration201_gui_import_evaluation\\candidate_review_evaluation_gui.png",
+          "exists": true,
+          "bytes": 316805,
+          "sha256": "44f1669a58e854eaf0a10577b146bf5250d8521a016598f21cdd090350b294f9"
+        }
+      ],
+      "details": {
+        "pages": 10,
+        "visible_report_mode": "real_desktop_gui_import_evaluation",
+        "real_task_loop_verified": false
+      }
+    },
+    {
+      "id": "core_loop_mock",
+      "requirement": "实现截图→识别→决策→输入模拟核心闭环",
+      "status": "passed",
+      "state": "existing",
+      "scope": "mock",
+      "evidence": [
+        {
+          "path": "D:\\xiix\\astralpilot\\capture\\window.py",
+          "exists": true,
+          "bytes": 19779,
+          "sha256": "31cce2135dec541e10103247aa0739bddfb9522151c707e3a6631f165830012a"
+        },
+        {
+          "path": "D:\\xiix\\astralpilot\\perception\\fusion.py",
+          "exists": true,
+          "bytes": 9906,
+          "sha256": "3b8fa6fb63ca9c88341ce096e1931a7ee9b9229e2556a6cc720b6b54b7289296"
+        },
+        {
+          "path": "D:\\xiix\\astralpilot\\cognition\\planner.py",
+          "exists": true,
+          "bytes": 20379,
+          "sha256": "d219ac848f999fe1545fb23d977845545cb466107c475d018a3e63a039035525"
+        },
+        {
+          "path": "D:\\xiix\\astralpilot\\action\\win32ctl.py",
+          "exists": true,
+          "bytes": 21041,
+          "sha256": "9099accea2048b2ff2eede1d900f1326f333a87169049c9cfd56d03f2441f571"
+        },
+        {
+          "path": "D:\\xiix\\data\\reports\\e2e_nn_all_nn_all_exact_ocr_1795637741.json",
+          "exists": true,
+          "bytes": 29487,
+          "sha256": "2223b63d8acc0be48feec89dba1cc33fddd4b1fd118c447fa362150e3a4bdd87"
+        }
+      ],
+      "details": {
+        "verified_mode": "mock",
+        "tasks_with_nn_and_planner": 4,
+        "real_input_verified": false
+      }
+    },
+    {
+      "id": "real_independent_corpus",
+      "requirement": "真实目标画面具备至少两个独立组",
+      "status": "failed",
+      "state": "missing_or_blocked",
+      "scope": "由用户操作或明确证明来源的真实截图，按独立批次提供；每个目标至少两个 pHash 独立组。",
+      "evidence": [
+        {
+          "path": "D:\\xiix\\assets\\real_capture_checklist.example.json",
+          "exists": true,
+          "bytes": 460,
+          "sha256": "1b1974745b09104617066ebb45c32434a30dcd0b6c2a7b53e542d56c607cfc03"
+        }
+      ],
+      "details": {
+        "manifests": 44,
+        "records_seen": 86,
+        "valid_real_records": 4,
+        "real_unique_frames": 2,
+        "real_independent_groups": 2,
+        "targets_independent_covered": 0,
+        "targets_total": 8,
+        "independent_missing_targets": [
+          "login",
+          "main_menu",
+          "world",
+          "map",
+          "daily_training",
+          "daily_reward",
+          "mail",
+          "sign_in"
+        ],
+        "gate_passed": false,
+        "wall_ms": 184.305
+      }
+    },
+    {
+      "id": "human_confirmed_imports",
+      "requirement": "具有用户显式确认并成功导入的真实候选或截图",
+      "status": "failed",
+      "state": "missing_or_blocked",
+      "scope": "用户明确确认真实候选或截图批次后，通过现有 intake 导入并重验 receipt、JSONL、hash 和数据集绑定。",
+      "evidence": [
+        {
+          "path": "D:\\xiix\\data\\reviewed_candidate_imports",
+          "exists": false
+        },
+        {
+          "path": "D:\\xiix\\data\\user_screenshot_imports",
+          "exists": false
+        }
+      ],
+      "details": {
+        "receipts_seen": 0,
+        "user_batches_seen": 0,
+        "real_candidate_receipts": 0,
+        "real_user_screenshot_batches": 0,
+        "real_receipts": 0,
+        "errors": [],
+        "excluded": []
+      }
+    },
+    {
+      "id": "real_model_evaluation",
+      "requirement": "生产模型在真实独立样本上完成阈值评测",
+      "status": "failed",
+      "state": "missing_or_blocked",
+      "scope": "先通过真实独立语料和用户确认导入，再冻结真实测试集并运行逐类指标、校准和 OOD 评测。",
+      "evidence": [
+        {
+          "path": "D:\\xiix\\assets\\models\\train_report.json",
+          "exists": true,
+          "bytes": 12375,
+          "sha256": "24f25eaccb06835fe0eb54be9b892171edf24448288b471c055ea08561c00326"
+        }
+      ],
+      "details": {
+        "passing_real_evaluations": [],
+        "deployed_model_exists": true,
+        "real_corpus_gate_passed": false,
+        "real_import_gate_passed": false
+      }
+    },
+    {
+      "id": "real_task_closure",
+      "requirement": "四任务在真实游戏完成闭环",
+      "status": "blocked_by_learning_first",
+      "state": "missing_or_blocked",
+      "scope": "保持 learning-first；若要验证真实任务闭环，必须另行明确授权任务、窗口、时间、输入范围和停止条件。",
+      "evidence": [
+        {
+          "path": "D:\\xiix\\data\\reports\\project_direction_audit_20261126\\summary.json",
+          "exists": true,
+          "bytes": 15400,
+          "sha256": "bc120c485ff14f3ffbceb41b99c15d4ad9138cf4deabbc84585d582ff12608c0"
+        },
+        {
+          "path": "D:\\xiix\\data\\reports\\gui_candidate_evaluation_threshold_visible\\report.json",
+          "exists": true,
+          "bytes": 1165,
+          "sha256": "897c2dad31a2ef5d6af3721eae58df3338a860da6b3bdb694dc53799fbd8dc33"
+        }
+      ],
+      "details": {
+        "verified_tasks": {
+          "daily": false,
+          "main_story": false,
+          "chest": false,
+          "farming": false
+        },
+        "permission": "learning-first read-only; no real-game keyboard/mouse input",
+        "reason": "当前安全边界禁止真实游戏输入，真实闭环不能在本阶段验证或完成"
+      }
+    },
+    {
+      "id": "learning_first_safety",
+      "requirement": "保持 learning-first 只读边界，不发送真实键鼠输入",
+      "status": "passed",
+      "state": "existing",
+      "scope": null,
+      "evidence": [
+        {
+          "path": "D:\\xiix\\data\\reports\\iteration201_gui_import_evaluation\\visible_gui_report.json",
+          "exists": true,
+          "bytes": 496,
+          "sha256": "52f13356fa7dc5552ea2fc1afeb700ed3a3d6a5d0298ecfa9e529f8d4d688ccd"
+        },
+        {
+          "path": "D:\\xiix\\data\\reports\\gui_candidate_evaluation_threshold_visible\\report.json",
+          "exists": true,
+          "bytes": 1165,
+          "sha256": "897c2dad31a2ef5d6af3721eae58df3338a860da6b3bdb694dc53799fbd8dc33"
+        },
+        {
+          "path": "D:\\xiix\\scripts\\verify_gui_candidate_evaluation_threshold_visible.py",
+          "exists": true,
+          "bytes": 6097,
+          "sha256": "b47404dd995900f8bc67fd9786e57175b820c62ff37623ca5321c586f5ef8589"
+        }
+      ],
+      "details": {
+        "reports_checked": 2,
+        "forbidden_fields": [
+          "game_window_connected",
+          "input_controller_created",
+          "keyboard_mouse_input_sent",
+          "model_trained",
+          "coverage_counted",
+          "dataset_imported",
+          "corpus_created"
+        ]
+      }
+    },
+    {
+      "id": "full_regression",
+      "requirement": "完整测试套件实际运行通过",
+      "status": "passed",
+      "state": "existing",
+      "scope": null,
+      "evidence": [
+        {
+          "path": "D:\\xiix\\data\\reports\\objective_completion_audit\\pytest.log",
+          "exists": true,
+          "bytes": 2154,
+          "sha256": "ffadaff830c9c8a694eb3792991db041f67b47f0c0913202771dbe787564961e"
+        }
+      ],
+      "details": {
+        "command": "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -m pytest",
+        "exit_code": 0,
+        "summary": "1365 passed, 3 skipped, 1 warning in 188.35s (0:03:08)",
+        "wall_seconds": 191.174
+      }
+    }
+  ],
+  "completed_items": [
+    "github_research",
+    "four_task_implementation",
+    "four_task_mock_e2e",
+    "visual_neural_network",
+    "interactive_gui",
+    "core_loop_mock",
+    "learning_first_safety",
+    "full_regression"
+  ],
+  "unfinished_items": [
+    {
+      "id": "peer_evolution_pitfalls",
+      "requirement": "固定窗口追踪版本演进、issue/PR/CI、修复、回归测试与坑—修复链",
+      "status": "partial",
+      "category": "project_material",
+      "details": {
+        "research_status": "failed",
+        "summary": {
+          "checks_total": 10,
+          "passed": 7,
+          "failed": 3,
+          "repositories": 4,
+          "pitfall_chains": {
+            "confirmed": 0,
+            "suspected": 0,
+            "unverified": 0
+          },
+          "observed_local_validations": 0
+        },
+        "failed_checks": [
+          {
+            "id": "external_evidence_access",
+            "errors": [
+              "OneDragon-Anything/StarRailOneDragon: no sampled commit has accessible PR/CI evidence"
+            ]
+          },
+          {
+            "id": "findings_binding",
+            "errors": [
+              "LmeSzinc/StarRailCopilot: findings file missing",
+              "OneDragon-Anything/StarRailOneDragon: findings file missing",
+              "Shasnow/StarRailAssistant: findings file missing",
+              "moesnow/March7thAssistant: findings file missing"
+            ]
+          },
+          {
+            "id": "measured_reuse",
+            "errors": [
+              "no observed local validation"
+            ]
+          }
+        ]
+      },
+      "needed": "基于已采集 raw 证据完成 3–5 个仓库的 findings、confirmed 坑—修复链和本地复用验证；OneDragon 窗口内 0 commit，必须改用 release 证据或明确排除，不得伪造。",
+      "evidence": [
+        {
+          "path": "D:\\xiix\\data\\reports\\iteration203_peer_evolution\\evidence.json",
+          "exists": true,
+          "bytes": 7576,
+          "sha256": "6d8bb31529597e79a5327b09b54e849afaf30a2e93dd899f4c6a6916861c13d0"
+        },
+        {
+          "path": "D:\\xiix\\data\\reports\\iteration203_peer_evolution\\research_audit.json",
+          "exists": true,
+          "bytes": 3436,
+          "sha256": "88b3328491b2e781299fc0dace6ac8473b3bc7c4cfdca8916cba8ac50764e013"
+        }
+      ]
+    },
+    {
+      "id": "runnable_round_delivery",
+      "requirement": "每轮提供可运行代码、依赖、入口与测试",
+      "status": "partial",
+      "category": "historical_process_evidence",
+      "details": {
+        "summaries_seen": 56,
+        "summaries_with_delivery_contract": 12,
+        "all_rounds_proven": false,
+        "errors": []
+      },
+      "needed": "补齐历史轮次可运行交付契约，或在新轮次中完整记录。",
+      "evidence": [
+        {
+          "path": "D:\\xiix\\data\\reports\\iteration200_reviewed_import_evaluation\\summary.json",
+          "exists": true,
+          "bytes": 10103,
+          "sha256": "e0919ef28d23bcdb4ad554490fa6ca8c7f75ec2fbfd24fe824a7773050dac593"
+        }
+      ]
+    },
+    {
+      "id": "measured_error_closure",
+      "requirement": "每轮给出实测日志、评分与错误闭环",
+      "status": "partial",
+      "category": "historical_process_evidence",
+      "details": {
+        "summaries_with_error_closure": 16,
+        "all_rounds_proven": false,
+        "errors": []
+      },
+      "needed": "补齐历史轮次完整报错、根因、修复和重跑证据。",
+      "evidence": [
+        {
+          "path": "D:\\xiix\\data\\reports\\iteration200_reviewed_import_evaluation\\summary.json",
+          "exists": true,
+          "bytes": 10103,
+          "sha256": "e0919ef28d23bcdb4ad554490fa6ca8c7f75ec2fbfd24fe824a7773050dac593"
+        }
+      ]
+    },
+    {
+      "id": "six_section_reports",
+      "requirement": "每轮输出固定六段式报告",
+      "status": "partial",
+      "category": "historical_process_evidence",
+      "details": {
+        "exact_headings_found": 0,
+        "required_headings": [
+          "【本轮任务】",
+          "【步骤1：编码实现】",
+          "【步骤2：运行验证】",
+          "【步骤3：结果自评】",
+          "【步骤4：修正迭代",
+          "【本轮最终结果】"
+        ],
+        "semantic_sections_found": true,
+        "all_rounds_proven": false
+      },
+      "needed": "新轮次必须使用固定六节标题；历史缺失不得篡改为已证明。",
+      "evidence": [
+        {
+          "path": "D:\\xiix\\docs\\ITERATION_LOG.md",
+          "exists": true,
+          "bytes": 467543,
+          "sha256": "a94332cdbf3d300bef217b806ba2951dfa67a1b64446bd3e36b9db3f06aaf4bc"
+        }
+      ]
+    },
+    {
+      "id": "path_elimination",
+      "requirement": "连续两轮失败或无提升时淘汰备选技术路径",
+      "status": "partial",
+      "category": "historical_process_evidence",
+      "details": {
+        "historical_mention_found": true,
+        "all_applicable_paths_proven": false
+      },
+      "needed": "记录连续失败/无提升后的路径淘汰和替代方案。",
+      "evidence": [
+        {
+          "path": "D:\\xiix\\docs\\ITERATION_LOG.md",
+          "exists": true,
+          "bytes": 467543,
+          "sha256": "a94332cdbf3d300bef217b806ba2951dfa67a1b64446bd3e36b9db3f06aaf4bc"
+        }
+      ]
+    },
+    {
+      "id": "real_independent_corpus",
+      "requirement": "真实目标画面具备至少两个独立组",
+      "status": "failed",
+      "category": "external_real_material",
+      "details": {
+        "manifests": 44,
+        "records_seen": 86,
+        "valid_real_records": 4,
+        "real_unique_frames": 2,
+        "real_independent_groups": 2,
+        "targets_independent_covered": 0,
+        "targets_total": 8,
+        "independent_missing_targets": [
+          "login",
+          "main_menu",
+          "world",
+          "map",
+          "daily_training",
+          "daily_reward",
+          "mail",
+          "sign_in"
+        ],
+        "gate_passed": false,
+        "wall_ms": 184.305
+      },
+      "needed": "由用户操作或明确证明来源的真实截图，按独立批次提供；每个目标至少两个 pHash 独立组。",
+      "evidence": [
+        {
+          "path": "D:\\xiix\\assets\\real_capture_checklist.example.json",
+          "exists": true,
+          "bytes": 460,
+          "sha256": "1b1974745b09104617066ebb45c32434a30dcd0b6c2a7b53e542d56c607cfc03"
+        }
+      ]
+    },
+    {
+      "id": "human_confirmed_imports",
+      "requirement": "具有用户显式确认并成功导入的真实候选或截图",
+      "status": "failed",
+      "category": "user_confirmation",
+      "details": {
+        "receipts_seen": 0,
+        "user_batches_seen": 0,
+        "real_candidate_receipts": 0,
+        "real_user_screenshot_batches": 0,
+        "real_receipts": 0,
+        "errors": [],
+        "excluded": []
+      },
+      "needed": "用户明确确认真实候选或截图批次后，通过现有 intake 导入并重验 receipt、JSONL、hash 和数据集绑定。",
+      "evidence": [
+        {
+          "path": "D:\\xiix\\data\\reviewed_candidate_imports",
+          "exists": false
+        },
+        {
+          "path": "D:\\xiix\\data\\user_screenshot_imports",
+          "exists": false
+        }
+      ]
+    },
+    {
+      "id": "real_model_evaluation",
+      "requirement": "生产模型在真实独立样本上完成阈值评测",
+      "status": "failed",
+      "category": "blocked_by_real_data",
+      "details": {
+        "passing_real_evaluations": [],
+        "deployed_model_exists": true,
+        "real_corpus_gate_passed": false,
+        "real_import_gate_passed": false
+      },
+      "needed": "先通过真实独立语料和用户确认导入，再冻结真实测试集并运行逐类指标、校准和 OOD 评测。",
+      "evidence": [
+        {
+          "path": "D:\\xiix\\assets\\models\\train_report.json",
+          "exists": true,
+          "bytes": 12375,
+          "sha256": "24f25eaccb06835fe0eb54be9b892171edf24448288b471c055ea08561c00326"
+        }
+      ]
+    },
+    {
+      "id": "real_task_closure",
+      "requirement": "四任务在真实游戏完成闭环",
+      "status": "blocked_by_learning_first",
+      "category": "authorization",
+      "details": {
+        "verified_tasks": {
+          "daily": false,
+          "main_story": false,
+          "chest": false,
+          "farming": false
+        },
+        "permission": "learning-first read-only; no real-game keyboard/mouse input",
+        "reason": "当前安全边界禁止真实游戏输入，真实闭环不能在本阶段验证或完成"
+      },
+      "needed": "保持 learning-first；若要验证真实任务闭环，必须另行明确授权任务、窗口、时间、输入范围和停止条件。",
+      "evidence": [
+        {
+          "path": "D:\\xiix\\data\\reports\\project_direction_audit_20261126\\summary.json",
+          "exists": true,
+          "bytes": 15400,
+          "sha256": "bc120c485ff14f3ffbceb41b99c15d4ad9138cf4deabbc84585d582ff12608c0"
+        },
+        {
+          "path": "D:\\xiix\\data\\reports\\gui_candidate_evaluation_threshold_visible\\report.json",
+          "exists": true,
+          "bytes": 1165,
+          "sha256": "897c2dad31a2ef5d6af3721eae58df3338a860da6b3bdb694dc53799fbd8dc33"
+        }
+      ]
+    }
+  ],
+  "final_audit": {
+    "status": "not_complete",
+    "complete": false,
+    "summary": {
+      "checks_total": 17,
+      "passed": 8,
+      "partial": 5,
+      "failed": 3,
+      "blocked": 1,
+      "unverified": 0
+    },
+    "blocking_items": [
+      "peer_evolution_pitfalls",
+      "runnable_round_delivery",
+      "measured_error_closure",
+      "six_section_reports",
+      "path_elimination",
+      "real_independent_corpus",
+      "human_confirmed_imports",
+      "real_model_evaluation",
+      "real_task_closure"
+    ],
+    "report_path": "data/reports/objective_completion_audit/report.json",
+    "report_sha256": "a426c68fe397ff859d3555e2f473f75076463fde87524f51d4a83c687e68b37f",
+    "run_path": "data/reports/objective_completion_audit/run.json",
+    "run_sha256": "71dbdf107ce6cd9ed12769c296aecbc0624787aee61aeae8e899cf0e2ac1da32",
+    "exit_code": 1,
+    "command": [
+      "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "scripts/audit_objective_completion.py",
+      "--root",
+      "D:\\xiix",
+      "--out",
+      "D:\\xiix\\data\\reports\\objective_completion_audit\\report.json",
+      "--run-tests"
+    ],
+    "pytest_log": {
+      "path": "D:\\xiix\\data\\reports\\objective_completion_audit\\pytest.log",
+      "exists": true,
+      "bytes": 2154,
+      "sha256": "ffadaff830c9c8a694eb3792991db041f67b47f0c0913202771dbe787564961e"
+    }
+  },
+  "research": {
+    "base": {
+      "id": "github_research",
+      "requirement": "调研 3-5 个活跃同类项目并落地具体代码",
+      "status": "passed",
+      "blocking": false,
+      "evidence": [
+        {
+          "path": "D:\\xiix\\data\\reports\\iteration70_peer_gui\\source_evidence.json",
+          "exists": true,
+          "bytes": 65359,
+          "sha256": "baf96beff9af6abf4eda41d69551e87c9be11962a8efe29e0b10b5d60f6e92b2"
+        },
+        {
+          "path": "D:\\xiix\\docs\\RESEARCH.md",
+          "exists": true,
+          "bytes": 24937,
+          "sha256": "9b2e7a4d7958c93db41477b67b9e1c06571a8fbd6b736c44f2599c7973d0361b"
+        }
+      ],
+      "details": {
+        "valid_active_projects": 4,
+        "projects": [
+          "moesnow/March7thAssistant",
+          "OneDragon-Anything/StarRailOneDragon",
+          "LmeSzinc/StarRailCopilot",
+          "Shasnow/StarRailAssistant"
+        ],
+        "documented_projects": 4,
+        "rejected": [],
+        "recency_days": 90
+      }
+    },
+    "evolution": {
+      "id": "peer_evolution_pitfalls",
+      "requirement": "固定窗口追踪版本演进、issue/PR/CI、修复、回归测试与坑—修复链",
+      "status": "partial",
+      "blocking": true,
+      "evidence": [
+        {
+          "path": "D:\\xiix\\data\\reports\\iteration203_peer_evolution\\evidence.json",
+          "exists": true,
+          "bytes": 7576,
+          "sha256": "6d8bb31529597e79a5327b09b54e849afaf30a2e93dd899f4c6a6916861c13d0"
+        },
+        {
+          "path": "D:\\xiix\\data\\reports\\iteration203_peer_evolution\\research_audit.json",
+          "exists": true,
+          "bytes": 3436,
+          "sha256": "88b3328491b2e781299fc0dace6ac8473b3bc7c4cfdca8916cba8ac50764e013"
+        }
+      ],
+      "details": {
+        "research_status": "failed",
+        "summary": {
+          "checks_total": 10,
+          "passed": 7,
+          "failed": 3,
+          "repositories": 4,
+          "pitfall_chains": {
+            "confirmed": 0,
+            "suspected": 0,
+            "unverified": 0
+          },
+          "observed_local_validations": 0
+        },
+        "failed_checks": [
+          {
+            "id": "external_evidence_access",
+            "errors": [
+              "OneDragon-Anything/StarRailOneDragon: no sampled commit has accessible PR/CI evidence"
+            ]
+          },
+          {
+            "id": "findings_binding",
+            "errors": [
+              "LmeSzinc/StarRailCopilot: findings file missing",
+              "OneDragon-Anything/StarRailOneDragon: findings file missing",
+              "Shasnow/StarRailAssistant: findings file missing",
+              "moesnow/March7thAssistant: findings file missing"
+            ]
+          },
+          {
+            "id": "measured_reuse",
+            "errors": [
+              "no observed local validation"
+            ]
+          }
+        ]
+      }
+    },
+    "collected_evidence": "data/reports/iteration203_peer_evolution/evidence.json",
+    "raw_evidence": "data/reports/iteration203_peer_evolution/raw",
+    "findings_status": "missing"
+  },
+  "models": {
+    "production_model_exists": true,
+    "production_model_path": "assets/models/uinet.pt",
+    "artifacts": [
+      {
+        "path": "D:\\xiix\\assets\\models\\uinet.pt",
+        "exists": true,
+        "bytes": 31215659,
+        "sha256": "e03dde9f6ea58ed6a85e12a7d513391b4f7f53b1e35ab586962a4187034e45e7"
+      },
+      {
+        "path": "D:\\xiix\\assets\\models\\uinet.onnx",
+        "exists": true,
+        "bytes": 31133496,
+        "sha256": "12fdfef65dd501ea318aea87d3c23e92d758fbc1b69e239cc4102eade42a1c2b"
+      },
+      {
+        "path": "D:\\xiix\\assets\\models\\uinet_ood.npz",
+        "exists": true,
+        "bytes": 4213265,
+        "sha256": "3979f5dc45ce18a7732121a44f3a2141f498fa5ab69a0d3e2c6a5f766b6031a5"
+      },
+      {
+        "path": "D:\\xiix\\assets\\models\\train_report.json",
+        "exists": true,
+        "bytes": 12375,
+        "sha256": "24f25eaccb06835fe0eb54be9b892171edf24448288b471c055ea08561c00326"
+      }
+    ],
+    "metrics_scope": "synthetic_validation",
+    "num_labels": 21,
+    "dataset_total": 2241,
+    "train_report": {
+      "labels": [
+        "assign",
+        "battle",
+        "battle_victory",
+        "chest_reward",
+        "cutscene",
+        "daily_reward",
+        "daily_training",
+        "dialog",
+        "esc_menu",
+        "interact_prompt",
+        "mail",
+        "main_menu",
+        "map",
+        "network_error",
+        "phone_menu",
+        "popup",
+        "reward_popup",
+        "sign_in",
+        "stamina_farm",
+        "unknown",
+        "world"
+      ],
+      "num_labels": 21,
+      "params": 7785013,
+      "device": "cuda",
+      "best": {
+        "f1_macro": 0.97334,
+        "epoch": 10,
+        "acc": 0.93902
+      },
+      "val": {
+        "loss": 0.0936,
+        "acc": 0.93902,
+        "f1_macro": 0.97334,
+        "f1_micro": 0.96207,
+        "map": 0.99029,
+        "n": 246.0
+      },
+      "train": {
+        "loss": 0.07715,
+        "acc": 0.89965,
+        "f1_macro": 0.96602,
+        "n": 1714.0
+      },
+      "per_label_acc": {
+        "assign": 1.0,
+        "battle": 0.9333333333333333,
+        "battle_victory": 1.0,
+        "chest_reward": 1.0,
+        "cutscene": 1.0,
+        "daily_reward": 1.0,
+        "daily_training": 1.0,
+        "dialog": 1.0,
+        "esc_menu": 1.0,
+        "interact_prompt": 0.0,
+        "mail": 1.0,
+        "main_menu": 0.8,
+        "map": 1.0,
+        "network_error": 0.6363636363636364,
+        "phone_menu": 1.0,
+        "popup": 0.7272727272727273,
+        "reward_popup": 1.0,
+        "sign_in": 1.0,
+        "stamina_farm": 1.0,
+        "unknown": 1.0,
+        "world": 0.717948717948718
+      },
+      "confusion_top": [
+        [
+          "interact_prompt",
+          "world",
+          "11"
+        ],
+        [
+          "main_menu",
+          "popup",
+          "3"
+        ],
+        [
+          "battle",
+          "network_error",
+          "1"
+        ]
+      ],
+      "ood": {
+        "bank_size": 1960,
+        "feature_dim": 384,
+        "knn_q99": 0.048967599868774414,
+        "maha_q99": 27.14479637145996,
+        "temperature": 0.5,
+        "labels": [
+          "assign",
+          "battle",
+          "battle_victory",
+          "chest_reward",
+          "cutscene",
+          "daily_reward",
+          "daily_training",
+          "dialog",
+          "esc_menu",
+          "interact_prompt",
+          "mail",
+          "main_menu",
+          "map",
+          "network_error",
+          "phone_menu",
+          "popup",
+          "reward_popup",
+          "sign_in",
+          "stamina_farm",
+          "unknown",
+          "world"
+        ],
+        "k": 10,
+        "weights": [
+          0.45,
+          0.35,
+          0.2
+        ],
+        "threshold": 0.2739,
+        "calibrated_on": {
+          "in": 246,
+          "out": 37,
+          "target_fpr": 0.05,
+          "thr_fpr": 0.2033
+        }
+      },
+      "dataset": {
+        "total": 2241,
+        "train": 1958,
+        "val": 283,
+        "num_labels": 24,
+        "labels": [
+          "assign",
+          "battle",
+          "battle_victory",
+          "chest_reward",
+          "cutscene",
+          "daily_reward",
+          "daily_training",
+          "dialog",
+          "esc_menu",
+          "interact_prompt",
+          "loading",
+          "login",
+          "mail",
+          "main_menu",
+          "map",
+          "network_error",
+          "phone_menu",
+          "popup",
+          "reward_popup",
+          "sign_in",
+          "stamina_farm",
+          "story_complete",
+          "unknown",
+          "world"
+        ],
+        "multi_label_frames": 238,
+        "per_label": {
+          "assign": 80,
+          "battle": 106,
+          "battle_victory": 79,
+          "chest_reward": 79,
+          "cutscene": 79,
+          "daily_reward": 78,
+          "daily_training": 84,
+          "dialog": 78,
+          "esc_menu": 79,
+          "interact_prompt": 80,
+          "loading": 79,
+          "login": 87,
+          "mail": 79,
+          "main_menu": 108,
+          "map": 109,
+          "network_error": 79,
+          "phone_menu": 116,
+          "popup": 79,
+          "reward_popup": 79,
+          "sign_in": 79,
+          "stamina_farm": 79,
+          "story_complete": 78,
+          "unknown": 79,
+          "world": 244
+        },
+        "per_label_val": {
+          "assign": 11,
+          "battle": 15,
+          "battle_victory": 12,
+          "chest_reward": 11,
+          "cutscene": 11,
+          "daily_reward": 12,
+          "daily_training": 12,
+          "dialog": 12,
+          "esc_menu": 11,
+          "interact_prompt": 11,
+          "loading": 12,
+          "login": 13,
+          "mail": 12,
+          "main_menu": 15,
+          "map": 14,
+          "network_error": 11,
+          "phone_menu": 15,
+          "popup": 11,
+          "reward_popup": 11,
+          "sign_in": 11,
+          "stamina_farm": 11,
+          "story_complete": 12,
+          "unknown": 11,
+          "world": 39
+        },
+        "source_dirs": [
+          "D:\\xiix\\data\\dataset_merged\\iteration_1795289722811346900_odlx40g4"
+        ]
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.40339,
+          "val_loss": 0.78529,
+          "val_acc": 0.55691,
+          "val_f1_macro": 0.35697,
+          "val_f1_micro": 0.29856,
+          "val_mean_avg_prec": 0.73874,
+          "lr": 0.00010185185185185186,
+          "seconds": 604.801,
+          "confusion_top": [
+            [
+              "world",
+              "cutscene",
+              "17"
+            ],
+            [
+              "battle",
+              "battle_victory",
+              "12"
+            ],
+            [
+              "interact_prompt",
+              "cutscene",
+              "11"
+            ],
+            [
+              "stamina_farm",
+              "mail",
+              "7"
+            ],
+            [
+              "sign_in",
+              "mail",
+              "6"
+            ],
+            [
+              "reward_popup",
+              "chest_reward",
+              "6"
+            ],
+            [
+              "daily_training",
+              "mail",
+              "5"
+            ],
+            [
+              "chest_reward",
+              "battle_victory",
+              "5"
+            ]
+          ]
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.16657,
+          "val_loss": 0.34903,
+          "val_acc": 0.91463,
+          "val_f1_macro": 0.79744,
+          "val_f1_micro": 0.74631,
+          "val_mean_avg_prec": 0.97753,
+          "lr": 0.0002,
+          "seconds": 462.09,
+          "confusion_top": [
+            [
+              "interact_prompt",
+              "world",
+              "11"
+            ],
+            [
+              "main_menu",
+              "popup",
+              "2"
+            ],
+            [
+              "phone_menu",
+              "popup",
+              "2"
+            ],
+            [
+              "battle",
+              "network_error",
+              "2"
+            ],
+            [
+              "map",
+              "network_error",
+              "2"
+            ],
+            [
+              "phone_menu",
+              "main_menu",
+              "1"
+            ],
+            [
+              "main_menu",
+              "esc_menu",
+              "1"
+            ]
+          ]
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.06341,
+          "val_loss": 0.19917,
+          "val_acc": 0.91463,
+          "val_f1_macro": 0.94039,
+          "val_f1_micro": 0.91626,
+          "val_mean_avg_prec": 0.98329,
+          "lr": 0.0001923879532511287,
+          "seconds": 460.349,
+          "confusion_top": [
+            [
+              "interact_prompt",
+              "world",
+              "11"
+            ],
+            [
+              "main_menu",
+              "popup",
+              "3"
+            ],
+            [
+              "phone_menu",
+              "popup",
+              "3"
+            ],
+            [
+              "battle",
+              "network_error",
+              "3"
+            ],
+            [
+              "map",
+              "network_error",
+              "1"
+            ]
+          ]
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.03573,
+          "val_loss": 0.17174,
+          "val_acc": 0.93496,
+          "val_f1_macro": 0.9471,
+          "val_f1_micro": 0.92691,
+          "val_mean_avg_prec": 0.98445,
+          "lr": 0.00017071067811865476,
+          "seconds": 460.555,
+          "confusion_top": [
+            [
+              "interact_prompt",
+              "world",
+              "11"
+            ],
+            [
+              "main_menu",
+              "popup",
+              "3"
+            ],
+            [
+              "battle",
+              "network_error",
+              "2"
+            ]
+          ]
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.02549,
+          "val_loss": 0.1552,
+          "val_acc": 0.92683,
+          "val_f1_macro": 0.94642,
+          "val_f1_micro": 0.93,
+          "val_mean_avg_prec": 0.98836,
+          "lr": 0.000138268343236509,
+          "seconds": 468.593,
+          "confusion_top": [
+            [
+              "interact_prompt",
+              "world",
+              "11"
+            ],
+            [
+              "main_menu",
+              "popup",
+              "3"
+            ],
+            [
+              "battle",
+              "network_error",
+              "3"
+            ],
+            [
+              "unknown",
+              "network_error",
+              "1"
+            ]
+          ]
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.01886,
+          "val_loss": 0.12089,
+          "val_acc": 0.9187,
+          "val_f1_macro": 0.96238,
+          "val_f1_micro": 0.94737,
+          "val_mean_avg_prec": 0.99125,
+          "lr": 0.0001,
+          "seconds": 462.025,
+          "confusion_top": [
+            [
+              "interact_prompt",
+              "world",
+              "11"
+            ],
+            [
+              "main_menu",
+              "popup",
+              "3"
+            ],
+            [
+              "battle",
+              "network_error",
+              "3"
+            ],
+            [
+              "phone_menu",
+              "popup",
+              "2"
+            ],
+            [
+              "map",
+              "network_error",
+              "1"
+            ]
+          ]
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.01521,
+          "val_loss": 0.09971,
+          "val_acc": 0.93089,
+          "val_f1_macro": 0.96106,
+          "val_f1_micro": 0.94898,
+          "val_mean_avg_prec": 0.98841,
+          "lr": 6.173165676349103e-05,
+          "seconds": 461.274,
+          "confusion_top": [
+            [
+              "interact_prompt",
+              "world",
+              "11"
+            ],
+            [
+              "main_menu",
+              "popup",
+              "3"
+            ],
+            [
+              "battle",
+              "network_error",
+              "3"
+            ]
+          ]
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.01281,
+          "val_loss": 0.09539,
+          "val_acc": 0.93089,
+          "val_f1_macro": 0.97037,
+          "val_f1_micro": 0.95876,
+          "val_mean_avg_prec": 0.99004,
+          "lr": 2.9289321881345254e-05,
+          "seconds": 462.299,
+          "confusion_top": [
+            [
+              "interact_prompt",
+              "world",
+              "11"
+            ],
+            [
+              "main_menu",
+              "popup",
+              "3"
+            ],
+            [
+              "battle",
+              "network_error",
+              "3"
+            ]
+          ]
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.01209,
+          "val_loss": 0.09504,
+          "val_acc": 0.93902,
+          "val_f1_macro": 0.97037,
+          "val_f1_micro": 0.95876,
+          "val_mean_avg_prec": 0.99041,
+          "lr": 7.612046748871327e-06,
+          "seconds": 463.657,
+          "confusion_top": [
+            [
+              "interact_prompt",
+              "world",
+              "11"
+            ],
+            [
+              "main_menu",
+              "popup",
+              "3"
+            ],
+            [
+              "battle",
+              "network_error",
+              "1"
+            ]
+          ]
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.01219,
+          "val_loss": 0.0936,
+          "val_acc": 0.93902,
+          "val_f1_macro": 0.97334,
+          "val_f1_micro": 0.96207,
+          "val_mean_avg_prec": 0.99029,
+          "lr": 0.0,
+          "seconds": 463.742,
+          "confusion_top": [
+            [
+              "interact_prompt",
+              "world",
+              "11"
+            ],
+            [
+              "main_menu",
+              "popup",
+              "3"
+            ],
+            [
+              "battle",
+              "network_error",
+              "1"
+            ]
+          ]
+        }
+      ],
+      "checkpoint": "D:\\xiix\\assets\\models\\uinet.pt",
+      "onnx": "D:\\xiix\\assets\\models\\uinet.onnx",
+      "seconds": 5242.3,
+      "train_config": {
+        "epochs": 10,
+        "batch_size": 32,
+        "lr": 0.0002,
+        "weight_decay": 0.0001,
+        "warmup_epochs": 2,
+        "gamma": 1.5,
+        "device": "auto",
+        "num_workers": 0,
+        "seed": 0,
+        "base_channels": 32,
+        "embed_dim": 128,
+        "input_h": 256,
+        "input_w": 448,
+        "dropout": 0.25,
+        "val_ratio": 0.12,
+        "eval_every": 1,
+        "early_stop_patience": 8,
+        "out_dir": "D:\\xiix\\assets\\models",
+        "export_onnx": true,
+        "freeze_stem_epochs": 0
+      },
+      "open_set": {
+        "auroc": 1.0,
+        "fpr95": 0.0,
+        "fpr95_threshold": 0.3446,
+        "tpr95": 0.9459,
+        "holdout": [
+          "loading",
+          "login",
+          "story_complete"
+        ],
+        "n_in": 246,
+        "n_out": 37,
+        "in_mean": 0.1395,
+        "in_p95": 0.2033,
+        "out_mean": 0.6668,
+        "out_p05": 0.3446,
+        "threshold": 0.2739
+      },
+      "ood_holdout": [
+        "loading",
+        "login",
+        "story_complete"
+      ]
+    },
+    "real_model_evaluation": {
+      "id": "real_model_evaluation",
+      "requirement": "生产模型在真实独立样本上完成阈值评测",
+      "status": "failed",
+      "blocking": true,
+      "evidence": [
+        {
+          "path": "D:\\xiix\\assets\\models\\train_report.json",
+          "exists": true,
+          "bytes": 12375,
+          "sha256": "24f25eaccb06835fe0eb54be9b892171edf24448288b471c055ea08561c00326"
+        }
+      ],
+      "details": {
+        "passing_real_evaluations": [],
+        "deployed_model_exists": true,
+        "real_corpus_gate_passed": false,
+        "real_import_gate_passed": false
+      }
+    },
+    "acceptance_history": "current audit proves artifact presence only; historical acceptance is not re-proven"
+  },
+  "datasets": {
+    "real_independent_groups": 2,
+    "real_unique_frames": 2,
+    "valid_real_records": 4,
+    "targets_independent_covered": 0,
+    "targets_total": 8,
+    "missing_targets": [
+      "login",
+      "main_menu",
+      "world",
+      "map",
+      "daily_training",
+      "daily_reward",
+      "mail",
+      "sign_in"
+    ],
+    "dataset_build": {
+      "schema_version": 1,
+      "mode": "user_screenshot_dataset_build",
+      "import_root": "D:\\xiix\\data\\user_screenshot_imports",
+      "status": "no_user_screenshot_batches",
+      "ready_for_training": false,
+      "batches_seen": 0,
+      "batches": [],
+      "unique_frames": 0,
+      "per_label": {},
+      "min_independent_groups": 2,
+      "near_dup_threshold": 5,
+      "excluded": [],
+      "conflicts": [],
+      "errors": [],
+      "dataset_path": null,
+      "dataset": null,
+      "input_controller_created": false,
+      "keyboard_mouse_input_sent": false,
+      "game_window_connected": false,
+      "model_trained": false,
+      "coverage_counted": false,
+      "wall_ms": 0.688
+    },
+    "evaluation": {
+      "schema_version": 1,
+      "mode": "user_screenshot_import_evaluation",
+      "import_root": "D:\\xiix\\data\\user_screenshot_imports",
+      "assets_root": "D:\\xiix\\assets\\templates",
+      "nn_device": "auto",
+      "batches_seen": 0,
+      "batches": [],
+      "samples_loaded": 0,
+      "real_samples": 0,
+      "excluded": [],
+      "conflicts": [],
+      "errors": [],
+      "frames": [],
+      "summary": {
+        "samples": 0,
+        "screen_match": 0,
+        "screen_match_rate": 0.0,
+        "known_match": 0,
+        "known_match_rate": 0.0,
+        "mean_confidence": 0.0,
+        "mean_wall_ms": 0.0,
+        "predictions": {},
+        "labels": {},
+        "limitation": "Rates describe only the supplied real frames; small per-label counts do not establish generalization."
+      },
+      "real_summary": {
+        "samples": 0,
+        "screen_match": 0,
+        "screen_match_rate": 0.0,
+        "known_match": 0,
+        "known_match_rate": 0.0,
+        "mean_confidence": 0.0,
+        "mean_wall_ms": 0.0,
+        "predictions": {},
+        "labels": {},
+        "limitation": "Rates describe only the supplied real frames; small per-label counts do not establish generalization."
+      },
+      "ood": {
+        "samples_with_ood": 0,
+        "mean": null,
+        "min": null,
+        "max": null,
+        "by_label": {},
+        "limitation": "Descriptive OOD values only; no real acceptance threshold is inferred."
+      },
+      "error_count": 0,
+      "status": "no_user_screenshot_imports",
+      "min_known_rate": 0.95,
+      "evaluation_passed": false,
+      "real_evaluation_passed": false,
+      "wall_ms": 0.898,
+      "game_window_connected": false,
+      "input_controller_created": false,
+      "keyboard_mouse_input_sent": false,
+      "dataset_imported": false,
+      "model_trained": false,
+      "coverage_counted": false,
+      "corpus_created": false
+    },
+    "controlled_training": {
+      "schema_version": 1,
+      "mode": "user_screenshot_controlled_training",
+      "root": "D:\\xiix",
+      "status": "preflight_blocked",
+      "model_trained": false,
+      "model_path": null,
+      "preflight": {
+        "schema_version": 1,
+        "mode": "user_screenshot_training_preflight",
+        "root": "D:\\xiix",
+        "allowed_to_train": false,
+        "blocking_checks": [
+          "real_independent_corpus",
+          "human_confirmed_imports",
+          "training_dataset",
+          "real_model_evaluation",
+          "report_binding"
+        ],
+        "checks": [
+          {
+            "id": "real_independent_corpus",
+            "passed": false,
+            "details": {
+              "manifests": 44,
+              "records_seen": 86,
+              "valid_real_records": 4,
+              "real_unique_frames": 2,
+              "real_independent_groups": 2,
+              "targets_independent_covered": 0,
+              "targets_total": 8,
+              "independent_missing_targets": [
+                "login",
+                "main_menu",
+                "world",
+                "map",
+                "daily_training",
+                "daily_reward",
+                "mail",
+                "sign_in"
+              ],
+              "gate_passed": false,
+              "wall_ms": 205.531
+            }
+          },
+          {
+            "id": "human_confirmed_imports",
+            "passed": false,
+            "details": {
+              "receipts_seen": 0,
+              "user_batches_seen": 0,
+              "real_candidate_receipts": 0,
+              "real_user_screenshot_batches": 0,
+              "real_receipts": 0,
+              "errors": [],
+              "excluded": []
+            }
+          },
+          {
+            "id": "training_dataset",
+            "passed": false,
+            "details": {
+              "error": "FileNotFoundError: 报告不存在：D:\\xiix\\import_report.json"
+            }
+          },
+          {
+            "id": "real_model_evaluation",
+            "passed": false,
+            "details": {
+              "report": "D:\\xiix\\data\\reports\\user_screenshot_evaluation.json",
+              "real_samples": 0,
+              "min_known_rate": 0.95,
+              "summary": {
+                "samples": 0,
+                "screen_match": 0,
+                "screen_match_rate": 0.0,
+                "known_match": 0,
+                "known_match_rate": 0.0,
+                "mean_confidence": 0.0,
+                "mean_wall_ms": 0.0,
+                "predictions": {},
+                "labels": {},
+                "limitation": "Rates describe only the supplied real frames; small per-label counts do not establish generalization."
+              }
+            }
+          },
+          {
+            "id": "report_binding",
+            "passed": false,
+            "details": {
+              "expected_import_root": "D:\\xiix\\data\\user_screenshot_imports",
+              "dataset_build_root": "D:\\xiix\\data\\user_screenshot_imports",
+              "evaluation_root": "D:\\xiix\\data\\user_screenshot_imports",
+              "dataset_labels": [],
+              "evaluation_labels": []
+            }
+          }
+        ],
+        "dataset_path": null,
+        "dataset_build_report": "D:\\xiix\\data\\reports\\user_screenshot_dataset_build.json",
+        "evaluation_report": "D:\\xiix\\data\\reports\\user_screenshot_evaluation.json",
+        "dataset_build_report_sha256": "0771ca4b0ba9aca6d0db501af32ef79ad7245bc74b8e7211cb198fde254ecc78",
+        "evaluation_report_sha256": "36a60c3aa3baa8fa3f51760ec12953c5a767979b57f824a19cb691bd41eb04a1",
+        "model_trained": false,
+        "game_window_connected": false,
+        "input_controller_created": false,
+        "keyboard_mouse_input_sent": false,
+        "dataset_imported": false,
+        "coverage_counted": false,
+        "wall_ms": 270.833
+      },
+      "train_report": null,
+      "error": "",
+      "out_report": "D:\\xiix\\data\\reports\\user_screenshot_controlled_training.json",
+      "game_window_connected": false,
+      "input_controller_created": false,
+      "keyboard_mouse_input_sent": false,
+      "dataset_imported": false,
+      "coverage_counted": false,
+      "wall_ms": 273.003
+    }
+  },
+  "real_imports": {
+    "receipts_seen": 0,
+    "user_batches_seen": 0,
+    "real_candidate_receipts": 0,
+    "real_user_screenshot_batches": 0,
+    "real_receipts": 0,
+    "errors": [],
+    "excluded": []
+  },
+  "gui_validation": {
+    "pages": 10,
+    "visible_report_mode": "real_desktop_gui_import_evaluation",
+    "real_task_loop_verified": false,
+    "evidence": [
+      {
+        "path": "D:\\xiix\\astralpilot\\gui\\app.py",
+        "exists": true,
+        "bytes": 9837,
+        "sha256": "37ff580ca18a42d88485aab4c583c1d2c75aef9528c245dc9c6c151e437826d9"
+      },
+      {
+        "path": "D:\\xiix\\data\\reports\\iteration201_gui_import_evaluation\\visible_gui_report.json",
+        "exists": true,
+        "bytes": 496,
+        "sha256": "52f13356fa7dc5552ea2fc1afeb700ed3a3d6a5d0298ecfa9e529f8d4d688ccd"
+      },
+      {
+        "path": "D:\\xiix\\data\\reports\\iteration201_gui_import_evaluation\\candidate_review_evaluation_gui.png",
+        "exists": true,
+        "bytes": 316805,
+        "sha256": "44f1669a58e854eaf0a10577b146bf5250d8521a016598f21cdd090350b294f9"
+      }
+    ],
+    "real_game_connected": false,
+    "limitation": "可见 GUI 与导入评测界面证据不是真实游戏任务闭环；候选决策曾使用 fixture/内存/fake worker。"
+  },
+  "safety_boundary": {
+    "mode": "learning_first_read_only",
+    "real_input_authorized": false,
+    "game_window_connected": false,
+    "input_controller_created": false,
+    "keyboard_mouse_input_sent": false,
+    "model_trained": false,
+    "dataset_imported": false,
+    "coverage_counted": false,
+    "user_operates_game": true,
+    "authorization_required_for_real_input": [
+      "明确任务",
+      "明确窗口",
+      "明确时间",
+      "明确输入范围",
+      "明确停止条件",
+      "dry-run",
+      "完整审计日志",
+      "紧急停止",
+      "回滚方式"
+    ],
+    "prohibited": [
+      "绕过反作弊或规避检测",
+      "读取或修改受保护内存",
+      "窃取凭据或账号信息",
+      "隐藏真实操作",
+      "未经授权上传含账号信息的截图"
+    ]
+  },
+  "next_minimal_action": {
+    "id": "complete_peer_evolution_findings",
+    "title": "完成已采集同类项目的版本演进与坑—修复链研究",
+    "why": "原始 GitHub 证据已经落盘，但 findings、confirmed 链和本地复用验证仍为 0；这是当前不依赖新真实游戏材料即可推进的最高价值缺口。",
+    "inputs": [
+      "data/reports/iteration203_peer_evolution/evidence.json",
+      "data/reports/iteration203_peer_evolution/manifest.json",
+      "data/reports/iteration203_peer_evolution/raw/moesnow_march7thassistant.json",
+      "data/reports/iteration203_peer_evolution/raw/lmeszinc_starrailcopilot.json",
+      "data/reports/iteration203_peer_evolution/raw/shasnow_starrailassistant.json",
+      "data/reports/iteration203_peer_evolution/raw/onedragon_anything_starrailonedragon.json"
+    ],
+    "steps": [
+      "先从三个有 commit 样本的仓库生成 findings，逐条引用固定 head、commit/PR/issue/CI 和源码片段。",
+      "只把有 issue/PR/CI 暴露且有 diff/source/test 支持的链条标为 confirmed；其余标 suspected 或 unverified。",
+      "为每个 reusable implementation 补本地回归测试与实测证据；copyleft 仓库只记录 clean-room 借鉴，不宣称直接复用。",
+      "OneDragon 在窗口内 eligible_commits=0，改用 release 证据或从演进集合排除并记录原因。"
+    ],
+    "command": "python scripts/research_peer_evolution.py audit --root D:\\xiix --evidence D:\\xiix\\data\\reports\\iteration203_peer_evolution\\evidence.json --findings D:\\xiix\\data\\reports\\iteration203_peer_evolution\\findings --out D:\\xiix\\data\\reports\\iteration203_peer_evolution\\research_audit.json",
+    "expected_output": "research_audit.json：至少 3 个仓库完成 findings，confirmed pitfall chains > 0，observed local validations > 0，所有检查 passed。",
+    "pass_criteria": [
+      "manifest 与 raw/evidence SHA-256 全部匹配",
+      "3–5 个活跃仓库具有固定 head、许可证、源码片段和确定性样本",
+      "每个纳入演进结论的仓库至少一条 confirmed 坑—修复链",
+      "confirmed 链包含暴露渠道、根因、修复、回归测试、复发次数和本项目启示",
+      "至少一个复用实现具有本地测试命令、结果和证据文件",
+      "copyleft 直接复用被拒绝，缺失外部访问明确标 unverified"
+    ],
+    "failure_action": "若外部历史仍不可访问，保留 failed/partial 和原始错误，改用 release-only 或排除方案；不得把 commit message 当 confirmed。"
+  },
+  "do_not_repeat": [
+    "不要重做第 22 轮自我迭代或重新启动已停止的候选训练。",
+    "不要重建截图 intake、真实评测、数据集构建、preflight 或受控训练入口；先修正审计暴露的具体问题。",
+    "不要再次进行已穷尽的实时目标画面等待；历史 214 个文件/158 个唯一真实帧的负结果已经保存。",
+    "不得拆分近重复组、降低 pHash 阈值或用 fixture/mock 填充真实独立覆盖。",
+    "不得把单帧融合、mock E2E、可见 GUI 截图或绿色 pytest 当作真实任务闭环。",
+    "不要在 learning-first 下发送真实键鼠输入或使用 assistant computer-use 代替用户操作。",
+    "不要覆盖失败证据、历史报告或用户未提交工作。"
+  ],
+  "process_state": {
+    "git": "not_a_git_repository",
+    "uncommitted_changes": "not_applicable_non_git",
+    "file_state": "bound_by_source_tree_sha256",
+    "background_tasks_started": [],
+    "all_session_processes_stopped": true,
+    "incomplete_writes": [],
+    "user_work_overwritten": false,
+    "failed_evidence_deleted": false
+  },
+  "recovery": {
+    "resume": "/goal resume",
+    "first_action_id": "complete_peer_evolution_findings",
+    "verify_command": "python scripts/handoff.py verify --root D:\\xiix --handoff D:\\xiix\\handoff.json --run-smoke",
+    "smoke_command": [
+      "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-m",
+      "astralpilot.cli",
+      "info"
+    ],
+    "rule": "先读 handoff.json 与最终审计，再执行 next_minimal_action；不得直接宣称完成。"
+  },
+  "evidence_files": [
+    {
+      "path": "HANDOFF.md",
+      "sha256": "4a8ebdd3e2caabcec3ef44cadc13c13c98c35f2cb3d316f98c4f99db12269179",
+      "bytes": 6955,
+      "role": "human_readable_handoff"
+    },
+    {
+      "path": "assets/models/train_report.json",
+      "sha256": "24f25eaccb06835fe0eb54be9b892171edf24448288b471c055ea08561c00326",
+      "bytes": 12375,
+      "role": "supporting_evidence"
+    },
+    {
+      "path": "assets/models/uinet.onnx",
+      "sha256": "12fdfef65dd501ea318aea87d3c23e92d758fbc1b69e239cc4102eade42a1c2b",
+      "bytes": 31133496,
+      "role": "supporting_evidence"
+    },
+    {
+      "path": "assets/models/uinet.pt",
+      "sha256": "e03dde9f6ea58ed6a85e12a7d513391b4f7f53b1e35ab586962a4187034e45e7",
+      "bytes": 31215659,
+      "role": "supporting_evidence"
+    },
+    {
+      "path": "assets/models/uinet_ood.npz",
+      "sha256": "3979f5dc45ce18a7732121a44f3a2141f498fa5ab69a0d3e2c6a5f766b6031a5",
+      "bytes": 4213265,
+      "role": "supporting_evidence"
+    },
+    {
+      "path": "assets/real_capture_checklist.example.json",
+      "sha256": "1b1974745b09104617066ebb45c32434a30dcd0b6c2a7b53e542d56c607cfc03",
+      "bytes": 460,
+      "role": "audit:real_independent_corpus"
+    },
+    {
+      "path": "astralpilot/action/win32ctl.py",
+      "sha256": "9099accea2048b2ff2eede1d900f1326f333a87169049c9cfd56d03f2441f571",
+      "bytes": 21041,
+      "role": "audit:core_loop_mock"
+    },
+    {
+      "path": "astralpilot/capture/window.py",
+      "sha256": "31cce2135dec541e10103247aa0739bddfb9522151c707e3a6631f165830012a",
+      "bytes": 19779,
+      "role": "audit:core_loop_mock"
+    },
+    {
+      "path": "astralpilot/cognition/planner.py",
+      "sha256": "d219ac848f999fe1545fb23d977845545cb466107c475d018a3e63a039035525",
+      "bytes": 20379,
+      "role": "audit:core_loop_mock"
+    },
+    {
+      "path": "astralpilot/gui/app.py",
+      "sha256": "37ff580ca18a42d88485aab4c583c1d2c75aef9528c245dc9c6c151e437826d9",
+      "bytes": 9837,
+      "role": "audit:interactive_gui"
+    },
+    {
+      "path": "astralpilot/perception/fusion.py",
+      "sha256": "3b8fa6fb63ca9c88341ce096e1931a7ee9b9229e2556a6cc720b6b54b7289296",
+      "bytes": 9906,
+      "role": "audit:core_loop_mock"
+    },
+    {
+      "path": "astralpilot/tasks/chest.py",
+      "sha256": "83c6f9edae34cad80ee1edc7ee157c8df4da71292cf9bdf6787173f4fc9db568",
+      "bytes": 9527,
+      "role": "audit:four_task_implementation"
+    },
+    {
+      "path": "astralpilot/tasks/daily.py",
+      "sha256": "b27020b21e4414ba4dbf86656eb694641f1b9efa369635532ac2b23542b4f8d8",
+      "bytes": 11067,
+      "role": "audit:four_task_implementation"
+    },
+    {
+      "path": "astralpilot/tasks/farming.py",
+      "sha256": "3deacf087461d77bb75003689764f5ae918b9990d146abb01a3dde5a02dca346",
+      "bytes": 10580,
+      "role": "audit:four_task_implementation"
+    },
+    {
+      "path": "astralpilot/tasks/mainstory.py",
+      "sha256": "189d1d27dbbe9515fa98caa931e825c92453d83791dd5637820532117a93a407",
+      "bytes": 10451,
+      "role": "audit:four_task_implementation"
+    },
+    {
+      "path": "data/reports/e2e_nn_all_nn_all_exact_ocr_1795637741.json",
+      "sha256": "2223b63d8acc0be48feec89dba1cc33fddd4b1fd118c447fa362150e3a4bdd87",
+      "bytes": 29487,
+      "role": "audit:core_loop_mock"
+    },
+    {
+      "path": "data/reports/gui_candidate_evaluation_threshold_visible/report.json",
+      "sha256": "897c2dad31a2ef5d6af3721eae58df3338a860da6b3bdb694dc53799fbd8dc33",
+      "bytes": 1165,
+      "role": "audit:learning_first_safety"
+    },
+    {
+      "path": "data/reports/handoff/original_objective.txt",
+      "sha256": "d89a9e8d1c20db598ff691da28536ea5587d20ceb8ac62dc5f0f5d9981922a77",
+      "bytes": 15373,
+      "role": "original_objective"
+    },
+    {
+      "path": "data/reports/iteration200_reviewed_import_evaluation/summary.json",
+      "sha256": "e0919ef28d23bcdb4ad554490fa6ca8c7f75ec2fbfd24fe824a7773050dac593",
+      "bytes": 10103,
+      "role": "audit:measured_error_closure"
+    },
+    {
+      "path": "data/reports/iteration201_gui_import_evaluation/candidate_review_evaluation_gui.png",
+      "sha256": "44f1669a58e854eaf0a10577b146bf5250d8521a016598f21cdd090350b294f9",
+      "bytes": 316805,
+      "role": "supporting_evidence"
+    },
+    {
+      "path": "data/reports/iteration201_gui_import_evaluation/visible_gui_report.json",
+      "sha256": "52f13356fa7dc5552ea2fc1afeb700ed3a3d6a5d0298ecfa9e529f8d4d688ccd",
+      "bytes": 496,
+      "role": "supporting_evidence"
+    },
+    {
+      "path": "data/reports/iteration203_peer_evolution/collect.log",
+      "sha256": "7e01274a979f29181a03a522cc13a28ea08a2835c6ee322ad4ed38fb03d88bc3",
+      "bytes": 549,
+      "role": "supporting_evidence"
+    },
+    {
+      "path": "data/reports/iteration203_peer_evolution/evidence.json",
+      "sha256": "6d8bb31529597e79a5327b09b54e849afaf30a2e93dd899f4c6a6916861c13d0",
+      "bytes": 7576,
+      "role": "supporting_evidence"
+    },
+    {
+      "path": "data/reports/iteration203_peer_evolution/manifest.json",
+      "sha256": "8b8d814960ecf256c4b73a3c99fc71ee2049dd0463f8c247418d1cbbfe2ed246",
+      "bytes": 4805,
+      "role": "supporting_evidence"
+    },
+    {
+      "path": "data/reports/iteration203_peer_evolution/raw/lmeszinc_starrailcopilot.json",
+      "sha256": "30089e8bc69d1ec62d4d0e0426c6fa6e4cb94709482377b1181ba7ceecfb06f4",
+      "bytes": 1657619,
+      "role": "supporting_evidence"
+    },
+    {
+      "path": "data/reports/iteration203_peer_evolution/raw/moesnow_march7thassistant.json",
+      "sha256": "bc7086df459778eaaae54bc09841b4832bd52febdaae17bb2c4d9130fcdb9294",
+      "bytes": 7276610,
+      "role": "supporting_evidence"
+    },
+    {
+      "path": "data/reports/iteration203_peer_evolution/raw/onedragon_anything_starrailonedragon.json",
+      "sha256": "277e9a235571305b1b2deb3d4666b00fb88d927339e38faf065148b9ce26646c",
+      "bytes": 527937,
+      "role": "supporting_evidence"
+    },
+    {
+      "path": "data/reports/iteration203_peer_evolution/raw/shasnow_starrailassistant.json",
+      "sha256": "a042e288c784e11a7481fd630f6d37d369e08eec79c3eb393746935f9cb27945",
+      "bytes": 3451081,
+      "role": "supporting_evidence"
+    },
+    {
+      "path": "data/reports/iteration203_peer_evolution/research_audit.json",
+      "sha256": "f79d3c87e56f6f62339c583fd0a44133fe33500dd52da0a7b911d49f2971db33",
+      "bytes": 3436,
+      "role": "supporting_evidence"
+    },
+    {
+      "path": "data/reports/iteration70_peer_gui/source_evidence.json",
+      "sha256": "baf96beff9af6abf4eda41d69551e87c9be11962a8efe29e0b10b5d60f6e92b2",
+      "bytes": 65359,
+      "role": "audit:github_research"
+    },
+    {
+      "path": "data/reports/objective_completion_audit/pytest.log",
+      "sha256": "ffadaff830c9c8a694eb3792991db041f67b47f0c0913202771dbe787564961e",
+      "bytes": 2154,
+      "role": "audit:full_regression"
+    },
+    {
+      "path": "data/reports/objective_completion_audit/report.json",
+      "sha256": "a426c68fe397ff859d3555e2f473f75076463fde87524f51d4a83c687e68b37f",
+      "bytes": 19795,
+      "role": "final_objective_audit"
+    },
+    {
+      "path": "data/reports/objective_completion_audit/run.json",
+      "sha256": "71dbdf107ce6cd9ed12769c296aecbc0624787aee61aeae8e899cf0e2ac1da32",
+      "bytes": 875,
+      "role": "final_audit_run_metadata"
+    },
+    {
+      "path": "data/reports/project_direction_audit_20261126/summary.json",
+      "sha256": "bc120c485ff14f3ffbceb41b99c15d4ad9138cf4deabbc84585d582ff12608c0",
+      "bytes": 15400,
+      "role": "audit:real_task_closure"
+    },
+    {
+      "path": "data/reports/user_screenshot_controlled_training.json",
+      "sha256": "b4474ecc89f4f1ec828d26671cdd14ac36ab7f94857fbee69a6c64b4119571f6",
+      "bytes": 3773,
+      "role": "supporting_evidence"
+    },
+    {
+      "path": "data/reports/user_screenshot_dataset_build.json",
+      "sha256": "0771ca4b0ba9aca6d0db501af32ef79ad7245bc74b8e7211cb198fde254ecc78",
+      "bytes": 619,
+      "role": "supporting_evidence"
+    },
+    {
+      "path": "data/reports/user_screenshot_evaluation.json",
+      "sha256": "36a60c3aa3baa8fa3f51760ec12953c5a767979b57f824a19cb691bd41eb04a1",
+      "bytes": 1675,
+      "role": "supporting_evidence"
+    },
+    {
+      "path": "data/reports/user_screenshot_training_preflight.json",
+      "sha256": "830ada0d141d53d3a6153f427078167c4c481f36c7df84b13097737011622fa3",
+      "bytes": 3060,
+      "role": "supporting_evidence"
+    },
+    {
+      "path": "docs/ITERATION_LOG.md",
+      "sha256": "a94332cdbf3d300bef217b806ba2951dfa67a1b64446bd3e36b9db3f06aaf4bc",
+      "bytes": 467543,
+      "role": "audit:path_elimination"
+    },
+    {
+      "path": "docs/RESEARCH.md",
+      "sha256": "9b2e7a4d7958c93db41477b67b9e1c06571a8fbd6b736c44f2599c7973d0361b",
+      "bytes": 24937,
+      "role": "audit:github_research"
+    },
+    {
+      "path": "scripts/handoff.py",
+      "sha256": "f680616b5878c95f2bfe14c574b66d5bd0979228b4f30d9e22e4774e2a6897eb",
+      "bytes": 42235,
+      "role": "handoff_generator_and_verifier"
+    },
+    {
+      "path": "scripts/verify_gui_candidate_evaluation_threshold_visible.py",
+      "sha256": "b47404dd995900f8bc67fd9786e57175b820c62ff37623ca5321c586f5ef8589",
+      "bytes": 6097,
+      "role": "audit:learning_first_safety"
+    },
+    {
+      "path": "tests/test_handoff.py",
+      "sha256": "7985c76c29438e5f74e4cab704ee3ace78afc260f2d0488e5d2e6adc5b0e6b56",
+      "bytes": 8153,
+      "role": "handoff_regression_tests"
+    }
+  ]
+}

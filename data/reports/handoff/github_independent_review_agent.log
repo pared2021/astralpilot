@@ -1,0 +1,10 @@
+........................................................................ [ 43%]
+........s...s........s.................................................. [ 87%]
+..................s..                                                    [100%]
+
+=== independent review metadata ===
+command: PYTHONIOENCODING=utf-8 python -m pytest tests/test_handoff.py tests/test_objective_completion_audit.py -q
+exit_code: 0
+elapsed_ms: 57052
+env_guards: PYTHONDONTWRITEBYTECODE=1; PYTEST_ADDOPTS=-p no:cacheprovider
+note: initial metadata append raised NameError after pytest; corrected append records the observed pytest exit code and elapsed time.

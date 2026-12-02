@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "screens": [
+    {"label": "login", "note": "登录界面"},
+    {"label": "main_menu", "note": "主菜单"},
+    {"label": "world", "note": "大世界非战斗画面"},
+    {"label": "map", "note": "大地图"},
+    {"label": "daily_training", "note": "每日实训"},
+    {"label": "daily_reward", "note": "实训奖励结算"},
+    {"label": "mail", "note": "邮件列表"},
+    {"label": "sign_in", "note": "每日签到"}
+  ]
+}

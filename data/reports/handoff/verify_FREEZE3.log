@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "mode": "astralpilot_handoff_validation",
+  "generated_at": "2026-11-29T17:57:30.257200+00:00",
+  "root": "D:\\xiix",
+  "handoff_path": "D:\\xiix\\handoff.json",
+  "handoff_sha256": "24872526ee839e43606025d2d6ae814f8040ac0dc64c644b25c172d2c4b4aa6f",
+  "status": "failed",
+  "passed": false,
+  "required_fields_checked": 23,
+  "evidence_files_verified": 147,
+  "source_tree_recomputed": true,
+  "smoke": {
+    "requested": true,
+    "status": "passed",
+    "command": [
+      "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-m",
+      "astralpilot.cli",
+      "info"
+    ],
+    "exit_code": 0,
+    "log_path": "data/reports/handoff/smoke.log",
+    "log_sha256": "4eca59ef62a06c7900d0f2782abc1f2affdc47a3b40e3d568b6be5a5b8e5b391"
+  },
+  "errors": [
+    "objective round audit failed on recomputation",
+    "final audit round status mismatch: runnable_round_delivery",
+    "final audit round status mismatch: measured_error_closure",
+    "final audit round status mismatch: six_section_reports",
+    "final audit round status mismatch: path_elimination"
+  ],
+  "wall_ms": 4611.267
+}

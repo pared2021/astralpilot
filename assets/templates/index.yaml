@@ -1,0 +1,989 @@
+# MockHSR 模板索引（逻辑坐标 1920x1080）
+templates:
+  - template_id: mock/login/title
+    screen_id: login
+    rect: [{x: 660, y: 220, w: 600, h: 110}]
+    kind: title
+    label: "游戏标题"
+    text: "星穹铁道"
+    threshold: 0.72
+  - template_id: mock/login/btn_start
+    screen_id: login
+    rect: [{x: 760, y: 620, w: 400, h: 90}]
+    kind: button
+    label: "开始游戏按钮"
+    text: "开始游戏"
+    threshold: 0.78
+  - template_id: mock/login/text_ver
+    screen_id: login
+    rect: [{x: 1650, y: 1020, w: 240, h: 40}]
+    kind: text
+    label: "版本号"
+    text: "v3.7.0-mock"
+    threshold: 0.68
+  - template_id: mock/loading/icon_spinner
+    screen_id: loading
+    rect: [{x: 910, y: 430, w: 100, h: 100}]
+    kind: icon
+    label: "旋转加载图标"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/loading/bar_progress
+    screen_id: loading
+    rect: [{x: 660, y: 620, w: 600, h: 24}]
+    kind: icon
+    label: "加载进度条"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/loading/text_tip
+    screen_id: loading
+    rect: [{x: 660, y: 700, w: 600, h: 40}]
+    kind: text
+    label: "加载提示"
+    text: "正在加载地图资源…"
+    threshold: 0.68
+  - template_id: mock/main_menu/icon_minimap
+    screen_id: main_menu
+    rect: [{x: 30, y: 30, w: 200, h: 200}]
+    kind: icon
+    label: "左上小地图"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/main_menu/btn_phone
+    screen_id: main_menu
+    rect: [{x: 1750, y: 30, w: 120, h: 60}]
+    kind: button
+    label: "手机菜单按钮"
+    text: "手机"
+    threshold: 0.78
+  - template_id: mock/main_menu/btn_map
+    screen_id: main_menu
+    rect: [{x: 1610, y: 30, w: 120, h: 60}]
+    kind: button
+    label: "地图按钮"
+    text: "地图"
+    threshold: 0.78
+  - template_id: mock/main_menu/btn_adventure
+    screen_id: main_menu
+    rect: [{x: 760, y: 880, w: 400, h: 80}]
+    kind: button
+    label: "开始探索按钮"
+    text: "开始探索"
+    threshold: 0.78
+  - template_id: mock/main_menu/btn_farm
+    screen_id: main_menu
+    rect: [{x: 1490, y: 940, w: 240, h: 64}]
+    kind: button
+    label: "体力刷本入口"
+    text: "副本挑战"
+    threshold: 0.78
+  - template_id: mock/main_menu/text_tracker
+    screen_id: main_menu
+    rect: [{x: 40, y: 880, w: 360, h: 56}]
+    kind: text
+    label: "任务追踪条"
+    text: "进行中：第1章"
+    threshold: 0.68
+  - template_id: mock/main_menu/bar_hint
+    screen_id: main_menu
+    rect: [{x: 610, y: 1000, w: 700, h: 52}]
+    kind: text
+    label: "底部提示条"
+    text: "W移动 F交互 M地图 ESC菜单"
+    threshold: 0.68
+  - template_id: mock/world/icon_minimap
+    screen_id: world
+    rect: [{x: 30, y: 30, w: 260, h: 260}]
+    kind: icon
+    label: "圆形小地图"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/world/btn_phone
+    screen_id: world
+    rect: [{x: 1800, y: 26, w: 96, h: 50}]
+    kind: button
+    label: "手机按钮(小)"
+    text: "手机"
+    threshold: 0.78
+  - template_id: mock/world/btn_map
+    screen_id: world
+    rect: [{x: 1690, y: 26, w: 96, h: 50}]
+    kind: button
+    label: "地图按钮(小)"
+    text: "地图"
+    threshold: 0.78
+  - template_id: mock/world/bar_compass
+    screen_id: world
+    rect: [{x: 660, y: 14, w: 600, h: 44}]
+    kind: icon
+    label: "顶部指南针条"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/world/bar_hotkey
+    screen_id: world
+    rect: [{x: 660, y: 986, w: 600, h: 74}]
+    kind: icon
+    label: "底部快捷键条"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/interact_prompt/btn_action
+    screen_id: interact_prompt
+    rect: [{x: 1480, y: 790, w: 320, h: 76}]
+    kind: button
+    label: "交互按钮"
+    text: "开启宝箱"
+    threshold: 0.78
+  - template_id: mock/dialog/box_main
+    screen_id: dialog
+    rect: [{x: 260, y: 790, w: 1400, h: 240}]
+    kind: icon
+    label: "底部对话框"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/dialog/text_speaker
+    screen_id: dialog
+    rect: [{x: 300, y: 716, w: 320, h: 56}]
+    kind: text
+    label: "说话人姓名"
+    text: "开拓者"
+    threshold: 0.68
+  - template_id: mock/dialog/btn_option1
+    screen_id: dialog
+    rect: [{x: 1120, y: 500, w: 600, h: 66}]
+    kind: button
+    label: "对话选项1"
+    text: "立刻出发"
+    threshold: 0.78
+  - template_id: mock/dialog/btn_option2
+    screen_id: dialog
+    rect: [{x: 1120, y: 580, w: 600, h: 66}]
+    kind: button
+    label: "对话选项2"
+    text: "先问问情况"
+    threshold: 0.78
+  - template_id: mock/dialog/btn_auto
+    screen_id: dialog
+    rect: [{x: 1600, y: 946, w: 120, h: 52}]
+    kind: button
+    label: "自动对话按钮"
+    text: "自动"
+    threshold: 0.78
+  - template_id: mock/dialog/btn_speed
+    screen_id: dialog
+    rect: [{x: 1740, y: 946, w: 120, h: 52}]
+    kind: button
+    label: "加速对话按钮"
+    text: "加速"
+    threshold: 0.78
+  - template_id: mock/cutscene/btn_skip
+    screen_id: cutscene
+    rect: [{x: 1720, y: 150, w: 140, h: 56}]
+    kind: button
+    label: "跳过按钮"
+    text: "跳过"
+    threshold: 0.78
+  - template_id: mock/cutscene/bar_black_top
+    screen_id: cutscene
+    rect: [{x: 0, y: 0, w: 1920, h: 130}]
+    kind: icon
+    label: "上黑边"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/cutscene/bar_black_bottom
+    screen_id: cutscene
+    rect: [{x: 0, y: 950, w: 1920, h: 130}]
+    kind: icon
+    label: "下黑边"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/battle/skill1
+    screen_id: battle
+    rect: [{x: 585, y: 920, w: 130, h: 130}]
+    kind: icon
+    label: "角色技能1"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/battle/skill2
+    screen_id: battle
+    rect: [{x: 775, y: 920, w: 130, h: 130}]
+    kind: icon
+    label: "角色技能2"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/battle/skill3
+    screen_id: battle
+    rect: [{x: 965, y: 920, w: 130, h: 130}]
+    kind: icon
+    label: "角色技能3"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/battle/skill4
+    screen_id: battle
+    rect: [{x: 1155, y: 920, w: 130, h: 130}]
+    kind: icon
+    label: "角色技能4"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/battle/btn_auto
+    screen_id: battle
+    rect: [{x: 1660, y: 30, w: 220, h: 60}]
+    kind: button
+    label: "自动战斗开关"
+    text: "自动战斗"
+    threshold: 0.78
+  - template_id: mock/battle/text_round
+    screen_id: battle
+    rect: [{x: 880, y: 40, w: 160, h: 44}]
+    kind: text
+    label: "回合数"
+    text: "回合 2"
+    threshold: 0.68
+  - template_id: mock/battle/bar_enemy_hp
+    screen_id: battle
+    rect: [{x: 760, y: 170, w: 400, h: 26}]
+    kind: icon
+    label: "敌人血条"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/battle_victory/title
+    screen_id: battle_victory
+    rect: [{x: 710, y: 260, w: 500, h: 130}]
+    kind: title
+    label: "战斗胜利大字"
+    text: "战斗胜利"
+    threshold: 0.72
+  - template_id: mock/battle_victory/item1
+    screen_id: battle_victory
+    rect: [{x: 770, y: 540, w: 120, h: 120}]
+    kind: icon
+    label: "奖励物品1"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/battle_victory/item2
+    screen_id: battle_victory
+    rect: [{x: 900, y: 540, w: 120, h: 120}]
+    kind: icon
+    label: "奖励物品2"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/battle_victory/item3
+    screen_id: battle_victory
+    rect: [{x: 1030, y: 540, w: 120, h: 120}]
+    kind: icon
+    label: "奖励物品3"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/battle_victory/text_continue
+    screen_id: battle_victory
+    rect: [{x: 710, y: 900, w: 500, h: 50}]
+    kind: text
+    label: "点击继续提示"
+    text: "点击空白处继续"
+    threshold: 0.68
+  - template_id: mock/phone_menu/panel
+    screen_id: phone_menu
+    rect: [{x: 1300, y: 120, w: 600, h: 840}]
+    kind: icon
+    label: "手机面板"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/phone_menu/icon_daily
+    screen_id: phone_menu
+    rect: [{x: 1360, y: 240, w: 140, h: 140}]
+    kind: button
+    label: "每日实训图标"
+    text: "每日实训"
+    threshold: 0.78
+  - template_id: mock/phone_menu/icon_mail
+    screen_id: phone_menu
+    rect: [{x: 1540, y: 240, w: 140, h: 140}]
+    kind: button
+    label: "邮件图标"
+    text: "邮件"
+    threshold: 0.78
+  - template_id: mock/phone_menu/icon_assign
+    screen_id: phone_menu
+    rect: [{x: 1720, y: 240, w: 140, h: 140}]
+    kind: button
+    label: "派遣图标"
+    text: "派遣"
+    threshold: 0.78
+  - template_id: mock/phone_menu/icon_sign
+    screen_id: phone_menu
+    rect: [{x: 1360, y: 480, w: 140, h: 140}]
+    kind: button
+    label: "签到图标"
+    text: "签到"
+    threshold: 0.78
+  - template_id: mock/phone_menu/icon_map
+    screen_id: phone_menu
+    rect: [{x: 1540, y: 480, w: 140, h: 140}]
+    kind: button
+    label: "地图图标"
+    text: "地图"
+    threshold: 0.78
+  - template_id: mock/phone_menu/icon_shop
+    screen_id: phone_menu
+    rect: [{x: 1720, y: 480, w: 140, h: 140}]
+    kind: button
+    label: "商城图标"
+    text: "商城"
+    threshold: 0.78
+  - template_id: mock/daily_training/title
+    screen_id: daily_training
+    rect: [{x: 140, y: 60, w: 300, h: 60}]
+    kind: title
+    label: "每日实训标题"
+    text: "每日实训"
+    threshold: 0.72
+  - template_id: mock/daily_training/bar_activity
+    screen_id: daily_training
+    rect: [{x: 140, y: 150, w: 1200, h: 30}]
+    kind: icon
+    label: "活跃度进度条"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/daily_training/text_points
+    screen_id: daily_training
+    rect: [{x: 1380, y: 142, w: 220, h: 44}]
+    kind: text
+    label: "活跃度数字"
+    text: "0/500"
+    threshold: 0.68
+  - template_id: mock/daily_training/text_task1
+    screen_id: daily_training
+    rect: [{x: 280, y: 240, w: 900, h: 56}]
+    kind: text
+    label: "任务1文本"
+    text: "完成1场战斗"
+    threshold: 0.68
+  - template_id: mock/daily_training/text_task2
+    screen_id: daily_training
+    rect: [{x: 280, y: 360, w: 900, h: 56}]
+    kind: text
+    label: "任务2文本"
+    text: "开启1个宝箱"
+    threshold: 0.68
+  - template_id: mock/daily_training/text_task3
+    screen_id: daily_training
+    rect: [{x: 280, y: 480, w: 900, h: 56}]
+    kind: text
+    label: "任务3文本"
+    text: "采集1份材料"
+    threshold: 0.68
+  - template_id: mock/daily_training/text_task4
+    screen_id: daily_training
+    rect: [{x: 280, y: 600, w: 900, h: 56}]
+    kind: text
+    label: "任务4文本"
+    text: "完成1次传送"
+    threshold: 0.68
+  - template_id: mock/daily_training/text_task5
+    screen_id: daily_training
+    rect: [{x: 280, y: 720, w: 900, h: 56}]
+    kind: text
+    label: "任务5文本"
+    text: "派遣1次委托"
+    threshold: 0.68
+  - template_id: mock/daily_training/check_task1
+    screen_id: daily_training
+    rect: [{x: 200, y: 244, w: 44, h: 44}]
+    kind: icon
+    label: "任务1勾选框"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/daily_training/check_task2
+    screen_id: daily_training
+    rect: [{x: 200, y: 364, w: 44, h: 44}]
+    kind: icon
+    label: "任务2勾选框"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/daily_training/check_task3
+    screen_id: daily_training
+    rect: [{x: 200, y: 484, w: 44, h: 44}]
+    kind: icon
+    label: "任务3勾选框"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/daily_training/check_task4
+    screen_id: daily_training
+    rect: [{x: 200, y: 604, w: 44, h: 44}]
+    kind: icon
+    label: "任务4勾选框"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/daily_training/check_task5
+    screen_id: daily_training
+    rect: [{x: 200, y: 724, w: 44, h: 44}]
+    kind: icon
+    label: "任务5勾选框"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/daily_training/btn_goto1
+    screen_id: daily_training
+    rect: [{x: 1480, y: 236, w: 170, h: 62}]
+    kind: button
+    label: "任务1前往按钮"
+    text: "前往"
+    threshold: 0.78
+  - template_id: mock/daily_training/btn_goto2
+    screen_id: daily_training
+    rect: [{x: 1480, y: 356, w: 170, h: 62}]
+    kind: button
+    label: "任务2前往按钮"
+    text: "前往"
+    threshold: 0.78
+  - template_id: mock/daily_training/btn_goto3
+    screen_id: daily_training
+    rect: [{x: 1480, y: 476, w: 170, h: 62}]
+    kind: button
+    label: "任务3前往按钮"
+    text: "前往"
+    threshold: 0.78
+  - template_id: mock/daily_training/btn_goto4
+    screen_id: daily_training
+    rect: [{x: 1480, y: 596, w: 170, h: 62}]
+    kind: button
+    label: "任务4前往按钮"
+    text: "前往"
+    threshold: 0.78
+  - template_id: mock/daily_training/btn_goto5
+    screen_id: daily_training
+    rect: [{x: 1480, y: 716, w: 170, h: 62}]
+    kind: button
+    label: "任务5前往按钮"
+    text: "前往"
+    threshold: 0.78
+  - template_id: mock/daily_training/btn_claim
+    screen_id: daily_training
+    rect: [{x: 820, y: 890, w: 280, h: 76}]
+    kind: button
+    label: "领取奖励按钮"
+    text: "领取奖励"
+    threshold: 0.78
+  - template_id: mock/daily_training/btn_back
+    screen_id: daily_training
+    rect: [{x: 140, y: 890, w: 170, h: 64}]
+    kind: button
+    label: "返回按钮"
+    text: "返回"
+    threshold: 0.78
+  - template_id: mock/daily_reward/title
+    screen_id: daily_reward
+    rect: [{x: 710, y: 180, w: 500, h: 80}]
+    kind: title
+    label: "结算标题"
+    text: "实训奖励"
+    threshold: 0.72
+  - template_id: mock/daily_reward/item1
+    screen_id: daily_reward
+    rect: [{x: 640, y: 420, w: 140, h: 140}]
+    kind: icon
+    label: "奖励物品1"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/daily_reward/item2
+    screen_id: daily_reward
+    rect: [{x: 810, y: 420, w: 140, h: 140}]
+    kind: icon
+    label: "奖励物品2"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/daily_reward/item3
+    screen_id: daily_reward
+    rect: [{x: 980, y: 420, w: 140, h: 140}]
+    kind: icon
+    label: "奖励物品3"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/daily_reward/item4
+    screen_id: daily_reward
+    rect: [{x: 1150, y: 420, w: 140, h: 140}]
+    kind: icon
+    label: "奖励物品4"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/daily_reward/btn_confirm
+    screen_id: daily_reward
+    rect: [{x: 820, y: 820, w: 280, h: 76}]
+    kind: button
+    label: "确认按钮"
+    text: "确认"
+    threshold: 0.78
+  - template_id: mock/mail/title
+    screen_id: mail
+    rect: [{x: 140, y: 60, w: 200, h: 60}]
+    kind: title
+    label: "邮件标题"
+    text: "邮件"
+    threshold: 0.72
+  - template_id: mock/mail/list_item1
+    screen_id: mail
+    rect: [{x: 140, y: 180, w: 560, h: 110}]
+    kind: icon
+    label: "邮件1"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/mail/list_item2
+    screen_id: mail
+    rect: [{x: 140, y: 310, w: 560, h: 110}]
+    kind: icon
+    label: "邮件2"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/mail/list_item3
+    screen_id: mail
+    rect: [{x: 140, y: 440, w: 560, h: 110}]
+    kind: icon
+    label: "邮件3"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/mail/list_item4
+    screen_id: mail
+    rect: [{x: 140, y: 570, w: 560, h: 110}]
+    kind: icon
+    label: "邮件4"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/mail/list_item5
+    screen_id: mail
+    rect: [{x: 140, y: 700, w: 560, h: 110}]
+    kind: icon
+    label: "邮件5"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/mail/text_content
+    screen_id: mail
+    rect: [{x: 780, y: 220, w: 900, h: 500}]
+    kind: text
+    label: "邮件正文"
+    text: "亲爱的开拓者：感谢您游玩星穹铁道，附件是本周补偿。"
+    threshold: 0.68
+  - template_id: mock/mail/btn_claim_all
+    screen_id: mail
+    rect: [{x: 1460, y: 880, w: 280, h: 76}]
+    kind: button
+    label: "一键领取按钮"
+    text: "一键领取"
+    threshold: 0.78
+  - template_id: mock/mail/btn_back
+    screen_id: mail
+    rect: [{x: 140, y: 880, w: 170, h: 64}]
+    kind: button
+    label: "返回按钮"
+    text: "返回"
+    threshold: 0.78
+  - template_id: mock/assign/title
+    screen_id: assign
+    rect: [{x: 140, y: 60, w: 200, h: 60}]
+    kind: title
+    label: "派遣标题"
+    text: "派遣委托"
+    threshold: 0.72
+  - template_id: mock/assign/slot1
+    screen_id: assign
+    rect: [{x: 220, y: 300, w: 330, h: 340}]
+    kind: icon
+    label: "派遣位1"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/assign/slot2
+    screen_id: assign
+    rect: [{x: 610, y: 300, w: 330, h: 340}]
+    kind: icon
+    label: "派遣位2"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/assign/slot3
+    screen_id: assign
+    rect: [{x: 1000, y: 300, w: 330, h: 340}]
+    kind: icon
+    label: "派遣位3"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/assign/slot4
+    screen_id: assign
+    rect: [{x: 1390, y: 300, w: 330, h: 340}]
+    kind: icon
+    label: "派遣位4"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/assign/btn_claim_all
+    screen_id: assign
+    rect: [{x: 620, y: 840, w: 280, h: 76}]
+    kind: button
+    label: "一键领取按钮"
+    text: "一键领取"
+    threshold: 0.78
+  - template_id: mock/assign/btn_dispatch_all
+    screen_id: assign
+    rect: [{x: 980, y: 840, w: 280, h: 76}]
+    kind: button
+    label: "一键派遣按钮"
+    text: "一键派遣"
+    threshold: 0.78
+  - template_id: mock/assign/btn_back
+    screen_id: assign
+    rect: [{x: 140, y: 850, w: 170, h: 64}]
+    kind: button
+    label: "返回按钮"
+    text: "返回"
+    threshold: 0.78
+  - template_id: mock/sign_in/title
+    screen_id: sign_in
+    rect: [{x: 710, y: 120, w: 500, h: 70}]
+    kind: title
+    label: "签到标题"
+    text: "每日签到"
+    threshold: 0.72
+  - template_id: mock/sign_in/day1
+    screen_id: sign_in
+    rect: [{x: 220, y: 340, w: 185, h: 240}]
+    kind: icon
+    label: "第1天"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/sign_in/day2
+    screen_id: sign_in
+    rect: [{x: 435, y: 340, w: 185, h: 240}]
+    kind: icon
+    label: "第2天"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/sign_in/day3
+    screen_id: sign_in
+    rect: [{x: 650, y: 340, w: 185, h: 240}]
+    kind: icon
+    label: "第3天"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/sign_in/day4
+    screen_id: sign_in
+    rect: [{x: 865, y: 340, w: 185, h: 240}]
+    kind: icon
+    label: "第4天"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/sign_in/day5
+    screen_id: sign_in
+    rect: [{x: 1080, y: 340, w: 185, h: 240}]
+    kind: icon
+    label: "第5天"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/sign_in/day6
+    screen_id: sign_in
+    rect: [{x: 1295, y: 340, w: 185, h: 240}]
+    kind: icon
+    label: "第6天"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/sign_in/day7
+    screen_id: sign_in
+    rect: [{x: 1510, y: 340, w: 185, h: 240}]
+    kind: icon
+    label: "第7天"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/sign_in/btn_sign
+    screen_id: sign_in
+    rect: [{x: 820, y: 760, w: 280, h: 76}]
+    kind: button
+    label: "签到按钮"
+    text: "签到"
+    threshold: 0.78
+  - template_id: mock/sign_in/btn_back
+    screen_id: sign_in
+    rect: [{x: 140, y: 880, w: 170, h: 64}]
+    kind: button
+    label: "返回按钮"
+    text: "返回"
+    threshold: 0.78
+  - template_id: mock/map/title
+    screen_id: map
+    rect: [{x: 140, y: 50, w: 300, h: 60}]
+    kind: title
+    label: "地图标题"
+    text: "雅利洛-VI"
+    threshold: 0.72
+  - template_id: mock/map/warp1
+    screen_id: map
+    rect: [{x: 272, y: 222, w: 56, h: 56}]
+    kind: icon
+    label: "传送点1"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/map/warp2
+    screen_id: map
+    rect: [{x: 672, y: 172, w: 56, h: 56}]
+    kind: icon
+    label: "传送点2"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/map/warp3
+    screen_id: map
+    rect: [{x: 1072, y: 272, w: 56, h: 56}]
+    kind: icon
+    label: "传送点3"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/map/warp4
+    screen_id: map
+    rect: [{x: 1472, y: 192, w: 56, h: 56}]
+    kind: icon
+    label: "传送点4"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/map/warp5
+    screen_id: map
+    rect: [{x: 422, y: 572, w: 56, h: 56}]
+    kind: icon
+    label: "传送点5"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/map/warp6
+    screen_id: map
+    rect: [{x: 872, y: 652, w: 56, h: 56}]
+    kind: icon
+    label: "传送点6"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/map/btn_teleport
+    screen_id: map
+    rect: [{x: 1580, y: 900, w: 240, h: 76}]
+    kind: button
+    label: "传送按钮"
+    text: "传送"
+    threshold: 0.78
+  - template_id: mock/map/btn_back
+    screen_id: map
+    rect: [{x: 140, y: 900, w: 170, h: 64}]
+    kind: button
+    label: "返回按钮"
+    text: "返回"
+    threshold: 0.78
+  - template_id: mock/chest_reward/icon_chest
+    screen_id: chest_reward
+    rect: [{x: 810, y: 260, w: 300, h: 250}]
+    kind: icon
+    label: "中央宝箱图"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/chest_reward/item1
+    screen_id: chest_reward
+    rect: [{x: 730, y: 600, w: 130, h: 130}]
+    kind: icon
+    label: "掉落物品1"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/chest_reward/item2
+    screen_id: chest_reward
+    rect: [{x: 890, y: 600, w: 130, h: 130}]
+    kind: icon
+    label: "掉落物品2"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/chest_reward/item3
+    screen_id: chest_reward
+    rect: [{x: 1050, y: 600, w: 130, h: 130}]
+    kind: icon
+    label: "掉落物品3"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/chest_reward/btn_close
+    screen_id: chest_reward
+    rect: [{x: 820, y: 840, w: 280, h: 72}]
+    kind: button
+    label: "关闭按钮"
+    text: "关闭"
+    threshold: 0.78
+  - template_id: mock/reward_popup/title
+    screen_id: reward_popup
+    rect: [{x: 710, y: 260, w: 500, h: 70}]
+    kind: title
+    label: "获得物品标题"
+    text: "获得物品"
+    threshold: 0.72
+  - template_id: mock/reward_popup/icon_item
+    screen_id: reward_popup
+    rect: [{x: 860, y: 400, w: 200, h: 200}]
+    kind: icon
+    label: "物品图标"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/reward_popup/text_count
+    screen_id: reward_popup
+    rect: [{x: 810, y: 640, w: 300, h: 50}]
+    kind: text
+    label: "数量文本"
+    text: "星琼 x10"
+    threshold: 0.68
+  - template_id: mock/reward_popup/btn_confirm
+    screen_id: reward_popup
+    rect: [{x: 820, y: 760, w: 280, h: 72}]
+    kind: button
+    label: "确认按钮"
+    text: "确认"
+    threshold: 0.78
+  - template_id: mock/popup/panel
+    screen_id: popup
+    rect: [{x: 460, y: 200, w: 1000, h: 660}]
+    kind: icon
+    label: "公告面板"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/popup/title
+    screen_id: popup
+    rect: [{x: 760, y: 240, w: 400, h: 70}]
+    kind: title
+    label: "公告标题"
+    text: "活动公告"
+    threshold: 0.72
+  - template_id: mock/popup/btn_close
+    screen_id: popup
+    rect: [{x: 1380, y: 210, w: 64, h: 64}]
+    kind: button
+    label: "关闭按钮×"
+    text: "×"
+    threshold: 0.78
+  - template_id: mock/interact_prompt/btn_action
+    screen_id: interact_prompt
+    rect: [{x: 1480, y: 790, w: 320, h: 76}]
+    kind: button
+    label: "交互按钮"
+    text: "开启宝箱"
+    threshold: 0.78
+  - template_id: mock/network_error/panel
+    screen_id: network_error
+    rect: [{x: 610, y: 380, w: 700, h: 340}]
+    kind: icon
+    label: "异常面板"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/network_error/text_title
+    screen_id: network_error
+    rect: [{x: 710, y: 440, w: 500, h: 80}]
+    kind: title
+    label: "网络中断提示"
+    text: "网络连接中断"
+    threshold: 0.72
+  - template_id: mock/network_error/btn_reconnect
+    screen_id: network_error
+    rect: [{x: 810, y: 590, w: 300, h: 80}]
+    kind: button
+    label: "重新连接按钮"
+    text: "重新连接"
+    threshold: 0.78
+  - template_id: mock/esc_menu/item_settings
+    screen_id: esc_menu
+    rect: [{x: 200, y: 300, w: 420, h: 84}]
+    kind: button
+    label: "设置菜单项"
+    text: "设置"
+    threshold: 0.78
+  - template_id: mock/esc_menu/item_gallery
+    screen_id: esc_menu
+    rect: [{x: 200, y: 420, w: 420, h: 84}]
+    kind: button
+    label: "图鉴菜单项"
+    text: "图鉴"
+    threshold: 0.78
+  - template_id: mock/esc_menu/item_exit
+    screen_id: esc_menu
+    rect: [{x: 200, y: 540, w: 420, h: 84}]
+    kind: button
+    label: "退出游戏菜单项"
+    text: "退出游戏"
+    threshold: 0.78
+  - template_id: mock/esc_menu/panel_char
+    screen_id: esc_menu
+    rect: [{x: 900, y: 180, w: 820, h: 720}]
+    kind: icon
+    label: "角色信息面板"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/esc_menu/text_char
+    screen_id: esc_menu
+    rect: [{x: 960, y: 240, w: 400, h: 60}]
+    kind: text
+    label: "角色名"
+    text: "开拓者"
+    threshold: 0.68
+  - template_id: mock/esc_menu/btn_back
+    screen_id: esc_menu
+    rect: [{x: 200, y: 720, w: 420, h: 84}]
+    kind: button
+    label: "返回按钮"
+    text: "返回"
+    threshold: 0.78
+  - template_id: mock/stamina_farm/text_dungeon
+    screen_id: stamina_farm
+    rect: [{x: 200, y: 140, w: 420, h: 80}]
+    kind: title
+    label: "副本名"
+    text: "侵蚀隧洞"
+    threshold: 0.72
+  - template_id: mock/stamina_farm/text_stamina
+    screen_id: stamina_farm
+    rect: [{x: 200, y: 280, w: 460, h: 56}]
+    kind: text
+    label: "剩余体力"
+    text: "剩余体力：240"
+    threshold: 0.68
+  - template_id: mock/stamina_farm/text_count
+    screen_id: stamina_farm
+    rect: [{x: 200, y: 360, w: 460, h: 56}]
+    kind: text
+    label: "挑战次数"
+    text: "挑战次数：0/6"
+    threshold: 0.68
+  - template_id: mock/stamina_farm/icon_dungeon
+    screen_id: stamina_farm
+    rect: [{x: 800, y: 300, w: 480, h: 400}]
+    kind: icon
+    label: "副本插图"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/stamina_farm/btn_challenge
+    screen_id: stamina_farm
+    rect: [{x: 1460, y: 780, w: 280, h: 84}]
+    kind: button
+    label: "挑战按钮"
+    text: "挑战"
+    threshold: 0.78
+  - template_id: mock/stamina_farm/btn_back
+    screen_id: stamina_farm
+    rect: [{x: 140, y: 880, w: 170, h: 64}]
+    kind: button
+    label: "返回按钮"
+    text: "返回"
+    threshold: 0.78
+  - template_id: mock/story_complete/title
+    screen_id: story_complete
+    rect: [{x: 710, y: 240, w: 500, h: 120}]
+    kind: title
+    label: "章节完成大字"
+    text: "章节完成"
+    threshold: 0.72
+  - template_id: mock/story_complete/item1
+    screen_id: story_complete
+    rect: [{x: 800, y: 500, w: 130, h: 130}]
+    kind: icon
+    label: "奖励1"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/story_complete/item2
+    screen_id: story_complete
+    rect: [{x: 970, y: 500, w: 130, h: 130}]
+    kind: icon
+    label: "奖励2"
+    text: ""
+    threshold: 0.75
+  - template_id: mock/story_complete/btn_continue
+    screen_id: story_complete
+    rect: [{x: 820, y: 800, w: 280, h: 76}]
+    kind: button
+    label: "继续按钮"
+    text: "继续"
+    threshold: 0.78

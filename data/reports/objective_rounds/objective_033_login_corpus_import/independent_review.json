@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "mode": "independent_review",
+  "reviewed_at": "2026-11-30T18:11:34.804410+00:00",
+  "scope": "historical_real_login_frame_import_only",
+  "root": "D:/xiix",
+  "approved": false,
+  "current_generated_artifacts_valid": true,
+  "approval_reason": "正式生成的 12 帧语料本身全部通过独立复核，但导入器存在 out_report 与复制帧路径碰撞时覆盖 PNG 的阻断缺陷，覆盖防护不完全，因此不批准实现。",
+  "safety": {
+    "game_connected_by_reviewer": false,
+    "keyboard_mouse_input_sent_by_reviewer": false,
+    "business_code_modified_by_reviewer": false,
+    "negative_controls_isolated_in_system_temp": true,
+    "project_files_written_by_reviewer": [
+      "D:/xiix/data/reports/objective_rounds/objective_033_login_corpus_import/independent_review.json",
+      "D:/xiix/data/reports/objective_rounds/objective_033_login_corpus_import/independent_review.md",
+      "D:/xiix/data/reports/objective_rounds/objective_033_login_corpus_import/independent_pytest.log",
+      "D:/xiix/data/reports/objective_rounds/objective_033_login_corpus_import/independent_ruff.log",
+      "D:/xiix/data/reports/objective_rounds/objective_033_login_corpus_import/independent_negative_controls.json"
+    ]
+  },
+  "observed": {
+    "implementation_review": {
+      "path": "D:/xiix/scripts/import_historical_real_frames.py",
+      "path_traversal": "frame_evidence 和历史哈希记录路径均经 _safe_frame_name 校验，拒绝绝对路径、正反斜杠、点路径和 ..。",
+      "overwrite": "拒绝非空输出目录、已存在导入报告、来源目录内输出和 manifest 路径覆盖；但未拒绝 out_report 与输出帧路径碰撞。",
+      "hash": "源帧读取后重算 SHA-256；有历史哈希时逐帧比对；复制使用 xb 写字节流；manifest 同时记录 source_sha256 与 sha256。",
+      "png_and_aspect_ratio": "校验 PNG 签名、OpenCV 可解码性，并以 width * 9 == height * 16 强制严格 16:9。",
+      "perceptual_hash": "调用项目 perceptual_hash；本次使用独立实现的灰度→32x32→DCT→8x8→中值位串算法重算并逐帧比对。",
+      "privacy_and_upload": "每帧 upload_allowed=false，privacy 声明仅本地、无可见凭据，license 声明游戏图像权利归 HoYoverse。",
+      "historical_input_evidence": "historical_input_evidence 如实保留来源报告中的历史输入 true 值和 safety_decision；导入器顶层连接/输入/训练/覆盖计数标志均为 false。"
+    },
+    "tests": {
+      "path": "D:/xiix/tests/test_import_historical_real_frames.py",
+      "test_count": 6,
+      "log": "D:/xiix/data/reports/objective_rounds/objective_033_login_corpus_import/independent_pytest.log",
+      "log_content": "......                                                                   [100%]",
+      "exit_code": 0
+    },
+    "ruff": {
+      "log": "D:/xiix/data/reports/objective_rounds/objective_033_login_corpus_import/independent_ruff.log",
+      "log_content": "All checks passed!",
+      "exit_code": 0
+    },
+    "visual_spot_check": {
+      "method": "random.Random(33033).sample(frame_names, 4)，固定种子可复现",
+      "seed": 33033,
+      "pairs": [
+        {
+          "frame": "frame_03_before_enter2.png",
+          "source": "D:/xiix/data/reports/objective_rounds/objective_011_final_handoff/live_session/frame_03_before_enter2.png",
+          "copy": "D:/xiix/data/real_frames/login_live_20261129/frame_03_before_enter2.png",
+          "observation": "HSR 登录/点击进入画面，右侧登出可见，无账号密码或个人凭据。"
+        },
+        {
+          "frame": "frame_08_after_direct.png",
+          "source": "D:/xiix/data/reports/objective_rounds/objective_011_final_handoff/live_session/frame_08_after_direct.png",
+          "copy": "D:/xiix/data/real_frames/login_live_20261129/frame_08_after_direct.png",
+          "observation": "HSR 登录/点击进入画面，右侧登出可见，无账号密码或个人凭据。"
+        },
+        {
+          "frame": "frame_11_after_bg.png",
+          "source": "D:/xiix/data/reports/objective_rounds/objective_011_final_handoff/live_session/frame_11_after_bg.png",
+          "copy": "D:/xiix/data/real_frames/login_live_20261129/frame_11_after_bg.png",
+          "observation": "HSR 登录/点击进入画面，右侧登出可见，无账号密码或个人凭据。"
+        },
+        {
+          "frame": "frame_06_after_enter3.png",
+          "source": "D:/xiix/data/reports/objective_rounds/objective_011_final_handoff/live_session/frame_06_after_enter3.png",
+          "copy": "D:/xiix/data/real_frames/login_live_20261129/frame_06_after_enter3.png",
+          "observation": "HSR 登录/点击进入画面，右侧登出可见，无账号密码或个人凭据。"
+        }
+      ],
+      "all_sampled_pairs_are_hsr_login": true,
+      "credentials_visible_in_sample": false
+    },
+    "manifest_summary": {
+      "path": "D:/xiix/data/real_frames/login_live_20261129/manifest.json",
+      "frames": 12,
+      "dimensions": "1920x1080",
+      "frames_with_recorded_source_hash": 6,
+      "all_upload_allowed_false": true,
+      "historical_input_evidence": {
+        "game_launched_by_assistant": true,
+        "input_controller_created": true,
+        "keyboard_mouse_input_sent": true,
+        "synthetic_input_blocked_at_login": true,
+        "safety_decision": "NOT bypassing anti-cheat per safety boundary; stop synthetic login input (path elimination)",
+        "usage_scope": "historical frames used for perception research only; no input performed by this importer"
+      },
+      "importer_top_level_flags": {
+        "input_controller_created": false,
+        "keyboard_mouse_input_sent": false,
+        "game_window_connected": false,
+        "model_trained": false,
+        "coverage_counted": false
+      }
+    },
+    "corpus_audit": {
+      "call": "scripts.audit_objective_completion.audit_real_corpus(Path('D:/xiix'))",
+      "status": "failed",
+      "details": {
+        "manifests": 65,
+        "records_seen": 4291,
+        "valid_real_records": 45,
+        "real_unique_frames": 37,
+        "real_independent_groups": 19,
+        "targets_independent_covered": 6,
+        "targets_total": 8,
+        "independent_missing_targets": [
+          "daily_training",
+          "sign_in"
+        ],
+        "gate_passed": false,
+        "wall_ms": 1587.372
+      },
+      "interpretation": "符合本轮仅补 login 语料的预期；总体目标门禁仍因 daily_training/sign_in 缺失而失败。"
+    }
+  },
+  "derived": {
+    "hash_metadata_recompute": {
+      "all_checks_passed": true,
+      "manifest_sha256": "9285a8eaf8001fc14e508c61a031349aeb35dabde11e2b76039200a2613a9d02",
+      "source_report_sha256": "e565778b7c00136b7287f3f8ae4059eabe93da1a2c351eba8ba092c57f80dd3c",
+      "import_report_sha256": "1c587147c008581cd4a7cd1cca40da59079dbb112297e72fe3413c21b246752b",
+      "checks": {
+        "all_12_source_copy_byte_equal": true,
+        "all_12_source_sha256_match_manifest": true,
+        "all_12_copy_sha256_match_manifest": true,
+        "all_12_png_decode": true,
+        "all_12_strict_16_9": true,
+        "all_12_perceptual_hash_match_independent_recompute": true,
+        "all_12_captured_at_match_source_mtime_utc": true,
+        "all_12_source_path_resolve_match": true,
+        "all_12_privacy_and_upload_flags_pass": true,
+        "six_recorded_source_hashes_match": true,
+        "hash_evidence_file_and_frame_hashes_match": true
+      },
+      "frames": [
+        {
+          "path": "frame_00_initial.png",
+          "sha256": "d85b22c06f70cf20bb9c46904ee06154caa02041e58108b641e700e1fdc24680",
+          "perceptual_hash": 15068599571951614978,
+          "captured_at": "2026-11-29T15:44:42.663723+00:00",
+          "recorded_source_sha256": null
+        },
+        {
+          "path": "frame_01_before_enter.png",
+          "sha256": "8c82ad989879df7a8a7f538bf70f5abdd683c33cc92dcf72a8951ea7a7873bc8",
+          "perceptual_hash": 10456341808031431683,
+          "captured_at": "2026-11-29T15:47:52.056636+00:00",
+          "recorded_source_sha256": "8c82ad989879df7a8a7f538bf70f5abdd683c33cc92dcf72a8951ea7a7873bc8"
+        },
+        {
+          "path": "frame_02_after_enter.png",
+          "sha256": "975d79de4cd54b72872c3f6b794bf0dd1334d0958ad8e40a491c1dcddb63d785",
+          "perceptual_hash": 10456904758014196098,
+          "captured_at": "2026-11-29T15:48:02.518733+00:00",
+          "recorded_source_sha256": "975d79de4cd54b72872c3f6b794bf0dd1334d0958ad8e40a491c1dcddb63d785"
+        },
+        {
+          "path": "frame_03_before_enter2.png",
+          "sha256": "c9ef06fbea03fe974ab127ed1f158c7b3f885960dd317c9ce141e1a990840a45",
+          "perceptual_hash": 10456341808027221442,
+          "captured_at": "2026-11-29T15:48:43.177799+00:00",
+          "recorded_source_sha256": "c9ef06fbea03fe974ab127ed1f158c7b3f885960dd317c9ce141e1a990840a45"
+        },
+        {
+          "path": "frame_04_after_enter2.png",
+          "sha256": "6e813a767166c75762f83ade821f3a1d9d2926d93d37be395bf8bf8555ba67bd",
+          "perceptual_hash": 10456904757984852994,
+          "captured_at": "2026-11-29T15:48:58.693997+00:00",
+          "recorded_source_sha256": "6e813a767166c75762f83ade821f3a1d9d2926d93d37be395bf8bf8555ba67bd"
+        },
+        {
+          "path": "frame_05_before_enter3.png",
+          "sha256": "235ce1e650f5895c8afd968a4143ec362b7b65339afff3bed65a26b03c34fcb1",
+          "perceptual_hash": 10456341808060790978,
+          "captured_at": "2026-11-29T15:50:25.737469+00:00",
+          "recorded_source_sha256": "235ce1e650f5895c8afd968a4143ec362b7b65339afff3bed65a26b03c34fcb1"
+        },
+        {
+          "path": "frame_06_after_enter3.png",
+          "sha256": "dfc6349c3b09f77d2a9518720f6ec20bee2e6a37db97cc9c212b1a9d1afd64fa",
+          "perceptual_hash": 15068591259575073922,
+          "captured_at": "2026-11-29T15:50:41.269006+00:00",
+          "recorded_source_sha256": "dfc6349c3b09f77d2a9518720f6ec20bee2e6a37db97cc9c212b1a9d1afd64fa"
+        },
+        {
+          "path": "frame_07_before_direct.png",
+          "sha256": "093d8b2e70e8851a4be41407ecb7af40c10f413907dc3752e57b56b76cebcf1b",
+          "perceptual_hash": 15068028376202050690,
+          "captured_at": "2026-11-29T15:51:12.524443+00:00",
+          "recorded_source_sha256": null
+        },
+        {
+          "path": "frame_08_after_direct.png",
+          "sha256": "5a7b97eb0b5100d35c5bddd3437a94db5f1679c3d5ed19b55c13def3a605bd8b",
+          "perceptual_hash": 10456913554077857922,
+          "captured_at": "2026-11-29T15:51:25.420010+00:00",
+          "recorded_source_sha256": null
+        },
+        {
+          "path": "frame_09_after_center_enter.png",
+          "sha256": "9856e37adda119d5b937ec7ca6b00f46f02a680bea24e94f0583b13b55230cb5",
+          "perceptual_hash": 15068591255837965330,
+          "captured_at": "2026-11-29T15:52:12.001348+00:00",
+          "recorded_source_sha256": null
+        },
+        {
+          "path": "frame_10_before_bg.png",
+          "sha256": "643846d349f1f45564a5412ab48725177b81f2e37b75bcf28720ee339f878265",
+          "perceptual_hash": 15068591326147083392,
+          "captured_at": "2026-11-29T15:52:59.154969+00:00",
+          "recorded_source_sha256": null
+        },
+        {
+          "path": "frame_11_after_bg.png",
+          "sha256": "27de12e203742d6f0b70d4f2591d0aa9ec2f7f27ddcded66236c3937c5016780",
+          "perceptual_hash": 15068590776441600002,
+          "captured_at": "2026-11-29T15:53:11.544416+00:00",
+          "recorded_source_sha256": null
+        }
+      ]
+    },
+    "login_manifest_audit": {
+      "records_seen": 12,
+      "valid_real_records": 12,
+      "error_count": 0,
+      "real_unique_frames": 12,
+      "real_independent_groups": 3,
+      "independent_group_sizes": [
+        8,
+        3,
+        1
+      ],
+      "covered": true,
+      "independent_covered": true
+    },
+    "reviewed_project_file_hashes_before_after": [
+      {
+        "path": "D:/xiix/scripts/import_historical_real_frames.py",
+        "before": "773e6bf673fbb9a8ae6cf6134e79063e1488024fb52fbd2d53228648684fb61c",
+        "after": "773e6bf673fbb9a8ae6cf6134e79063e1488024fb52fbd2d53228648684fb61c",
+        "unchanged": true
+      },
+      {
+        "path": "D:/xiix/tests/test_import_historical_real_frames.py",
+        "before": "ea486df9f96091ed6774f39a78bff1f02718b0f1241f6baf933fa1f98c59fdf9",
+        "after": "ea486df9f96091ed6774f39a78bff1f02718b0f1241f6baf933fa1f98c59fdf9",
+        "unchanged": true
+      },
+      {
+        "path": "D:/xiix/data/real_frames/login_live_20261129/manifest.json",
+        "before": "9285a8eaf8001fc14e508c61a031349aeb35dabde11e2b76039200a2613a9d02",
+        "after": "9285a8eaf8001fc14e508c61a031349aeb35dabde11e2b76039200a2613a9d02",
+        "unchanged": true
+      },
+      {
+        "path": "D:/xiix/data/reports/objective_rounds/objective_033_login_corpus_import/import_report.json",
+        "before": "1c587147c008581cd4a7cd1cca40da59079dbb112297e72fe3413c21b246752b",
+        "after": "1c587147c008581cd4a7cd1cca40da59079dbb112297e72fe3413c21b246752b",
+        "unchanged": true
+      }
+    ]
+  },
+  "commands": [
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python C:/Users/ADMINI~1/AppData/Local/Temp/xiix_independent_033.Ix1bi9/verify_hashes.py",
+      "cwd": "D:/xiix",
+      "exit_code": 0,
+      "result": "all_checks_passed=true"
+    },
+    {
+      "command": "python -m pytest tests/test_import_historical_real_frames.py -q",
+      "cwd": "D:/xiix",
+      "environment": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTEST_ADDOPTS": "-p no:cacheprovider"
+      },
+      "exit_code": 0,
+      "log": "D:/xiix/data/reports/objective_rounds/objective_033_login_corpus_import/independent_pytest.log"
+    },
+    {
+      "command": "python -m ruff check scripts/import_historical_real_frames.py tests/test_import_historical_real_frames.py",
+      "cwd": "D:/xiix",
+      "environment": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUFF_NO_CACHE": "true"
+      },
+      "exit_code": 0,
+      "log": "D:/xiix/data/reports/objective_rounds/objective_033_login_corpus_import/independent_ruff.log"
+    },
+    {
+      "command": "python - <<'PY'\nimport json\nfrom pathlib import Path\nfrom scripts.audit_objective_completion import audit_real_corpus\nprint(json.dumps(audit_real_corpus(Path('D:/xiix')), ensure_ascii=False, indent=2))\nPY",
+      "cwd": "D:/xiix",
+      "environment": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "exit_code": 0,
+      "result": "targets_independent_covered=6; independent_missing_targets=[daily_training, sign_in]"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python C:/Users/ADMINI~1/AppData/Local/Temp/xiix_independent_033.Ix1bi9/negative_controls.py",
+      "cwd": "D:/xiix",
+      "exit_code": 0,
+      "result": "tamper, path traversal, and conflicting hash controls passed"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python C:/Users/ADMINI~1/AppData/Local/Temp/xiix_independent_033.Ix1bi9/overwrite_collision_control.py",
+      "cwd": "D:/xiix",
+      "exit_code": 0,
+      "result": "recorded blocking failure: out_report frame collision was not rejected"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-01",
+      "severity": "high",
+      "blocking": true,
+      "title": "out_report 与复制帧路径碰撞时覆盖 PNG",
+      "detail": "导入器只拒绝 out_report 等于 manifest.json、已存在或位于来源目录，未检查 out_report 是否等于 out_dir 下任一帧目标。临时负对照设置 out_report=corpus/frame_00.png，导入器返回 imported，随后 write_report 用 JSON 覆盖该 PNG；manifest 仍记录原 PNG 哈希，审计检出 SHA-256 不一致。",
+      "evidence": [
+        "D:/xiix/scripts/import_historical_real_frames.py:109-112",
+        "D:/xiix/scripts/import_historical_real_frames.py:161-163",
+        "D:/xiix/scripts/import_historical_real_frames.py:252",
+        "D:/xiix/data/reports/objective_rounds/objective_033_login_corpus_import/independent_negative_controls.json#out_report_frame_collision_not_rejected"
+      ],
+      "impact": "可生成表面 status=imported 但实际语料损坏的输出；不满足本轮覆盖安全检查。",
+      "recommendation": "在写入前拒绝 out_report 与任何 output_root/frame_name 重合，并增加回归测试；修复前不批准。"
+    },
+    {
+      "id": "F-02",
+      "severity": "info",
+      "blocking": false,
+      "title": "路径穿越与冲突哈希防护通过",
+      "detail": "../outside.png 被 ValueError 拒绝且未创建输出目录；同一帧的两个冲突历史 SHA-256 被 ValueError 拒绝且未创建输出目录。",
+      "evidence": [
+        "D:/xiix/data/reports/objective_rounds/objective_033_login_corpus_import/independent_negative_controls.json#path_traversal_import_rejected",
+        "D:/xiix/data/reports/objective_rounds/objective_033_login_corpus_import/independent_negative_controls.json#conflicting_historical_hash_import_rejected"
+      ]
+    },
+    {
+      "id": "F-03",
+      "severity": "info",
+      "blocking": false,
+      "title": "篡改复制帧会被审计拒绝",
+      "detail": "临时副本中翻转 frame_00_initial.png 一个字节后，audit_manifest_coverage 返回 11/12 有效记录和精确 SHA-256 不一致错误；audit_real_corpus 同样只计 11 条有效记录。",
+      "evidence": [
+        "D:/xiix/data/reports/objective_rounds/objective_033_login_corpus_import/independent_negative_controls.json#tampered_copy_audit_rejected"
+      ]
+    },
+    {
+      "id": "F-04",
+      "severity": "info",
+      "blocking": false,
+      "title": "正式 12 帧完整性、pHash 与元数据通过",
+      "detail": "12 张来源帧与复制帧逐字节一致；SHA-256、1920x1080 严格 16:9、PNG 解码、独立 pHash 重算、source_path 和 source mtime UTC 全部匹配。manifest 文件 SHA-256 为 9285a8eaf8001fc14e508c61a031349aeb35dabde11e2b76039200a2613a9d02。",
+      "evidence": [
+        "D:/xiix/data/real_frames/login_live_20261129/manifest.json",
+        "D:/xiix/data/reports/objective_rounds/objective_033_login_corpus_import/independent_review.json#derived.hash_metadata_recompute"
+      ]
+    },
+    {
+      "id": "F-05",
+      "severity": "info",
+      "blocking": false,
+      "title": "隐私、上传限制与历史输入证据记录诚实",
+      "detail": "抽查 4 组源/复制帧均为 HSR 登录画面，登出可见且无账号密码或个人凭据；所有帧 upload_allowed=false。历史输入 true 值仅出现在 historical_input_evidence，导入器顶层行为标志均为 false。",
+      "evidence": [
+        "D:/xiix/data/reports/objective_rounds/objective_011_final_handoff/live_session/login_input_barrier.json",
+        "D:/xiix/data/real_frames/login_live_20261129/manifest.json"
+      ]
+    },
+    {
+      "id": "F-06",
+      "severity": "info",
+      "blocking": false,
+      "title": "总体语料门禁仍失败但符合本轮范围",
+      "detail": "audit_real_corpus 返回 targets_independent_covered=6/8，independent_missing_targets 仅为 daily_training/sign_in；login 单 manifest 审计为 12/12 有效、3 个 pHash 独立组。",
+      "evidence": [
+        "D:/xiix/data/reports/objective_rounds/objective_033_login_corpus_import/independent_review.json#observed.corpus_audit",
+        "D:/xiix/data/reports/objective_rounds/objective_033_login_corpus_import/independent_review.json#derived.login_manifest_audit"
+      ]
+    }
+  ],
+  "limitations": [
+    "视觉抽查为固定随机种子抽取的 4 组，不是 12 张全部逐张人工视觉检查；12 张均完成字节、哈希、pHash、尺寸和时间元数据重算。",
+    "captured_at 来源是源文件 mtime UTC，不是相机拍摄时刻；manifest 已用 captured_at_basis=source_file_mtime_utc 明确声明。",
+    "仅验证历史真实 login 帧导入，不连接游戏、不发送键鼠输入、不评估其他目标语料。"
+  ],
+  "artifacts": {
+    "review_json": "D:/xiix/data/reports/objective_rounds/objective_033_login_corpus_import/independent_review.json",
+    "review_markdown": "D:/xiix/data/reports/objective_rounds/objective_033_login_corpus_import/independent_review.md",
+    "pytest_log": "D:/xiix/data/reports/objective_rounds/objective_033_login_corpus_import/independent_pytest.log",
+    "ruff_log": "D:/xiix/data/reports/objective_rounds/objective_033_login_corpus_import/independent_ruff.log",
+    "negative_controls": "D:/xiix/data/reports/objective_rounds/objective_033_login_corpus_import/independent_negative_controls.json"
+  }
+}
