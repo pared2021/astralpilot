@@ -1,6 +1,6 @@
 # AstralPilot / Marvis 当前执行状态
 
-- 更新时间：2026-12-01
+- 更新时间：2026-12-02T16:21:34Z
 - 执行软件：Marvis
 - 项目：AstralPilot（星穹领航）
 - 根目录：D:\xiix
@@ -28,7 +28,7 @@
 - 阻塞：2
 - 全量回归：通过（1722 passed、8 skipped）
 - 当前环境启动冒烟：CLI info、GUI launcher check、offscreen mock GUI smoke 均退出码 0
-- 最终验收报告：生成中；尚未生成最终 report.json/summary.md，不得宣称验收完成
+- 最终验收报告：已生成 `data/reports/final_acceptance/report.json` 与 `data/reports/final_acceptance/summary.md`（2026-12-01，结论仍为 not_complete）；两份报告已纳入 Git 版本控制，但不得据此宣称验收完成。
 - 阻塞项：
   - runnable_round_delivery
   - measured_error_closure
@@ -47,11 +47,15 @@
 
 ## GitHub 状态
 
-- 状态：not_configured
-- GitHub CLI：已登录
-- 当前目录：不是 Git 仓库
-- 是否已获创建/推送授权：否
-- 下一动作：confirm_github_repository_configuration
+- 状态：synced（详见 `github_sync.json`）
+- GitHub CLI：已登录 `pared2021`；keyring 令牌可用，`gh auth git-credential` 正常返回凭据。2026-12-02 本机 DNS 变更期间 `api.github.com` 被解析到 web 节点，`gh auth status` 一度误报令牌无效。
+- 当前目录：是 Git 仓库，分支 `main`，初始提交 `16ee467`
+- remote：`origin` -> `https://github.com/pared2021/astralpilot.git`，已设置上游跟踪 `origin/main`
+- 仓库：`https://github.com/pared2021/astralpilot`，public，默认分支 `main`，许可证 MIT
+- 是否已获创建/推送授权：是；用户 2026-12-02 在会话中明确确认新建公共仓库并推送，记录在 `github_sync.json.authorization`
+- 已推送内容：仅已提交的受控文件（初始 605 个），约 20.4 GB 未跟踪日志/数据集/模型备份/pytest 缓存不入库
+- 预检证据：`data/reports/handoff/github_preflight_20261202.log`
+- 下一动作：清理或忽略未跟踪产物后重跑审计；在此之前审计的 `github_sync` 项会因 `unexpected dirty files after sync` 判为失败
 
 ## 交接验证状态
 
@@ -64,11 +68,12 @@
 
 ## 下一最小动作
 
-1. 按 ACCEPTANCE.md 完成并校验 `data/reports/final_acceptance/report.json` 和 `summary.md`，逐项列出 F-01 至 F-12、Q-01 至 Q-10 的 passed/failed/blocked/unverified 状态。
-2. 运行 `gh auth status` 确认当前账号。
-3. 向用户确认账号/组织、仓库名、private/public、描述、许可证、默认分支和非代码上传范围。
-4. 将明确授权写入 github_sync.json。
-5. 仅在确认后创建仓库、初始化 Git、审查文件、提交并推送一次。
+- 全量回归（2026-12-02）：1719 通过 / 1 失败 / 8 跳过，退出码 1。唯一失败项 `tests/test_audit_objective_rounds.py::test_project_objective_round_ledger_is_valid`，根因是 `objective_032_github_sync_contract` 把 `github_sync.json` 的旧哈希钉为必需证据，而同步必须改写该文件；需用户决定：补登新轮次重新绑定哈希，或在审计器里把生命周期状态文件改为免哈希。
+
+1. 处理未跟踪产物：约 20.4 GB 日志、数据集、模型备份、pytest 缓存共 750+ 条未跟踪路径。需要用户决定是补 `.gitignore` 规则还是清理目录；在处置之前，`github_sync.json` 的校验会持续报 `unexpected dirty files after sync`，`scripts/handoff.py` 的 `load_github_sync_state` 会因此抛错，无法重建交接产物。
+2. 采集 `daily_training` 与 `sign_in` 目标的真实截图批次，推进 F-11 真实语料与 F-12 真实模型评测。
+3. 定位第 34 轮遗留的全量回归执行顺序依赖（76 个 ERROR 的触发文件未定位）。
+4. 复核 `objective_034_independent_reverify` 的证据哈希漂移，按只追加规则记录处置结论，不改写历史证据。
 
 ## 不得重复
 

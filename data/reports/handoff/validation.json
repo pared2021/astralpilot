@@ -1,21 +1,37 @@
 {
   "schema_version": 1,
   "mode": "astralpilot_handoff_validation",
-  "generated_at": "2026-12-01T08:10:14.937161+00:00",
+  "generated_at": "2026-12-02T16:22:06.667494+00:00",
   "root": "D:\\xiix",
   "handoff_path": "D:\\xiix\\handoff.json",
   "handoff_sha256": "01e88952d7d90f68abcb14eae9b948ff4d715276265f0477fe2d6737a590b3f2",
   "status": "failed",
   "passed": false,
   "required_fields_checked": 24,
-  "evidence_files_verified": 178,
+  "evidence_files_verified": 173,
   "source_tree_recomputed": true,
   "smoke": {
-    "requested": false,
-    "status": "not_run"
+    "requested": true,
+    "status": "passed",
+    "command": [
+      "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-m",
+      "astralpilot.cli",
+      "info"
+    ],
+    "exit_code": 0,
+    "log_path": "data/reports/handoff/smoke.log",
+    "log_sha256": "3574ea49d4084a952673ae285bb1f868e9cb7ad8e678a37f811a024fe2bfb290"
   },
   "errors": [
-    "objective round audit failed on recomputation"
+    "evidence hash mismatch: HANDOFF.md",
+    "evidence hash mismatch: data/reports/objective_completion_audit/pytest.log",
+    "evidence hash mismatch: data/reports/objective_completion_audit/report.json",
+    "evidence hash mismatch: data/reports/objective_completion_audit/run.json",
+    "evidence hash mismatch: github_sync.json",
+    "objective round audit failed on recomputation",
+    "final audit revalidation failed: ValueError: 最终审计未包含已通过的全量回归",
+    "process Git state mismatch"
   ],
-  "wall_ms": 566.018
+  "wall_ms": 2740.372
 }

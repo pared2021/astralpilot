@@ -27,8 +27,8 @@
 | 生产模型在真实独立样本上完成阈值评测 | failed | 先通过真实独立语料和用户确认导入，再冻结真实测试集并运行逐类指标、校准和 OOD 评测。 |
 | 四任务在真实游戏完成闭环 | blocked_by_learning_first | 保持 learning-first；若要验证真实任务闭环，必须另行明确授权任务、窗口、时间、输入范围和停止条件。 |
 | 保持 learning-first 只读边界，不发送真实键鼠输入 | passed |  |
-| 完整测试套件实际运行通过 | passed |  |
-| GitHub 仓库已按授权创建，且本轮同步状态已记录 | blocked_by_authorization | 先读取 github_sync.json；not_configured 需用户确认账号/组织、仓库名、private/public、描述、许可证、main 分支和非代码上传范围；pending/failed 先处理同步，未确认前不得创建仓库或首次推送。 |
+| 完整测试套件实际运行通过 | failed | 2026-12-02 全量回归退出码 1：1719 通过 / 1 失败 / 8 跳过。失败项 `tests/test_audit_objective_rounds.py::test_project_objective_round_ledger_is_valid`（期望 rounds_failed==1，实际 2），根因见“GitHub 同步”节的哈希绑定说明。`pytest.log` 末尾另有 `PermissionError: [WinError 5] pytest-current` 崩溃，使 sessionfinish 前的 FAILURES 段丢失，需单跑该测试才能看到断言。 |
+| GitHub 仓库已按授权创建，且本轮同步状态已记录 | failed | 仓库 https://github.com/pared2021/astralpilot（public、main、MIT）已创建并推送 16ee467；github_sync.json 记录 authorization、preflight、last_push，`gh api` 复核远端 main=16ee467 且 605 个 blob；仍判 failed 的原因是 758 条未跟踪产物触发 `unexpected dirty files after sync`，见下一节。 |
 
 ## 模型、数据与 GUI
 
@@ -40,13 +40,16 @@
 
 ## GitHub 同步
 
-- 状态：**not_configured**
-- 仓库：`None`
-- 分支：`None`；remote：`None`
-- 最后成功 commit：`None`
+- 状态：**synced**
+- 仓库：`https://github.com/pared2021/astralpilot`（public，默认分支 `main`，许可证 MIT）
+- 分支：`main`；remote：`origin` -> `https://github.com/pared2021/astralpilot.git`（上游跟踪已设置）
+- 最后成功 commit：`16ee467bfa2466413587f883b4fe7ca4e66e9c7c`
 - 待同步文件数：`0`
-- 失败原因：`GitHub CLI 已登录，但仓库创建与首次推送尚未获得用户明确授权；项目当前不是 Git 仓库。`
-- 恢复需先处理同步：`True`
+- 失败原因：`无`
+- 恢复需先处理同步：`False`
+- 审计状态：`github_sync` 为 **failed**；非 dirty 的剩余错误项：无（DNS 修复后 gh 探测已一致）；`unexpected dirty files after sync`（758 个未跟踪产物目录/文件，约 20.4 GB 日志、数据集、模型备份与缓存）。2026-12-02 DNS 修复后 `gh auth status` 退出码 0，`preflight mismatch: gh_authenticated` 已消除。
+- 哈希绑定说明：`objective_rounds.jsonl` 中 `objective_032_github_sync_contract`（result=passed）把可变状态文件 `github_sync.json` 的 SHA-256（`83f4b422156e…`，not_configured 版本）登记为必需证据。第十二节要求同步后更新该文件，因此任何合规的 not_configured→synced 迁移都会让该轮证据哈希漂移，`rounds_failed` 由 1 变 2，全量回归的账本契约测试随之失败。按“只追加、不改写历史”规则未回写该记录，需要用户决定是否补登新轮次或调整审计器的状态文件豁免策略。
+- 更正说明：本节为 2026-12-02 手工更正；`python scripts/handoff.py build` 现在停在 “最终审计未包含已通过的全量回归”（回归失败），`verify` 还会停在 `load_github_sync_state` 的 dirty 文件异常，因此无法自动重建本文件。事实依据见 `data/reports/handoff/github_preflight_20261202.log`。
 
 ## 安全边界
 
@@ -57,32 +60,31 @@
 
 ## 下一个最小动作
 
-### 确认 GitHub 仓库配置并记录授权
+### 处置未跟踪产物并重跑审计与交接生成
 
-gh 已登录，但项目不是 Git 仓库，仓库创建与首次推送尚未获得用户明确授权；按第十二节，恢复后必须先完成确认，不能直接创建仓库或开始新业务功能。
+github_sync.json 已为 `synced`，仓库与首次推送已完成；剩余阻塞是本地未跟踪产物让工作树不干净，`scripts/handoff.py` 与审计的 `github_sync` 项都会因此失败。
 
 输入：
-- `github_sync.json（当前 not_configured）。`
-- `gh auth status 的只读结果。`
-- `用户对账号/组织、仓库名、可见性、描述、许可证、默认分支和非代码上传范围的明确确认。`
+- `git status --porcelain` 的未跟踪条目（2026-12-02 为 758 条，日志、数据集、模型备份、pytest 缓存）。
+- `github_sync.json` 的 `preflight` 与 `last_push`。
 
 步骤：
-1. 运行 gh auth status 确认当前登录账号。
-2. 向用户展示并确认账号/组织、仓库名、private/public（默认 private）、描述、许可证、默认分支（默认 main）以及是否允许上传截图、报告、模型和数据。
-3. 把确认时间、确认证据和全部字段写入 github_sync.json；未确认前保持 not_configured。
-4. 确认后才可按第十二节创建仓库、初始化 Git、审查文件、提交并推送一次。
+1. 请用户决定处置方式：为这些目录补 `.gitignore` 规则，或删除/迁移本地产物；不得自行提交大文件。
+2. 处置后重跑 `python scripts/audit_objective_completion.py --run-tests`，确认 `github_sync` 通过；`full_regression` 还需先决定 objective_032 对 `github_sync.json` 的哈希绑定如何处置（补登新轮次或豁免状态文件），并解决 `pytest-current` 符号链接的 `WinError 5`。
+   - 回归入口建议：`python -m pytest --basetemp=<本地临时目录>` 可绕过该符号链接崩溃；或在 `run_full_regression` 中固定 `--basetemp`。
+3. 重跑 `python scripts/handoff.py build` 与 `python scripts/handoff.py verify --run-smoke`，用生成结果替换本节手工更正内容。
+4. 推送新的同步状态提交，并把 `last_successful_commit_sha` 更新为最新已推送提交。
 
 ```bash
-gh auth status
+git status --porcelain | wc -l
 ```
 
-预期输出：显示已登录的 GitHub 账号与认证状态；不会创建仓库、初始化 Git、提交或推送。随后等待用户明确确认仓库配置。
+预期输出：显示剩余未跟踪条目数量；处置后该数字应只包含 `GITHUB_ALLOWED_DIRTY_FILES` 允许的文件。
 
 通过判据：
-- gh auth status 退出码为 0，账号与授权记录一致
-- 用户明确确认全部仓库配置和非代码上传范围
-- github_sync.json 记录 confirmed_at、confirmation_evidence 和完整授权字段
-- 未确认前不得执行 gh repo create、git init、首次 commit 或 push
+- `validate_github_sync_state` 返回空错误列表
+- 审计 `github_sync` 为 passed
+- `scripts/handoff.py build` 与 `verify --run-smoke` 退出码 0
 
 ## 不应重复的工作
 
@@ -121,7 +123,7 @@ python "D:/xiix/scripts/handoff.py" verify --root "D:/xiix" --handoff "D:/xiix/h
 
 ## 进程与文件状态
 
-- Git：`not_a_git_repository`
+- Git：`repository_main_ahead_none`（分支 `main`，remote `origin`，本地与 `origin/main` 同步）
 - 本会话后台进程：`[]`
 - 未完成写入：`[]`
 - 用户工作覆盖：`False`

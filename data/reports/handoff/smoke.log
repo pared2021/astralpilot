@@ -104,12 +104,21 @@
   },
   "experience": {
     "path": "D:\\xiix\\data\\experience.db",
-    "experience_rows": 1440,
-    "label_rows": 294,
+    "experience_rows": 1445,
+    "label_rows": 295,
     "q_rows": 315,
-    "runs": 28,
-    "avg_reward": 0.2006,
+    "runs": 29,
+    "avg_reward": 0.1999,
     "recent_runs": [
+      {
+        "run_id": "run_1796112328476",
+        "task_id": "daily",
+        "status": "failed",
+        "steps": 5,
+        "reward": 4.76,
+        "started": 1796112328.4763212,
+        "finished": 1796112330.700745
+      },
       {
         "run_id": "run_1795799372814",
         "task_id": "daily",
@@ -190,20 +199,11 @@
         "reward": 33.88,
         "started": 1795500858.1940217,
         "finished": 1795500875.8413155
-      },
-      {
-        "run_id": "run_1795500681696",
-        "task_id": "daily",
-        "status": "failed",
-        "steps": 27,
-        "reward": 33.88,
-        "started": 1795500681.6966672,
-        "finished": 1795500699.5771003
       }
     ],
     "labels": {
-      "total": 294,
-      "pending": 213,
+      "total": 295,
+      "pending": 214,
       "per_screen": {
         "assign": 5,
         "battle": 21,
@@ -211,7 +211,7 @@
         "daily_training": 6,
         "dialog": 15,
         "loading": 9,
-        "login": 27,
+        "login": 28,
         "mail": 11,
         "main_menu": 8,
         "map": 8,
@@ -222,7 +222,7 @@
         "world": 159
       },
       "per_kind": {
-        "pseudo": 294
+        "pseudo": 295
       }
     }
   },
