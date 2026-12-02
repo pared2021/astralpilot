@@ -1,5 +1,5 @@
 === checked_at (UTC) ===
-2026-12-02T16:15:21Z
+2026-12-02T16:23:26Z
 
 === gh auth status (exit 0) ===
 github.com
@@ -13,13 +13,13 @@ github.com
 pared2021
 
 === gh api repos/pared2021/astralpilot (exit 0) ===
-{"default_branch":"main","description":"AstralPilot","full_name":"pared2021/astralpilot","license":"MIT","pushed_at":"2026-12-02T15:44:20Z","visibility":"public"}
+{"default_branch":"main","description":"AstralPilot","full_name":"pared2021/astralpilot","license":"MIT","pushed_at":"2026-12-02T16:22:51Z","visibility":"public"}
 
 === gh api repos/pared2021/astralpilot/commits/main (exit 0) ===
-16ee467bfa2466413587f883b4fe7ca4e66e9c7c
+8ff5d33c565ec797ee751afe9e9adf67e41700e3
 
 === gh api repos/pared2021/astralpilot/git/trees/main?recursive=1 (blob count) (exit 0) ===
-605
+608
 
 === git rev-parse --is-inside-work-tree (exit 0) ===
 true
@@ -28,44 +28,39 @@ true
 main
 
 === git rev-parse HEAD (exit 0) ===
-16ee467bfa2466413587f883b4fe7ca4e66e9c7c
+8ff5d33c565ec797ee751afe9e9adf67e41700e3
 
 === git log --oneline -1 (exit 0) ===
-16ee467 chore: initialize AstralPilot repository
+8ff5d33 chore(github-sync): record synced state ledger after round 34 (status: not_complete)
 
 === git remote -v (exit 0) ===
 origin	https://github.com/pared2021/astralpilot.git (fetch)
 origin	https://github.com/pared2021/astralpilot.git (push)
 
 === git rev-parse refs/remotes/origin/main (exit 0) ===
-16ee467bfa2466413587f883b4fe7ca4e66e9c7c
+8ff5d33c565ec797ee751afe9e9adf67e41700e3
 
 === git rev-parse --abbrev-ref --symbolic-full-name @{u} (exit 0) ===
 origin/main
 
 === git reflog show origin/main (exit 0) ===
-16ee467 refs/remotes/origin/main@{0}: update by push
+8ff5d33 refs/remotes/origin/main@{0}: update by push
+16ee467 refs/remotes/origin/main@{1}: update by push
 
 === git ls-remote origin (exit 0) ===
-16ee467bfa2466413587f883b4fe7ca4e66e9c7c	HEAD
-16ee467bfa2466413587f883b4fe7ca4e66e9c7c	refs/heads/main
+8ff5d33c565ec797ee751afe9e9adf67e41700e3	HEAD
+8ff5d33c565ec797ee751afe9e9adf67e41700e3	refs/heads/main
 
 === git status --short -uno (tracked changes) (exit 0) ===
- M HANDOFF.md
- M PROJECT_STATE.md
- M data/reports/handoff/validation.json
- M data/reports/objective_completion_audit/pytest.log
- M data/reports/objective_completion_audit/report.json
- M data/reports/objective_completion_audit/run.json
- M github_sync.json
+(empty)
 
 === git config --get core.autocrlf (exit 0) ===
 true
 
 === working tree counts ===
-untracked_entries=757
-ignored_entries=41  (git status --porcelain --ignored=matching, directories collapsed)
-tracked_files=605
+untracked_entries=763
+ignored_entries=41
+tracked_files=608
 
 === python ===
 Python 3.12.10
@@ -77,22 +72,22 @@ git version 2.55.0.windows.5
 .gitignore       exists=True bytes=712
 LICENSE          exists=True bytes=1068
 README.md        exists=True bytes=32067
-github_sync.json exists=True bytes=2247
+github_sync.json exists=True bytes=2196
 pyproject.toml   exists=True bytes=1347
 uv.lock          exists=True bytes=1419947
 
 === api reachability ===
-HTTPS GET https://api.github.com/ -> HTTP 200 (total 0.33 s)
+HTTPS GET https://api.github.com/ -> 200 0.347416scurl: (23) client returned ERROR on write of 83 bytes
 nslookup api.github.com -> 20.205.243.168
-nslookup github.com -> 20.205.243.166
 
 === history note ===
 An earlier snapshot of this preflight at 2026-12-02T16:04:19Z recorded `gh auth status` exit 1 with
 "The token in keyring is invalid", and `gh api repos/pared2021/astralpilot` returning HTTP 404/HTML.
-Cause at that time: local DNS resolved api.github.com to 140.82.114.3, which is the github.com web tier,
-so the credential-validation request never reached the REST API. The stored credential itself was intact
+Cause at that time: local DNS resolved api.github.com to 140.82.114.3, the github.com web tier, so the
+credential-validation request never reached the REST API. The stored credential itself was intact
 (gh auth token returned a 40-character gho_ token; `gh auth git-credential get` returned username=pared2021
-with a password; the git push of 16ee467 had succeeded with exit code 0 at 2026-12-02T15:44:19Z).
-After the user repaired local DNS, the probes in this file were re-run at the checked_at time above and
-`gh auth status` now exits 0 while `gh api` returns the repository metadata, so this snapshot supersedes
-the 16:04:19Z one. Both snapshots describe the same credential; only network reachability changed.
+with a password; the git push of 16ee467 succeeded with exit code 0 at 2026-12-02T15:44:19Z).
+After the user repaired local DNS the probes were re-run: 2026-12-02T16:15:21Z for the pre-commit snapshot
+(committed inside 8ff5d33) and at the checked_at time above for the post-push snapshot. Both describe the
+same credential and the same repository; only network reachability and HEAD changed.
+Push record: 16ee467 -> 8ff5d33 on main, exit code 0, plain GitHub credential helper, no proxy, no force.

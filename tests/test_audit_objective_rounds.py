@@ -129,6 +129,71 @@ def test_valid_round_passes(tmp_path: Path) -> None:
     assert report["rounds"][0]["closure_ok"] is True
 
 
+def _lifecycle_root(tmp_path: Path) -> tuple[Path, list[dict]]:
+    """Fixture root whose round also binds the mutable lifecycle state file github_sync.json."""
+    ledger, records = _make_root(tmp_path)
+    state = tmp_path / "github_sync.json"
+    state.write_text('{"status": "not_configured"}\n', encoding="utf-8")
+    records[1]["artifacts"].append({"path": "github_sync.json", "role": "log", "sha256": _sha256(state)})
+    ledger.write_text("".join(json.dumps(item, ensure_ascii=False) + "\n" for item in records), encoding="utf-8")
+    return ledger, records
+
+
+def test_lifecycle_state_artifact_drift_is_exempted_and_disclosed(tmp_path: Path) -> None:
+    ledger, records = _lifecycle_root(tmp_path)
+    (tmp_path / "github_sync.json").write_text('{"status": "synced"}\n', encoding="utf-8")
+
+    report = _audit(tmp_path, ledger, tmp_path)
+    round_result = report["rounds"][0]
+    state_item = next(item for item in round_result["artifacts"] if item["path"].endswith("github_sync.json"))
+
+    assert report["status"] == "passed"
+    assert round_result["status"] == "passed"
+    assert not any("artifact hash mismatch" in error for error in report["errors"])
+    assert state_item["exists"] is True
+    assert state_item["hash_verified"] is False
+    assert state_item["hash_drift_exempt"] is True
+    assert state_item["registered_sha256"] == records[1]["artifacts"][3]["sha256"]
+    assert state_item["sha256"] != state_item["registered_sha256"]
+    assert report["state_artifact_drift"]
+    assert any("github_sync.json" in entry for entry in report["state_artifact_drift"])
+    assert round_result["state_artifact_drift"]
+
+
+def test_lifecycle_state_artifact_missing_still_fails_closed(tmp_path: Path) -> None:
+    ledger, _ = _lifecycle_root(tmp_path)
+    (tmp_path / "github_sync.json").unlink()
+
+    report = _audit(tmp_path, ledger, tmp_path)
+
+    assert report["status"] == "failed"
+    assert any("artifact missing: github_sync.json" in error for error in report["errors"])
+
+
+def test_lifecycle_state_artifact_requires_registered_hash(tmp_path: Path) -> None:
+    ledger, records = _lifecycle_root(tmp_path)
+    records[1]["artifacts"][3].pop("sha256")
+    (tmp_path / "github_sync.json").write_text('{"status": "synced"}\n', encoding="utf-8")
+    ledger.write_text("".join(json.dumps(item, ensure_ascii=False) + "\n" for item in records), encoding="utf-8")
+
+    report = _audit(tmp_path, ledger, tmp_path)
+
+    assert report["status"] == "failed"
+    assert any("artifact hash missing: github_sync.json" in error for error in report["errors"])
+
+
+def test_non_lifecycle_artifact_drift_is_still_rejected(tmp_path: Path) -> None:
+    ledger, _ = _lifecycle_root(tmp_path)
+    (tmp_path / "data/reports/example.log").write_text("tampered\n", encoding="utf-8")
+
+    report = _audit(tmp_path, ledger, tmp_path)
+
+    assert report["status"] == "failed"
+    assert any(
+        "artifact hash mismatch: data/reports/example.log" in error for error in report["errors"]
+    )
+
+
 def test_log_artifact_cannot_satisfy_test_role(tmp_path: Path) -> None:
     ledger, records = _make_root(tmp_path)
     records[1]["artifacts"][1] = {

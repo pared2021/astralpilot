@@ -30,6 +30,13 @@ HEADINGS = (
 )
 ARTIFACT_ROLES = {"code", "test", "log"}
 HASH_POLICIES = {"required", "legacy_unverified"}
+# 生命周期状态文件：按 MARVIS_PROMPT 第十二节，这类文件必须在状态迁移时改写
+# （例如 GitHub 仓库创建/推送后 github_sync.json 必须从 not_configured 变为 synced）。
+# 把它们的内容哈希钉成必需证据会让每一次合规迁移都必然造成证据漂移，因此这里只豁免
+# “哈希相等”这一条：文件必须存在、必须仍登记哈希（作为首次登记记录），并且由
+# scripts/audit_objective_completion.py 的 validate_github_sync_state 做结构+实时 Git 校验，
+# 其强度高于单个哈希。其它证据文件（代码、测试、日志、轮次报告）的哈希绑定不变。
+LIFECYCLE_STATE_ARTIFACTS = frozenset({"github_sync.json"})
 ROUND_RESULTS = {"passed", "failed"}
 LOG_SUFFIXES = {".log", ".txt"}
 FAILURE_LOG_PATTERNS = (
@@ -187,6 +194,7 @@ def _validate_report(root: Path, record: dict[str, Any]) -> dict[str, Any]:
     roles: set[str] = set()
     seen_paths: dict[str, str] = {}
     artifact_results: list[dict[str, Any]] = []
+    state_artifact_drift: list[str] = []
     for artifact in artifacts:
         if not isinstance(artifact, dict):
             errors.append("artifact must be an object")
@@ -228,7 +236,15 @@ def _validate_report(root: Path, record: dict[str, Any]) -> dict[str, Any]:
             elif not isinstance(expected, str) or re.fullmatch(r"[0-9a-f]{64}", expected) is None:
                 errors.append(f"artifact hash invalid: {artifact.get('path')}")
             elif expected != actual:
-                errors.append(f"artifact hash mismatch: {artifact.get('path')}")
+                if relative in LIFECYCLE_STATE_ARTIFACTS:
+                    item["hash_verified"] = False
+                    item["hash_drift_exempt"] = True
+                    item["registered_sha256"] = expected
+                    state_artifact_drift.append(
+                        f"{artifact.get('path')}: registered {expected[:12]}... now {actual[:12]}..."
+                    )
+                else:
+                    errors.append(f"artifact hash mismatch: {artifact.get('path')}")
             else:
                 item["hash_verified"] = True
         artifact_results.append(item)
@@ -258,6 +274,7 @@ def _validate_report(root: Path, record: dict[str, Any]) -> dict[str, Any]:
         "closure_ok": closure_ok,
         "score": score,
         "artifacts": artifact_results,
+        "state_artifact_drift": state_artifact_drift,
         "status": status,
         "errors": errors,
         "gaps": gaps,
@@ -384,6 +401,7 @@ def audit_objective_rounds(
     output = Path(out_path).resolve() if out_path else root / "data/reports/objective_round_audit.json"
     errors: list[str] = []
     gaps: list[str] = []
+    state_drift: list[str] = []
     records: list[dict[str, Any]] = []
     meta: dict[str, Any] = {}
     historical: dict[str, Any] = {"verified": False, "count": 0}
@@ -471,6 +489,9 @@ def audit_objective_rounds(
         errors.extend(f"{result['round_id']}: {error}" for error in result["errors"])
         gaps.extend(f"{result['round_id']}: {gap}" for gap in result["gaps"])
         errors.extend(f"{result['round_id']}: {error}" for error in elimination_errors)
+        state_drift.extend(
+            f"{result['round_id']}: {entry}" for entry in result.get("state_artifact_drift", [])
+        )
         previous = record
 
     status = "failed" if errors else "partial" if gaps else "passed"
@@ -504,6 +525,7 @@ def audit_objective_rounds(
         },
         "errors": errors,
         "gaps": gaps,
+        "state_artifact_drift": state_drift,
         "wall_ms": round((time.perf_counter() - started) * 1000, 3),
     }
     if write_report:

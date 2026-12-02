@@ -13,6 +13,7 @@ import shutil
 import stat
 import subprocess
 import sys
+import tempfile
 import time
 import traceback
 from contextlib import contextmanager
@@ -2670,10 +2671,16 @@ def run_full_regression(root: Path, log_path: Path) -> dict[str, Any]:
     log_path.parent.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ)
     env["PYTHONIOENCODING"] = "utf-8"
+    # 独立 basetemp：默认临时目录 %TEMP%\pytest-of-<user> 里残留的 pytest-current 符号链接在
+    # Windows 上无法删除（Access Denied, WinError 5），会让 pytest 在 sessionfinish 抛异常、
+    # 丢掉 FAILURES/summary 段并以退出码 1 结束——即使 0 个测试失败也会把全量回归判为 failed。
+    # 这里只把临时目录换到专用路径，不改变收集范围、断言或插件配置。
+    basetemp = Path(tempfile.gettempdir()) / "astralpilot_pytest_basetemp"
+    command = [sys.executable, "-m", "pytest", f"--basetemp={basetemp}"]
     started = time.perf_counter()
     try:
         completed = subprocess.run(
-            [sys.executable, "-m", "pytest"],
+            command,
             cwd=root,
             env=env,
             capture_output=True,
@@ -2691,7 +2698,8 @@ def run_full_regression(root: Path, log_path: Path) -> dict[str, Any]:
                 break
         status = "passed" if completed.returncode == 0 and summary_match else "failed"
         details = {
-            "command": f"{sys.executable} -m pytest",
+            "command": " ".join(command),
+            "basetemp": str(basetemp),
             "exit_code": completed.returncode,
             "summary": summary_match,
             "wall_seconds": round(time.perf_counter() - started, 3),
@@ -2700,7 +2708,8 @@ def run_full_regression(root: Path, log_path: Path) -> dict[str, Any]:
         output = (exc.stdout or "") + (exc.stderr or "")
         status = "failed"
         details = {
-            "command": f"{sys.executable} -m pytest",
+            "command": " ".join(command),
+            "basetemp": str(basetemp),
             "exit_code": None,
             "summary": "timeout",
             "wall_seconds": round(time.perf_counter() - started, 3),

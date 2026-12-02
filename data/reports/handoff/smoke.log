@@ -226,7 +226,15 @@
       }
     }
   },
-  "game_window": null,
+  "game_window": {
+    "title": "崩坏：星穹铁道",
+    "class": "UnityWndClass",
+    "client": [
+      1920,
+      1080
+    ],
+    "hwnd": 919232
+  },
   "screens_yaml": "D:\\xiix\\assets\\screens\\screens.yaml"
 }
 C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
