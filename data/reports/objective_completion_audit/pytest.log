@@ -29,4 +29,4 @@ tests/test_evaluate_user_screenshot_imports.py::test_threshold_failure_returns_o
     warnings.warn(
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-1731 passed, 8 skipped, 1 warning in 254.64s (0:04:14)
+1731 passed, 8 skipped, 1 warning in 271.66s (0:04:31)

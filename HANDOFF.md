@@ -1,6 +1,6 @@
 # AstralPilot 受控交接摘要
 
-- 生成时间（UTC）：2026-12-03T17:12:51.758333+00:00
+- 生成时间（UTC）：2026-12-03T17:21:34.200672+00:00
 - 项目：`D:\xiix`
 - 最终审计：**not_complete**；退出码 `1`
 - 审计摘要：`{"blocked": 1, "checks_total": 18, "failed": 6, "partial": 0, "passed": 11, "unverified": 0}`
@@ -43,7 +43,7 @@
 - 状态：**synced**
 - 仓库：`https://github.com/pared2021/astralpilot`
 - 分支：`main`；remote：`origin`
-- 最后成功 commit：`b5edb2a1e1dfdef0976a87a0cd7ee3d3e37fb991`
+- 最后成功 commit：`33a9a28f35cc3491bd29226460e54820b29ee872`
 - 待同步文件数：`0`
 - 失败原因：`None`
 - 恢复需先处理同步：`False`

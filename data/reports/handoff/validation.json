@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "mode": "astralpilot_handoff_validation",
-  "generated_at": "2026-12-03T17:13:06.039848+00:00",
+  "generated_at": "2026-12-03T17:21:42.408975+00:00",
   "root": "D:\\xiix",
   "handoff_path": "D:\\xiix\\handoff.json",
-  "handoff_sha256": "ba3cb2fd458f2a9a9cbb7dba385a08614dc3c5af1eca2a6ecf9d16da75988f86",
+  "handoff_sha256": "581a5bc3260390df8761b9a07d2bf47d385b80c2b12060e40f8a8d5c0e24c8b8",
   "status": "failed",
   "passed": false,
   "required_fields_checked": 24,
@@ -24,8 +24,7 @@
     "log_sha256": "83325757fe805ea56403e1ab78e90607f4a496e790ab20a3cdfdfa5c9cdd6660"
   },
   "errors": [
-    "objective round audit failed on recomputation",
-    "process Git state mismatch"
+    "objective round audit failed on recomputation"
   ],
-  "wall_ms": 3129.86
+  "wall_ms": 3175.476
 }

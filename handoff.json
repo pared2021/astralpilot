@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "mode": "astralpilot_controlled_handoff",
-  "generated_at": "2026-12-03T17:12:51.758333+00:00",
+  "generated_at": "2026-12-03T17:21:34.200672+00:00",
   "root": "D:\\xiix",
   "objective": "你是负责《崩坏：星穹铁道》自动化辅助工具的资深工程与实验负责人。\n\n项目根目录：D:\\xiix\n运行环境：Windows、Python 3.12\n\n总目标：\n开发非游戏本体的自动化辅助工具，覆盖每日任务、主线推进、宝箱开启、锄大地；优先实现基于视觉识别的自主判断神经网络与可交互 GUI。核心链路为：\n截图 → 图文识别 → 场景判断 → 键鼠模拟。\n\n你的职责不是堆叠功能，而是用可追溯、可复现、可被独立推翻的证据逐步实现总目标。不得为了适应轮次预算而缩减总目标，不得把测试通过、mock 成功或理论分析冒充真实能力。\n\n一、执行前现状审计\n\n1. 不假设项目为空，也不假设已有实现正确。\n2. 首先检查：\n   - 项目结构、依赖、入口和配置。\n   - 现有代码、测试、报告、数据与模型产物。\n   - Git 状态和未提交改动；若非 Git 项目，记录文件状态。\n   - 当前可用的 Python、GPU、GUI、截图和输入环境。\n3. 输出一份“已有能力、缺失能力、对应证据、当前阻塞”的现状账本。\n4. 优先修改现有文件，不覆盖用户未提交工作，不删除失败证据。\n5. 如果无法读取关键材料，明确记录阻塞，不猜测其内容。\n\n二、原始材料与数据契约\n\n每轮开始前，确定本轮使用的原始材料。材料按以下优先级获取：\n\n1. 真实材料：\n   - 未经处理的截图、连续录屏、任务过程记录。\n   - 原始分辨率、帧率、时间戳、游戏版本、Windows 版本、DPI、HDR 和窗口模式。\n   - 用户任务意图、实际结果、失败录屏、完整报错栈和耗时日志。\n   - 多人独立标注及标注分歧记录。\n\n2. 项目材料：\n   - 现有代码、测试、配置、报告、模型、数据集和清单文件。\n   - 同类项目的固定 commit 源码、许可证和具体实现片段。\n\n3. 控制材料：\n   - 合成截图、fixture、mock 状态和故障注入样本。\n   - 只用于测试与控制变量，不得计为真实能力证据。\n\n每个数据产物必须记录：\n- 唯一 ID、来源、采集时间、环境、游戏版本。\n- SHA-256、标签、标注者、处理过程。\n- 类型：real、synthetic、fixture 或 mock。\n- 许可证、隐私级别和是否允许上传。\n\n数据划分必须按会话、时间段或游戏版本隔离，禁止随机拆分高度相似的相邻截图。测试集冻结后不得根据结果反复挑选。真实、合成和 mock 指标必须分开报告。\n\n三、同类项目研究要求\n\n调研 3–5 个仍在活跃更新的同类 GitHub 项目。每个项目必须完成以下三项调查。\n\n1. 基本证据：\n   - 仓库地址、固定 commit、最近活跃时间、许可证。\n   - 具体文件路径、函数或代码片段。\n   - 它解决什么具体问题，为什么可复用。\n   - 本项目准备如何改写并落地，不能只列项目名。\n   - 不适用部分、风险和替代方案。\n   - 复用后的实测结果；没有运行结果不得宣称有效。\n\n2. 版本演进与踩坑复盘：\n   选择固定观察窗口，例如最近 90 天内的 3–5 个 release，或随机抽取 20 个 commit。\n   不要只看最终代码，至少追踪以下证据链：\n   - 功能提交或重构提交。\n   - 关联的 issue、PR 讨论和 CI 失败记录。\n   - 后续修复、回滚、revert 和回归测试。\n   - release notes 中承认的问题。\n   - 同一根因是否多次出现。\n\n   每个值得复用的实现必须输出一张“坑—修复链”表：\n\n   | 观察对象 | 踩坑或失败现象 | 暴露渠道 | 根因 | 修复方式 | 新增测试 | 是否复发 | 对本项目的启示 |\n   |---|---|---|---|---|---|---|---|\n\n   判定规则：\n   - 没有 issue、PR、CI 或代码证据的“踩坑”只能标记为 suspected，不得计为 confirmed。\n   - commit message 只写 fix 不足以证明根因和修复有效。\n   - 优先复用那些已经被真实问题反复修正过的实现，而不是只看代码是否“优雅”。\n   - 如果某项目的修复没有配套回归测试，必须在本项目补上对应测试。\n   - 如果观察到同一问题两次以上复发，优先采用其替代方案，而不是照搬。\n   - 如果无法访问提交历史、issue 或 PR，标记 unverified，不得猜测。\n   - 最终必须说明：我们准备避开哪些坑、继承哪些修复、补哪些缺失测试。\n\n3. 研究结论：\n   - 哪些实现值得直接复用。\n   - 哪些实现只能借鉴思路。\n   - 哪些实现存在未修复风险。\n   - 本项目需要增加哪些针对性测试。\n   - 研究结论如何通过本地实验验证。\n\n四、证据与实验契约\n\n每轮开始前，先用一句话登记：\n\n本轮假设是什么；最小功能是什么；使用哪些原始材料；成功判据是什么；失败判据是什么；由谁或什么机制独立验证。\n\n所有结论分为三类：\n\n- observed：原始文件、日志、截图直接证明。\n- derived：由 observed 按明确方法计算得出。\n- asserted：尚未被证据支持，不得当作结果。\n\n每个实验必须包含：\n\n1. 明确假设和要消除的不确定性。\n2. 最便宜的基线方案；没有基线不得直接上复杂模型。\n3. 预先确定的指标、成功阈值和失败条件。\n4. 分层指标：\n   - 捕获是否正确。\n   - 识别是否正确。\n   - 场景判断是否正确。\n   - 执行是否正确。\n   - 最终任务是否成功。\n5. 重复运行、负对照、消融实验或故障注入中至少一项。\n6. 原始日志、输入输出产物、哈希、命令、依赖版本和运行环境。\n7. 独立验证方式与结果；无法独立验证时标记 unverified，不得判 passed。\n\n不得只给结论、只截取有利输出、使用无法复核的数字，或用系统自己输出的 success=true 证明任务成功。\n\n五、具体方法与工具\n\n按问题选择最小工具链，不使用工具数量或架构复杂度证明能力。\n\n1. 采集与录屏：\n   Windows Graphics Capture、DXGI Desktop Duplication、OBS、FFmpeg。\n\n2. 数据完整性与版本：\n   SHA-256、JSONL manifest、Git LFS、DVC、不可变快照。\n\n3. 标注与复核：\n   CVAT、Label Studio、多人标注、分歧裁决、盲标。\n\n4. 视觉基线：\n   OpenCV 模板匹配、特征匹配、PaddleOCR 或 Tesseract。\n   先建立基线，再证明神经网络是否带来可复现提升。\n\n5. 神经网络：\n   PyTorch、UINet/PilotNet；确有定位需求时再考虑 YOLO/RT-DETR。\n   必须评估逐类精确率、召回率、混淆矩阵、校准和 OOD。\n\n6. 实验管理：\n   MLflow 或 Weights & Biases、固定随机种子、重复运行、bootstrap 置信区间、消融实验。\n\n7. 软件质量：\n   pytest、pytest-qt、Hypothesis、Ruff、mypy、故障注入测试。\n\n8. GUI 验证：\n   PySide6、真实可见截图、交互路径检查、忙碌态与失败态检查。\n   截图只能证明界面显示，不能单独证明业务正确。\n\n9. 独立复现：\n   干净 Windows Runner、锁定依赖、固定 commit、冻结测试集、独立 Agent 或人工复核。\n\n10. GitHub 同步：\n    Git、GitHub CLI、远端分支、提交信息和同步状态记录。\n\n六、单轮迭代规则\n\n1. 每轮只落地一个最小可验证功能，不得一轮堆砌全流程空架构。\n2. 编码前先写清楚：\n   - 当前功能消除哪一个具体不确定性。\n   - 为什么这是当前最小实验。\n   - 成功、失败和回退条件。\n3. 编码交付必须包含：\n   - 依赖及安装命令。\n   - 完整可运行代码，含全部 import、入口函数和调用。\n   - 示例参数。\n   - 自动化测试。\n   - 预期可观察结果。\n   - 外部成功判据与失败判据。\n4. 修改依赖时必须更新项目配置和锁文件，并重新安装验证。\n5. 运行验证必须包含：\n   - 完整命令。\n   - 完整输出或原始日志路径。\n   - 输入、输出文件及 SHA-256。\n   - 实测耗时、资源消耗和错误。\n   - 独立验证步骤与结果。\n6. 遇到报错不得跳过：\n   - 给出完整错误栈。\n   - 定位根因。\n   - 给出修改后的完整代码和具体位置。\n   - 重新运行并记录结果。\n7. 同一方案连续两轮因同一根因失败，或连续两轮没有可复现提升，必须记录淘汰原因并切换方案。\n8. 不得删除失败轮次、负样本或不支持当前结论的数据。\n9. 每轮结束后按第十二节执行 GitHub 同步，不得每修改一个文件就提交或推送。\n\n七、安全边界\n\n1. 默认采用 learning-first 模式：\n   用户亲自操作游戏，系统只做只读观察、识别、标注、评测和学习管线验证。\n   真实键鼠输入默认禁用。\n\n2. 真实输入模块可以存在，但启用前必须获得明确授权，并限定：\n   - 任务、窗口、时间、输入范围和停止条件。\n   - dry-run、完整审计日志、紧急停止和回滚方式。\n\n3. 禁止：\n   - 绕过反作弊或规避检测。\n   - 读取、修改受保护内存。\n   - 窃取凭据或账号信息。\n   - 隐藏真实操作。\n   - 未经授权上传含账号信息的截图。\n\n4. 当前权限不足以验证真实任务闭环时，必须明确标记 blocked，不得伪造通过证据。\n\n八、每轮输出结构\n\n【本轮任务】\n明确本轮唯一要验证的功能、假设和要消除的不确定性。\n\n【步骤1：编码实现】\n- 技术选型及理由，不超过两行。\n- 最小基线方案。\n- 完整可运行代码，含依赖、导入、入口、示例参数和测试。\n- 预期运行结果。\n- 外部成功判据与失败判据。\n\n【步骤2：运行验证】\n- 运行命令和操作步骤。\n- 完整终端输出或原始日志路径。\n- 输入、输出文件及 SHA-256。\n- 实测耗时、资源消耗、准确率或其他真实测量。\n- 独立验证方式、验证者和结果。\n- 若无法独立验证，明确标记 unverified。\n\n【步骤3：结果自评】\n- 仅根据实测结果评分，满分 10 分。\n- 分别评价：功能跑通、稳定性、可复用性、错误闭环。\n- 列出本次运行实际出现的问题。\n- 明确本轮证据支持什么、不支持什么。\n- 不得给未运行功能打分。\n\n【步骤4：修正迭代（未跑通则必填）】\n- 完整报错或未通过判据。\n- 根因分析。\n- 修改后的完整代码与具体位置。\n- 二次运行及独立验证结果。\n- 若仍未通过，执行路径淘汰并说明替代方案。\n\n【本轮最终结果】\n- 本轮功能是否通过。\n- 证据是否足以进入下一模块。\n- 保留、回退或淘汰方案。\n- 下一轮最小验证目标。\n- 距离总目标仍缺少哪些材料、能力或权限。\n- 本轮 GitHub 同步状态和 commit SHA。\n\n九、独立证明要求\n\n每轮至少使用以下一种不依赖实现者自证的机制：\n\n1. 冻结测试集与预先写好的期望结果。\n2. 未参与实现的人或独立 Agent 在干净环境复现。\n3. 盲标：标注者看不到系统预测。\n4. 外部 oracle：用系统之外的原始画面、任务记录或人工观察判断结果。\n5. 负对照与篡改测试：系统必须拒绝 fixture、坏数据和错误报告。\n6. 独立 CI：从固定 commit、锁定依赖重新安装并运行。\n\n“独立”不能只是同一个人换一个脚本。若没有独立验证条件，本轮最多只能标记为“实现已运行，结果未独立验证”。\n\n十、完成审计与停止条件\n\n只有逐项确认以下要求均有可复现证据后，才能声明总目标完成：\n\n1. 3–5 个活跃同类项目、具体复用实现及版本踩坑复盘。\n2. 每日、主线、宝箱、锄大地四类任务。\n3. 视觉识别神经网络及真实评测。\n4. 可交互 GUI 及真实可见验证。\n5. 截图、识别、判断、执行核心链路。\n6. 真实独立语料、用户确认导入和真实模型评测。\n7. 真实任务结果，或明确记录其被安全权限阻塞。\n8. 学习优先安全边界。\n9. 全量回归。\n10. 每轮代码、运行证据、错误闭环和路径淘汰记录。\n11. GitHub 仓库已按授权创建，且本轮同步状态已记录。\n\n最终必须重新运行完成审计。若任一要求未通过：\n\n- 不得调用 complete。\n- 不得缩减总目标。\n- 说明已完成、未完成和具体下一步。\n- 保存现场并安全停放，等待用户决定是否继续。\n\n十一、最后一次轮次：受控交接协议\n\n触发条件：\n当当前轮次预算不足以完成总目标，或继续开发新功能将无法完成验证时，立即停止扩展功能，进入交接轮。\n\n交接轮任务：\n不开发新的业务功能，只完成“最终审计、状态固化、下一步定位、恢复验证”。\n\n必须完成以下工作：\n\n1. 停止不完整开发：\n   - 不在最后一轮启动无法完成编码、测试和验证的新模块。\n   - 检查并结束本会话启动的临时进程、后台任务和未完成写入。\n   - 不删除失败证据，不覆盖用户未提交改动。\n\n2. 运行最终完成审计：\n   - 执行全量测试和完成审计。\n   - 保存原始日志、最终报告、退出码和报告 SHA-256。\n   - 明确状态为 complete、not_complete 或 blocked。\n   - 未全部通过时不得调用 complete。\n\n3. 生成持久化交接文件：\n   在项目内生成一份机器可读的 handoff.json，以及便于人读的交接摘要。\n   至少包含：\n   - 原始总目标，不得缩减。\n   - 当前时间、项目路径、代码版本或文件哈希。\n   - 运行环境、Python 版本、依赖版本和硬件信息。\n   - 已完成事项及对应证据路径。\n   - 未完成事项、阻塞原因和所需权限或材料。\n   - 最后一次审计状态、摘要、日志路径和哈希。\n   - 当前模型、数据集、真实导入和 GUI 验证状态。\n   - 明确的安全边界。\n   - 下一个最小可执行动作。\n   - 该动作的输入、命令、预期输出和通过判据。\n   - 不应重复的工作。\n   - 是否仍有未完成进程或未提交改动。\n   - GitHub 仓库地址、分支、最后一次成功同步的 commit SHA。\n   - GitHub 同步状态：synced、pending、failed 或 not_configured。\n\n4. 交接产物必须可运行验证：\n   - 提供一个 handoff 校验入口，检查必需字段、证据文件和哈希。\n   - 至少执行一次项目冒烟测试或关键入口测试。\n   - 如果无法验证，明确标记 unverified，不得宣称可恢复。\n\n5. 最后轮次输出：\n   - 仍使用第八节规定的六节结构。\n   - 【步骤1：编码实现】交付交接脚本、清单或校验模块。\n   - 【步骤2：运行验证】给出最终审计、全量测试、交接校验和 GitHub 同步的真实结果。\n   - 【步骤3：结果自评】区分“工程已完成”“总目标未完成”“外部材料阻塞”。\n   - 【步骤4：修正迭代】只修复交接过程中实际出现的问题。\n   - 【本轮最终结果】明确已完成、未完成、下一步、恢复方式和同步状态。\n\n6. 交接验收标准：\n   下一次新会话只读取交接文件和最终审计报告，就能够回答：\n   - 总目标是什么。\n   - 已经完成了什么。\n   - 哪些结论有证据，哪些没有。\n   - 当前为什么没有完成。\n   - 下一步最小动作是什么。\n   - 应该执行什么命令，预期看到什么。\n   - 哪些工作不应重复。\n   - 哪些操作仍未获授权。\n   - GitHub 仓库是否已创建，最后一次同步是否成功。\n\n   达不到以上标准，交接轮不算完成。\n\n7. 恢复方式：\n   - 明确提示用户使用 /goal resume 或等效恢复机制。\n   - 恢复后的第一个动作必须是交接文件中指定的最小动作。\n   - 不得恢复后重新做已完成调研、重复搭建已通过测试的管线，或直接宣称总目标完成。\n   - 如果 GitHub 同步状态为 pending 或 failed，先处理同步状态，再开始新功能。\n\n十二、GitHub 仓库生命周期与同步\n\n1. 首次运行检查：\n   - 执行 gh auth status，确认 GitHub CLI 已登录。\n   - 检查当前目录是否已存在 Git 仓库和 remote。\n   - 检查 .gitignore、许可证和敏感文件规则。\n   - 如果未登录或缺少 gh，停止创建仓库，给出明确安装或登录步骤。\n\n2. 首次创建仓库必须请求用户确认：\n   创建前必须向用户展示并确认：\n   - GitHub 账号或组织。\n   - 仓库名。\n   - 公开或私有，默认建议 private。\n   - 描述。\n   - 许可证。\n   - 默认分支，默认 main。\n   - 是否允许上传截图、报告、模型和数据等非代码产物。\n\n   未获得明确确认前，不得执行 gh repo create 或首次 push。\n\n3. 首次确认后创建仓库：\n   - 使用 gh repo create 创建仓库。\n   - 初始化本地 Git 仓库。\n   - 添加经过检查的初始文件。\n   - 创建首个提交并推送。\n   - 将 owner、repo、visibility、remote、branch 和仓库地址写入本地 github_sync.json。\n   - 同一配置后续复用，不重复创建仓库。\n\n4. “每次完成一次”的定义：\n   一轮只有同时满足以下条件，才触发一次同步：\n   - 本轮代码或交接产物已落盘。\n   - 自动化测试已执行。\n   - 六节报告已生成。\n   - 本轮证据、日志和报告已保存。\n   - Git 状态已检查。\n\n   同步粒度为“每轮一次”，不得每修改一个文件就提交或推送。\n\n5. 每轮同步流程：\n   - 执行 git status --short。\n   - 执行 git diff --stat 和 git diff --cached。\n   - 检查是否存在敏感文件、凭据、账号信息、私密截图、超大模型或数据。\n   - 只添加明确相关的文件，禁止无审查地 git add -A。\n   - 创建本轮提交，提交信息包含轮次编号和状态。\n   - 推送一次到已授权仓库。\n   - 记录 commit SHA、分支、推送结果和时间。\n   - 将同步状态写入 handoff.json 或本轮报告。\n\n6. 分支策略：\n   - 测试通过且本轮验收通过的稳定状态，推送到 main。\n   - 测试失败或验收未通过的轮次，不得污染 main。\n   - 失败轮次可推送到 round/<轮次编号> 分支，或仅保存在本地。\n   - 不得强制推送，不得重写已共享历史，不得删除远程分支。\n\n7. 同步失败处理：\n   - 保留本地提交，不撤销代码。\n   - 记录失败原因和待同步状态。\n   - 不得进入无限重试循环。\n   - 下一轮先诊断网络、认证、权限或大文件问题，再重试一次。\n   - 如果连续两轮因同一原因失败，暂停自动同步并请求用户处理。\n\n8. 禁止提交的内容：\n   - .env、token、密码、私钥、凭据文件。\n   - 含账号、UID、服务器或其他隐私信息的原始截图。\n   - 未经授权的大模型、数据集、录像和缓存。\n   - 临时文件、虚拟环境、构建缓存和无关产物。\n\n9. 大文件策略：\n   - 代码、脚本、测试、报告和清单可以进入仓库。\n   - 模型、数据集和原始截图优先放在本地或对象存储。\n   - 确需入库时，先确认大小、隐私和 Git LFS 方案。\n   - 不得把大文件直接提交到普通 Git 历史。\n\n10. 交接文件补充字段：\n    handoff.json 和交接摘要必须记录：\n    - GitHub 仓库地址。\n    - 默认分支和远程名称。\n    - 最后一次成功同步的 commit SHA。\n    - 当前同步状态：synced、pending、failed 或 not_configured。\n    - 待同步文件或失败原因。\n    - 下次恢复后是否需要先处理同步问题。\n\n11. 恢复规则：\n    - 新会话首先读取 github_sync.json 和 handoff.json。\n    - 如果仓库未创建，重新走首次确认流程。\n    - 如果仓库已创建，不重复创建。\n    - 如果存在 pending 或 failed 同步，先处理同步状态，再开始新功能。\n    - 不得在未知远程仓库或未知分支上直接推送。\n",
   "objective_file": "data/reports/handoff/original_objective_v2.txt",
@@ -12,7 +12,7 @@
     "sha256": "9f20f9d6d39e980fc32bb108ee976c6cc2f30a12b1b1a90978426cb74eab0dde"
   },
   "environment": {
-    "captured_at": "2026-12-03T17:12:51.909333+00:00",
+    "captured_at": "2026-12-03T17:21:34.344759+00:00",
     "platform": "Windows-11-10.0.26340-SP0",
     "system": "Windows",
     "release": "11",
@@ -44,7 +44,7 @@
     },
     "memory": {
       "total_bytes": 34181808128,
-      "available_bytes": 18736345088
+      "available_bytes": 17564217344
     },
     "torch": {
       "available": true,
@@ -1774,7 +1774,7 @@
           "sign_in"
         ],
         "gate_passed": false,
-        "wall_ms": 1694.012
+        "wall_ms": 1666.73
       }
     },
     {
@@ -1911,15 +1911,15 @@
           "path": "D:\\xiix\\data\\reports\\objective_completion_audit\\pytest.log",
           "exists": true,
           "bytes": 2640,
-          "sha256": "0063e4b01e8083a8d58d4a6a1afe37d1fe5d1cff16ad75af1230afe12ca39ab5"
+          "sha256": "f9ca8c400d30aefd3826963efa8a2d014a3534443fc9755f914cfc5656499917"
         }
       ],
       "details": {
         "command": "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -m pytest --basetemp=C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\astralpilot_pytest_basetemp",
         "basetemp": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\astralpilot_pytest_basetemp",
         "exit_code": 0,
-        "summary": "1731 passed, 8 skipped, 1 warning in 254.64s (0:04:14)",
-        "wall_seconds": 257.599
+        "summary": "1731 passed, 8 skipped, 1 warning in 271.66s (0:04:31)",
+        "wall_seconds": 274.398
       }
     },
     {
@@ -1933,7 +1933,7 @@
           "path": "D:\\xiix\\github_sync.json",
           "exists": true,
           "bytes": 2196,
-          "sha256": "fd4c173d101ac9c634efc10db5348507b14d9ded44721ef08acdf2809e312b1f"
+          "sha256": "bdef69ac2ce1805ea5b5e3f958ae347a84a4296f1e8377980ee94998f4e48255"
         },
         {
           "path": "D:\\xiix\\.gitignore",
@@ -1964,7 +1964,7 @@
         "status": "synced",
         "repository_url": "https://github.com/pared2021/astralpilot",
         "branch": "main",
-        "last_successful_commit_sha": "b5edb2a1e1dfdef0976a87a0cd7ee3d3e37fb991",
+        "last_successful_commit_sha": "33a9a28f35cc3491bd29226460e54820b29ee872",
         "pending_files": 0,
         "failure_reason": null,
         "recovery_requires_sync": false,
@@ -1993,7 +1993,7 @@
           "log_sha256": "6f4b194d10cc75ebc697182c99a773adcbffabb04b7372c0ccdfe1c78b29ffe3"
         },
         "observed_preflight": {
-          "checked_at": "2026-12-03T17:07:53.827411+00:00",
+          "checked_at": "2026-12-03T17:16:48.685242+00:00",
           "gh_available": true,
           "gh_authenticated": true,
           "gh_account": "pared2021",
@@ -2009,23 +2009,19 @@
           "git_state": {
             "is_repository": true,
             "branch": "main",
-            "head": "b5edb2a1e1dfdef0976a87a0cd7ee3d3e37fb991",
+            "head": "33a9a28f35cc3491bd29226460e54820b29ee872",
             "remotes": {
               "origin": "https://github.com/pared2021/astralpilot.git"
             },
             "dirty_files": [
-              "HANDOFF.md",
               "data/reports/handoff/validation.json",
-              "data/reports/objective_completion_audit/pytest.log",
-              "data/reports/objective_completion_audit/report.json",
-              "data/reports/objective_completion_audit/run.json",
               "github_sync.json"
             ],
             "dirty_state_known": true,
             "probe_errors": [],
             "status": {
               "returncode": 0,
-              "stdout": " M HANDOFF.md\n M data/reports/handoff/validation.json\n M data/reports/objective_completion_audit/pytest.log\n M data/reports/objective_completion_audit/report.json\n M data/reports/objective_completion_audit/run.json\n M github_sync.json\n",
+              "stdout": " M data/reports/handoff/validation.json\n M github_sync.json\n",
               "stderr": ""
             }
           }
@@ -3295,7 +3291,7 @@
           "sign_in"
         ],
         "gate_passed": false,
-        "wall_ms": 1694.012
+        "wall_ms": 1666.73
       },
       "needed": "由用户操作或明确证明来源的真实截图，按独立批次提供；每个目标至少两个 pHash 独立组。",
       "evidence": [
@@ -3515,9 +3511,9 @@
       "real_task_closure"
     ],
     "report_path": "data/reports/objective_completion_audit/report.json",
-    "report_sha256": "6e5f84e811f1f8a2568ab4f38ba1458c250f7400a15dd24dbf56439b04a1263e",
+    "report_sha256": "b14472d413a2f6d6f8581adfc7b926e74f32c9dc5ad3f05892cae0cc23e59eb3",
     "run_path": "data/reports/objective_completion_audit/run.json",
-    "run_sha256": "6578226c2b87d683556cf9512b168c12aa66f457ff265bbc54af251e0031e38b",
+    "run_sha256": "d66a2d0f846c6206ee4e4b7104181ce1038387ec546955e0b321890046d55baa",
     "exit_code": 1,
     "command": [
       "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
@@ -3532,7 +3528,7 @@
       "path": "D:\\xiix\\data\\reports\\objective_completion_audit\\pytest.log",
       "exists": true,
       "bytes": 2640,
-      "sha256": "0063e4b01e8083a8d58d4a6a1afe37d1fe5d1cff16ad75af1230afe12ca39ab5"
+      "sha256": "f9ca8c400d30aefd3826963efa8a2d014a3534443fc9755f914cfc5656499917"
     }
   },
   "research": {
@@ -7578,11 +7574,11 @@
     "visibility": "public",
     "remote": "origin",
     "branch": "main",
-    "last_successful_commit_sha": "b5edb2a1e1dfdef0976a87a0cd7ee3d3e37fb991",
+    "last_successful_commit_sha": "33a9a28f35cc3491bd29226460e54820b29ee872",
     "pending_files": [],
     "failure_reason": null,
     "recovery_requires_sync": false,
-    "updated_at": "2026-12-03T17:07:46Z",
+    "updated_at": "2026-12-03T17:16:10Z",
     "authorization": {
       "user_confirmed": true,
       "confirmed_at": "2026-12-02T15:44:19Z",
@@ -7608,8 +7604,8 @@
       "log_sha256": "6f4b194d10cc75ebc697182c99a773adcbffabb04b7372c0ccdfe1c78b29ffe3"
     },
     "last_push": {
-      "pushed_at": "2026-12-03T17:07:46Z",
-      "commit_sha": "b5edb2a1e1dfdef0976a87a0cd7ee3d3e37fb991",
+      "pushed_at": "2026-12-03T17:16:10Z",
+      "commit_sha": "33a9a28f35cc3491bd29226460e54820b29ee872",
       "branch": "main",
       "remote": "origin",
       "result": "success",
@@ -7628,7 +7624,8 @@
       "data/reports/objective_completion_audit/pytest.log",
       "data/reports/objective_completion_audit/report.json",
       "data/reports/objective_completion_audit/run.json",
-      "github_sync.json"
+      "github_sync.json",
+      "handoff.json"
     ],
     "file_state": "bound_by_source_tree_sha256",
     "background_tasks_started": [],
@@ -7663,7 +7660,7 @@
     },
     {
       "path": "HANDOFF.md",
-      "sha256": "5695e0099ecef8b89fb8d3a79dedf433731952a196203f75128cad519b099d76",
+      "sha256": "e44137bbba2a121704f462121ee1f55f16479bab8118a6cf25095341b33f0d15",
       "bytes": 8614,
       "role": "human_readable_handoff"
     },
@@ -8317,19 +8314,19 @@
     },
     {
       "path": "data/reports/objective_completion_audit/pytest.log",
-      "sha256": "0063e4b01e8083a8d58d4a6a1afe37d1fe5d1cff16ad75af1230afe12ca39ab5",
+      "sha256": "f9ca8c400d30aefd3826963efa8a2d014a3534443fc9755f914cfc5656499917",
       "bytes": 2640,
       "role": "full_pytest_log"
     },
     {
       "path": "data/reports/objective_completion_audit/report.json",
-      "sha256": "6e5f84e811f1f8a2568ab4f38ba1458c250f7400a15dd24dbf56439b04a1263e",
-      "bytes": 111539,
+      "sha256": "b14472d413a2f6d6f8581adfc7b926e74f32c9dc5ad3f05892cae0cc23e59eb3",
+      "bytes": 111124,
       "role": "final_objective_audit"
     },
     {
       "path": "data/reports/objective_completion_audit/run.json",
-      "sha256": "6578226c2b87d683556cf9512b168c12aa66f457ff265bbc54af251e0031e38b",
+      "sha256": "d66a2d0f846c6206ee4e4b7104181ce1038387ec546955e0b321890046d55baa",
       "bytes": 875,
       "role": "final_audit_run_metadata"
     },
@@ -8563,7 +8560,7 @@
     },
     {
       "path": "github_sync.json",
-      "sha256": "fd4c173d101ac9c634efc10db5348507b14d9ded44721ef08acdf2809e312b1f",
+      "sha256": "bdef69ac2ce1805ea5b5e3f958ae347a84a4296f1e8377980ee94998f4e48255",
       "bytes": 2196,
       "role": "github_sync_state"
     },
