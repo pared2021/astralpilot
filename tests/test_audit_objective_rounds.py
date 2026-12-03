@@ -129,14 +129,20 @@ def test_valid_round_passes(tmp_path: Path) -> None:
     assert report["rounds"][0]["closure_ok"] is True
 
 
-def _lifecycle_root(tmp_path: Path) -> tuple[Path, list[dict]]:
-    """Fixture root whose round also binds the mutable lifecycle state file github_sync.json."""
+def _lifecycle_root(
+    tmp_path: Path, name: str = "github_sync.json", initial: str = '{"status": "not_configured"}\n'
+) -> tuple[Path, list[dict]]:
+    """Fixture root whose round also binds a mutable lifecycle state file (github_sync.json / .gitignore)."""
     ledger, records = _make_root(tmp_path)
-    state = tmp_path / "github_sync.json"
-    state.write_text('{"status": "not_configured"}\n', encoding="utf-8")
-    records[1]["artifacts"].append({"path": "github_sync.json", "role": "log", "sha256": _sha256(state)})
+    state = tmp_path / name
+    state.write_text(initial, encoding="utf-8")
+    records[1]["artifacts"].append({"path": name, "role": "log", "sha256": _sha256(state)})
     ledger.write_text("".join(json.dumps(item, ensure_ascii=False) + "\n" for item in records), encoding="utf-8")
     return ledger, records
+
+
+def _state_item(report: dict, suffix: str) -> dict:
+    return next(item for item in report["rounds"][0]["artifacts"] if item["path"].endswith(suffix))
 
 
 def test_lifecycle_state_artifact_drift_is_exempted_and_disclosed(tmp_path: Path) -> None:
@@ -192,6 +198,74 @@ def test_non_lifecycle_artifact_drift_is_still_rejected(tmp_path: Path) -> None:
     assert any(
         "artifact hash mismatch: data/reports/example.log" in error for error in report["errors"]
     )
+
+
+def test_gitignore_state_artifact_drift_is_exempted_and_disclosed(tmp_path: Path) -> None:
+    ledger, records = _lifecycle_root(tmp_path, ".gitignore", "*.tmp\n")
+    (tmp_path / ".gitignore").write_text("*.tmp\n/data/frames/\n", encoding="utf-8")
+
+    report = _audit(tmp_path, ledger, tmp_path)
+    round_result = report["rounds"][0]
+    state_item = _state_item(report, ".gitignore")
+
+    assert report["status"] == "passed"
+    assert round_result["status"] == "passed"
+    assert not any("artifact hash mismatch" in error for error in report["errors"])
+    assert state_item["exists"] is True
+    assert state_item["hash_verified"] is False
+    assert state_item["hash_drift_exempt"] is True
+    assert state_item["registered_sha256"] == records[1]["artifacts"][3]["sha256"]
+    assert state_item["sha256"] != state_item["registered_sha256"]
+    assert any(".gitignore" in entry for entry in report["state_artifact_drift"])
+    assert any(".gitignore" in entry for entry in round_result["state_artifact_drift"])
+
+
+def test_gitignore_state_artifact_missing_still_fails_closed(tmp_path: Path) -> None:
+    ledger, _ = _lifecycle_root(tmp_path, ".gitignore", "*.tmp\n")
+    (tmp_path / ".gitignore").unlink()
+
+    report = _audit(tmp_path, ledger, tmp_path)
+
+    assert report["status"] == "failed"
+    assert any("artifact missing: .gitignore" in error for error in report["errors"])
+
+
+def test_gitignore_state_artifact_requires_registered_hash(tmp_path: Path) -> None:
+    ledger, records = _lifecycle_root(tmp_path, ".gitignore", "*.tmp\n")
+    records[1]["artifacts"][3].pop("sha256")
+    (tmp_path / ".gitignore").write_text("*.tmp\n/data/frames/\n", encoding="utf-8")
+    ledger.write_text("".join(json.dumps(item, ensure_ascii=False) + "\n" for item in records), encoding="utf-8")
+
+    report = _audit(tmp_path, ledger, tmp_path)
+
+    assert report["status"] == "failed"
+    assert any("artifact hash missing: .gitignore" in error for error in report["errors"])
+
+
+def test_lifecycle_exemption_set_is_exact_without_wildcards(tmp_path: Path) -> None:
+    assert rounds.LIFECYCLE_STATE_ARTIFACTS == frozenset({"github_sync.json", ".gitignore"})
+
+    ledger, records = _make_root(tmp_path)
+    lookalike = tmp_path / ".gitignore.local"
+    lookalike.write_text("*.tmp\n", encoding="utf-8")
+    records[1]["artifacts"].append({"path": ".gitignore.local", "role": "log", "sha256": _sha256(lookalike)})
+    ledger.write_text("".join(json.dumps(item, ensure_ascii=False) + "\n" for item in records), encoding="utf-8")
+    lookalike.write_text("*.tmp\n/secrets/\n", encoding="utf-8")
+
+    report = _audit(tmp_path, ledger, tmp_path)
+
+    assert report["status"] == "failed"
+    assert any("artifact hash mismatch: .gitignore.local" in error for error in report["errors"])
+
+
+def test_test_source_artifact_drift_is_still_rejected(tmp_path: Path) -> None:
+    ledger, _ = _lifecycle_root(tmp_path)
+    (tmp_path / "tests/test_example.py").write_text("def test_example() -> None:\n    assert True\n\n", encoding="utf-8")
+
+    report = _audit(tmp_path, ledger, tmp_path)
+
+    assert report["status"] == "failed"
+    assert any("artifact hash mismatch: tests/test_example.py" in error for error in report["errors"])
 
 
 def test_log_artifact_cannot_satisfy_test_role(tmp_path: Path) -> None:

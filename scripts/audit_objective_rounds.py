@@ -31,12 +31,14 @@ HEADINGS = (
 ARTIFACT_ROLES = {"code", "test", "log"}
 HASH_POLICIES = {"required", "legacy_unverified"}
 # 生命周期状态文件：按 MARVIS_PROMPT 第十二节，这类文件必须在状态迁移时改写
-# （例如 GitHub 仓库创建/推送后 github_sync.json 必须从 not_configured 变为 synced）。
+# （例如 GitHub 仓库创建/推送后 github_sync.json 必须从 not_configured 变为 synced；
+# 例如 2026-12-03 用户决定把本地运行产物移出 git 可见状态后 .gitignore 必须新增锚定忽略规则）。
 # 把它们的内容哈希钉成必需证据会让每一次合规迁移都必然造成证据漂移，因此这里只豁免
 # “哈希相等”这一条：文件必须存在、必须仍登记哈希（作为首次登记记录），并且由
 # scripts/audit_objective_completion.py 的 validate_github_sync_state 做结构+实时 Git 校验，
 # 其强度高于单个哈希。其它证据文件（代码、测试、日志、轮次报告）的哈希绑定不变。
-LIFECYCLE_STATE_ARTIFACTS = frozenset({"github_sync.json"})
+# 名单是精确的固定集合，不做前缀/通配匹配；新增条目需要对应的结构校验或用户决策作为依据。
+LIFECYCLE_STATE_ARTIFACTS = frozenset({"github_sync.json", ".gitignore"})
 ROUND_RESULTS = {"passed", "failed"}
 LOG_SUFFIXES = {".log", ".txt"}
 FAILURE_LOG_PATTERNS = (

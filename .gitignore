@@ -1,4 +1,11 @@
 # Secrets and credentials
+# 2026-12-03 收改（用户决定）：原先的 *token* / *password* / *passwd* / *secret* / *credential*
+# 是无锚定子串通配，`git check-ignore -v --no-index astralpilot/learning/token_budget.py`
+# 会命中 `*token*`，即任何路径里带这些词的源码文件都会被静默吞掉、无法 `git add`。
+# 现在改成“只能是凭据形态”的规则：目录名规则（secrets/ 只匹配目录）、完整文件名
+# （id_rsa、credentials.json）、以及后缀规则（*.token、*.pem、*.credentials）。
+# 这样凭据覆盖不降级（嵌套目录同样命中），而 `token_budget.py`、`password_matcher.py`、
+# `secret_scanner.py`、`test_credentials.py`、`id_rsa_utils.py` 这类源码文件名不再被忽略。
 .env
 .env.*
 !.env.example
@@ -6,15 +13,30 @@
 *.key
 *.p12
 *.pfx
-id_rsa*
-id_dsa*
-id_ecdsa*
-id_ed25519*
-*token*
-*password*
-*passwd*
-*secret*
-*credential*
+secrets/
+.secrets/
+credentials.json
+credentials.yml
+credentials.yaml
+service-account*.json
+*.credentials
+*.credentials.json
+*.secrets.json
+*.token
+*.tokens.json
+*.secret
+ssh/
+.ssh/
+id_rsa
+id_rsa.*
+id_dsa
+id_dsa.*
+id_ecdsa
+id_ecdsa.*
+id_ed25519
+id_ed25519.*
+known_hosts
+authorized_keys
 .npmrc
 .pypirc
 .netrc
@@ -57,3 +79,147 @@ data/jsonl_finetune_prod/
 *.avi
 *.mov
 *.webm
+
+# ---------------------------------------------------------------------------
+# 本地运行产物（2026-12-03 用户决定：本地文件一律保留，仅不再出现在 git 可见状态里）
+# 规则全部以 / 锚定到仓库根，按实际归类逐族列出，不使用 *keyword* 或裸 *.log 这类
+# 无锚定通配；/data/reports/objective_rounds/ 下的轮次目录按名字单列，
+# 因此 objective_033 等已入库证据与未来新轮次不会被吞掉。
+# 忽略只改变 git 可见性：不删除、不移动任何本地文件，
+# objective_rounds.jsonl 里登记的 SHA-256 仍然按磁盘实际内容校验。
+# ---------------------------------------------------------------------------
+
+# 编辑器/工具元数据与遗留副本
+/.qoder/
+/.pytest_tmp_marvis/
+/.pytest_tmp_marvis_audit_20261201/
+/.pytest_tmp_marvis_targeted/
+/.pytest_tmp_root/
+/xiix/
+
+# 模型备份、迭代快照与模板图（含真实截图派生物，未获上传授权）
+/assets/models/backup_1795289498621178800_tc1jsbno/
+/assets/models/backup_1795289752384653100_5_b7khkv/
+/assets/models_iteration23/
+/assets/templates/mock/
+/assets/templates/real/
+
+# 数据集、帧、训练产物与运行日志目录
+/data/_dbg21/
+/data/_smoke/
+/data/bugfix5*frames/
+/data/dataset_merged/
+/data/frames/
+/data/jsonl_finetune_mm/
+/data/jsonl_import_real/
+/data/jsonl_import_real_v2/
+/data/logs/
+/data/mock_preview/
+/data/models_backup_a31c70cf/
+/data/models_finetune_mm/
+/data/models_finetune_prod/
+/data/models_production_backup_20261130/
+/data/models_real_finetune/
+/data/models_real_finetune_v2/
+/data/real_captures/
+/data/real_frames/
+/data/real_jsonl/
+/data/regression/
+/data/review_decisions/
+/data/template_validation/
+/data/user_provided_real/
+
+# data/ 根下的临时文件：诊断日志、SQLite 副本、锁文件与一次性脚本
+/data/.user_screenshot_dataset.lock
+/data/.user_screenshot_import.lock
+/data/.user_screenshot_training.lock
+/data/_*.log
+/data/_*.err
+/data/_*.pid
+/data/_*.txt
+/data/_*.png
+/data/_*.db
+/data/_asu_utils.py
+/data/_cmp_alpha.py
+/data/_diag_calib.py
+/data/_diag_repeat.py
+/data/_launch_iterate22.ps1
+/data/e2e_experience.db
+/data/e2e_experience.db.*
+/data/e2e_nn.db
+/data/e2e_nn.db.*
+/data/bugfix5*.db
+/data/bugfix5*.log
+/data/experience.db
+/data/gui_preview.png
+/data/gui_preview2.png
+/data/iteration_history.json
+
+# data/reports/ 下的历史运行报告与证据（账本已钉哈希，本地保留）
+/data/reports/iteration*
+/data/reports/e2e_*.json
+/data/reports/e2e_*.log
+/data/reports/finetune_mm.log
+/data/reports/finetune_mm_eval.json
+/data/reports/finetune_prod.log
+/data/reports/finetune_prod_eval_probe.json
+/data/reports/finetune_prod_ood_eval.json
+/data/reports/new_model_eval_probe.json
+/data/reports/new_model_v2_eval_probe.json
+/data/reports/controlled_training_negative_result.json
+/data/reports/historical_iteration_manifest.json
+/data/reports/objective_round_audit*
+/data/reports/objective_rounds_*
+/data/reports/real_*.json
+/data/reports/real_*.log
+/data/reports/user_screenshot_*.json
+/data/reports/user_screenshot_*.log
+/data/reports/gui_*.png
+/data/reports/gui_*visible/
+/data/reports/computer_use_*
+/data/reports/log_exports/
+/data/reports/mock_step/
+/data/reports/objective_nn_real_pilot/
+/data/reports/objective_real_evaluation/
+/data/reports/project_direction_audit_*/
+/data/reports/regression_post_iteration22/
+/data/reports/semantic_candidate_audit_mock/
+/data/reports/real_corpus_candidate_audit/
+/data/reports/real_mail_capture/
+/data/reports/real_mode_preflight/
+/data/reports/final_acceptance/*.log
+/data/reports/final_acceptance/*_exit_code.txt
+
+# 未入库的轮次证据目录（objective_033_login_corpus_import 已受控，不在此列）
+/data/reports/objective_rounds/objective_005_model_trusted_binding/
+/data/reports/objective_rounds/objective_006_dependency_lock/
+/data/reports/objective_rounds/objective_007_recovery_shell/
+/data/reports/objective_rounds/objective_008_ledger_artifact_gate/
+/data/reports/objective_rounds/objective_009_real_mail_batch_import/
+/data/reports/objective_rounds/objective_009_report_hash_binding/
+/data/reports/objective_rounds/objective_010_next_action_refresh/
+/data/reports/objective_rounds/objective_011_final_handoff/
+/data/reports/objective_rounds/objective_012_live_input_capture/
+/data/reports/objective_rounds/objective_013_handoff_refine/
+/data/reports/objective_rounds/objective_014_training_attempt/
+/data/reports/objective_rounds/objective_015_training_v2/
+/data/reports/objective_rounds/objective_016_finetune_deploy/
+/data/reports/objective_rounds/objective_017_handoff_refine2/
+/data/reports/objective_rounds/objective_018_main_menu_deploy/
+/data/reports/objective_rounds/objective_019_mail_2nd/
+/data/reports/objective_rounds/objective_020_handoff_consistency/
+/data/reports/objective_rounds/objective_021_daily_reward_capture/
+/data/reports/objective_rounds/objective_022_dispatch_2nd_group/
+/data/reports/objective_rounds/objective_023_daily_training_fusion_veto/
+/data/reports/objective_rounds/objective_024_daily_training_tie_priority/
+/data/reports/objective_rounds/objective_025_map_blind_baseline/
+/data/reports/objective_rounds/objective_026_production_approval_enforcement/
+/data/reports/objective_rounds/objective_027_map_holdout_finetune/
+/data/reports/objective_rounds/objective_028_map_dataset/
+/data/reports/objective_rounds/objective_028_map_dataset_final2/
+/data/reports/objective_rounds/objective_028_map_dataset_materialization/
+/data/reports/objective_rounds/objective_029_missing_real_targets_capture/
+/data/reports/objective_rounds/objective_030_map_training_input_preflight/
+/data/reports/objective_rounds/objective_031_map_label_policy/
+/data/reports/objective_rounds/objective_032_github_sync_contract/
+/data/reports/objective_rounds/objective_034_independent_reverify/
