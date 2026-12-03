@@ -1,6 +1,6 @@
 # AstralPilot / Marvis 当前执行状态
 
-- 更新时间：2026-12-03T17:14:00Z
+- 更新时间：2026-12-03T17:22:46Z
 - 执行软件：Marvis
 - 项目：AstralPilot（星穹领航）
 - 根目录：D:\xiix
@@ -52,7 +52,7 @@
 
 - 状态：synced（详见 `github_sync.json`）
 - GitHub CLI：已登录 `pared2021`；keyring 令牌可用，`gh auth git-credential` 正常返回凭据。2026-12-02 本机 DNS 变更期间 `api.github.com` 被解析到 web 节点，`gh auth status` 一度误报令牌无效。
-- 当前目录：是 Git 仓库，分支 `main`，初始提交 `16ee467`，同步账本提交 `8ff5d33`，审计器修复 `457ad24`，本轮忽略规则/豁免提交 `b5edb2a`；`main == origin/main`，608 个受控 blob（`git ls-files` 数量本轮未变）
+- 当前目录：是 Git 仓库，分支 `main`，初始提交 `16ee467`，同步账本提交 `8ff5d33`，审计器修复 `457ad24`，本轮 `b5edb2a`（忽略规则锚定化 + `.gitignore` 豁免 + 测试）、`33a9a28`（状态文档与首轮证据）、`b78f346`（33a9a28 时点的最终审计与交接证据）；`main == origin/main`，608 个受控 blob（`git ls-files` 数量本轮未变）。已推送的最新提交以 `github_sync.json.last_successful_commit_sha` 为准。
 - remote：`origin` -> `https://github.com/pared2021/astralpilot.git`，已设置上游跟踪 `origin/main`
 - 仓库：`https://github.com/pared2021/astralpilot`，public，默认分支 `main`，许可证 MIT
 - 是否已获创建/推送授权：是；用户 2026-12-02 在会话中明确确认新建公共仓库并推送，记录在 `github_sync.json.authorization`
@@ -63,7 +63,8 @@
 ## 交接验证状态
 
 - handoff 构建：`python scripts/handoff.py build` 首次退出码 0（2026-12-03 17:12Z，`status: built`，178 个证据文件，源码树 SHA-256 `9f20f9d6d39e980fc32bb108ee976c6cc2f30a12b1b1a90978426cb74eab0dde`），`handoff.json` 与 `HANDOFF.md` 不再是 2026-12-01 旧快照。此前的两道门槛都已解除：`scripts/handoff.py:393` 的“最终审计未包含已通过的全量回归”随 `full_regression` 转 passed 解除；`scripts/handoff.py:615` 的 `load_github_sync_state` 抛 `unexpected dirty files after sync` 随忽略规则入库解除。
-- handoff 校验：`verify --run-smoke` 退出码 1，只剩 2 条错误（此前 15 条）：`objective round audit failed on recomputation` 是 `objective_034_independent_reverify` 的既有证据漂移（未修，不得改写历史）；`process Git state mismatch` 是自引用限制——构建时记录的未提交文件清单无法包含构建自身写出的 `handoff.json`/`HANDOFF.md` 与校验写出的 `data/reports/handoff/smoke.log`。同一命令里的冒烟入口 `python -m astralpilot.cli info` 退出码 0（`data/reports/handoff/smoke.log`）。
+- handoff 校验（提交内状态实测，2026-12-03 17:20Z）：`python scripts/handoff.py verify --root "D:/xiix" --handoff "D:/xiix/handoff.json" --run-smoke` 退出码 1，只剩 **1 条**错误 `objective round audit failed on recomputation`（`objective_034_independent_reverify` 既有证据漂移，未修，不得改写历史）；24 个必需字段、178 个证据文件哈希、源码树哈希、冒烟入口 `python -m astralpilot.cli info`（退出码 0）全部通过。此前的 15 条错误（旧快照哈希不匹配、`github sync revalidation failed` 等）已随本轮忽略规则与豁免消除。
+- 推送之后的 `verify`（工作区状态实测）：把 `github_sync.json` 更新为刚推送的提交并补 `HANDOFF.md` 说明后，`verify` 报 5 条 = 上面 1 条 + `evidence hash mismatch: HANDOFF.md` + `evidence hash mismatch: github_sync.json` + `handoff github_sync state mismatch` + `process Git state mismatch`。这 4 条是状态文件自引用滞后（提交无法包含自身哈希，账本只能在 push 后改写）造成的既有设计限制，不是新增缺陷；同一时刻 `validate_github_sync_state(..., verify_files=True, verify_git=True)` 返回空错误列表，脏文件只有 `HANDOFF.md` 与 `github_sync.json`，都在 `GITHUB_ALLOWED_DIRTY_FILES` 内，因此审计的 `github_sync` 项仍为 passed。
 - 运营启动：使用本 PROJECT_STATE.md；总目标仍为 not_complete，不得据此宣称验收完成。
 - 完成状态：继续保持 not_complete/blocked（真实语料、真实评测、真实任务闭环仍未证明）。
 

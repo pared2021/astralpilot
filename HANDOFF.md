@@ -47,6 +47,8 @@
 - 待同步文件数：`0`
 - 失败原因：`None`
 - 恢复需先处理同步：`False`
+- 更正说明（2026-12-03 手工）：本节的 `33a9a28` 是 `scripts/handoff.py build` 当时的快照；构建之后又推送了证据提交 `b78f346`，`github_sync.json.last_successful_commit_sha` 已更新为 `b78f346b330a9082afecf6c82967bdac05adca49`，远端 `refs/heads/main` 实测一致。状态文件必须记录“已推送的提交”，而该提交自身无法包含自己的哈希，因此 `github_sync.json` 长期停留在 `GITHUB_ALLOWED_DIRTY_FILES` 允许脏文件清单内，这是设计限制而非同步失败。
+- 本轮变化：`.gitignore` 提交 `b5edb2a` 之后 `validate_github_sync_state(..., verify_files=True, verify_git=True)` 返回空错误列表，`unexpected dirty files after sync` 消失；763 条本地运行产物只被忽略，未删除、未移动、未 `git clean`，`git ls-files` 仍为 608 个受控文件。忽略规则同时把 `*token*` / `*credential*` / `*password*` 这类无锚定子串通配收改成只可能是凭据的规则，源码文件名不再被误吞。
 
 ## 安全边界
 
