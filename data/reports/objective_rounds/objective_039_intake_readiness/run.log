@@ -1,0 +1,64 @@
+run=full
+command=C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe D:\xiix\scripts\audit_evidence_intake_readiness.py --root D:\xiix --scope data/reports --large-file-bytes 10485760 --exclude data/reports/objective_round_audit_intake_readiness_full.json --out D:\xiix\data\reports\objective_round_audit_intake_readiness_full.json
+exit_code=1
+wall_s=12.29
+mode=objective_evidence_intake_readiness_audit
+scope=data/reports
+redacted=False
+excluded_paths=1
+read_budget_exhausted=False
+ignored_files_outside_scope=44956
+group=tracked files=646
+  kind=image count=0 bytes=0
+  kind=text count=645 bytes=10483628
+  kind=binary count=1 bytes=268
+  kind=missing count=0 bytes=0
+  scanned_text_files=645 bytes=10483628
+  text_files_with_pattern_hits=114
+  files_with_non_reserved_email=4
+  large_files=0
+group=ignored_in_scope files=10289
+  kind=image count=6414 bytes=10368644556
+  kind=text count=3735 bytes=69042875
+  kind=binary count=140 bytes=428478341
+  kind=missing count=0 bytes=0
+  scanned_text_files=3735 bytes=65960569
+  text_files_with_pattern_hits=875
+  files_with_non_reserved_email=13
+  large_files=13
+needs_review_total=7416
+run=redacted
+command=C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe D:\xiix\scripts\audit_evidence_intake_readiness.py --root D:\xiix --scope data/reports --large-file-bytes 10485760 --exclude data/reports/objective_round_audit_intake_readiness_full.json --redact --out D:\xiix\data\reports\objective_rounds\objective_039_intake_readiness\intake_readiness.json
+exit_code=1
+wall_s=12.29
+mode=objective_evidence_intake_readiness_audit
+scope=data/reports
+redacted=True
+excluded_paths=2
+read_budget_exhausted=False
+ignored_files_outside_scope=44956
+group=tracked files=646
+  kind=image count=0 bytes=0
+  kind=text count=645 bytes=10483628
+  kind=binary count=1 bytes=268
+  kind=missing count=0 bytes=0
+  scanned_text_files=645 bytes=10483628
+  text_files_with_pattern_hits=114
+  files_with_non_reserved_email=4
+  large_files=0
+group=ignored_in_scope files=10289
+  kind=image count=6414 bytes=10368644556
+  kind=text count=3735 bytes=69042875
+  kind=binary count=140 bytes=428478341
+  kind=missing count=0 bytes=0
+  scanned_text_files=3735 bytes=65960569
+  text_files_with_pattern_hits=875
+  files_with_non_reserved_email=13
+  large_files=13
+output_path_count=33
+  output_path_scan pattern=email hits=0
+  output_path_scan pattern=long_digit_run hits=0
+  output_path_scan pattern=identity_keyword hits=0
+  output_path_scan pattern=credential_keyword hits=0
+  identity_hits_excluding_guide=0
+needs_review_total=7416

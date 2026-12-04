@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "mode": "objective_evidence_intake_readiness_audit",
+  "generated_at": "2026-12-04T18:31:53.363268+00:00",
+  "root": "D:\\xiix",
+  "scope": "data/reports",
+  "max_read_bytes": 4194304,
+  "read_budget_bytes": 268435456,
+  "large_file_bytes": 10485760,
+  "read_budget_exhausted": false,
+  "excluded_paths": [
+    "data/reports/objective_round_audit_intake_readiness_full.json",
+    "data/reports/objective_rounds/objective_039_intake_readiness/intake_readiness.json"
+  ],
+  "ignored_files_outside_scope": 44956,
+  "summary": {
+    "tracked": {
+      "files": 646,
+      "kind_counts": {
+        "image": 0,
+        "text": 645,
+        "binary": 1,
+        "missing": 0
+      },
+      "kind_bytes": {
+        "image": 0,
+        "text": 10483628,
+        "binary": 268,
+        "missing": 0
+      },
+      "scanned_text_files": 645,
+      "scanned_text_bytes": 10483628,
+      "text_files_with_pattern_hits": 114,
+      "files_with_non_reserved_email": 4,
+      "large_files": [],
+      "top_level_bytes": [
+        {
+          "prefix": "data/reports/objective_completion_audit",
+          "bytes": 1404933,
+          "files": 56
+        },
+        {
+          "prefix": "data/reports/objective_rounds",
+          "bytes": 1290756,
+          "files": 78
+        },
+        {
+          "prefix": "data/reports/handoff",
+          "bytes": 803891,
+          "files": 182
+        },
+        {
+          "prefix": "astralpilot/gui/pages",
+          "bytes": 297577,
+          "files": 11
+        },
+        {
+          "prefix": "astralpilot/perception/uinet",
+          "bytes": 100102,
+          "files": 6
+        }
+      ],
+      "image_samples_count": 0,
+      "hit_samples_count": 20
+    },
+    "ignored_in_scope": {
+      "files": 10289,
+      "kind_counts": {
+        "image": 6414,
+        "text": 3735,
+        "binary": 140,
+        "missing": 0
+      },
+      "kind_bytes": {
+        "image": 10368644556,
+        "text": 69042875,
+        "binary": 428478341,
+        "missing": 0
+      },
+      "scanned_text_files": 3735,
+      "scanned_text_bytes": 65960569,
+      "text_files_with_pattern_hits": 875,
+      "files_with_non_reserved_email": 13,
+      "large_files": [
+        {
+          "path": "data/reports/iteration138_jsonl_train/models/uinet.onnx",
+          "bytes": 31133496
+        },
+        {
+          "path": "data/reports/iteration138_jsonl_train/models/uinet.pt",
+          "bytes": 31211307
+        },
+        {
+          "path": "data/reports/iteration138_jsonl_train/models/uinet_best.pt",
+          "bytes": 31216275
+        },
+        {
+          "path": "data/reports/iteration138_jsonl_train/models_final/uinet.onnx",
+          "bytes": 31133496
+        },
+        {
+          "path": "data/reports/iteration138_jsonl_train/models_final/uinet.pt",
+          "bytes": 31211307
+        },
+        {
+          "path": "data/reports/iteration138_jsonl_train/models_final/uinet_best.pt",
+          "bytes": 31216275
+        },
+        {
+          "path": "data/reports/iteration138_jsonl_train/models_fixed/uinet.onnx",
+          "bytes": 31133496
+        },
+        {
+          "path": "data/reports/iteration138_jsonl_train/models_fixed/uinet.pt",
+          "bytes": 31211307
+        },
+        {
+          "path": "data/reports/iteration138_jsonl_train/models_fixed/uinet_best.pt",
+          "bytes": 31216275
+        },
+        {
+          "path": "data/reports/objective_rounds/objective_025_map_blind_baseline/independent_review_final8/pytest_temp/onnx_replace/test_production_bytes_survive_0/assets/models/uinet.onnx",
+          "bytes": 31133496
+        },
+        {
+          "path": "data/reports/objective_rounds/objective_025_map_blind_baseline/independent_review_final8/pytest_temp/onnx_replace/test_production_bytes_survive_0/assets/models/uinet.pt",
+          "bytes": 31211307
+        },
+        {
+          "path": "data/reports/objective_rounds/objective_025_map_blind_baseline/independent_review_final8/pytest_temp/torch_replace/test_production_bytes_survive_0/assets/models/uinet.onnx",
+          "bytes": 31133496
+        },
+        {
+          "path": "data/reports/objective_rounds/objective_025_map_blind_baseline/independent_review_final8/pytest_temp/torch_replace/test_production_bytes_survive_0/assets/models/uinet.pt",
+          "bytes": 31211307
+        }
+      ],
+      "top_level_bytes": [
+        {
+          "prefix": "data/reports/objective_rounds",
+          "bytes": 8791425806,
+          "files": 6122
+        },
+        {
+          "prefix": "data/reports/iteration138_jsonl_train",
+          "bytes": 298318824,
+          "files": 88
+        },
+        {
+          "prefix": "data/reports/real_mail_capture",
+          "bytes": 211326794,
+          "files": 144
+        },
+        {
+          "prefix": "data/reports/iteration127_project_autonomous_click",
+          "bytes": 139999645,
+          "files": 102
+        },
+        {
+          "prefix": "data/reports/regression_post_iteration22",
+          "bytes": 109263695,
+          "files": 354
+        },
+        {
+          "prefix": "data/reports/iteration196_audited_candidate_review_queue",
+          "bytes": 87239019,
+          "files": 46
+        },
+        {
+          "prefix": "data/reports/iteration161_observer_timeline",
+          "bytes": 79057540,
+          "files": 54
+        },
+        {
+          "prefix": "data/reports/real_mode_preflight",
+          "bytes": 71499841,
+          "files": 21
+        },
+        {
+          "prefix": "data/reports/iteration169_observer_engine_reuse",
+          "bytes": 58026991,
+          "files": 38
+        },
+        {
+          "prefix": "data/reports/iteration129_project_signin_entry",
+          "bytes": 39844189,
+          "files": 30
+        },
+        {
+          "prefix": "data/reports/iteration130_project_task_entry",
+          "bytes": 38457102,
+          "files": 31
+        },
+        {
+          "prefix": "data/reports/iteration141_real_main_menu_sample",
+          "bytes": 38066560,
+          "files": 33
+        },
+        {
+          "prefix": "data/reports/iteration119_real_map_template_consistency",
+          "bytes": 35782383,
+          "files": 17
+        },
+        {
+          "prefix": "data/reports/iteration128_project_autonomous_key",
+          "bytes": 33624112,
+          "files": 16
+        },
+        {
+          "prefix": "data/reports/iteration135_project_task_scroll",
+          "bytes": 26706611,
+          "files": 27
+        }
+      ],
+      "image_samples_count": 20,
+      "hit_samples_count": 20
+    }
+  },
+  "needs_review_total": 7416,
+  "note": "只输出模式名称与命中次数，不输出任何匹配到的值；图片只读前 8 个字节识别格式，不解码、不上传。命中是复核候选，不等于确认泄露。email_non_reserved 指域名不在文档/保留域名白名单内的 email 形状串数量。",
+  "pattern_totals": {
+    "tracked": {
+      "credential_keyword": 179,
+      "identity_keyword": 597,
+      "email": 10,
+      "email_non_reserved": 7,
+      "long_digit_run": 196
+    },
+    "ignored_in_scope": {
+      "credential_keyword": 681,
+      "identity_keyword": 4347,
+      "email": 3818,
+      "email_non_reserved": 1216,
+      "long_digit_run": 27493
+    }
+  },
+  "coverage": {
+    "tracked": {
+      "text_files_truncated": 0,
+      "text_files_not_scanned": 0
+    },
+    "ignored_in_scope": {
+      "text_files_truncated": 1,
+      "text_files_not_scanned": 0
+    }
+  },
+  "redaction": {
+    "redacted": true,
+    "removed_fields": [
+      "findings",
+      "summary.*.image_samples",
+      "summary.*.hit_samples"
+    ],
+    "kept_path_fields": [
+      "summary.*.top_level_bytes[].prefix",
+      "summary.*.large_files[].path"
+    ],
+    "dropped_top_level_entries": 10,
+    "output_path_count": 33,
+    "output_path_scan": {
+      "email": 0,
+      "long_digit_run": 0,
+      "identity_keyword": 0,
+      "credential_keyword": 0
+    },
+    "identity_hits_excluding_guide": 0,
+    "note": "脱敏模式只保留聚合数字、目录前缀与大文件资产路径；逐文件明细、截图样例与命中样例路径全部移除。output_path_scan 只输出计数，不输出任何匹配值。identity_keyword 会把 guide 误判为 uid，因此额外给出剔除 guide 后的命中数。top_level_bytes 只保留确认为目录的前缀；前缀本身就是文件名时丢弃并计入dropped_top_level_entries，否则脱敏输出仍会泄露文件名。coverage 中的截断/未扫描文件数说明文本模式计数是下界。"
+  }
+}
