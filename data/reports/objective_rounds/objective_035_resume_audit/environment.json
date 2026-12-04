@@ -1,0 +1,21 @@
+{
+  "captured_at": "2026-12-04T16:15:45.986999+00:00",
+  "python": "3.12.10",
+  "python_executable": "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "platform": "Windows-11-10.0.26340-SP0",
+  "machine": "AMD64",
+  "git_head": "48bdbce47150e28cabc5e5b3938f345562cab51f",
+  "git_branch": "main",
+  "git_status": [
+    "M data/reports/handoff/validation.json",
+    " M github_sync.json",
+    "?? data/reports/objective_rounds/objective_035_resume_audit/",
+    "?? scripts/audit_resume_state.py",
+    "?? tests/test_audit_resume_state.py"
+  ],
+  "tracked_files": 608,
+  "torch": "2.11.0+cu126",
+  "cuda_available": true,
+  "cuda_device": "NVIDIA GeForce RTX 3060 Ti",
+  "opencv": "4.14.0"
+}

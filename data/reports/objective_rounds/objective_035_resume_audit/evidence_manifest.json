@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "mode": "objective_round_evidence_manifest",
+  "round_id": "objective_035_resume_state_audit",
+  "generated_at": "2026-12-04T16:23:59.538935+00:00",
+  "report_path": "data/reports/handoff/round_summary_resume_state_audit.md",
+  "report_sha256": "bb360919101a6eef16d5b0b9a62bf55894dfdc14865310281170d7297e8bc269",
+  "artifacts": [
+    {
+      "path": "scripts/audit_resume_state.py",
+      "role": "code",
+      "sha256": "bbdaf27bab2053dcf984f8bbe95724196573a49ff59edf38d6a7c8a196c1e791"
+    },
+    {
+      "path": "tests/test_audit_resume_state.py",
+      "role": "test",
+      "sha256": "a161ae32f79c93e326de987e5fb5f699110e5b3137cec69f73476cc84aadb7ba"
+    },
+    {
+      "path": "data/reports/objective_rounds/objective_035_resume_audit/full_regression.log",
+      "role": "log",
+      "sha256": "d2907b5506703d1fac1ef3c22a95bf9ea267d92b072ec30862943b0569ceace2"
+    },
+    {
+      "path": "data/reports/objective_rounds/objective_035_resume_audit/resume_state_audit.json",
+      "role": "log",
+      "sha256": "a96942054f974c2a4404e5fe2966368bfe7dcb47b2df5c3f278b6171805863b6"
+    },
+    {
+      "path": "data/reports/objective_rounds/objective_035_resume_audit/handoff_verify.json",
+      "role": "log",
+      "sha256": "7336648510b7f88066614f69f8285a7ef964da85aa75ff13e432218322bff217"
+    },
+    {
+      "path": "data/reports/objective_rounds/objective_035_resume_audit/new_tests.log",
+      "role": "log",
+      "sha256": "a60b34c82577b0ab6068cb38130299ce77a89d0ac631691c2182602adbb177eb"
+    }
+  ],
+  "transcoded_to_utf8": [
+    "full_regression.log",
+    "new_tests.log",
+    "handoff_verify_stdout.log",
+    "resume_state_audit_stdout.log"
+  ],
+  "extra_evidence": [
+    {
+      "path": "data/reports/objective_rounds/objective_035_resume_audit/current_objective_pasted_20261205.txt",
+      "sha256": "1a668187bd5b67d37f03b60e23a8d640ac7ae84598c02e47270c0c7fe8aa59db"
+    },
+    {
+      "path": "data/reports/objective_rounds/objective_035_resume_audit/environment.json",
+      "sha256": "439623674db5a1903732a39f9c2ce4710244bc9c8a5f3838c57fbdd2c565f7d6"
+    },
+    {
+      "path": "data/reports/objective_rounds/objective_035_resume_audit/resume_state_audit_stdout.log",
+      "sha256": "be668681842adb9e64d4daa119f94fda3df6c945f6a4138ed9d700f6f7f20294"
+    },
+    {
+      "path": "data/reports/objective_rounds/objective_035_resume_audit/handoff_verify_stdout.log",
+      "sha256": "7336648510b7f88066614f69f8285a7ef964da85aa75ff13e432218322bff217"
+    },
+    {
+      "path": "data/reports/objective_rounds/objective_035_resume_audit/full_regression_exit_code.txt",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "mode": "astralpilot_handoff_validation",
+  "generated_at": "2026-12-04T16:16:14.107317+00:00",
+  "root": "D:\\xiix",
+  "handoff_path": "D:\\xiix\\handoff.json",
+  "handoff_sha256": "581a5bc3260390df8761b9a07d2bf47d385b80c2b12060e40f8a8d5c0e24c8b8",
+  "status": "failed",
+  "passed": false,
+  "required_fields_checked": 24,
+  "evidence_files_verified": 176,
+  "source_tree_recomputed": true,
+  "smoke": {
+    "requested": true,
+    "status": "passed",
+    "command": [
+      "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-m",
+      "astralpilot.cli",
+      "info"
+    ],
+    "exit_code": 0,
+    "log_path": "data/reports/handoff/smoke.log",
+    "log_sha256": "3574ea49d4084a952673ae285bb1f868e9cb7ad8e678a37f811a024fe2bfb290"
+  },
+  "errors": [
+    "source tree hash mismatch",
+    "evidence hash mismatch: HANDOFF.md",
+    "evidence hash mismatch: github_sync.json",
+    "objective round audit failed on recomputation",
+    "github sync revalidation failed: ValueError: github_sync.json 校验失败：unexpected dirty files after sync: ['data/reports/objective_rounds/objective_035_resume_audit/', 'scripts/audit_resume_state.py', 'tests/test_audit_resume_state.py']",
+    "process Git state mismatch"
+  ],
+  "wall_ms": 3944.174
+}

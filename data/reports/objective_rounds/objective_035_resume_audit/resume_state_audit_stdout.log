@@ -1,0 +1,78 @@
+{
+  "status": "drift",
+  "summary": {
+    "total": 13,
+    "ok": 8,
+    "gate": 1,
+    "drift": 4,
+    "blocked": 0
+  },
+  "exit_code": 1,
+  "findings": [
+    {
+      "id": "github_sync_readable",
+      "status": "ok",
+      "detail": "github_sync.json 可解析"
+    },
+    {
+      "id": "ledger_readable",
+      "status": "ok",
+      "detail": "账本首行是 meta 记录"
+    },
+    {
+      "id": "worktree_vs_handoff_process_state",
+      "status": "drift",
+      "detail": "工作区脏文件与 handoff.process_state.uncommitted_files 不一致"
+    },
+    {
+      "id": "ledger_objective_hash",
+      "status": "ok",
+      "detail": "账本目标文件哈希一致"
+    },
+    {
+      "id": "objective_file_binding",
+      "status": "drift",
+      "detail": "handoff.objective_file 与账本 meta.objective_path 指向不同目标文件"
+    },
+    {
+      "id": "handoff_objective_text",
+      "status": "ok",
+      "detail": "handoff.objective 与 objective_file 内容一致"
+    },
+    {
+      "id": "current_objective_vs_frozen",
+      "status": "drift",
+      "detail": "当前目标文本与所有冻结目标文件都不一致"
+    },
+    {
+      "id": "github_sync_status",
+      "status": "ok",
+      "detail": "同步状态为 synced 且无待同步文件"
+    },
+    {
+      "id": "github_sync_head",
+      "status": "ok",
+      "detail": "github_sync 记录与当前 HEAD 一致"
+    },
+    {
+      "id": "ledger_evidence_binding",
+      "status": "ok",
+      "detail": "轮次账本与 handoff 证据哈希一致"
+    },
+    {
+      "id": "handoff_snapshot_freshness",
+      "status": "drift",
+      "detail": "交接快照生成时间早于当前 HEAD 提交时间，快照未覆盖最新提交"
+    },
+    {
+      "id": "safety_boundary",
+      "status": "ok",
+      "detail": "安全边界模式 learning_first_read_only，真实输入授权=False"
+    },
+    {
+      "id": "label_policy_confirmation",
+      "status": "gate",
+      "detail": "loading/login/story_complete 标签政策仍待用户确认，未确认前不得训练或部署"
+    }
+  ]
+}
