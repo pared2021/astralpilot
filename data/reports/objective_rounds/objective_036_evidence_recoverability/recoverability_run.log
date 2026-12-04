@@ -1,0 +1,15 @@
+exit_code=1
+mode=objective_evidence_recoverability_audit
+git_available=True
+rounds_scanned=35
+bindings_scanned=429
+drift_total=4
+classification_intact=425
+classification_recoverable_from_git=2
+classification_recoverable_by_normalization=0
+classification_unrecoverable=2
+classification_missing_file=0
+finding round=objective_032_github_sync_contract role=log classification=recoverable_from_git path=github_sync.json
+finding round=objective_032_github_sync_contract role=log classification=recoverable_from_git path=.gitignore
+finding round=objective_034_independent_reverify role=report classification=unrecoverable path=data/reports/handoff/round_summary_independent_reverify.md
+finding round=objective_034_independent_reverify role=log classification=unrecoverable path=data/reports/objective_rounds/objective_034_independent_reverify/regression_gate_blocked.md
