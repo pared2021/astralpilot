@@ -1,0 +1,28 @@
+exit_code=1
+wall_s=33.94
+mode=objective_evidence_policy_impact_audit
+bindings_total=446
+unique_bindings=430
+eol_lf_stays_reproducible=0
+eol_lf_would_become_reproducible=54
+eol_lf_would_become_broken=19
+eol_lf_stays_broken=6
+eol_lf_not_in_head=351
+not_in_head_ignored_by_rule=351
+not_in_head_untracked_not_ignored=0
+not_in_head_missing_file=0
+rule bindings=42 paths=42 bytes=544238 rule=.gitignore:220:/data/reports/objective_rounds/objective_028_map_dataset_materialization/
+rule bindings=28 paths=28 bytes=1263249 rule=.gitignore:217:/data/reports/objective_rounds/objective_027_map_holdout_finetune/
+rule bindings=26 paths=26 bytes=557445 rule=.gitignore:224:/data/reports/objective_rounds/objective_032_github_sync_contract/
+rule bindings=24 paths=24 bytes=855918 rule=.gitignore:182:/data/reports/objective_nn_real_pilot/
+rule bindings=19 paths=19 bytes=246812 rule=.gitignore:201:/data/reports/objective_rounds/objective_011_final_handoff/
+rule bindings=19 paths=19 bytes=416528 rule=.gitignore:215:/data/reports/objective_rounds/objective_025_map_blind_baseline/
+rule bindings=18 paths=18 bytes=272935 rule=.gitignore:216:/data/reports/objective_rounds/objective_026_production_approval_enforcement/
+rule bindings=18 paths=18 bytes=354823 rule=.gitignore:222:/data/reports/objective_rounds/objective_030_map_training_input_preflight/
+rule bindings=18 paths=18 bytes=411474 rule=.gitignore:223:/data/reports/objective_rounds/objective_031_map_label_policy/
+rule bindings=15 paths=15 bytes=398319 rule=.gitignore:194:/data/reports/objective_rounds/objective_005_model_trusted_binding/
+rule bindings=12 paths=12 bytes=268169 rule=.gitignore:214:/data/reports/objective_rounds/objective_024_daily_training_tie_priority/
+rule bindings=11 paths=11 bytes=200466 rule=.gitignore:221:/data/reports/objective_rounds/objective_029_missing_real_targets_capture/
+rule bindings=10 paths=10 bytes=87848 rule=.gitignore:196:/data/reports/objective_rounds/objective_007_recovery_shell/
+rule bindings=10 paths=10 bytes=54163 rule=.gitignore:197:/data/reports/objective_rounds/objective_008_ledger_artifact_gate/
+rule bindings=8 paths=8 bytes=208067 rule=.gitignore:199:/data/reports/objective_rounds/objective_009_report_hash_binding/
