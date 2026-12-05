@@ -1,0 +1,5 @@
+command=C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe -m pytest D:\xiix\tests\test_audit_clean_clone_verification.py --basetemp=C:/Users/Administrator/AppData/Local/Temp/astralpilot_pytest_basetemp
+exit_code=0
+elapsed_seconds=10.11
+........................................                                 [100%]
+40 passed in 9.52s

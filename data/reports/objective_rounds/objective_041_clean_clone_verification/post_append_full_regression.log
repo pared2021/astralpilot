@@ -1,0 +1,52 @@
+command=C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe -m pytest --basetemp=C:/Users/Administrator/AppData/Local/Temp/astralpilot_pytest_basetemp
+exit_code=1
+elapsed_seconds=282.55
+........................................................................ [  3%]
+........................................................................ [  7%]
+........................................................................ [ 11%]
+........................................................................ [ 15%]
+........................................................................ [ 19%]
+........................................................................ [ 22%]
+........................................................................ [ 26%]
+........................................................................ [ 30%]
+........................................................................ [ 34%]
+........................................................................ [ 38%]
+........................................................................ [ 42%]
+........................................................................ [ 45%]
+........................................................................ [ 49%]
+......................................s................................. [ 53%]
+........................................................................ [ 57%]
+........................................................................ [ 61%]
+......s...s........s.................................................... [ 64%]
+.........................s.............................................. [ 68%]
+.....................................................................s.. [ 72%]
+.......................................................F................ [ 76%]
+........................................................................ [ 80%]
+........................................................................ [ 84%]
+..........................................................s..........s.. [ 87%]
+........................................................................ [ 91%]
+........................................................................ [ 95%]
+........................................................................ [ 99%]
+.............                                                            [100%]
+================================== FAILURES ===================================
+__________________ test_cli_forwards_independent_group_gate ___________________
+tests\test_real_coverage_audit.py:389: in test_cli_forwards_independent_group_gate
+    _save_image(corpus, "login", cv2.convertScaleAbs(base, alpha=0.99, beta=index))
+tests\test_real_coverage_audit.py:41: in _save_image
+    return capture_real_frame.save_capture(
+scripts\capture_real_frame.py:132: in save_capture
+    with target.open("xb") as stream:
+         ^^^^^^^^^^^^^^^^^
+C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileExistsError: [Errno 17] File exists: 'C:\\Users\\Administrator\\AppData\\Local\\Temp\\astralpilot_pytest_basetemp\\test_cli_forwards_independent_0\\corpus\\login_20261205_014515_997225.png'
+============================== warnings summary ===============================
+tests/test_evaluate_user_screenshot_imports.py::test_threshold_failure_returns_one
+  C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\site-packages\onnxruntime\capi\onnxruntime_inference_collection.py:123: UserWarning: Specified provider 'CUDAExecutionProvider' is not in available provider names.Available providers: 'DmlExecutionProvider, CPUExecutionProvider'
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_real_coverage_audit.py::test_cli_forwards_independent_group_gate
+1 failed, 1876 passed, 8 skipped, 1 warning in 280.17s (0:04:40)

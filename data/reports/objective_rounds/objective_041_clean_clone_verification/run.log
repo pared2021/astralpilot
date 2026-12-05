@@ -1,0 +1,49 @@
+command=C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe D:\xiix\scripts\audit_clean_clone_verification.py --root D:/xiix --handoff D:/xiix/handoff.json --redact --out D:\xiix\data\reports\objective_rounds\objective_041_clean_clone_verification\clean_clone_verification.json
+exit_code=1
+elapsed_seconds=7.00
+mode=objective_clean_clone_verification
+scratch_dir=C:\Users\ADMINI~1\AppData\Local\Temp\astralpilot_clean_clone__s9fp5ni
+clone_exit_code=0
+clone_required_roles_missing=4
+  clone_missing_role=historical_iteration_manifest
+  clone_missing_role=objective_round_audit
+  clone_missing_role=real_nn_pilot_log
+  clone_missing_role=real_nn_pilot_report
+worktree_required_roles_missing=0
+clone_source_tree files=303 sha256=ae26734ba282947be9b395ec2b4294b7f3f2380d88150ddd072b2608885ccd5e
+clone_recorded_source_tree files=291 sha256=9f20f9d6d39e980fc32bb108ee976c6cc2f30a12b1b1a90978426cb74eab0dde
+clone_source_tree_matches_recorded=False
+clone_handoff_verify status=failed errors=164
+  clone_handoff_category=evidence_hash_mismatch count=85
+  clone_handoff_category=evidence_missing count=73
+  clone_handoff_category=other count=6
+clone_round_audit status=failed errors=428 affected_rounds=38
+  clone_round_category=artifact_hash_mismatch count=38
+  clone_round_category=artifact_missing count=352
+  clone_round_category=historical_manifest_missing count=1
+  clone_round_category=objective_hash_mismatch count=1
+  clone_round_category=other count=1
+  clone_round_category=round_report_hash_mismatch count=35
+clone_blockers=4
+  clone_blocker kind=required_role_missing count=4
+  clone_blocker kind=source_tree_mismatch count=1
+  clone_blocker kind=handoff_verify_failed count=164
+  clone_blocker kind=round_audit_failed count=428
+worktree_source_tree files=305 sha256=2845bf287b197b89a579ee65235512a4d38c76e7ba50213335b5aaac8548184f
+worktree_recorded_source_tree files=303 sha256=a64b1d83a2ddd5974a35dfc5504424199fc2823ccc76ca74ab9066129f98e32f
+worktree_source_tree_matches_recorded=False
+worktree_handoff_verify status=failed errors=5
+  worktree_handoff_category=evidence_hash_mismatch count=1
+  worktree_handoff_category=other count=4
+worktree_round_audit status=failed errors=2 affected_rounds=1
+  worktree_round_category=artifact_hash_mismatch count=1
+  worktree_round_category=round_report_hash_mismatch count=1
+worktree_blockers=3
+  worktree_blocker kind=source_tree_mismatch count=1
+  worktree_blocker kind=handoff_verify_failed count=5
+  worktree_blocker kind=round_audit_failed count=2
+new_blocker_kinds=required_role_missing
+new_error_categories handoff_verify=evidence_missing round_audit=artifact_missing,historical_manifest_missing,objective_hash_mismatch,other
+clean_clone_verified=False
+clone_introduced_new_blockers=True
+redacted_tokens=23

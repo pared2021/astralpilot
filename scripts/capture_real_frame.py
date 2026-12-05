@@ -111,7 +111,15 @@ def save_capture(
 
     captured_at = datetime.now(timezone.utc).isoformat()
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S_%f")
+    directory.mkdir(parents=True, exist_ok=True)
     target = directory / f"{label}_{stamp}.png"
+    collision_index = 1
+    while target.exists():
+        # 系统时钟粒度可能让连续两次调用得到同一时间戳，排他创建会直接失败。
+        target = directory / f"{label}_{stamp}_{collision_index}.png"
+        collision_index += 1
+        if collision_index > 1000:
+            raise FileExistsError(f"无法为 {label} 生成唯一截图文件名：{directory}")
     record = {
         "path": str(target),
         "label": label,
@@ -127,7 +135,6 @@ def save_capture(
         "input_controller_created": False,
         "keyboard_mouse_input_sent": False,
     }
-    directory.mkdir(parents=True, exist_ok=True)
     try:
         with target.open("xb") as stream:
             stream.write(png)

@@ -1,0 +1,562 @@
+{
+  "schema_version": 2,
+  "mode": "objective_clean_clone_verification",
+  "generated_at": "2026-12-05T01:30:41.759325+00:00",
+  "root": "D:\\xiix",
+  "handoff_path": "D:\\xiix\\handoff.json",
+  "scratch_dir": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\astralpilot_clean_clone__s9fp5ni",
+  "clone_dir": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\astralpilot_clean_clone__s9fp5ni\\clone",
+  "clone": {
+    "command": "git clone --quiet --no-hardlinks <root> <destination>",
+    "exit_code": 0,
+    "stderr": ""
+  },
+  "clone_side": {
+    "side": "clone",
+    "repo": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\astralpilot_clean_clone__s9fp5ni\\clone",
+    "handoff_path": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\astralpilot_clean_clone__s9fp5ni\\clone\\handoff.json",
+    "required_roles": [
+      {
+        "role": "github_sync_state",
+        "path": "github_sync.json",
+        "present": true
+      },
+      {
+        "role": "historical_iteration_manifest",
+        "path": "data/reports/historical_iteration_manifest.json",
+        "present": false
+      },
+      {
+        "role": "independent_nn_metrics_review",
+        "path": "data/reports/handoff/independent_validation_nn_metrics.md",
+        "present": true
+      },
+      {
+        "role": "objective_round_audit",
+        "path": "data/reports/objective_round_audit.json",
+        "present": false
+      },
+      {
+        "role": "objective_round_ledger",
+        "path": "data/reports/objective_rounds.jsonl",
+        "present": true
+      },
+      {
+        "role": "objective_round_ledger_auditor",
+        "path": "scripts/audit_objective_rounds.py",
+        "present": true
+      },
+      {
+        "role": "objective_round_ledger_tests",
+        "path": "tests/test_audit_objective_rounds.py",
+        "present": true
+      },
+      {
+        "role": "real_nn_gate_tests",
+        "path": "tests/test_evaluate_user_screenshot_imports.py",
+        "present": true
+      },
+      {
+        "role": "real_nn_identity_runtime",
+        "path": "astralpilot/perception/uinet/infer.py",
+        "present": true
+      },
+      {
+        "role": "real_nn_identity_tests",
+        "path": "tests/test_cli_knn.py",
+        "present": true
+      },
+      {
+        "role": "real_nn_metric_tests",
+        "path": "tests/test_evaluate_real_samples.py",
+        "present": true
+      },
+      {
+        "role": "real_nn_pilot_evaluator",
+        "path": "scripts/evaluate_real_samples.py",
+        "present": true
+      },
+      {
+        "role": "real_nn_pilot_log",
+        "path": "data/reports/objective_nn_real_pilot/evaluation_trusted_final.log",
+        "present": false
+      },
+      {
+        "role": "real_nn_pilot_report",
+        "path": "data/reports/objective_nn_real_pilot/evaluation_trusted_final.json",
+        "present": false
+      }
+    ],
+    "required_roles_missing": [
+      "historical_iteration_manifest",
+      "objective_round_audit",
+      "real_nn_pilot_log",
+      "real_nn_pilot_report"
+    ],
+    "source_tree": {
+      "files": 303,
+      "sha256": "ae26734ba282947be9b395ec2b4294b7f3f2380d88150ddd072b2608885ccd5e"
+    },
+    "recorded_source_tree": {
+      "files": 291,
+      "sha256": "9f20f9d6d39e980fc32bb108ee976c6cc2f30a12b1b1a90978426cb74eab0dde"
+    },
+    "source_tree_matches_recorded": false,
+    "handoff_verify": {
+      "exit_code": 1,
+      "parsed": true,
+      "status": "failed",
+      "errors": {
+        "total": 164,
+        "categories": {
+          "evidence_hash_mismatch": 85,
+          "evidence_missing": 73,
+          "other": 6
+        },
+        "samples": {
+          "evidence_hash_mismatch": [
+            "evidence hash mismatch: .gitignore",
+            "evidence hash mismatch: HANDOFF.md",
+            "evidence hash mismatch: LICENSE",
+            "evidence hash mismatch: assets/real_batch_manifest.example.json",
+            "evidence hash mismatch: assets/real_capture_checklist.example.json",
+            "evidence hash mismatch: astralpilot/action/win32ctl.py",
+            "evidence hash mismatch: astralpilot/capture/window.py",
+            "evidence hash mismatch: astralpilot/gui/app.py",
+            "evidence hash mismatch: astralpilot/perception/fusion.py",
+            "evidence hash mismatch: astralpilot/perception/uinet/infer.py"
+          ],
+          "evidence_missing": [
+            "evidence missing: <redacted:untracked-path>",
+            "evidence missing: <redacted:untracked-path>",
+            "evidence missing: <redacted:untracked-path>",
+            "evidence missing: <redacted:untracked-path>",
+            "evidence missing: <redacted:untracked-path>",
+            "evidence missing: <redacted:untracked-path>",
+            "evidence missing: <redacted:untracked-path>",
+            "evidence missing: <redacted:untracked-path>",
+            "evidence missing: <redacted:untracked-path>",
+            "evidence missing: <redacted:untracked-path>"
+          ],
+          "other": [
+            "handoff root mismatch",
+            "source tree hash mismatch",
+            "objective round audit revalidation failed: FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\Administrator\\\\AppData\\\\Local\\\\Temp\\\\astralpilot_clean_clone__s9fp5ni\\\\clone\\\\data\\\\reports\\\\objective_round_audit.json'",
+            "github sync revalidation failed: ValueError: github_sync.json 校验失败：preflight log hash mismatch；Git remote URL mismatch；Git HEAD mismatch；remote-tracking ref mismatch",
+            "research audit missing or outside root",
+            "process Git state mismatch"
+          ]
+        }
+      },
+      "evidence_files_verified": 20,
+      "source_tree_recomputed": true,
+      "raw_report_path": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\astralpilot_clean_clone__s9fp5ni\\clone_handoff_verify.json"
+    },
+    "round_audit": {
+      "exit_code": 1,
+      "parsed": true,
+      "status": "failed",
+      "errors": {
+        "total": 428,
+        "categories": {
+          "artifact_hash_mismatch": 38,
+          "artifact_missing": 352,
+          "historical_manifest_missing": 1,
+          "objective_hash_mismatch": 1,
+          "other": 1,
+          "round_report_hash_mismatch": 35
+        },
+        "samples": {
+          "artifact_hash_mismatch": [
+            "objective_001_controlled_handoff: artifact hash mismatch: data/reports/handoff/independent_validation_final.md",
+            "objective_002_peer_evolution: artifact hash mismatch: data/reports/handoff/ruff.log",
+            "objective_003_real_batch_preflight: artifact hash mismatch: data/reports/handoff/preflight_ruff.log",
+            "objective_004_round_evidence_ledger: artifact hash mismatch: data/reports/handoff/independent_validation_round_ledger.md",
+            "objective_004_round_evidence_ledger: artifact hash mismatch: data/reports/handoff/round_ledger_ruff.log",
+            "objective_005_model_trusted_binding: artifact hash mismatch: data/reports/handoff/independent_validation_nn_metrics.md",
+            "objective_006_dependency_lock: artifact hash mismatch: pyproject.toml",
+            "objective_006_dependency_lock: artifact hash mismatch: uv.lock",
+            "objective_020_handoff_consistency: artifact hash mismatch: data/reports/handoff/round_summary_handoff_consistency.md",
+            "objective_021_daily_reward_capture: artifact hash mismatch: data/reports/handoff/round_summary_daily_reward_capture.md"
+          ],
+          "artifact_missing": [
+            "objective_002_peer_evolution: artifact missing: <redacted:untracked-path>",
+            "objective_005_model_trusted_binding: artifact missing: <redacted:untracked-path>",
+            "objective_005_model_trusted_binding: artifact missing: <redacted:untracked-path>",
+            "objective_005_model_trusted_binding: artifact missing: <redacted:untracked-path>",
+            "objective_005_model_trusted_binding: artifact missing: <redacted:untracked-path>",
+            "objective_005_model_trusted_binding: artifact missing: <redacted:untracked-path>",
+            "objective_005_model_trusted_binding: artifact missing: <redacted:untracked-path>",
+            "objective_005_model_trusted_binding: artifact missing: <redacted:untracked-path>",
+            "objective_005_model_trusted_binding: artifact missing: <redacted:untracked-path>",
+            "objective_005_model_trusted_binding: artifact missing: <redacted:untracked-path>"
+          ],
+          "historical_manifest_missing": [
+            "historical manifest missing"
+          ],
+          "objective_hash_mismatch": [
+            "objective hash mismatch"
+          ],
+          "other": [
+            "objective_015_training_v2: elimination record missing"
+          ],
+          "round_report_hash_mismatch": [
+            "objective_001_controlled_handoff: round report hash mismatch",
+            "objective_002_peer_evolution: round report hash mismatch",
+            "objective_003_real_batch_preflight: round report hash mismatch",
+            "objective_004_round_evidence_ledger: round report hash mismatch",
+            "objective_005_model_trusted_binding: round report hash mismatch",
+            "objective_006_dependency_lock: round report hash mismatch",
+            "objective_007_recovery_shell: round report hash mismatch",
+            "objective_008_ledger_artifact_gate: round report hash mismatch",
+            "objective_009_report_hash_binding: round report hash mismatch",
+            "objective_010_next_action_refresh: round report hash mismatch"
+          ]
+        }
+      },
+      "affected_rounds": [
+        "objective_001_controlled_handoff",
+        "objective_002_peer_evolution",
+        "objective_003_real_batch_preflight",
+        "objective_004_round_evidence_ledger",
+        "objective_005_model_trusted_binding",
+        "objective_006_dependency_lock",
+        "objective_007_recovery_shell",
+        "objective_008_ledger_artifact_gate",
+        "objective_009_report_hash_binding",
+        "objective_010_next_action_refresh",
+        "objective_011_final_handoff",
+        "objective_012_live_input_capture",
+        "objective_013_handoff_refine",
+        "objective_014_training_attempt",
+        "objective_015_training_v2",
+        "objective_016_finetune_deploy",
+        "objective_017_handoff_refine2",
+        "objective_018_main_menu_deploy",
+        "objective_019_mail_2nd",
+        "objective_020_handoff_consistency",
+        "objective_021_daily_reward_capture",
+        "objective_022_dispatch_2nd_group",
+        "objective_023_daily_training_fusion_veto",
+        "objective_024_daily_training_tie_priority",
+        "objective_025_map_blind_baseline",
+        "objective_026_production_approval_enforcement",
+        "objective_027_map_holdout_finetune",
+        "objective_028_map_dataset_materialization",
+        "objective_029_missing_real_targets_capture",
+        "objective_030_map_training_input_preflight",
+        "objective_031_map_label_policy",
+        "objective_032_github_sync_contract",
+        "objective_033_login_corpus_real_frames_import",
+        "objective_034_independent_reverify",
+        "objective_035_resume_state_audit",
+        "objective_036_evidence_recoverability",
+        "objective_037_clean_clone_reproducibility",
+        "objective_038_policy_impact"
+      ],
+      "affected_round_count": 38,
+      "summary": {
+        "rounds_total": 40,
+        "rounds_passed": 2,
+        "rounds_partial": 0,
+        "rounds_failed": 38,
+        "elimination_records_required": 1,
+        "historical_iteration_summaries_excluded": 0
+      },
+      "raw_report_path": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\astralpilot_clean_clone__s9fp5ni\\clone_round_audit.json"
+    },
+    "blockers": [
+      {
+        "kind": "required_role_missing",
+        "side": "clone",
+        "count": 4,
+        "detail": [
+          "historical_iteration_manifest",
+          "objective_round_audit",
+          "real_nn_pilot_log",
+          "real_nn_pilot_report"
+        ]
+      },
+      {
+        "kind": "source_tree_mismatch",
+        "side": "clone",
+        "count": 1,
+        "detail": {
+          "recorded_files": 291,
+          "recorded_sha256": "9f20f9d6d39e980fc32bb108ee976c6cc2f30a12b1b1a90978426cb74eab0dde",
+          "side_files": 303,
+          "side_sha256": "ae26734ba282947be9b395ec2b4294b7f3f2380d88150ddd072b2608885ccd5e"
+        }
+      },
+      {
+        "kind": "handoff_verify_failed",
+        "side": "clone",
+        "count": 164,
+        "detail": {
+          "evidence_hash_mismatch": 85,
+          "evidence_missing": 73,
+          "other": 6
+        }
+      },
+      {
+        "kind": "round_audit_failed",
+        "side": "clone",
+        "count": 428,
+        "detail": {
+          "artifact_hash_mismatch": 38,
+          "artifact_missing": 352,
+          "historical_manifest_missing": 1,
+          "objective_hash_mismatch": 1,
+          "other": 1,
+          "round_report_hash_mismatch": 35
+        }
+      }
+    ]
+  },
+  "worktree_side": {
+    "side": "worktree",
+    "repo": "D:\\xiix",
+    "handoff_path": "D:\\xiix\\handoff.json",
+    "required_roles": [
+      {
+        "role": "github_sync_state",
+        "path": "github_sync.json",
+        "present": true
+      },
+      {
+        "role": "historical_iteration_manifest",
+        "path": "data/reports/historical_iteration_manifest.json",
+        "present": true
+      },
+      {
+        "role": "independent_nn_metrics_review",
+        "path": "data/reports/handoff/independent_validation_nn_metrics.md",
+        "present": true
+      },
+      {
+        "role": "objective_round_audit",
+        "path": "data/reports/objective_round_audit.json",
+        "present": true
+      },
+      {
+        "role": "objective_round_ledger",
+        "path": "data/reports/objective_rounds.jsonl",
+        "present": true
+      },
+      {
+        "role": "objective_round_ledger_auditor",
+        "path": "scripts/audit_objective_rounds.py",
+        "present": true
+      },
+      {
+        "role": "objective_round_ledger_tests",
+        "path": "tests/test_audit_objective_rounds.py",
+        "present": true
+      },
+      {
+        "role": "real_nn_gate_tests",
+        "path": "tests/test_evaluate_user_screenshot_imports.py",
+        "present": true
+      },
+      {
+        "role": "real_nn_identity_runtime",
+        "path": "astralpilot/perception/uinet/infer.py",
+        "present": true
+      },
+      {
+        "role": "real_nn_identity_tests",
+        "path": "tests/test_cli_knn.py",
+        "present": true
+      },
+      {
+        "role": "real_nn_metric_tests",
+        "path": "tests/test_evaluate_real_samples.py",
+        "present": true
+      },
+      {
+        "role": "real_nn_pilot_evaluator",
+        "path": "scripts/evaluate_real_samples.py",
+        "present": true
+      },
+      {
+        "role": "real_nn_pilot_log",
+        "path": "data/reports/objective_nn_real_pilot/evaluation_trusted_final.log",
+        "present": true
+      },
+      {
+        "role": "real_nn_pilot_report",
+        "path": "data/reports/objective_nn_real_pilot/evaluation_trusted_final.json",
+        "present": true
+      }
+    ],
+    "required_roles_missing": [],
+    "source_tree": {
+      "files": 305,
+      "sha256": "2845bf287b197b89a579ee65235512a4d38c76e7ba50213335b5aaac8548184f"
+    },
+    "recorded_source_tree": {
+      "files": 303,
+      "sha256": "a64b1d83a2ddd5974a35dfc5504424199fc2823ccc76ca74ab9066129f98e32f"
+    },
+    "source_tree_matches_recorded": false,
+    "handoff_verify": {
+      "exit_code": 1,
+      "parsed": true,
+      "status": "failed",
+      "errors": {
+        "total": 5,
+        "categories": {
+          "evidence_hash_mismatch": 1,
+          "other": 4
+        },
+        "samples": {
+          "evidence_hash_mismatch": [
+            "evidence hash mismatch: data/reports/objective_round_audit.json"
+          ],
+          "other": [
+            "source tree hash mismatch",
+            "objective round audit failed on recomputation",
+            "github sync revalidation failed: ValueError: github_sync.json 校验失败：unexpected dirty files after sync: ['<redacted:untracked-path>', '<redacted:untracked-path>']",
+            "process Git state mismatch"
+          ]
+        }
+      },
+      "evidence_files_verified": 177,
+      "source_tree_recomputed": true,
+      "raw_report_path": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\astralpilot_clean_clone__s9fp5ni\\worktree_handoff_verify.json"
+    },
+    "round_audit": {
+      "exit_code": 1,
+      "parsed": true,
+      "status": "failed",
+      "errors": {
+        "total": 2,
+        "categories": {
+          "artifact_hash_mismatch": 1,
+          "round_report_hash_mismatch": 1
+        },
+        "samples": {
+          "artifact_hash_mismatch": [
+            "objective_034_independent_reverify: artifact hash mismatch: <redacted:untracked-path>"
+          ],
+          "round_report_hash_mismatch": [
+            "objective_034_independent_reverify: round report hash mismatch"
+          ]
+        }
+      },
+      "affected_rounds": [
+        "objective_034_independent_reverify"
+      ],
+      "affected_round_count": 1,
+      "summary": {
+        "rounds_total": 40,
+        "rounds_passed": 35,
+        "rounds_partial": 4,
+        "rounds_failed": 1,
+        "elimination_records_required": 1,
+        "historical_iteration_summaries_excluded": 56
+      },
+      "raw_report_path": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\astralpilot_clean_clone__s9fp5ni\\worktree_round_audit.json"
+    },
+    "blockers": [
+      {
+        "kind": "source_tree_mismatch",
+        "side": "worktree",
+        "count": 1,
+        "detail": {
+          "recorded_files": 303,
+          "recorded_sha256": "a64b1d83a2ddd5974a35dfc5504424199fc2823ccc76ca74ab9066129f98e32f",
+          "side_files": 305,
+          "side_sha256": "2845bf287b197b89a579ee65235512a4d38c76e7ba50213335b5aaac8548184f"
+        }
+      },
+      {
+        "kind": "handoff_verify_failed",
+        "side": "worktree",
+        "count": 5,
+        "detail": {
+          "evidence_hash_mismatch": 1,
+          "other": 4
+        }
+      },
+      {
+        "kind": "round_audit_failed",
+        "side": "worktree",
+        "count": 2,
+        "detail": {
+          "artifact_hash_mismatch": 1,
+          "round_report_hash_mismatch": 1
+        }
+      }
+    ]
+  },
+  "new_blocker_kinds": [
+    "required_role_missing"
+  ],
+  "new_error_categories": {
+    "handoff_verify": [
+      "evidence_missing"
+    ],
+    "round_audit": [
+      "artifact_missing",
+      "historical_manifest_missing",
+      "objective_hash_mismatch",
+      "other"
+    ]
+  },
+  "blockers": [
+    {
+      "kind": "required_role_missing",
+      "side": "clone",
+      "count": 4,
+      "detail": [
+        "historical_iteration_manifest",
+        "objective_round_audit",
+        "real_nn_pilot_log",
+        "real_nn_pilot_report"
+      ]
+    },
+    {
+      "kind": "source_tree_mismatch",
+      "side": "clone",
+      "count": 1,
+      "detail": {
+        "recorded_files": 291,
+        "recorded_sha256": "9f20f9d6d39e980fc32bb108ee976c6cc2f30a12b1b1a90978426cb74eab0dde",
+        "side_files": 303,
+        "side_sha256": "ae26734ba282947be9b395ec2b4294b7f3f2380d88150ddd072b2608885ccd5e"
+      }
+    },
+    {
+      "kind": "handoff_verify_failed",
+      "side": "clone",
+      "count": 164,
+      "detail": {
+        "evidence_hash_mismatch": 85,
+        "evidence_missing": 73,
+        "other": 6
+      }
+    },
+    {
+      "kind": "round_audit_failed",
+      "side": "clone",
+      "count": 428,
+      "detail": {
+        "artifact_hash_mismatch": 38,
+        "artifact_missing": 352,
+        "historical_manifest_missing": 1,
+        "objective_hash_mismatch": 1,
+        "other": 1,
+        "round_report_hash_mismatch": 35
+      }
+    }
+  ],
+  "clean_clone_verified": false,
+  "clone_introduced_new_blockers": true,
+  "note": "克隆使用 git clone --no-hardlinks，检出配置取本机全局/系统 git 配置，与第 37、38、40 轮用 git cat-file --filters 测得的配置一致。两侧校验器都是各自仓库自带的代码：克隆侧是已提交代码，工作区侧是当前工作区代码。工作区侧的源码树包含本轮尚未提交的新文件，因此 source_tree_mismatch 可能同时出现在两侧，比较只针对克隆侧新出现的阻塞项类别。错误只给分类计数与有界样例，完整原始报告在 raw_report_path。临时目录不会删除，路径见 scratch_dir。",
+  "redaction": {
+    "mode": "untracked-path",
+    "redacted_tokens": 23,
+    "allowed_basis": "git ls-files of root and clone plus REQUIRED_EVIDENCE_ROLES"
+  }
+}

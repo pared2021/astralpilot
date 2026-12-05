@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 
 import cv2
@@ -402,3 +403,25 @@ def test_cli_forwards_independent_group_gate(tmp_path, capsys) -> None:
     assert report["gate"]["min_independent_groups"] == 2
     assert report["gate"]["passed"] is False
     assert "REPORT" in capsys.readouterr().out
+
+
+def test_save_capture_disambiguates_identical_timestamps(tmp_path, monkeypatch) -> None:
+    class _FrozenDatetime:
+        @staticmethod
+        def now(tz=None):
+            return datetime(2026, 12, 5, 1, 45, 15, 997225, tzinfo=timezone.utc)
+
+    monkeypatch.setattr(capture_real_frame, "datetime", _FrozenDatetime)
+
+    first = capture_real_frame.save_capture(
+        _pattern(1), tmp_path, "login", source_kind="offline_image",
+    )
+    second = capture_real_frame.save_capture(
+        _pattern(2), tmp_path, "login", source_kind="offline_image",
+    )
+
+    assert first["written"] is True
+    assert second["written"] is True
+    assert first["path"] != second["path"]
+    assert Path(second["path"]).is_file()
+    assert Path(second["path"]).name.endswith("_1.png")
