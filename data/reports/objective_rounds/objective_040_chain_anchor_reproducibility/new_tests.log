@@ -1,0 +1,4 @@
+command=C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe -m pytest D:\xiix\tests\test_audit_chain_anchor_reproducibility.py --basetemp=C:/Users/Administrator/AppData/Local/Temp/astralpilot_pytest_basetemp -q
+exit_code=0
+wall_s=30.69
+........................                                                 [100%]

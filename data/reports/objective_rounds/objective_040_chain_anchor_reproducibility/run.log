@@ -1,0 +1,97 @@
+run=full
+command=C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe D:\xiix\scripts\audit_chain_anchor_reproducibility.py --root D:\xiix --handoff D:\xiix\handoff.json --summary-only --out D:\xiix\data\reports\objective_round_audit_chain_anchor_full.json
+exit_code=1
+wall_s=33.37
+mode=objective_chain_anchor_reproducibility_audit
+handoff_sha256=b7149ee101cbc98c588c2fa1178d722530885ebf2ff3dd39012dadc3b0dae07d
+handoff_is_dirty=True
+tracked_files=654
+candidate_files=729
+classification_reproducible=235
+classification_eol_drift=411
+classification_uncommitted_change=4
+classification_content_drift=4
+classification_missing_in_worktree=0
+classification_ignored_absent_in_clone=73
+classification_untracked_absent_in_clone=2
+tracked_absent_in_clone=0
+source_tree files_worktree=303 files_in_head=301 recorded_files=301
+  absent_in_head_members=2
+  recorded_sha256=98ee9f64b38733a191e3afbb09b3350e2c02bf53a98921798edda21200c7aab9
+  worktree_sha256=98ee9f64b38733a191e3afbb09b3350e2c02bf53a98921798edda21200c7aab9
+  worktree_matches_recorded=True
+  clean_clone_sha256=6f1fda0ef84c1557bd278ab575affa911f2caf8c902fefd7a5a962e958f43e16
+  reproducible=False
+  non_reproducible_members=273
+required_roles reproducible=0/14
+  role=github_sync_state classification=uncommitted_change path=github_sync.json
+  role=historical_iteration_manifest classification=ignored_absent_in_clone path=data/reports/historical_iteration_manifest.json
+  role=independent_nn_metrics_review classification=eol_drift path=data/reports/handoff/independent_validation_nn_metrics.md
+  role=objective_round_audit classification=ignored_absent_in_clone path=data/reports/objective_round_audit.json
+  role=objective_round_ledger classification=eol_drift path=data/reports/objective_rounds.jsonl
+  role=objective_round_ledger_auditor classification=eol_drift path=scripts/audit_objective_rounds.py
+  role=objective_round_ledger_tests classification=eol_drift path=tests/test_audit_objective_rounds.py
+  role=real_nn_gate_tests classification=eol_drift path=tests/test_evaluate_user_screenshot_imports.py
+  role=real_nn_identity_runtime classification=eol_drift path=astralpilot/perception/uinet/infer.py
+  role=real_nn_identity_tests classification=eol_drift path=tests/test_cli_knn.py
+  role=real_nn_metric_tests classification=eol_drift path=tests/test_evaluate_real_samples.py
+  role=real_nn_pilot_evaluator classification=eol_drift path=scripts/evaluate_real_samples.py
+  role=real_nn_pilot_log classification=ignored_absent_in_clone path=data/reports/objective_nn_real_pilot/evaluation_trusted_final.log
+  role=real_nn_pilot_report classification=ignored_absent_in_clone path=data/reports/objective_nn_real_pilot/evaluation_trusted_final.json
+handoff_evidence total=178 recorded_matches_checkout=20 mismatched=158 absent=73
+chain_state path=data/reports/objective_rounds.jsonl classification=eol_drift
+chain_state path=handoff.json classification=uncommitted_change
+chain_state path=HANDOFF.md classification=uncommitted_change
+chain_state path=github_sync.json classification=uncommitted_change
+chain_state path=data/reports/handoff/validation.json classification=uncommitted_change
+blockers=404
+chain_reproducible_on_clean_clone=False
+run=redacted
+command=C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe D:\xiix\scripts\audit_chain_anchor_reproducibility.py --root D:\xiix --handoff D:\xiix\handoff.json --summary-only --redact --out D:\xiix\data\reports\objective_rounds\objective_040_chain_anchor_reproducibility\chain_anchor_reproducibility.json
+exit_code=1
+wall_s=33.58
+mode=objective_chain_anchor_reproducibility_audit
+handoff_sha256=b7149ee101cbc98c588c2fa1178d722530885ebf2ff3dd39012dadc3b0dae07d
+handoff_is_dirty=True
+tracked_files=654
+candidate_files=729
+classification_reproducible=235
+classification_eol_drift=411
+classification_uncommitted_change=4
+classification_content_drift=4
+classification_missing_in_worktree=0
+classification_ignored_absent_in_clone=73
+classification_untracked_absent_in_clone=2
+tracked_absent_in_clone=0
+source_tree files_worktree=303 files_in_head=301 recorded_files=301
+  absent_in_head_members=0
+  recorded_sha256=98ee9f64b38733a191e3afbb09b3350e2c02bf53a98921798edda21200c7aab9
+  worktree_sha256=98ee9f64b38733a191e3afbb09b3350e2c02bf53a98921798edda21200c7aab9
+  worktree_matches_recorded=True
+  clean_clone_sha256=6f1fda0ef84c1557bd278ab575affa911f2caf8c902fefd7a5a962e958f43e16
+  reproducible=False
+  non_reproducible_members=273
+required_roles reproducible=0/14
+  role=github_sync_state classification=uncommitted_change path=github_sync.json
+  role=historical_iteration_manifest classification=ignored_absent_in_clone path=data/reports/historical_iteration_manifest.json
+  role=independent_nn_metrics_review classification=eol_drift path=data/reports/handoff/independent_validation_nn_metrics.md
+  role=objective_round_audit classification=ignored_absent_in_clone path=data/reports/objective_round_audit.json
+  role=objective_round_ledger classification=eol_drift path=data/reports/objective_rounds.jsonl
+  role=objective_round_ledger_auditor classification=eol_drift path=scripts/audit_objective_rounds.py
+  role=objective_round_ledger_tests classification=eol_drift path=tests/test_audit_objective_rounds.py
+  role=real_nn_gate_tests classification=eol_drift path=tests/test_evaluate_user_screenshot_imports.py
+  role=real_nn_identity_runtime classification=eol_drift path=astralpilot/perception/uinet/infer.py
+  role=real_nn_identity_tests classification=eol_drift path=tests/test_cli_knn.py
+  role=real_nn_metric_tests classification=eol_drift path=tests/test_evaluate_real_samples.py
+  role=real_nn_pilot_evaluator classification=eol_drift path=scripts/evaluate_real_samples.py
+  role=real_nn_pilot_log classification=ignored_absent_in_clone path=data/reports/objective_nn_real_pilot/evaluation_trusted_final.log
+  role=real_nn_pilot_report classification=ignored_absent_in_clone path=data/reports/objective_nn_real_pilot/evaluation_trusted_final.json
+handoff_evidence total=178 recorded_matches_checkout=20 mismatched=89 absent=4
+chain_state path=data/reports/objective_rounds.jsonl classification=eol_drift
+chain_state path=handoff.json classification=uncommitted_change
+chain_state path=HANDOFF.md classification=uncommitted_change
+chain_state path=github_sync.json classification=uncommitted_change
+chain_state path=data/reports/handoff/validation.json classification=uncommitted_change
+blockers=333
+chain_reproducible_on_clean_clone=False
+redacted=True findings 537->466 blockers 404->333
