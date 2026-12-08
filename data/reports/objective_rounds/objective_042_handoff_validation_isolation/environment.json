@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "mode": "round_environment",
+  "captured_at": "2026-12-08T05:18:15.061271+00:00",
+  "root": "D:\\xiix",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "python_executable": "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "platform": "Windows-11-10.0.26340-SP0",
+  "pytest": "pytest 9.1.0",
+  "ruff": "ruff 0.15.20",
+  "git_head": "774383b81b4edb4165045e03ccca5d3af7412f6a",
+  "git_branch": "main",
+  "changed_files": {
+    "scripts/handoff.py": "8fd7fc145cca6c0bace5b02f95d645d908204d7f15b3cb34e1d6810d532b80b5",
+    "tests/test_handoff.py": "62f9e4deb03ad6347c4a28c9be395b5ae98c4fa08abdda2effe3b366e5b16ba0"
+  },
+  "repo_validation_before": "cdd6da5a9a61773d8abebe974994a8c84a6793c1d3e1487bb0a064e749d02dd9"
+}

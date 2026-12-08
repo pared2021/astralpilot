@@ -881,15 +881,24 @@ def build_handoff(
 def verify_handoff(
     root: str | Path = ROOT,
     *,
-    handoff_path: str | Path = DEFAULT_HANDOFF,
-    out_path: str | Path = DEFAULT_VALIDATION,
+    handoff_path: str | Path | None = None,
+    out_path: str | Path | None = None,
     run_smoke: bool = False,
 ) -> dict[str, Any]:
     started = time.perf_counter()
     root = Path(root).resolve()
-    handoff_file = Path(handoff_path).resolve()
-    output = Path(out_path).resolve()
+    handoff_file = Path(handoff_path).resolve() if handoff_path is not None else (root / "handoff.json").resolve()
+    output = (
+        Path(out_path).resolve()
+        if out_path is not None
+        else (root / "data/reports/handoff/validation.json").resolve()
+    )
     errors: list[str] = []
+    output_writable = True
+    project_root = ROOT.resolve()
+    if output.is_relative_to(project_root) and not output.is_relative_to(root):
+        errors.append(f"validation output escapes verified root: {output}")
+        output_writable = False
     try:
         handoff = _read_json(handoff_file)
     except Exception as exc:
@@ -1210,9 +1219,12 @@ def verify_handoff(
         "source_tree_recomputed": True,
         "smoke": smoke,
         "errors": errors,
+        "output_path": str(output),
+        "output_written": output_writable,
         "wall_ms": round((time.perf_counter() - started) * 1000, 3),
     }
-    _write_json(output, report)
+    if output_writable:
+        _write_json(output, report)
     return report
 
 

@@ -1,0 +1,10 @@
+tests/test_evaluate_user_screenshot_imports.py::test_threshold_failure_returns_one
+  C:\Users\Administrator\AppData\Local\Programs\Python\Python312\Lib\site-packages\onnxruntime\capi\onnxruntime_inference_collection.py:123: UserWarning: Specified provider 'CUDAExecutionProvider' is not in available provider names.Available providers: 'DmlExecutionProvider, CPUExecutionProvider'
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1880 passed, 8 skipped, 1 warning in 314.34s (0:05:14)
+exit_code= 0
+wall_seconds= 317.406
+collected= 1888 passed= 1880 skipped= 8 failed_count= 0 error_count= 0
+repo_validation_sha256= cdd6da5a9a61773d8abebe974994a8c84a6793c1d3e1487bb0a064e749d02dd9

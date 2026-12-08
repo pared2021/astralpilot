@@ -1,0 +1,12 @@
+validation_sha256: cdd6da5a9a61773d8abebe974994a8c84a6793c1d3e1487bb0a064e749d02dd9
+validation_root: C:\Users\Administrator\AppData\Local\Temp\astralpilot_pytest_basetemp\test_custom_audit_name_uses_ma0
+validation_status: passed smoke: not_run
+git_status:
+ M HANDOFF.md
+ M data/reports/handoff/validation.json
+ M github_sync.json
+ M handoff.json
+ M scripts/handoff.py
+ M tests/test_handoff.py
+?? data/reports/objective_rounds/objective_042_handoff_validation_isolation/
+

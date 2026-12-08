@@ -519,3 +519,51 @@ def test_completed_research_rejects_stale_next_action(tmp_path: Path) -> None:
 
     assert validation["passed"] is False
     assert "next action repeats completed peer evolution research" in validation["errors"]
+
+
+def test_verify_default_output_stays_inside_verified_root(tmp_path: Path) -> None:
+    audit_path, objective_path = _write_fixture(tmp_path)
+    handoff.build_handoff(
+        tmp_path,
+        audit_path=audit_path,
+        objective_path=objective_path,
+        out_path=tmp_path / "handoff.json",
+        summary_path=tmp_path / "HANDOFF.md",
+    )
+    repo_validation = handoff.DEFAULT_VALIDATION
+    before = repo_validation.read_bytes() if repo_validation.is_file() else None
+
+    validation = handoff.verify_handoff(tmp_path, handoff_path=tmp_path / "handoff.json")
+
+    expected = (tmp_path / "data/reports/handoff/validation.json").resolve()
+    assert validation["passed"] is True
+    assert validation["output_written"] is True
+    assert validation["output_path"] == str(expected)
+    assert expected.is_file()
+    after = repo_validation.read_bytes() if repo_validation.is_file() else None
+    assert after == before
+
+
+def test_verify_rejects_output_inside_other_project_root(tmp_path: Path) -> None:
+    audit_path, objective_path = _write_fixture(tmp_path)
+    handoff.build_handoff(
+        tmp_path,
+        audit_path=audit_path,
+        objective_path=objective_path,
+        out_path=tmp_path / "handoff.json",
+        summary_path=tmp_path / "HANDOFF.md",
+    )
+    repo_validation = handoff.DEFAULT_VALIDATION
+    before = repo_validation.read_bytes() if repo_validation.is_file() else None
+
+    validation = handoff.verify_handoff(
+        tmp_path,
+        handoff_path=tmp_path / "handoff.json",
+        out_path=repo_validation,
+    )
+
+    assert validation["passed"] is False
+    assert validation["output_written"] is False
+    assert any("escapes verified root" in error for error in validation["errors"])
+    after = repo_validation.read_bytes() if repo_validation.is_file() else None
+    assert after == before

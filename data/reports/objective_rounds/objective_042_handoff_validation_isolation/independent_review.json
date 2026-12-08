@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "mode": "independent_review",
+  "reviewed_at": "2026-12-08T05:20:06.916922+00:00",
+  "reviewer": "independent_agent",
+  "implementer": "main_agent",
+  "claim": "scripts/handoff.py::verify_handoff() defaulted out_path/handoff_path to module constants (repo paths) ignoring the root argument, so calls with a temporary root silently overwrote data/reports/handoff/validation.json; the fix resolves defaults relative to root and fails closed when an explicit out_path is inside the project root but outside the verified root.",
+  "checks": [
+    {
+      "id": "root_cause_confirmed_via_git_head",
+      "expected": "HEAD:scripts/handoff.py verify_handoff defaults handoff_path=DEFAULT_HANDOFF and out_path=DEFAULT_VALIDATION (module constants, root ignored)",
+      "observed": "git show HEAD:scripts/handoff.py shows `handoff_path: str | Path = DEFAULT_HANDOFF` and `out_path: str | Path = DEFAULT_VALIDATION`, then `handoff_file = Path(handoff_path).resolve()` / `output = Path(out_path).resolve()` with no reference to root; tail writes unconditionally via `_write_json(output, report)`",
+      "passed": true
+    },
+    {
+      "id": "working_tree_diff_matches_claim",
+      "expected": "diff changes defaults to None + root-relative resolution, adds guard, adds output_path/output_written, makes write conditional",
+      "observed": "git diff -- scripts/handoff.py shows exactly: defaults -> `str | Path | None = None`; `handoff_file = ... else (root / \"handoff.json\").resolve()`; `output = ... else (root / \"data/reports/handoff/validation.json\").resolve()`; new `project_root = ROOT.resolve()` guard `if output.is_relative_to(project_root) and not output.is_relative_to(root): errors.append(...); output_writable = False`; report gains output_path/output_written; `_write_json` now guarded by `if output_writable:`",
+      "passed": true
+    },
+    {
+      "id": "pre_fix_repo_artifact_is_polluted",
+      "expected": "data/reports/handoff/validation.json sha256 cdd6da5a9a61773d8abebe974994a8c84a6793c1d3e1487bb0a064e749d02dd9 with root pointing at a pytest temp dir",
+      "observed": "sha256 = cdd6da5a9a61773d8abebe974994a8c84a6793c1d3e1487bb0a064e749d02dd9; root = C:\\Users\\Administrator\\AppData\\Local\\Temp\\astralpilot_pytest_basetemp\\test_custom_audit_name_uses_ma0; status = passed; fields output_path/output_written absent => written by pre-fix code. git show HEAD:data/reports/handoff/validation.json has root = D:\\xiix (real repo validation), proving the working-tree file overwrote real evidence.",
+      "passed": true
+    },
+    {
+      "id": "polluting_call_site_identified",
+      "expected": "tests/test_handoff.py::test_custom_audit_name_uses_matching_run_metadata calls verify_handoff without out_path",
+      "observed": "line 302: `handoff.verify_handoff(tmp_path, handoff_path=tmp_path / \"handoff.json\")[\"passed\"] is True` - no out_path, matching the temp-dir root recorded in the polluted artifact",
+      "passed": true
+    },
+    {
+      "id": "focused_pytest_passes",
+      "expected": "exit code 0 for tests/test_handoff.py with an external basetemp",
+      "observed": "27 collected / 27 passed (`...........................  [100%]`), exit code 0, run twice with independent basetemps",
+      "passed": true
+    },
+    {
+      "id": "no_repo_pollution_from_test_run",
+      "expected": "sha256 of data/reports/handoff/validation.json unchanged before/after the focused run",
+      "observed": "before = after = cdd6da5a9a61773d8abebe974994a8c84a6793c1d3e1487bb0a064e749d02dd9; git status --porcelain identical before and after (no new modified/untracked entries)",
+      "passed": true
+    },
+    {
+      "id": "control_a_default_output_inside_verified_root",
+      "expected": "verify_handoff(temp_root) with no out_path writes inside temp_root, output_written True, repo sha unchanged",
+      "observed": "output_path = <temp_root>\\data\\reports\\handoff\\validation.json (inside temp_root), output_written = True, file exists, repo sha unchanged. Report passed=False with 55 errors as expected for an empty temp root.",
+      "passed": true
+    },
+    {
+      "id": "control_b_explicit_repo_out_path_refused",
+      "expected": "verify_handoff(temp_root, out_path=DEFAULT_VALIDATION) => passed False, output_written False, error mentions 'escapes verified root', repo sha unchanged",
+      "observed": "passed = False, output_written = False, errors[0] = 'validation output escapes verified root: D:\\xiix\\data\\reports\\handoff\\validation.json', repo sha unchanged",
+      "passed": true
+    },
+    {
+      "id": "control_c_outside_repo_and_root_allowed",
+      "expected": "out_path in a scratch dir outside both temp_root and the repo is NOT refused by the guard",
+      "observed": "output_written = True, file written at <scratch>\\outside_validation.json, no 'escapes verified root' error, repo sha unchanged",
+      "passed": true
+    },
+    {
+      "id": "control_d_guard_precision_external_out",
+      "expected": "guard never trips when out_path is outside the project root (audit_clean_clone_verification pattern)",
+      "observed": "output_written = True, file created; guard silent",
+      "passed": true
+    },
+    {
+      "id": "control_e_no_regression_for_repo_root",
+      "expected": "default out for root == ROOT still equals DEFAULT_VALIDATION",
+      "observed": "default resolves to D:\\xiix\\data\\reports\\handoff\\validation.json == DEFAULT_VALIDATION.resolve()",
+      "passed": true
+    },
+    {
+      "id": "clean_clone_caller_not_broken",
+      "expected": "scripts/audit_clean_clone_verification.py passes --out in a scratch dir outside the verified root and must not be rejected",
+      "observed": "Code reading: `_handoff_verify(repo, handoff_path, scratch / f'{side}_handoff_verify.json')` runs `repo/scripts/handoff.py verify --root repo --out <scratch>`. scratch defaults to tempfile.mkdtemp() (outside repo). Clone side executes the CLONE's own handoff.py so its module ROOT == clone == --root, and the out path is outside it; worktree side has root == ROOT and out outside it. In both cases `output.is_relative_to(project_root)` is False, so the guard cannot trip. Confirmed empirically by control_c/control_d. NOT verified by an end-to-end run of audit_clean_clone_verification.py (real git clone judged out of scope for this review).",
+      "passed": true
+    },
+    {
+      "id": "ruff_clean",
+      "expected": "ruff reports no issues on scripts/handoff.py and tests/test_handoff.py",
+      "observed": "All checks passed! exit code 0",
+      "passed": true
+    },
+    {
+      "id": "new_tests_match_claim",
+      "expected": "two new tests assert default-inside-root and cross-root refusal",
+      "observed": "test_verify_default_output_stays_inside_verified_root asserts output_path == (tmp_path/data/reports/handoff/validation.json).resolve(), output_written True, and repo bytes unchanged; test_verify_rejects_output_inside_other_project_root asserts passed False, output_written False, 'escapes verified root' in errors, repo bytes unchanged. Both pass.",
+      "passed": true
+    }
+  ],
+  "repo_validation_sha256_before": "cdd6da5a9a61773d8abebe974994a8c84a6793c1d3e1487bb0a064e749d02dd9",
+  "repo_validation_sha256_after": "cdd6da5a9a61773d8abebe974994a8c84a6793c1d3e1487bb0a064e749d02dd9",
+  "commands": [
+    {
+      "command": "git status --porcelain",
+      "cwd": "D:\\xiix",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff -- scripts/handoff.py tests/test_handoff.py",
+      "cwd": "D:\\xiix",
+      "exit_code": 0
+    },
+    {
+      "command": "git show HEAD:scripts/handoff.py",
+      "cwd": "D:\\xiix",
+      "exit_code": 0
+    },
+    {
+      "command": "git show HEAD:data/reports/handoff/validation.json",
+      "cwd": "D:\\xiix",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONIOENCODING=utf-8 python -m pytest tests/test_handoff.py -q --basetemp=C:/Users/Administrator/AppData/Local/Temp/independent_042_basetemp",
+      "cwd": "D:\\xiix",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONIOENCODING=utf-8 python -m pytest tests/test_handoff.py -q --basetemp=C:/Users/Administrator/AppData/Local/Temp/independent_042_basetemp2",
+      "cwd": "D:\\xiix",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONIOENCODING=utf-8 python -m pytest tests/test_handoff.py --collect-only -q",
+      "cwd": "D:\\xiix",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONIOENCODING=utf-8 python control.py",
+      "cwd": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\independent_042_control",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONIOENCODING=utf-8 python -m ruff check scripts/handoff.py tests/test_handoff.py",
+      "cwd": "D:\\xiix",
+      "exit_code": 0
+    }
+  ],
+  "findings": [
+    {
+      "id": "residual_polluted_evidence_not_remediated",
+      "severity": "medium",
+      "blocking": false,
+      "detail": "The repository file data/reports/handoff/validation.json is STILL the polluted artifact after the fix: root = C:\\Users\\Administrator\\AppData\\Local\\Temp\\astralpilot_pytest_basetemp\\test_custom_audit_name_uses_ma0, status = passed. HEAD's copy had root = D:\\xiix. The fix stops future pollution but the working-tree evidence file remains wrong and uncommitted. The implementer disclosed this in pre_state.txt/post_state.txt and round_contract.json, but did not restore or regenerate it. Recommend regenerating with a real `python scripts/handoff.py verify` against D:\\xiix (or restoring from HEAD) in a follow-up round."
+    },
+    {
+      "id": "build_handoff_has_same_hazard",
+      "severity": "medium",
+      "blocking": false,
+      "detail": "build_handoff() (scripts/handoff.py:545) still defaults audit_path/objective_path/out_path/summary_path to module constants DEFAULT_AUDIT/DEFAULT_OBJECTIVE/DEFAULT_HANDOFF/DEFAULT_SUMMARY, ignoring `root` - the identical hazard class that caused the verify_handoff pollution. No current test triggers it (all pass explicit paths), but `build_handoff(temp_root)` would overwrite the repo's handoff.json and HANDOFF.md. Out of the stated claim's scope; unfixed."
+    },
+    {
+      "id": "cli_verify_out_default_still_repo_constant",
+      "severity": "low",
+      "blocking": false,
+      "detail": "The `verify` subparser still defaults --out to str(DEFAULT_VALIDATION) (repo path) rather than a root-relative path, so `handoff.py verify --root <other>` now fails closed (exit 1, no write) instead of writing. This is a behaviour change for any external caller that relied on the old default, but it is the intended fail-closed direction. The generated recovery verify_command omits --out, which is fine because in that path root == ROOT."
+    },
+    {
+      "id": "guard_scope_limitation",
+      "severity": "low",
+      "blocking": false,
+      "detail": "The guard protects only the importing module's own project root (ROOT). It would not stop a write into a different repository, and if `root` were an ancestor directory of the project root the predicate `not output.is_relative_to(root)` would be False and an in-repo out_path would be allowed. No such caller exists in this repository. Reasoned from code, not executed (verifying root=D:\\ would walk the whole drive)."
+    },
+    {
+      "id": "report_schema_gains_two_fields",
+      "severity": "informational",
+      "blocking": false,
+      "detail": "verify_handoff's report dict gains output_path and output_written. Any strict-schema consumer of validation.json should tolerate them; the existing consumers read only status/passed/errors/evidence_files_verified/source_tree_recomputed."
+    }
+  ],
+  "blocking_findings": [],
+  "approved": true,
+  "notes": "The fix matches the claim exactly and I could not falsify it. Independent control script (written outside the repo at C:/Users/Administrator/AppData/Local/Temp/independent_042_control/control.py) confirmed all three required behaviours plus two extra precision checks, with the repo artifact hash unchanged throughout. The legitimate clean-clone pattern (out_path in a scratch dir outside the verified root) is NOT refused by the guard. Caveats: (1) audit_clean_clone_verification.py was not executed end-to-end (it performs a real git clone); its compatibility was established by code reading plus the control_c/control_d guard-precision checks, not by a live run. (2) The full regression suite was not run by me, per instruction; the implementer's full_regression.log was not independently re-executed. (3) The round contract was registered after the code change - a process defect the implementer self-recorded; it does not affect the correctness of the code change. (4) Running pytest touched the gitignored .pytest_cache directory inside the repo, an unavoidable side effect of the instructed command."
+}
