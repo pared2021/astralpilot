@@ -1,0 +1,19 @@
+{
+  "template_id": "real/assign/title_real",
+  "screen_id": "assign",
+  "rect": [
+    100,
+    45,
+    70,
+    42
+  ],
+  "kind": "title",
+  "label": "委托",
+  "text": "委托",
+  "threshold": 0.9,
+  "search": 30,
+  "path": "D:\\xiix\\assets\\templates\\real\\assign\\title_real_1796936204538314500.png",
+  "sha256": "7c45316260a6a96c4f6c2202c5c192d63acca4b4bab83864c2e0996dc3133b87",
+  "source_image": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dp_02_assign.png",
+  "source_sha256": "cbd85415101b6a1156c35062cdfc0ec19daec1a5be0c8e2aedf4d6c654728d78"
+}

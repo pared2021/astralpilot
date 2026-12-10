@@ -1048,6 +1048,7 @@ screens:
       mock/assign/slot4: 0.7
       mock/assign/btn_claim_all: 0.475
       mock/assign/btn_dispatch_all: 0.95
+      real/assign/title_real: 1.0
     keywords:
     - 派遣委托
     - 派遣
@@ -1056,6 +1057,8 @@ screens:
     - 已领取
     - 已派遣
     - 派遣中
+    ocr_scoped_groups:
+    - - 委托
     min_anchors: 1
     overlay: false
     dismiss: true

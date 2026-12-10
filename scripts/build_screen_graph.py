@@ -251,6 +251,16 @@ OCR_SEMANTIC_GROUPS: dict[str, list[list[str]]] = {
         ["自动", "加速"],
     ],
 }
+#: **位置受限**的 OCR 语义组：文本必须出现在该界面的 ocr_regions 内才算证据。
+#: 什么时候需要它：同一个词在别的界面也出现（例：手机菜单里也有「旅情事记」按钮 x=1299），
+#: 只按文本匹配会让两个界面同时点亮；限定区域后互不串台（round30 引入）。
+OCR_SCOPED_GROUPS: dict[str, list[list[str]]] = {
+    # 旅情事记页标题在左上（x~101），手机菜单里的同名按钮在右侧（x=1299）——靠位置区分
+    "travel_stories": [["旅情事记"]],
+    # 委托页标题在左上（x~100）。实测：标题区 ROI 上 4/4 委托帧读到「委托」、0/202 其它帧读到
+    "assign": [["委托"]],
+}
+
 OCR_EXCLUDE_GROUPS: dict[str, list[list[str]]] = {
     "daily_training": [
         ["星际和平指南"],
@@ -290,6 +300,8 @@ REAL_ANCHORS: dict[str, dict[str, float]] = {
     "login": {"real/login/icon_update_real": 1.0, "real/login/icon_logout_real": 1.0},
     # G12：界面标题文字是天然排他锚点（实测自有帧 0.9993~1.0，其它界面最高 0.358）。
     "mail": {"real/mail/title_real": 1.0},
+    # round31：委托页(assign)真实标题锚点（正样本 0.997~1.0 / 负样本最高 0.511，窗口 0.486）
+    "assign": {"real/assign/title_real": 1.0},
     "daily_training": {"real/daily_training/title_real": 1.0},
     "daily_reward": {"real/daily_reward/title_real": 1.0},
 }
@@ -835,6 +847,8 @@ def build(namespace: str = "mock") -> dict[str, Any]:
             node["exclude_keywords"] = EXCLUDE_KEYWORDS[sid]
         if sid in OCR_SEMANTIC_GROUPS:
             node["ocr_semantic_groups"] = OCR_SEMANTIC_GROUPS[sid]
+        if sid in OCR_SCOPED_GROUPS:
+            node["ocr_scoped_groups"] = OCR_SCOPED_GROUPS[sid]
         if sid in OCR_EXCLUDE_GROUPS:
             node["ocr_exclude_groups"] = OCR_EXCLUDE_GROUPS[sid]
         if sid in OCR_REGIONS:

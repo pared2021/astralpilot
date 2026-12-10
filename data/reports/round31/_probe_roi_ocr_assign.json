@@ -1,0 +1,5418 @@
+[
+ {
+  "label": "esc_menu",
+  "name": "cl_state.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "设置",
+    0.999,
+    [
+     103,
+     40,
+     41,
+     23
+    ]
+   ],
+   [
+    "图像",
+    0.994,
+    [
+     104,
+     66,
+     50,
+     29
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "esc_menu",
+  "name": "cl_tmp.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "设置",
+    0.999,
+    [
+     103,
+     40,
+     41,
+     23
+    ]
+   ],
+   [
+    "图像",
+    0.989,
+    [
+     103,
+     65,
+     52,
+     31
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "map",
+  "name": "current_state.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "导航",
+    1.0,
+    [
+     105,
+     41,
+     38,
+     21
+    ]
+   ],
+   [
+    "匹诺康尼",
+    0.97,
+    [
+     105,
+     68,
+     97,
+     28
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "travel_stories",
+  "name": "current_state2.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "54%",
+    1.0,
+    [
+     504,
+     60,
+     37,
+     16
+    ]
+   ],
+   [
+    "旅情事记",
+    0.999,
+    [
+     104,
+     41,
+     77,
+     21
+    ]
+   ],
+   [
+    "活动札记",
+    0.98,
+    [
+     102,
+     64,
+     100,
+     29
+    ]
+   ],
+   [
+    "奖励进度：！",
+    0.919,
+    [
+     410,
+     59,
+     97,
+     18
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "esc_menu",
+  "name": "current_state3.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "设置",
+    0.999,
+    [
+     103,
+     40,
+     41,
+     23
+    ]
+   ],
+   [
+    "图像",
+    0.988,
+    [
+     104,
+     65,
+     50,
+     30
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "travel_stories",
+  "name": "current_state_probe.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "旅情事记",
+    1.0,
+    [
+     105,
+     43,
+     77,
+     21
+    ]
+   ],
+   [
+    "奖励进度：",
+    1.0,
+    [
+     410,
+     58,
+     95,
+     20
+    ]
+   ],
+   [
+    "活动礼记",
+    0.863,
+    [
+     103,
+     66,
+     100,
+     27
+    ]
+   ],
+   [
+    "54%",
+    0.85,
+    [
+     504,
+     59,
+     38,
+     17
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "daily_training",
+  "name": "d2_00.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "星际和平指南",
+    0.999,
+    [
+     104,
+     42,
+     115,
+     20
+    ]
+   ],
+   [
+    "每日实训",
+    0.999,
+    [
+     101,
+     64,
+     101,
+     32
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "daily_training",
+  "name": "d2_01.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "星际和平指南",
+    0.999,
+    [
+     104,
+     42,
+     115,
+     20
+    ]
+   ],
+   [
+    "每日实训",
+    0.999,
+    [
+     101,
+     64,
+     101,
+     32
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "daily_training",
+  "name": "d2_02.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "星际和平指南",
+    0.999,
+    [
+     104,
+     42,
+     115,
+     20
+    ]
+   ],
+   [
+    "每日实训",
+    0.999,
+    [
+     101,
+     64,
+     101,
+     32
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "daily_training",
+  "name": "d2_03.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "星际和平指南",
+    0.999,
+    [
+     104,
+     42,
+     115,
+     20
+    ]
+   ],
+   [
+    "每日实训",
+    0.999,
+    [
+     101,
+     64,
+     101,
+     32
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "daily_training",
+  "name": "d2_04.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "星际和平指南",
+    0.999,
+    [
+     104,
+     42,
+     115,
+     20
+    ]
+   ],
+   [
+    "每日实训",
+    0.999,
+    [
+     101,
+     64,
+     101,
+     32
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "daily_training",
+  "name": "d2_tmp.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "星际和平指南",
+    0.999,
+    [
+     104,
+     42,
+     115,
+     20
+    ]
+   ],
+   [
+    "每日实训",
+    0.999,
+    [
+     101,
+     64,
+     101,
+     32
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "phone_menu",
+  "name": "dg_01_phone.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "S",
+    0.776,
+    [
+     486,
+     62,
+     15,
+     18
+    ]
+   ],
+   [
+    "IVLI",
+    0.639,
+    [
+     100,
+     79,
+     46,
+     22
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "daily_training",
+  "name": "dg_02_base.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "星际和平指南",
+    0.999,
+    [
+     104,
+     42,
+     115,
+     20
+    ]
+   ],
+   [
+    "每日实训",
+    0.999,
+    [
+     101,
+     64,
+     101,
+     32
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "daily_training",
+  "name": "dg_03_drag1.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "星际和平指南",
+    0.999,
+    [
+     104,
+     42,
+     115,
+     20
+    ]
+   ],
+   [
+    "每日实训",
+    0.999,
+    [
+     101,
+     64,
+     101,
+     32
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "daily_training",
+  "name": "dg_04_drag2.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "星际和平指南",
+    0.999,
+    [
+     104,
+     42,
+     115,
+     20
+    ]
+   ],
+   [
+    "每日实训",
+    0.999,
+    [
+     101,
+     64,
+     101,
+     32
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "phone_menu",
+  "name": "dp_01_phone.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "S",
+    0.61,
+    [
+     484,
+     60,
+     21,
+     22
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "phone_menu",
+  "name": "dp_02_assign.png",
+  "has_weituo": true,
+  "texts": [
+   [
+    "委托",
+    0.988,
+    [
+     102,
+     51,
+     53,
+     31
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "daily_training",
+  "name": "dr_00_guide.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "星际和平指南",
+    0.999,
+    [
+     104,
+     42,
+     115,
+     20
+    ]
+   ],
+   [
+    "每日实训",
+    0.998,
+    [
+     101,
+     64,
+     101,
+     32
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "phone_menu",
+  "name": "dr_01_phone.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "S",
+    0.776,
+    [
+     486,
+     61,
+     16,
+     19
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "daily_training",
+  "name": "dr_01_reward.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "星际和平指南",
+    0.999,
+    [
+     104,
+     42,
+     115,
+     20
+    ]
+   ],
+   [
+    "每日实训",
+    0.998,
+    [
+     101,
+     64,
+     101,
+     32
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "daily_training",
+  "name": "dr_02_after.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "星际和平指南",
+    0.999,
+    [
+     104,
+     42,
+     115,
+     20
+    ]
+   ],
+   [
+    "每日实训",
+    0.998,
+    [
+     101,
+     64,
+     101,
+     32
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "daily_training",
+  "name": "dr_02_daily.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "星际和平指南",
+    0.999,
+    [
+     104,
+     42,
+     115,
+     20
+    ]
+   ],
+   [
+    "每日实训",
+    0.998,
+    [
+     101,
+     64,
+     101,
+     32
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "daily_training",
+  "name": "dr_claim_200.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "星际和平指南",
+    0.999,
+    [
+     104,
+     42,
+     115,
+     20
+    ]
+   ],
+   [
+    "每日实训",
+    0.998,
+    [
+     101,
+     64,
+     101,
+     32
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "daily_training",
+  "name": "dr_claim_300.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "星际和平指南",
+    0.999,
+    [
+     104,
+     42,
+     115,
+     20
+    ]
+   ],
+   [
+    "每日实训",
+    0.998,
+    [
+     101,
+     64,
+     101,
+     32
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "daily_training",
+  "name": "dr_claim_400.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "星际和平指南",
+    0.999,
+    [
+     104,
+     42,
+     115,
+     20
+    ]
+   ],
+   [
+    "每日实训",
+    0.998,
+    [
+     101,
+     64,
+     101,
+     32
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "daily_training",
+  "name": "dr_claim_500.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "星际和平指南",
+    0.999,
+    [
+     104,
+     42,
+     115,
+     20
+    ]
+   ],
+   [
+    "每日实训",
+    0.998,
+    [
+     101,
+     64,
+     101,
+     32
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "daily_training",
+  "name": "dr_tmp.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "星际和平指南",
+    0.999,
+    [
+     104,
+     42,
+     115,
+     20
+    ]
+   ],
+   [
+    "每日实训",
+    0.998,
+    [
+     101,
+     64,
+     101,
+     32
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "esc_menu",
+  "name": "dt_00.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "设置",
+    0.998,
+    [
+     104,
+     41,
+     40,
+     22
+    ]
+   ],
+   [
+    "图像",
+    0.994,
+    [
+     104,
+     66,
+     50,
+     29
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "phone_menu",
+  "name": "dt_00_after_close.png",
+  "has_weituo": false,
+  "texts": []
+ },
+ {
+  "label": "esc_menu",
+  "name": "dt_01.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "设置",
+    0.999,
+    [
+     105,
+     42,
+     38,
+     20
+    ]
+   ],
+   [
+    "图像",
+    0.989,
+    [
+     104,
+     66,
+     49,
+     28
+    ]
+   ],
+   [
+    "图像设置",
+    0.986,
+    [
+     100,
+     113,
+     116,
+     33
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "esc_menu",
+  "name": "dt_02.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "设置",
+    0.999,
+    [
+     104,
+     41,
+     39,
+     22
+    ]
+   ],
+   [
+    "图像",
+    0.992,
+    [
+     104,
+     66,
+     50,
+     29
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "esc_menu",
+  "name": "dt_03.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "设置",
+    0.999,
+    [
+     104,
+     41,
+     39,
+     22
+    ]
+   ],
+   [
+    "图像",
+    0.992,
+    [
+     104,
+     66,
+     50,
+     29
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "task_menu",
+  "name": "dtab_00.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "任务",
+    0.999,
+    [
+     105,
+     41,
+     38,
+     21
+    ]
+   ],
+   [
+    "开拓任务",
+    0.999,
+    [
+     102,
+     65,
+     101,
+     29
+    ]
+   ],
+   [
+    "开拓任务",
+    0.998,
+    [
+     121,
+     128,
+     85,
+     21
+    ]
+   ],
+   [
+    "9二相乐",
+    0.934,
+    [
+     609,
+     120,
+     90,
+     23
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "task_menu",
+  "name": "dtab_01.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "开拓续闻",
+    0.999,
+    [
+     101,
+     64,
+     102,
+     31
+    ]
+   ],
+   [
+    "任务",
+    0.999,
+    [
+     104,
+     41,
+     39,
+     21
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "task_menu",
+  "name": "dtab_02.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "同行任务",
+    0.999,
+    [
+     102,
+     64,
+     102,
+     31
+    ]
+   ],
+   [
+    "任务",
+    0.998,
+    [
+     104,
+     41,
+     39,
+     21
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "task_menu",
+  "name": "dtab_03.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "任务",
+    0.999,
+    [
+     105,
+     41,
+     38,
+     21
+    ]
+   ],
+   [
+    "冒险任务",
+    0.998,
+    [
+     122,
+     128,
+     85,
+     21
+    ]
+   ],
+   [
+    "冒险任务",
+    0.997,
+    [
+     104,
+     65,
+     99,
+     29
+    ]
+   ],
+   [
+    "雅利洛",
+    0.997,
+    [
+     626,
+     121,
+     67,
+     22
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "task_menu",
+  "name": "dtab_04.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "任务",
+    0.999,
+    [
+     105,
+     41,
+     38,
+     21
+    ]
+   ],
+   [
+    "全部任务",
+    0.999,
+    [
+     103,
+     65,
+     100,
+     29
+    ]
+   ],
+   [
+    "开拓任务",
+    0.999,
+    [
+     121,
+     128,
+     85,
+     21
+    ]
+   ],
+   [
+    "9二相乐",
+    0.937,
+    [
+     609,
+     120,
+     90,
+     23
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "esc_menu",
+  "name": "dtcl_00.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "设置",
+    0.998,
+    [
+     104,
+     41,
+     40,
+     22
+    ]
+   ],
+   [
+    "图像",
+    0.992,
+    [
+     104,
+     66,
+     50,
+     29
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "esc_menu",
+  "name": "dtcl_01.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "设置",
+    0.999,
+    [
+     104,
+     41,
+     39,
+     21
+    ]
+   ],
+   [
+    "图像",
+    0.99,
+    [
+     104,
+     66,
+     50,
+     28
+    ]
+   ],
+   [
+    "图像质量",
+    0.99,
+    [
+     132,
+     123,
+     98,
+     26
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "esc_menu",
+  "name": "dtcl_02.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "设置",
+    0.999,
+    [
+     104,
+     41,
+     40,
+     22
+    ]
+   ],
+   [
+    "图像",
+    0.993,
+    [
+     104,
+     66,
+     50,
+     29
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "esc_menu",
+  "name": "dtcl_03.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "设置",
+    0.998,
+    [
+     104,
+     41,
+     40,
+     22
+    ]
+   ],
+   [
+    "图像",
+    0.989,
+    [
+     104,
+     65,
+     50,
+     29
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "phone_menu",
+  "name": "dv_01_phone.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "S",
+    0.79,
+    [
+     487,
+     62,
+     14,
+     17
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "daily_training",
+  "name": "dv_02_guide.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "星际和平指南",
+    0.999,
+    [
+     104,
+     42,
+     115,
+     20
+    ]
+   ],
+   [
+    "每日实训",
+    0.998,
+    [
+     101,
+     64,
+     101,
+     32
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "daily_training",
+  "name": "dv_03_daily_a.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "星际和平指南",
+    0.999,
+    [
+     104,
+     42,
+     115,
+     20
+    ]
+   ],
+   [
+    "每日实训",
+    0.998,
+    [
+     101,
+     64,
+     101,
+     32
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "daily_training",
+  "name": "dv_04_daily_b.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "星际和平指南",
+    0.999,
+    [
+     104,
+     42,
+     115,
+     20
+    ]
+   ],
+   [
+    "每日实训",
+    0.998,
+    [
+     101,
+     64,
+     101,
+     32
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "daily_training",
+  "name": "dv_05_daily_c.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "星际和平指南",
+    0.999,
+    [
+     104,
+     42,
+     115,
+     20
+    ]
+   ],
+   [
+    "每日实训",
+    0.998,
+    [
+     101,
+     64,
+     101,
+     32
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "map",
+  "name": "enav_0.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "导航",
+    1.0,
+    [
+     105,
+     41,
+     38,
+     21
+    ]
+   ],
+   [
+    "匹诺康尼",
+    0.97,
+    [
+     105,
+     68,
+     97,
+     28
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "phone_menu",
+  "name": "enav_2.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "IVLI",
+    0.727,
+    [
+     100,
+     79,
+     43,
+     20
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "phone_menu",
+  "name": "enav_4.png",
+  "has_weituo": false,
+  "texts": []
+ },
+ {
+  "label": "travel_stories",
+  "name": "event_00.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "旅情事记",
+    0.999,
+    [
+     104,
+     42,
+     76,
+     20
+    ]
+   ],
+   [
+    "54%",
+    0.995,
+    [
+     504,
+     60,
+     37,
+     17
+    ]
+   ],
+   [
+    "奖励进度：5",
+    0.986,
+    [
+     410,
+     59,
+     101,
+     19
+    ]
+   ],
+   [
+    "活动札记",
+    0.983,
+    [
+     102,
+     64,
+     100,
+     29
+    ]
+   ],
+   [
+    "剩金可获得",
+    0.929,
+    [
+     326,
+     135,
+     102,
+     14
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "travel_stories",
+  "name": "event_01.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "旅情事记",
+    0.999,
+    [
+     104,
+     41,
+     77,
+     21
+    ]
+   ],
+   [
+    "活动札记",
+    0.981,
+    [
+     102,
+     64,
+     100,
+     29
+    ]
+   ],
+   [
+    "奖励进度：！",
+    0.933,
+    [
+     410,
+     59,
+     97,
+     18
+    ]
+   ],
+   [
+    "54%",
+    0.836,
+    [
+     503,
+     60,
+     38,
+     16
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "travel_stories",
+  "name": "event_02.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "54%",
+    0.999,
+    [
+     503,
+     60,
+     38,
+     16
+    ]
+   ],
+   [
+    "旅情事记",
+    0.999,
+    [
+     104,
+     41,
+     77,
+     21
+    ]
+   ],
+   [
+    "活动札记",
+    0.978,
+    [
+     102,
+     64,
+     100,
+     29
+    ]
+   ],
+   [
+    "奖励进度：！",
+    0.924,
+    [
+     410,
+     59,
+     97,
+     18
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "travel_stories",
+  "name": "event_03.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "54%",
+    0.999,
+    [
+     504,
+     60,
+     37,
+     16
+    ]
+   ],
+   [
+    "旅情事记",
+    0.999,
+    [
+     104,
+     41,
+     77,
+     21
+    ]
+   ],
+   [
+    "活动札记",
+    0.98,
+    [
+     102,
+     64,
+     100,
+     29
+    ]
+   ],
+   [
+    "奖励进度：！",
+    0.963,
+    [
+     409,
+     59,
+     99,
+     18
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "travel_stories",
+  "name": "event_04.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "54%",
+    0.999,
+    [
+     504,
+     60,
+     37,
+     16
+    ]
+   ],
+   [
+    "旅情事记",
+    0.999,
+    [
+     104,
+     41,
+     77,
+     21
+    ]
+   ],
+   [
+    "活动札记",
+    0.979,
+    [
+     102,
+     64,
+     100,
+     29
+    ]
+   ],
+   [
+    "奖励进度：！",
+    0.954,
+    [
+     410,
+     58,
+     98,
+     20
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "travel_stories",
+  "name": "event_05.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "54%",
+    0.999,
+    [
+     503,
+     60,
+     38,
+     16
+    ]
+   ],
+   [
+    "旅情事记",
+    0.999,
+    [
+     104,
+     41,
+     77,
+     21
+    ]
+   ],
+   [
+    "活动札记",
+    0.978,
+    [
+     102,
+     64,
+     100,
+     29
+    ]
+   ],
+   [
+    "奖励进度：！",
+    0.922,
+    [
+     410,
+     59,
+     97,
+     18
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "task_menu",
+  "name": "frame_12_world_initial.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "1.先测试游戏内合成",
+    0.999,
+    [
+     580,
+     133,
+     118,
+     12
+    ]
+   ],
+   [
+    "进入游戏后我会：",
+    0.999,
+    [
+     568,
+     97,
+     97,
+     13
+    ]
+   ],
+   [
+    "你是负责《崩坏：星穹铁道》自动化辅助工具的资深工程与实验负责人",
+    0.976,
+    [
+     275,
+     59,
+     390,
+     12
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "dialog",
+  "name": "frame_13_world_fg.png",
+  "has_weituo": false,
+  "texts": []
+ },
+ {
+  "label": "dialog",
+  "name": "frame_14_before_esc.png",
+  "has_weituo": false,
+  "texts": []
+ },
+ {
+  "label": "dialog",
+  "name": "frame_15_phone_menu.png",
+  "has_weituo": false,
+  "texts": []
+ },
+ {
+  "label": "dialog",
+  "name": "frame_16_after_esc_close.png",
+  "has_weituo": false,
+  "texts": []
+ },
+ {
+  "label": "dialog",
+  "name": "frame_17_before_dinput_esc.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "忘",
+    0.61,
+    [
+     229,
+     59,
+     27,
+     41
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "dialog",
+  "name": "frame_18_dinput_phone.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "忘",
+    0.623,
+    [
+     229,
+     59,
+     27,
+     41
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "dialog",
+  "name": "frame_19_before_minimap.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "忘",
+    0.602,
+    [
+     229,
+     59,
+     27,
+     41
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "dialog",
+  "name": "frame_20_after_minimap.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "M",
+    0.702,
+    [
+     367,
+     93,
+     41,
+     31
+    ]
+   ],
+   [
+    "忘",
+    0.602,
+    [
+     229,
+     59,
+     27,
+     41
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "dialog",
+  "name": "frame_21_before_peer_esc.png",
+  "has_weituo": false,
+  "texts": []
+ },
+ {
+  "label": "dialog",
+  "name": "frame_22_peer_phone.png",
+  "has_weituo": false,
+  "texts": []
+ },
+ {
+  "label": "dialog",
+  "name": "frame_23_before_pyauto_click.png",
+  "has_weituo": false,
+  "texts": []
+ },
+ {
+  "label": "dialog",
+  "name": "frame_24_after_pyauto_click.png",
+  "has_weituo": false,
+  "texts": []
+ },
+ {
+  "label": "dialog",
+  "name": "frame_25_before_scancode_esc.png",
+  "has_weituo": false,
+  "texts": []
+ },
+ {
+  "label": "dialog",
+  "name": "frame_26_scancode_phone.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "忘",
+    0.618,
+    [
+     229,
+     59,
+     27,
+     41
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "dialog",
+  "name": "frame_27_before_fixed_esc.png",
+  "has_weituo": false,
+  "texts": []
+ },
+ {
+  "label": "dialog",
+  "name": "frame_28_fixed_phone.png",
+  "has_weituo": false,
+  "texts": []
+ },
+ {
+  "label": "dialog",
+  "name": "frame_29_before_m.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "忘",
+    0.629,
+    [
+     229,
+     59,
+     27,
+     41
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "dialog",
+  "name": "frame_30_after_m.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "忘",
+    0.602,
+    [
+     229,
+     59,
+     27,
+     41
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "dialog",
+  "name": "frame_31_before_f.png",
+  "has_weituo": false,
+  "texts": []
+ },
+ {
+  "label": "dialog",
+  "name": "frame_32_after_f.png",
+  "has_weituo": false,
+  "texts": []
+ },
+ {
+  "label": "dialog",
+  "name": "frame_33_before_elevated_f.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "M",
+    0.641,
+    [
+     368,
+     93,
+     40,
+     30
+    ]
+   ],
+   [
+    "忘",
+    0.636,
+    [
+     229,
+     59,
+     27,
+     41
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "login",
+  "name": "frame_34_after_elevated_f.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "漫记",
+    0.998,
+    [
+     189,
+     80,
+     155,
+     69
+    ]
+   ],
+   [
+    "园",
+    0.996,
+    [
+     151,
+     93,
+     51,
+     53
+    ]
+   ],
+   [
+    "分宇宙",
+    0.978,
+    [
+     100,
+     60,
+     98,
+     38
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "dialog",
+  "name": "frame_35_world_after_close.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "忘",
+    0.616,
+    [
+     229,
+     59,
+     27,
+     41
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "phone_menu",
+  "name": "frame_36_phone_menu.png",
+  "has_weituo": false,
+  "texts": []
+ },
+ {
+  "label": "mail",
+  "name": "frame_37_mail_list.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "邮箱",
+    1.0,
+    [
+     105,
+     41,
+     38,
+     21
+    ]
+   ],
+   [
+    "4/1000",
+    0.998,
+    [
+     104,
+     68,
+     84,
+     23
+    ]
+   ],
+   [
+    "「登录",
+    0.935,
+    [
+     616,
+     103,
+     83,
+     46
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "mail",
+  "name": "frame_38_mail_scroll.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "邮箱",
+    1.0,
+    [
+     105,
+     41,
+     38,
+     21
+    ]
+   ],
+   [
+    "4/1000",
+    0.998,
+    [
+     104,
+     68,
+     84,
+     23
+    ]
+   ],
+   [
+    "「登录",
+    0.935,
+    [
+     616,
+     103,
+     83,
+     46
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "mail",
+  "name": "frame_39_mail_scroll2.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "邮箱",
+    1.0,
+    [
+     105,
+     41,
+     38,
+     21
+    ]
+   ],
+   [
+    "4/1000",
+    0.999,
+    [
+     104,
+     68,
+     84,
+     23
+    ]
+   ],
+   [
+    "「登录",
+    0.935,
+    [
+     616,
+     103,
+     83,
+     46
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "mail",
+  "name": "frame_40_mail_open.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "邮箱",
+    1.0,
+    [
+     105,
+     41,
+     38,
+     21
+    ]
+   ],
+   [
+    "4/1000",
+    0.998,
+    [
+     104,
+     68,
+     84,
+     23
+    ]
+   ],
+   [
+    "「登录",
+    0.935,
+    [
+     616,
+     103,
+     83,
+     46
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "phone_menu",
+  "name": "frame_44_map_default.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "NIVLI",
+    0.611,
+    [
+     100,
+     79,
+     52,
+     25
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "phone_menu",
+  "name": "frame_45_map_tab2.png",
+  "has_weituo": true,
+  "texts": [
+   [
+    "委托",
+    0.987,
+    [
+     102,
+     51,
+     53,
+     31
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "phone_menu",
+  "name": "frame_46_map_tab3.png",
+  "has_weituo": true,
+  "texts": [
+   [
+    "委托",
+    0.987,
+    [
+     102,
+     51,
+     53,
+     31
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "phone_menu",
+  "name": "frame_47_map_zoom.png",
+  "has_weituo": true,
+  "texts": [
+   [
+    "委托",
+    0.988,
+    [
+     102,
+     51,
+     53,
+     31
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "phone_menu",
+  "name": "frame_50_world_burst.png",
+  "has_weituo": false,
+  "texts": []
+ },
+ {
+  "label": "phone_menu",
+  "name": "frame_51_world_burst.png",
+  "has_weituo": false,
+  "texts": []
+ },
+ {
+  "label": "phone_menu",
+  "name": "frame_52_world_burst.png",
+  "has_weituo": false,
+  "texts": []
+ },
+ {
+  "label": "phone_menu",
+  "name": "frame_53_world_burst.png",
+  "has_weituo": false,
+  "texts": []
+ },
+ {
+  "label": "phone_menu",
+  "name": "frame_54_world_burst.png",
+  "has_weituo": false,
+  "texts": []
+ },
+ {
+  "label": "phone_menu",
+  "name": "frame_55_world_burst.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "IVLI",
+    0.624,
+    [
+     100,
+     78,
+     41,
+     22
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "phone_menu",
+  "name": "frame_56_world_burst.png",
+  "has_weituo": false,
+  "texts": []
+ },
+ {
+  "label": "phone_menu",
+  "name": "frame_57_world_burst.png",
+  "has_weituo": false,
+  "texts": []
+ },
+ {
+  "label": "phone_menu",
+  "name": "frame_58_world_burst.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "IVGI",
+    0.61,
+    [
+     100,
+     78,
+     41,
+     22
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "phone_menu",
+  "name": "frame_59_world_burst.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "ILI",
+    0.745,
+    [
+     100,
+     78,
+     45,
+     23
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "phone_menu",
+  "name": "frame_70_world_angle.png",
+  "has_weituo": false,
+  "texts": []
+ },
+ {
+  "label": "phone_menu",
+  "name": "frame_710_world_angle.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "UIVGI",
+    0.681,
+    [
+     100,
+     68,
+     52,
+     19
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "phone_menu",
+  "name": "frame_711_world_angle.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "IVGI",
+    0.697,
+    [
+     100,
+     77,
+     41,
+     23
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "phone_menu",
+  "name": "frame_71_world_angle.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "IGI",
+    0.6,
+    [
+     100,
+     78,
+     42,
+     22
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "phone_menu",
+  "name": "frame_72_world_angle.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "JIVLI",
+    0.722,
+    [
+     100,
+     79,
+     47,
+     22
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "phone_menu",
+  "name": "frame_73_world_angle.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "IVLI",
+    0.766,
+    [
+     100,
+     77,
+     42,
+     23
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "phone_menu",
+  "name": "frame_74_world_angle.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "JIVLI",
+    0.655,
+    [
+     100,
+     79,
+     47,
+     22
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "phone_menu",
+  "name": "frame_75_world_angle.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "IILI",
+    0.622,
+    [
+     100,
+     78,
+     42,
+     22
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "phone_menu",
+  "name": "frame_76_world_angle.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "IVLI",
+    0.78,
+    [
+     100,
+     77,
+     41,
+     23
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "phone_menu",
+  "name": "frame_77_world_angle.png",
+  "has_weituo": false,
+  "texts": []
+ },
+ {
+  "label": "phone_menu",
+  "name": "frame_78_world_angle.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "IVLI",
+    0.754,
+    [
+     100,
+     77,
+     41,
+     23
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "phone_menu",
+  "name": "frame_79_world_angle.png",
+  "has_weituo": false,
+  "texts": []
+ },
+ {
+  "label": "task_menu",
+  "name": "gnav_0.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "任务",
+    0.999,
+    [
+     105,
+     42,
+     38,
+     20
+    ]
+   ],
+   [
+    "全部任务",
+    0.999,
+    [
+     103,
+     65,
+     100,
+     29
+    ]
+   ],
+   [
+    "开拓任务",
+    0.998,
+    [
+     121,
+     128,
+     85,
+     21
+    ]
+   ],
+   [
+    "9二相乐",
+    0.941,
+    [
+     609,
+     120,
+     90,
+     23
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "phone_menu",
+  "name": "gnav_1.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "IVLI",
+    0.76,
+    [
+     100,
+     77,
+     42,
+     23
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "phone_menu",
+  "name": "gnav_3.png",
+  "has_weituo": false,
+  "texts": []
+ },
+ {
+  "label": "phone_menu",
+  "name": "gnav_5.png",
+  "has_weituo": false,
+  "texts": []
+ },
+ {
+  "label": "daily_training",
+  "name": "guide_00.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "星际和平指南",
+    0.999,
+    [
+     104,
+     42,
+     115,
+     20
+    ]
+   ],
+   [
+    "每日实训",
+    0.998,
+    [
+     101,
+     64,
+     101,
+     32
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "daily_training",
+  "name": "guide_01.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "星际和平指南",
+    0.999,
+    [
+     104,
+     42,
+     115,
+     20
+    ]
+   ],
+   [
+    "每日实训",
+    0.998,
+    [
+     101,
+     64,
+     101,
+     32
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "daily_training",
+  "name": "guide_02.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "星际和平指南",
+    0.999,
+    [
+     104,
+     42,
+     115,
+     20
+    ]
+   ],
+   [
+    "每日实训",
+    0.998,
+    [
+     101,
+     64,
+     101,
+     32
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "daily_training",
+  "name": "guide_03.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "星际和平指南",
+    0.999,
+    [
+     104,
+     42,
+     115,
+     20
+    ]
+   ],
+   [
+    "每日实训",
+    0.998,
+    [
+     101,
+     64,
+     101,
+     32
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "daily_training",
+  "name": "guide_04.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "星际和平指南",
+    0.999,
+    [
+     104,
+     42,
+     115,
+     20
+    ]
+   ],
+   [
+    "每日实训",
+    0.998,
+    [
+     101,
+     64,
+     101,
+     32
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "daily_training",
+  "name": "guide_05.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "星际和平指南",
+    0.999,
+    [
+     104,
+     42,
+     115,
+     20
+    ]
+   ],
+   [
+    "每日实训",
+    0.998,
+    [
+     101,
+     64,
+     101,
+     32
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "phone_menu",
+  "name": "hs_01_phone.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "S",
+    0.805,
+    [
+     486,
+     62,
+     15,
+     18
+    ]
+   ],
+   [
+    "IVLI",
+    0.672,
+    [
+     100,
+     79,
+     46,
+     21
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "daily_training",
+  "name": "hs_02_guide.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "星际和平指南",
+    0.999,
+    [
+     104,
+     42,
+     115,
+     20
+    ]
+   ],
+   [
+    "每日实训",
+    0.999,
+    [
+     101,
+     64,
+     101,
+     32
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "daily_training",
+  "name": "hs_03_base.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "星际和平指南",
+    0.999,
+    [
+     104,
+     42,
+     115,
+     20
+    ]
+   ],
+   [
+    "每日实训",
+    0.999,
+    [
+     101,
+     64,
+     101,
+     32
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "daily_training",
+  "name": "hs_04_scroll1.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "星际和平指南",
+    0.999,
+    [
+     104,
+     42,
+     115,
+     20
+    ]
+   ],
+   [
+    "每日实训",
+    0.999,
+    [
+     101,
+     64,
+     101,
+     32
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "daily_training",
+  "name": "hs_05_scroll2.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "星际和平指南",
+    0.999,
+    [
+     104,
+     42,
+     115,
+     20
+    ]
+   ],
+   [
+    "每日实训",
+    0.999,
+    [
+     101,
+     64,
+     101,
+     32
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "daily_training",
+  "name": "hs_06_scroll3.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "星际和平指南",
+    0.999,
+    [
+     104,
+     42,
+     115,
+     20
+    ]
+   ],
+   [
+    "每日实训",
+    0.999,
+    [
+     101,
+     64,
+     101,
+     32
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "mail",
+  "name": "m2_00_mail.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "邮箱",
+    1.0,
+    [
+     105,
+     41,
+     38,
+     21
+    ]
+   ],
+   [
+    "4/1000",
+    0.998,
+    [
+     104,
+     68,
+     84,
+     23
+    ]
+   ],
+   [
+    "「登录",
+    0.915,
+    [
+     616,
+     103,
+     83,
+     46
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "mail",
+  "name": "m2_01_confirm.png",
+  "has_weituo": false,
+  "texts": []
+ },
+ {
+  "label": "mail",
+  "name": "m2_02_after_cancel.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "邮箱",
+    1.0,
+    [
+     105,
+     41,
+     38,
+     21
+    ]
+   ],
+   [
+    "4/1000",
+    0.998,
+    [
+     104,
+     68,
+     84,
+     23
+    ]
+   ],
+   [
+    "「登录",
+    0.877,
+    [
+     616,
+     103,
+     83,
+     46
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "mail",
+  "name": "m2_tmp.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "邮箱",
+    1.0,
+    [
+     105,
+     41,
+     38,
+     21
+    ]
+   ],
+   [
+    "4/1000",
+    0.998,
+    [
+     104,
+     68,
+     84,
+     23
+    ]
+   ],
+   [
+    "「登录",
+    0.877,
+    [
+     616,
+     103,
+     83,
+     46
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "map",
+  "name": "mapscan_00.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "导航",
+    1.0,
+    [
+     105,
+     41,
+     38,
+     21
+    ]
+   ],
+   [
+    "匹诺康尼",
+    0.97,
+    [
+     105,
+     68,
+     97,
+     28
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "map",
+  "name": "mapscan_01.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "导航",
+    1.0,
+    [
+     105,
+     41,
+     38,
+     21
+    ]
+   ],
+   [
+    "匹诺康尼",
+    0.97,
+    [
+     105,
+     68,
+     97,
+     28
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "map",
+  "name": "mapscan_02.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "导航",
+    1.0,
+    [
+     105,
+     41,
+     38,
+     21
+    ]
+   ],
+   [
+    "匹诺康尼",
+    0.97,
+    [
+     105,
+     68,
+     97,
+     28
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "map",
+  "name": "mapscan_03.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "导航",
+    1.0,
+    [
+     105,
+     41,
+     38,
+     21
+    ]
+   ],
+   [
+    "匹诺康尼",
+    0.97,
+    [
+     105,
+     68,
+     97,
+     28
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "map",
+  "name": "mapscan_04.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "导航",
+    1.0,
+    [
+     105,
+     41,
+     38,
+     21
+    ]
+   ],
+   [
+    "匹诺康尼",
+    0.97,
+    [
+     105,
+     68,
+     97,
+     28
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "map",
+  "name": "mapscan_05.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "导航",
+    1.0,
+    [
+     105,
+     41,
+     38,
+     21
+    ]
+   ],
+   [
+    "匹诺康尼",
+    0.97,
+    [
+     105,
+     68,
+     97,
+     28
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "map",
+  "name": "mapscan_06.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "导航",
+    1.0,
+    [
+     105,
+     41,
+     38,
+     21
+    ]
+   ],
+   [
+    "匹诺康尼",
+    0.97,
+    [
+     105,
+     68,
+     97,
+     28
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "map",
+  "name": "mapscan_07.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "导航",
+    1.0,
+    [
+     105,
+     41,
+     38,
+     21
+    ]
+   ],
+   [
+    "匹诺康尼",
+    0.97,
+    [
+     105,
+     68,
+     97,
+     28
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "esc_menu",
+  "name": "mm_01_settings.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "设置",
+    0.999,
+    [
+     104,
+     41,
+     39,
+     22
+    ]
+   ],
+   [
+    "图像",
+    0.993,
+    [
+     104,
+     66,
+     50,
+     29
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "esc_menu",
+  "name": "mm_02.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "设置",
+    0.999,
+    [
+     104,
+     41,
+     40,
+     22
+    ]
+   ],
+   [
+    "图像",
+    0.987,
+    [
+     104,
+     65,
+     50,
+     30
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "esc_menu",
+  "name": "mm_03.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "设置",
+    0.998,
+    [
+     104,
+     41,
+     40,
+     22
+    ]
+   ],
+   [
+    "图像",
+    0.988,
+    [
+     104,
+     65,
+     50,
+     30
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "esc_menu",
+  "name": "mm_04.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "设置",
+    0.999,
+    [
+     104,
+     41,
+     39,
+     22
+    ]
+   ],
+   [
+    "图像",
+    0.994,
+    [
+     104,
+     66,
+     50,
+     29
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "phone_menu",
+  "name": "mnav_1.png",
+  "has_weituo": false,
+  "texts": []
+ },
+ {
+  "label": "phone_menu",
+  "name": "nav_0.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "IVLI",
+    0.663,
+    [
+     100,
+     77,
+     41,
+     23
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "phone_menu",
+  "name": "nav_2.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "IVLI",
+    0.726,
+    [
+     100,
+     79,
+     43,
+     20
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "phone_menu",
+  "name": "nav_4.png",
+  "has_weituo": false,
+  "texts": []
+ },
+ {
+  "label": "phone_menu",
+  "name": "pc_00_start.png",
+  "has_weituo": false,
+  "texts": []
+ },
+ {
+  "label": "phone_menu",
+  "name": "pc_01_phone.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "S",
+    0.68,
+    [
+     486,
+     62,
+     16,
+     18
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "daily_training",
+  "name": "pc_02_daily_postclaim.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "星际和平指南",
+    0.999,
+    [
+     104,
+     42,
+     115,
+     20
+    ]
+   ],
+   [
+    "每日实训",
+    0.998,
+    [
+     101,
+     64,
+     101,
+     32
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "phone_menu",
+  "name": "pp_00_phone.png",
+  "has_weituo": false,
+  "texts": []
+ },
+ {
+  "label": "travel_stories",
+  "name": "se_00.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "54%",
+    0.999,
+    [
+     503,
+     60,
+     38,
+     16
+    ]
+   ],
+   [
+    "旅情事记",
+    0.999,
+    [
+     104,
+     42,
+     76,
+     20
+    ]
+   ],
+   [
+    "活动札记",
+    0.978,
+    [
+     102,
+     64,
+     100,
+     29
+    ]
+   ],
+   [
+    "奖励进度：！",
+    0.939,
+    [
+     410,
+     59,
+     98,
+     18
+    ]
+   ],
+   [
+    "剩金可获得",
+    0.927,
+    [
+     326,
+     135,
+     102,
+     14
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "travel_stories",
+  "name": "se_01.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "54%",
+    0.999,
+    [
+     504,
+     60,
+     37,
+     16
+    ]
+   ],
+   [
+    "旅情事记",
+    0.999,
+    [
+     104,
+     41,
+     77,
+     21
+    ]
+   ],
+   [
+    "活动札记",
+    0.994,
+    [
+     102,
+     64,
+     100,
+     29
+    ]
+   ],
+   [
+    "奖励进度：！",
+    0.937,
+    [
+     410,
+     59,
+     97,
+     18
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "travel_stories",
+  "name": "se_02.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "旅情事记",
+    0.999,
+    [
+     104,
+     41,
+     77,
+     21
+    ]
+   ],
+   [
+    "54%",
+    0.998,
+    [
+     504,
+     59,
+     37,
+     18
+    ]
+   ],
+   [
+    "奖励进度：5",
+    0.978,
+    [
+     410,
+     59,
+     101,
+     19
+    ]
+   ],
+   [
+    "活动札记",
+    0.975,
+    [
+     102,
+     64,
+     100,
+     29
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "travel_stories",
+  "name": "se_03.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "旅情事记",
+    0.999,
+    [
+     104,
+     41,
+     77,
+     22
+    ]
+   ],
+   [
+    "54%",
+    0.999,
+    [
+     503,
+     59,
+     38,
+     18
+    ]
+   ],
+   [
+    "奖励进度：5",
+    0.986,
+    [
+     410,
+     59,
+     101,
+     19
+    ]
+   ],
+   [
+    "活动札记",
+    0.979,
+    [
+     102,
+     64,
+     101,
+     30
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "travel_stories",
+  "name": "se_04.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "旅情事记",
+    0.999,
+    [
+     104,
+     41,
+     77,
+     21
+    ]
+   ],
+   [
+    "54%",
+    0.999,
+    [
+     503,
+     60,
+     38,
+     17
+    ]
+   ],
+   [
+    "奖励进度：5",
+    0.989,
+    [
+     410,
+     59,
+     100,
+     19
+    ]
+   ],
+   [
+    "活动札记",
+    0.988,
+    [
+     102,
+     64,
+     100,
+     29
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "travel_stories",
+  "name": "se_05.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "旅情事记",
+    1.0,
+    [
+     104,
+     43,
+     78,
+     21
+    ]
+   ],
+   [
+    "奖励进度：",
+    0.999,
+    [
+     410,
+     58,
+     95,
+     20
+    ]
+   ],
+   [
+    "54%",
+    0.999,
+    [
+     504,
+     59,
+     38,
+     17
+    ]
+   ],
+   [
+    "活动礼记",
+    0.877,
+    [
+     103,
+     66,
+     100,
+     27
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "travel_stories",
+  "name": "se_tmp.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "旅情事记",
+    1.0,
+    [
+     104,
+     43,
+     78,
+     21
+    ]
+   ],
+   [
+    "奖励进度：",
+    0.999,
+    [
+     410,
+     58,
+     95,
+     20
+    ]
+   ],
+   [
+    "54%",
+    0.999,
+    [
+     503,
+     59,
+     38,
+     17
+    ]
+   ],
+   [
+    "活动礼记",
+    0.868,
+    [
+     103,
+     66,
+     100,
+     27
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "travel_stories",
+  "name": "si_00.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "旅情事记",
+    0.999,
+    [
+     104,
+     41,
+     77,
+     21
+    ]
+   ],
+   [
+    "活动札记",
+    0.981,
+    [
+     102,
+     64,
+     100,
+     29
+    ]
+   ],
+   [
+    "奖励进度：！",
+    0.92,
+    [
+     410,
+     59,
+     97,
+     18
+    ]
+   ],
+   [
+    "54%",
+    0.856,
+    [
+     503,
+     60,
+     38,
+     16
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "travel_stories",
+  "name": "si_01.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "54%",
+    0.999,
+    [
+     504,
+     60,
+     37,
+     16
+    ]
+   ],
+   [
+    "旅情事记",
+    0.999,
+    [
+     104,
+     41,
+     77,
+     21
+    ]
+   ],
+   [
+    "活动札记",
+    0.994,
+    [
+     102,
+     64,
+     100,
+     29
+    ]
+   ],
+   [
+    "奖励进度：！",
+    0.944,
+    [
+     410,
+     59,
+     98,
+     18
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "travel_stories",
+  "name": "si_02.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "旅情事记",
+    0.999,
+    [
+     104,
+     41,
+     77,
+     21
+    ]
+   ],
+   [
+    "54%",
+    0.998,
+    [
+     503,
+     59,
+     38,
+     17
+    ]
+   ],
+   [
+    "奖励进度：5",
+    0.989,
+    [
+     409,
+     59,
+     102,
+     19
+    ]
+   ],
+   [
+    "活动札记",
+    0.975,
+    [
+     102,
+     64,
+     100,
+     29
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "travel_stories",
+  "name": "si_03.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "旅情事记",
+    0.999,
+    [
+     104,
+     41,
+     77,
+     22
+    ]
+   ],
+   [
+    "54%",
+    0.999,
+    [
+     503,
+     59,
+     38,
+     18
+    ]
+   ],
+   [
+    "奖励进度：5",
+    0.992,
+    [
+     410,
+     58,
+     101,
+     20
+    ]
+   ],
+   [
+    "活动札记",
+    0.976,
+    [
+     103,
+     64,
+     100,
+     30
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "travel_stories",
+  "name": "si_04.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "旅情事记",
+    0.999,
+    [
+     104,
+     41,
+     77,
+     21
+    ]
+   ],
+   [
+    "54%",
+    0.998,
+    [
+     503,
+     60,
+     38,
+     17
+    ]
+   ],
+   [
+    "活动札记",
+    0.988,
+    [
+     102,
+     64,
+     100,
+     29
+    ]
+   ],
+   [
+    "奖励进度：！",
+    0.951,
+    [
+     410,
+     59,
+     98,
+     18
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "travel_stories",
+  "name": "si_05.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "旅情事记",
+    1.0,
+    [
+     104,
+     43,
+     78,
+     21
+    ]
+   ],
+   [
+    "奖励进度：",
+    1.0,
+    [
+     410,
+     58,
+     95,
+     20
+    ]
+   ],
+   [
+    "54%",
+    0.999,
+    [
+     503,
+     59,
+     38,
+     17
+    ]
+   ],
+   [
+    "活动礼记",
+    0.87,
+    [
+     103,
+     66,
+     100,
+     27
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "travel_stories",
+  "name": "si_tmp.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "旅情事记",
+    1.0,
+    [
+     105,
+     43,
+     77,
+     21
+    ]
+   ],
+   [
+    "奖励进度：",
+    1.0,
+    [
+     410,
+     58,
+     95,
+     20
+    ]
+   ],
+   [
+    "54%",
+    0.999,
+    [
+     503,
+     59,
+     38,
+     17
+    ]
+   ],
+   [
+    "活动礼记",
+    0.87,
+    [
+     103,
+     66,
+     100,
+     27
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "phone_menu",
+  "name": "smart_08.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "JIVLI",
+    0.629,
+    [
+     100,
+     79,
+     47,
+     22
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "phone_menu",
+  "name": "smart_21.png",
+  "has_weituo": false,
+  "texts": []
+ },
+ {
+  "label": "travel_stories",
+  "name": "so_00.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "旅情事记",
+    0.999,
+    [
+     104,
+     41,
+     77,
+     21
+    ]
+   ],
+   [
+    "活动札记",
+    0.983,
+    [
+     102,
+     64,
+     100,
+     29
+    ]
+   ],
+   [
+    "54%",
+    0.96,
+    [
+     503,
+     60,
+     38,
+     16
+    ]
+   ],
+   [
+    "奖励进度：！",
+    0.942,
+    [
+     410,
+     59,
+     97,
+     18
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "travel_stories",
+  "name": "so_01.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "54%",
+    0.999,
+    [
+     504,
+     60,
+     37,
+     16
+    ]
+   ],
+   [
+    "旅情事记",
+    0.999,
+    [
+     104,
+     41,
+     77,
+     21
+    ]
+   ],
+   [
+    "活动札记",
+    0.994,
+    [
+     102,
+     64,
+     100,
+     29
+    ]
+   ],
+   [
+    "奖励进度：！",
+    0.936,
+    [
+     410,
+     59,
+     97,
+     18
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "travel_stories",
+  "name": "so_02.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "旅情事记",
+    0.999,
+    [
+     104,
+     41,
+     77,
+     21
+    ]
+   ],
+   [
+    "54%",
+    0.999,
+    [
+     503,
+     59,
+     38,
+     17
+    ]
+   ],
+   [
+    "活动札记",
+    0.976,
+    [
+     102,
+     64,
+     100,
+     29
+    ]
+   ],
+   [
+    "奖励进度：！",
+    0.929,
+    [
+     409,
+     59,
+     99,
+     18
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "travel_stories",
+  "name": "so_03.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "旅情事记",
+    0.999,
+    [
+     104,
+     41,
+     77,
+     22
+    ]
+   ],
+   [
+    "54%",
+    0.999,
+    [
+     504,
+     59,
+     37,
+     18
+    ]
+   ],
+   [
+    "活动札记",
+    0.982,
+    [
+     102,
+     64,
+     101,
+     30
+    ]
+   ],
+   [
+    "奖励进度：5",
+    0.968,
+    [
+     409,
+     58,
+     102,
+     20
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "travel_stories",
+  "name": "so_04.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "旅情事记",
+    0.999,
+    [
+     104,
+     41,
+     77,
+     21
+    ]
+   ],
+   [
+    "54%",
+    0.995,
+    [
+     503,
+     60,
+     38,
+     17
+    ]
+   ],
+   [
+    "活动札记",
+    0.988,
+    [
+     102,
+     64,
+     100,
+     29
+    ]
+   ],
+   [
+    "奖励进度：5",
+    0.988,
+    [
+     410,
+     59,
+     100,
+     19
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "travel_stories",
+  "name": "so_05.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "旅情事记",
+    1.0,
+    [
+     105,
+     43,
+     77,
+     21
+    ]
+   ],
+   [
+    "奖励进度：",
+    1.0,
+    [
+     410,
+     58,
+     95,
+     20
+    ]
+   ],
+   [
+    "54%",
+    0.999,
+    [
+     503,
+     59,
+     38,
+     17
+    ]
+   ],
+   [
+    "活动礼记",
+    0.878,
+    [
+     103,
+     66,
+     100,
+     27
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "travel_stories",
+  "name": "so_events.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "旅情事记",
+    0.999,
+    [
+     104,
+     41,
+     77,
+     21
+    ]
+   ],
+   [
+    "54%",
+    0.991,
+    [
+     504,
+     60,
+     38,
+     17
+    ]
+   ],
+   [
+    "活动札记",
+    0.985,
+    [
+     102,
+     64,
+     100,
+     29
+    ]
+   ],
+   [
+    "奖励进度：！",
+    0.933,
+    [
+     410,
+     59,
+     97,
+     18
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "travel_stories",
+  "name": "so_tmp.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "旅情事记",
+    1.0,
+    [
+     105,
+     43,
+     77,
+     21
+    ]
+   ],
+   [
+    "奖励进度：",
+    1.0,
+    [
+     410,
+     58,
+     95,
+     20
+    ]
+   ],
+   [
+    "54%",
+    0.999,
+    [
+     503,
+     59,
+     38,
+     17
+    ]
+   ],
+   [
+    "活动礼记",
+    0.861,
+    [
+     103,
+     66,
+     99,
+     27
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "task_menu",
+  "name": "task_00.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "任务",
+    0.999,
+    [
+     105,
+     42,
+     38,
+     20
+    ]
+   ],
+   [
+    "全部任务",
+    0.999,
+    [
+     103,
+     66,
+     100,
+     28
+    ]
+   ],
+   [
+    "开拓任务",
+    0.998,
+    [
+     121,
+     128,
+     85,
+     21
+    ]
+   ],
+   [
+    "9二相乐",
+    0.941,
+    [
+     609,
+     120,
+     90,
+     23
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "task_menu",
+  "name": "task_01.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "任务",
+    0.999,
+    [
+     105,
+     42,
+     38,
+     20
+    ]
+   ],
+   [
+    "全部任务",
+    0.999,
+    [
+     103,
+     65,
+     100,
+     29
+    ]
+   ],
+   [
+    "开拓任务",
+    0.998,
+    [
+     121,
+     128,
+     85,
+     21
+    ]
+   ],
+   [
+    "9二相乐",
+    0.936,
+    [
+     609,
+     120,
+     90,
+     23
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "task_menu",
+  "name": "task_02.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "任务",
+    0.999,
+    [
+     105,
+     42,
+     38,
+     20
+    ]
+   ],
+   [
+    "全部任务",
+    0.998,
+    [
+     103,
+     66,
+     99,
+     27
+    ]
+   ],
+   [
+    "开拓任务",
+    0.998,
+    [
+     121,
+     129,
+     85,
+     20
+    ]
+   ],
+   [
+    "9二相乐",
+    0.941,
+    [
+     609,
+     120,
+     90,
+     23
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "task_menu",
+  "name": "task_03.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "任务",
+    0.999,
+    [
+     105,
+     42,
+     38,
+     20
+    ]
+   ],
+   [
+    "全部任务",
+    0.998,
+    [
+     103,
+     66,
+     99,
+     27
+    ]
+   ],
+   [
+    "开拓任务",
+    0.998,
+    [
+     121,
+     128,
+     85,
+     21
+    ]
+   ],
+   [
+    "9二相乐",
+    0.941,
+    [
+     609,
+     120,
+     90,
+     23
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "task_menu",
+  "name": "task_04.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "任务",
+    0.999,
+    [
+     105,
+     42,
+     38,
+     20
+    ]
+   ],
+   [
+    "开拓任务",
+    0.998,
+    [
+     121,
+     128,
+     85,
+     21
+    ]
+   ],
+   [
+    "全部任务",
+    0.998,
+    [
+     103,
+     66,
+     99,
+     27
+    ]
+   ],
+   [
+    "9二相乐",
+    0.941,
+    [
+     609,
+     120,
+     90,
+     23
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "map",
+  "name": "tnav_0.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "导航",
+    1.0,
+    [
+     105,
+     41,
+     38,
+     21
+    ]
+   ],
+   [
+    "匹诺康尼",
+    0.97,
+    [
+     105,
+     68,
+     97,
+     28
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "map",
+  "name": "tp_anchor.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "导航",
+    1.0,
+    [
+     105,
+     41,
+     39,
+     21
+    ]
+   ],
+   [
+    "匹诺康尼",
+    0.97,
+    [
+     105,
+     68,
+     97,
+     28
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "map",
+  "name": "tp_world_00.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "导航",
+    1.0,
+    [
+     105,
+     41,
+     38,
+     21
+    ]
+   ],
+   [
+    "匹诺康尼",
+    0.97,
+    [
+     105,
+     68,
+     97,
+     28
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "map",
+  "name": "tp_world_01.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "导航",
+    1.0,
+    [
+     105,
+     41,
+     38,
+     21
+    ]
+   ],
+   [
+    "匹诺康尼",
+    0.97,
+    [
+     105,
+     68,
+     97,
+     28
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "map",
+  "name": "tp_world_02.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "导航",
+    1.0,
+    [
+     105,
+     41,
+     38,
+     21
+    ]
+   ],
+   [
+    "匹诺康尼",
+    0.97,
+    [
+     105,
+     68,
+     97,
+     28
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "map",
+  "name": "tp_world_03.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "导航",
+    1.0,
+    [
+     105,
+     41,
+     38,
+     21
+    ]
+   ],
+   [
+    "匹诺康尼",
+    0.97,
+    [
+     105,
+     68,
+     97,
+     28
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "map",
+  "name": "tp_world_04.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "导航",
+    1.0,
+    [
+     105,
+     41,
+     38,
+     21
+    ]
+   ],
+   [
+    "匹诺康尼",
+    0.97,
+    [
+     105,
+     68,
+     97,
+     28
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "map",
+  "name": "wp_map_selected.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "导航",
+    1.0,
+    [
+     105,
+     41,
+     38,
+     21
+    ]
+   ],
+   [
+    "匹诺康尼",
+    0.97,
+    [
+     105,
+     68,
+     97,
+     28
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "map",
+  "name": "wp_world_00.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "导航",
+    1.0,
+    [
+     105,
+     41,
+     39,
+     21
+    ]
+   ],
+   [
+    "匹诺康尼",
+    0.97,
+    [
+     105,
+     68,
+     97,
+     28
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "map",
+  "name": "wp_world_01.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "导航",
+    1.0,
+    [
+     105,
+     41,
+     39,
+     21
+    ]
+   ],
+   [
+    "匹诺康尼",
+    0.97,
+    [
+     105,
+     68,
+     97,
+     28
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "map",
+  "name": "wp_world_02.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "导航",
+    1.0,
+    [
+     105,
+     41,
+     39,
+     21
+    ]
+   ],
+   [
+    "匹诺康尼",
+    0.97,
+    [
+     105,
+     68,
+     97,
+     28
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "map",
+  "name": "wp_world_03.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "导航",
+    1.0,
+    [
+     105,
+     41,
+     39,
+     21
+    ]
+   ],
+   [
+    "匹诺康尼",
+    0.97,
+    [
+     105,
+     68,
+     97,
+     28
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "daily_training",
+  "name": "wpnav_0.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "星际和平指南",
+    0.999,
+    [
+     104,
+     42,
+     115,
+     20
+    ]
+   ],
+   [
+    "每日实训",
+    0.998,
+    [
+     101,
+     64,
+     101,
+     32
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "phone_menu",
+  "name": "wpnav_1.png",
+  "has_weituo": false,
+  "texts": []
+ },
+ {
+  "label": "phone_menu",
+  "name": "wpnav_3.png",
+  "has_weituo": false,
+  "texts": []
+ },
+ {
+  "label": "phone_menu",
+  "name": "wpnav_5.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "IVLI",
+    0.719,
+    [
+     100,
+     79,
+     43,
+     20
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "dialog",
+  "name": "frame.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "M",
+    0.616,
+    [
+     367,
+     93,
+     41,
+     30
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "dialog",
+  "name": "frame.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "M",
+    0.69,
+    [
+     368,
+     93,
+     40,
+     31
+    ]
+   ],
+   [
+    "忘",
+    0.607,
+    [
+     229,
+     59,
+     27,
+     41
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "dialog",
+  "name": "frame.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "忘",
+    0.612,
+    [
+     229,
+     59,
+     27,
+     41
+    ]
+   ],
+   [
+    "M",
+    0.604,
+    [
+     368,
+     93,
+     40,
+     31
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "dialog",
+  "name": "frame.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "忘",
+    0.642,
+    [
+     229,
+     57,
+     29,
+     44
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "mail",
+  "name": "mail_20261129_042231_619350.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "邮箱",
+    1.0,
+    [
+     105,
+     41,
+     38,
+     21
+    ]
+   ],
+   [
+    "4/1000",
+    0.999,
+    [
+     104,
+     68,
+     84,
+     23
+    ]
+   ],
+   [
+    "「登录",
+    0.867,
+    [
+     616,
+     103,
+     83,
+     46
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "mail",
+  "name": "mail_20261129_042235_689365.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "邮箱",
+    1.0,
+    [
+     105,
+     41,
+     38,
+     21
+    ]
+   ],
+   [
+    "4/1000",
+    0.998,
+    [
+     104,
+     68,
+     84,
+     23
+    ]
+   ],
+   [
+    "「登录",
+    0.867,
+    [
+     616,
+     103,
+     83,
+     46
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "mail",
+  "name": "mail_20261129_042239_825320.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "邮箱",
+    1.0,
+    [
+     105,
+     41,
+     38,
+     21
+    ]
+   ],
+   [
+    "4/1000",
+    0.999,
+    [
+     104,
+     68,
+     84,
+     23
+    ]
+   ],
+   [
+    "「登录",
+    0.867,
+    [
+     616,
+     103,
+     83,
+     46
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "mail",
+  "name": "mail_20261129_042336_778401.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "邮箱",
+    1.0,
+    [
+     105,
+     41,
+     38,
+     21
+    ]
+   ],
+   [
+    "4/1000",
+    0.998,
+    [
+     104,
+     68,
+     84,
+     23
+    ]
+   ],
+   [
+    "「登录",
+    0.867,
+    [
+     616,
+     103,
+     83,
+     46
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "mail",
+  "name": "mail_20261129_042340_877377.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "邮箱",
+    1.0,
+    [
+     105,
+     41,
+     38,
+     21
+    ]
+   ],
+   [
+    "4/1000",
+    0.998,
+    [
+     104,
+     68,
+     84,
+     23
+    ]
+   ],
+   [
+    "「登录",
+    0.867,
+    [
+     616,
+     103,
+     83,
+     46
+    ]
+   ]
+  ]
+ },
+ {
+  "label": "mail",
+  "name": "mail_20261129_042344_947676.png",
+  "has_weituo": false,
+  "texts": [
+   [
+    "邮箱",
+    1.0,
+    [
+     105,
+     41,
+     38,
+     21
+    ]
+   ],
+   [
+    "4/1000",
+    0.998,
+    [
+     104,
+     68,
+     84,
+     23
+    ]
+   ],
+   [
+    "「登录",
+    0.867,
+    [
+     616,
+     103,
+     83,
+     46
+    ]
+   ]
+  ]
+ }
+]

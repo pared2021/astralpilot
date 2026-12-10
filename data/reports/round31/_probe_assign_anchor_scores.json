@@ -1,0 +1,72 @@
+{
+ "bubble": {
+  "rect": [
+   1330,
+   530,
+   200,
+   60
+  ],
+  "tpl_std": 57.18,
+  "pos_min": 1.0,
+  "pos_max": 1.0,
+  "neg_max": 0.4488,
+  "margin": 0.5512,
+  "neg_top5": [
+   [
+    "dr_claim_100.png",
+    0.4488
+   ],
+   [
+    "dr_popup_100.png",
+    0.4478
+   ],
+   [
+    "frame_33_before_elevated_f.png",
+    0.403
+   ],
+   [
+    "frame.png",
+    0.4027
+   ],
+   [
+    "frame.png",
+    0.4019
+   ]
+  ]
+ },
+ "title": {
+  "rect": [
+   100,
+   40,
+   200,
+   60
+  ],
+  "tpl_std": 36.52,
+  "pos_min": 0.9805,
+  "pos_max": 1.0,
+  "neg_max": 0.5454,
+  "margin": 0.4351,
+  "neg_top5": [
+   [
+    "dt_02.png",
+    0.5454
+   ],
+   [
+    "dt_01.png",
+    0.5452
+   ],
+   [
+    "current_state3.png",
+    0.5441
+   ],
+   [
+    "dt_00.png",
+    0.5436
+   ],
+   [
+    "dtcl_00.png",
+    0.5429
+   ]
+  ]
+ }
+}

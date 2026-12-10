@@ -1,0 +1,65 @@
+{
+ "rect": [
+  100,
+  45,
+  70,
+  42
+ ],
+ "pos_min": 0.997,
+ "pos_max": 1.0,
+ "neg_max": 0.511,
+ "margin": 0.486,
+ "usable": true,
+ "neg_top8": [
+  [
+   "dt_02.png",
+   0.511
+  ],
+  [
+   "dt_01.png",
+   0.5104
+  ],
+  [
+   "dtcl_02.png",
+   0.5102
+  ],
+  [
+   "dt_00.png",
+   0.5101
+  ],
+  [
+   "cl_state.png",
+   0.5094
+  ],
+  [
+   "mm_01_settings.png",
+   0.5086
+  ],
+  [
+   "mm_04.png",
+   0.5084
+  ],
+  [
+   "dtcl_01.png",
+   0.508
+  ]
+ ],
+ "assign_frames": [
+  [
+   0.997,
+   "frame_47_map_zoom.png"
+  ],
+  [
+   0.9978,
+   "frame_46_map_tab3.png"
+  ],
+  [
+   0.9985,
+   "frame_45_map_tab2.png"
+  ],
+  [
+   1.0,
+   "dp_02_assign.png"
+  ]
+ ]
+}
