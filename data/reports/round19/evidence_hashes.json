@@ -1,14 +1,15 @@
 {
-  "generated_at": "2026-12-10T18:08:42.565962+00:00",
+  "generated_at": "2026-12-10T18:12:15.778224+00:00",
   "algorithm": "SHA-256",
   "files": {
     "scripts/evaluate_button_recall.py": "6fb51c9c6ca243f2d9dec61576c9a4aa2459d380caabc0f4572ba4dd1823b92b",
     "data/reports/round18/button_recall.json": "8fa10b6d38aea4277c61073600d0a92d61d98263b64432ed1800859cfd6ce4a5",
     "data/reports/round19/plan.md": "6c50d531e1e5a1b626c010fb79d57e91d88dfb9abd87987edfa7ca860120f080",
     "data/reports/round19/report.md": "306b862aae954b58f1364ef2346668e4359eae1791fbf149e74b2e4776db2a58",
-    "data/reports/round19/round19_state.json": "37fb145ab3ebff93eb493dabbf1b11a19bad1f9d86e6766dc4df889b53f18291",
+    "data/reports/round19/round19_state.json": "331e3a004bc7f2e87625dd65ed39a223601b9fb617051408078af97d4ee953a6",
     "data/reports/round19/_probe_button_context.json": "a6aba31309b20783794384a8ecd206113a222dc989a42fb110121d47a8636052",
     "data/reports/round19/button_recall_two_detectors.json": "8672d3d5423e98a98d384d1f1e370b03a1aaccf37aa0e00ef6cc525064576f34",
-    "data/reports/round19/full_regression.log": "749f9f8b8da7a0bff66c18524e4fb4435902625271b019ac93eb9fc375b06f0c"
+    "data/reports/round19/full_regression.log": "363eba2921b2c98b5de09c315ebed315bc6f1565c4b53e5b7601b9cf1f1b16b9",
+    "data/reports/round19/full_regression.junit.xml": "e55c63dea1ac227f9e89a5853ce387f9ee22437fc4bc822fe20980ad9e537ef0"
   }
 }

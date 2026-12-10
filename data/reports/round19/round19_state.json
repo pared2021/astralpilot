@@ -66,16 +66,16 @@
       "latency_ms_p50_product": 19.81
     },
     "full_regression": {
-      "tests": null,
-      "passed": null,
-      "skipped": null,
-      "failed": null,
-      "errors": null,
-      "seconds": null,
-      "exit_code": null,
+      "tests": 1998,
+      "passed": 1990,
+      "skipped": 8,
+      "failed": 0,
+      "errors": 0,
+      "seconds": 464.28,
+      "exit_code": 0,
       "log": "data/reports/round19/full_regression.log",
       "junit": "data/reports/round19/full_regression.junit.xml",
-      "note": "待回填"
+      "note": "与 round18 同为 1998 条（本轮只改评测脚本与报告，未新增/删除测试）"
     }
   },
   "known_limitations": [
