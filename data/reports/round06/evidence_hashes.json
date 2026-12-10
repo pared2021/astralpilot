@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-12-10T20:30:00+08:00",
+  "algorithm": "SHA-256",
+  "files": {
+    "astralpilot/gui/first_screen.py": "4a736fa229bac227f67e49309f2cf770e37a82555cf434e4ab00f19824d2566c",
+    "scripts/capture_first_screen.py": "de878804c52118806ca4cf1b8d9629e496672e3045ffda298a6c68b1b59bd55c",
+    "tests/test_first_screen_import.py": "22cb24704d99178cb21a550eed1e17c8199313a74f2b94eed0d6df6fd7b80846",
+    "data/reports/round06/plan.md": "7460f37ce3e977cfd9cff89735409b8f6ac98b20559c99f74ab749abf3285f7f",
+    "data/reports/round06/report.md": "083303358e7a4f9e373c352ecbae274b296df2c8a7e79ccac2c7a1760ce0a15f",
+    "data/reports/round06/round06_state.json": "ec5e74b13b23f20449e95df4bf26a649fc51bc09b4c0184aa046bbc10a02a00a",
+    "data/reports/round06/first_screen_import.png": "f00cc6460e43d37ad41ddae2790d1a875e9e1bb82c075a646a7ac41948be2833",
+    "data/reports/round06/capture_import.log": "33f2040aeaacd18d44cd50d3c779cd12efef69f9b2c28946a23fd6858eebf04d",
+    "data/reports/round06/full_regression.log": "438fb01d73b0de086c5222d4756b04a78bbe6f005aa736b91619afe9c909682e",
+    "data/reports/round06/full_regression.junit.xml": "b0957a9f597de20cd646d75f2edf6e10baf7ff645df6afb0b0bb8510dd822f91"
+  }
+}

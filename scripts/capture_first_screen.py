@@ -77,6 +77,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="第一屏可视证据抓取")
     parser.add_argument("--demo", action="store_true", help="用合成演示帧")
     parser.add_argument("--no-window", action="store_true", help="用真实画面源（本机无游戏窗口时应显示失败）")
+    parser.add_argument("--import", dest="import_path", default="",
+                        help="导入一张真实截图做离线识别（画命中框 + 给结论与拒识原因）")
     parser.add_argument("--out", required=True, help="输出 PNG 路径")
     parser.add_argument("--wait", type=float, default=2.0, help="截图前等待秒数")
     args = parser.parse_args()
@@ -88,11 +90,23 @@ def main() -> int:
                                           audit_path=Path("data/logs/first_screen_audit.jsonl"))
     window.show()
     app.processEvents()
-    window.on_start()
-    deadline = __import__("time").perf_counter() + args.wait
+    if args.import_path:
+        window.import_frame(args.import_path)
+    else:
+        window.on_start()
+    # 等到真有结果再截图：导入识别要加载模型并跑 OCR，固定等待会拍到半成品。
+    limit = max(args.wait, 60.0) if args.import_path else args.wait
+    deadline = __import__("time").perf_counter() + limit
     while __import__("time").perf_counter() < deadline:
         app.processEvents()
+        state = window.lb_state.text()
+        if args.import_path:
+            if state.startswith("已识别") or state.startswith("失败"):
+                break
+        elif not window.shot.pixmap().isNull() or state.startswith("失败"):
+            break
         __import__("time").sleep(0.05)
+    app.processEvents()
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -100,7 +114,8 @@ def main() -> int:
     pixmap.save(str(out))
     summary = {
         "out": str(out),
-        "mode": "demo" if args.demo else "real_window",
+        "mode": "import" if args.import_path else ("demo" if args.demo else "real_window"),
+        "import_path": args.import_path,
         "state": window.lb_state.text(),
         "scene": window.lb_scene.text(),
         "confidence": window.lb_conf.text(),

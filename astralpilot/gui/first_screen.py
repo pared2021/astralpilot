@@ -24,11 +24,14 @@ from typing import Any
 import numpy as np
 from PySide6.QtCore import Qt, QThread, Signal
 from PySide6.QtGui import QPixmap
-from PySide6.QtWidgets import (QFrame, QGridLayout, QGroupBox, QHBoxLayout, QLabel,
-                               QMainWindow, QMessageBox, QPushButton, QSizePolicy,
-                               QVBoxLayout, QWidget)
+from PySide6.QtWidgets import (QFileDialog, QFrame, QGridLayout, QGroupBox,
+                               QHBoxLayout, QLabel, QMainWindow, QMessageBox,
+                               QPushButton, QSizePolicy, QVBoxLayout, QWidget)
+
+import cv2
 
 from astralpilot.core.logger import get_logger
+from astralpilot.core.types import LOGICAL_H, LOGICAL_W
 from astralpilot.gui.utils import bgr_to_qimage
 
 log = get_logger("gui.first_screen")
@@ -55,6 +58,16 @@ TASK_SCREEN_KEYWORDS: dict[str, tuple[str, ...]] = {
 
 class ObservationError(RuntimeError):
     """画面源不可用（游戏没开 / 窗口最小化 / 抓帧失败）。"""
+
+
+def _sha256_file(path: Path) -> str:
+    import hashlib
+
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 def write_audit(path: Path, event: str, **fields: Any) -> None:
@@ -161,22 +174,139 @@ class SceneRecognizer:
             for key, value in (estimate.sources or {}).items()
             if isinstance(value, (int, float))
         }
-        return {
+        nn = perc.nn
+        nn_labels = dict(getattr(nn, "labels_all", {}) or {}) if nn is not None else {}
+        nn_top1 = max(nn_labels, key=nn_labels.get) if nn_labels else ""
+        nn_top1_prob = round(float(nn_labels.get(nn_top1, 0.0)), 4) if nn_top1 else 0.0
+        templates = [
+            {
+                "template_id": hit.template_id,
+                "score": round(float(hit.score), 4),
+                "rect": [int(hit.rect.x), int(hit.rect.y), int(hit.rect.w), int(hit.rect.h)],
+            }
+            for hit in sorted(perc.templates, key=lambda item: -item.score)[:12]
+        ]
+        ocr_texts = [
+            {"text": hit.text, "score": round(float(hit.score), 4)}
+            for hit in sorted(perc.texts, key=lambda item: -item.score)[:12]
+        ]
+        known = bool(estimate.known) and not estimate.is_unknown
+        result = {
             "screen_id": estimate.primary,
             "confidence": round(float(estimate.confidence), 4),
-            "known": bool(estimate.known) and not estimate.is_unknown,
+            "known": known,
             "sources": sources,
             "candidates": [[str(sid), round(float(score), 4)]
                            for sid, score in (estimate.candidates or [])[:3]],
             "reason": str(estimate.reason or ""),
+            "templates": templates,
+            "ocr_texts": ocr_texts,
+            "nn": {
+                "top1": nn_top1,
+                "top1_prob": nn_top1_prob,
+                "ood_score": round(float(nn.ood_score), 4) if nn is not None else None,
+                "known": bool(nn.known) if nn is not None else None,
+                "rejected_by": str(getattr(nn, "rejected_by", "") or "") if nn is not None else "",
+            },
             "perception_ms": {k: round(float(v), 2) for k, v in (perc.elapsed_ms or {}).items()},
             "elapsed_ms": round((time.perf_counter() - started) * 1000, 2),
         }
+        result["rejection_reason"] = "" if known else _rejection_reason(result)
+        result["decision_text"] = _describe_decision(result)
+        return result
+
+
+def _rejection_reason(result: dict[str, Any]) -> str:
+    """说清楚"为什么拒识"——拒识必须是可复核的，不能只有一个 unknown。"""
+    parts: list[str] = []
+    nn = result.get("nn") or {}
+    if nn.get("rejected_by") == "unknown_class" or nn.get("top1") == "unknown":
+        parts.append("模型自己判为 unknown 类")
+    if nn.get("known") is False and nn.get("ood_score") is not None:
+        parts.append(f"OOD 陌生度 {nn['ood_score']:.3f} 超阈值")
+    sources = result.get("sources") or {}
+    if not sources.get("template") and not sources.get("ocr"):
+        parts.append("模板与文字证据均不足")
+    if not parts:
+        parts.append(str(result.get("reason") or "证据不足"))
+    return "，".join(parts)
+
+
+def _describe_decision(result: dict[str, Any]) -> str:
+    """一句话结论：判成了什么/为什么拒识 + 证据强度。"""
+    if result.get("known"):
+        sources = result.get("sources") or {}
+        bits = [f"{key}={value:.2f}" for key, value in sources.items()
+                if isinstance(value, (int, float)) and value > 0]
+        head = f"判定 {result.get('screen_id')}（置信 {float(result.get('confidence') or 0):.3f}）"
+        return head + ("；证据 " + "，".join(bits) if bits else "")
+    return f"拒识（{result.get('rejection_reason') or '证据不足'}）"
+
+
+def load_image(path: str | Path) -> np.ndarray:
+    """读图（支持中文路径）。读不出来就报错，不返回空图。"""
+    raw = np.fromfile(str(path), dtype=np.uint8)
+    image = cv2.imdecode(raw, cv2.IMREAD_COLOR) if raw.size else None
+    if image is None:
+        raise ObservationError(f"无法读取图片：{path}")
+    return image
+
+
+def draw_evidence(image: np.ndarray, result: dict[str, Any]) -> np.ndarray:
+    """在帧上画出模板命中框与分数：让"识别结果与帧的对应关系"肉眼可复核。"""
+    canvas = image.copy()
+    height, width = canvas.shape[:2]
+    scale_x = width / float(LOGICAL_W)
+    scale_y = height / float(LOGICAL_H)
+    for hit in result.get("templates") or []:
+        x, y, w, h = hit["rect"]
+        x1, y1 = int(x * scale_x), int(y * scale_y)
+        x2, y2 = int((x + w) * scale_x), int((y + h) * scale_y)
+        cv2.rectangle(canvas, (x1, y1), (x2, y2), (0, 220, 0), 2)
+        label = f"{hit['template_id']} {hit['score']:.2f}"
+        cv2.putText(canvas, label, (x1, max(14, y1 - 5)), cv2.FONT_HERSHEY_SIMPLEX,
+                    0.5, (0, 220, 0), 1, cv2.LINE_AA)
+    # 图上只画 ASCII 摘要：cv2 的 Hershey 字体画不了中文（会变成乱码）。
+    # 完整中文结论在界面下方的说明行里。
+    nn = result.get("nn") or {}
+    hits = result.get("templates") or []
+    summary = (
+        f"screen={result.get('screen_id')} known={int(bool(result.get('known')))} "
+        f"conf={float(result.get('confidence') or 0):.3f} hits={len(hits)} "
+        f"nn={nn.get('top1') or '-'}({float(nn.get('top1_prob') or 0):.2f}) "
+        f"ood={nn.get('ood_score') if nn.get('ood_score') is not None else '-'}"
+    )
+    cv2.rectangle(canvas, (0, 0), (width, 26), (20, 20, 20), -1)
+    cv2.putText(canvas, summary[:120], (6, 18), cv2.FONT_HERSHEY_SIMPLEX,
+                0.5, (240, 240, 240), 1, cv2.LINE_AA)
+    return canvas
 
 
 # --------------------------------------------------------------------------- #
 # 工作线程
 # --------------------------------------------------------------------------- #
+class SingleFrameWorker(QThread):
+    """识别单张（导入的）截图：一次识别 -> 发信号。绝不触碰输入控制器。"""
+
+    frameReady = Signal(object, str, dict)
+    failed = Signal(str)
+
+    def __init__(self, image: np.ndarray, label: str, recognizer: Any,
+                 parent: QThread | None = None) -> None:
+        super().__init__(parent)
+        self._image = image
+        self._label = label
+        self._recognizer = recognizer
+
+    def run(self) -> None:  # noqa: D102
+        try:
+            result = self._recognizer.recognize(self._image, 0)
+        except Exception as exc:  # noqa: BLE001
+            self.failed.emit(f"识别失败：{type(exc).__name__}: {exc}")
+            return
+        self.frameReady.emit(self._image, self._label, result)
+
+
 class ObservationWorker(QThread):
     """只读观察线程：抓帧 -> 识别 -> 发信号。绝不触碰输入控制器。"""
 
@@ -247,6 +377,7 @@ class FirstScreenWindow(QMainWindow):
         self._recognizer = recognizer if recognizer is not None else SceneRecognizer()
         self._audit_path = Path(audit_path) if audit_path else DEFAULT_AUDIT_PATH
         self._worker: ObservationWorker | None = None
+        self._import_worker: SingleFrameWorker | None = None
         self._seq = 0
         self._last_result: dict[str, Any] | None = None
         self._stop_requested_at: float | None = None
@@ -317,6 +448,11 @@ class FirstScreenWindow(QMainWindow):
         note.setStyleSheet("color:#c8a23a;font-size:11px;")
         layout.addWidget(note)
         layout.addStretch(1)
+        # 导入截图入口放在左栏：底栏必须恰好是三个按钮。
+        self.btn_import = QPushButton("导入截图（离线识别）", panel)
+        self.btn_import.setToolTip("喂一张真实截图：给出识别结论、模板命中框与拒识原因。")
+        self.btn_import.clicked.connect(self.on_import)
+        layout.addWidget(self.btn_import)
         # 工作台入口放在左栏（不放底部）：底栏必须恰好是三个按钮。
         self.btn_workspace = QPushButton("打开完整工作台", panel)
         self.btn_workspace.setToolTip("打开十页签工作台（数据集/模型/训练/日志）。")
@@ -463,6 +599,71 @@ class FirstScreenWindow(QMainWindow):
         self._worker = worker
         worker.start()
 
+    def on_import(self) -> None:
+        """导入一张真实截图做离线识别（只读，不碰游戏，不发输入）。"""
+        path, _selected = QFileDialog.getOpenFileName(
+            self, "导入截图（离线识别）", "", "图片 (*.png *.jpg *.jpeg *.bmp)")
+        if not path:
+            return
+        self.import_frame(path)
+
+    def import_frame(self, path: str | Path) -> None:
+        """导入截图并识别：结果、命中框、拒识原因都要能复核。"""
+        path = Path(path)
+        try:
+            image = load_image(path)
+        except ObservationError as exc:
+            self._failed = True
+            self._set_state(f"失败：{exc}")
+            write_audit(self._audit_path, "import_failed", image_path=str(path), error=str(exc))
+            return
+        self._frozen = False
+        self._failed = False
+        self._set_state("识别导入截图…")
+        digest = _sha256_file(path)
+        label = f"导入截图 {path.name}"
+        worker = SingleFrameWorker(image, label, self._recognizer, parent=self)
+        worker.frameReady.connect(
+            lambda img, lab, res: self._on_imported(img, lab, res, str(path), digest))
+        worker.failed.connect(self._on_failed)
+        self._import_worker = worker
+        worker.start()
+
+    def _on_imported(self, image: np.ndarray, label: str, result: dict[str, Any],
+                     path: str, digest: str) -> None:
+        """展示导入帧的识别证据：命中框 + 结论 + 拒识原因。"""
+        canvas = draw_evidence(image, result)
+        pixmap = QPixmap.fromImage(bgr_to_qimage(canvas))
+        self.shot.setPixmap(pixmap.scaled(
+            self.shot.size(), Qt.KeepAspectRatio, Qt.SmoothTransformation))
+        self._last_result = result
+        decision = str(result.get("decision_text") or "")
+        scene = str(result.get("screen_id") or "unknown")
+        self.lb_source.setText(label)
+        self.lb_scene.setText(scene if result.get("known") else f"{scene}（拒识）")
+        self.lb_conf.setText(f"{float(result.get('confidence') or 0):.3f}")
+        self.lb_elapsed.setText(f"{float(result.get('elapsed_ms') or 0):.1f} ms")
+        self._set_state("已识别导入截图（离线，只读）")
+        hits = result.get("templates") or []
+        nn = result.get("nn") or {}
+        self.shot_caption.setText(
+            f"{time.strftime('%H:%M:%S')} · {decision} · 模板命中 {len(hits)} 个 · "
+            f"NN top1 {nn.get('top1') or '—'}({nn.get('top1_prob') or 0:.2f}) · "
+            f"OOD {nn.get('ood_score') if nn.get('ood_score') is not None else '—'} · "
+            f"sha256 {digest[:12]}"
+        )
+        write_audit(
+            self._audit_path, "imported_frame", image_path=path, sha256=digest,
+            screen_id=scene, known=bool(result.get("known")),
+            confidence=float(result.get("confidence") or 0),
+            decision=decision,
+            rejection_reason=str(result.get("rejection_reason") or ""),
+            template_hits=[hit["template_id"] for hit in hits],
+            nn_top1=str(nn.get("top1") or ""),
+            nn_ood_score=nn.get("ood_score"),
+            real_input=False,
+        )
+
     def on_authorize(self) -> None:
         """授权执行：未获当轮授权时只提示，不创建授权。"""
         from astralpilot.action.authorization import get_gate
@@ -562,9 +763,10 @@ class FirstScreenWindow(QMainWindow):
         self.lb_conf.setText(f"{conf:.3f}")
         self.lb_elapsed.setText(f"{elapsed:.1f} ms")
         self.lb_state.setText("观察中（dry-run）")
+        decision = str(result.get("decision_text") or "")
         self.shot_caption.setText(
-            f"{time.strftime('%H:%M:%S')} · {label} · 场景 {scene} · 可信度 {conf:.3f} · "
-            f"识别 {elapsed:.1f} ms · 依据 {result.get('reason') or '—'}"
+            f"{time.strftime('%H:%M:%S')} · {label} · {decision or ('场景 ' + scene)} · "
+            f"可信度 {conf:.3f} · 识别 {elapsed:.1f} ms · 依据 {result.get('reason') or '—'}"
         )
         write_audit(self._audit_path, "dry_run_frame", task=self._current_task,
                     source=label, screen_id=scene, confidence=conf, known=known,
@@ -621,6 +823,9 @@ class FirstScreenWindow(QMainWindow):
         if worker is not None and worker.isRunning():
             worker.request_stop()
             worker.wait(3000)
+        import_worker = self._import_worker
+        if import_worker is not None and import_worker.isRunning():
+            import_worker.wait(3000)
         try:
             self._source.close()
         except Exception:  # noqa: BLE001

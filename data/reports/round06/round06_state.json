@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "mode": "astralpilot_round_state",
+  "round_id": "round06",
+  "generated_at": "2026-12-10T20:30:00+08:00",
+  "root": "D:\\xiix",
+  "status": "first_screen_evidence_ready",
+  "phase": "complete_local_commit_only",
+  "plan_gate": {
+    "passed": true,
+    "auto_selected": false,
+    "user_confirmed": false,
+    "selected": "补齐目标提示词 §2 验收第 3 条：喂真实截图，识别结果与帧的对应关系可复核（不依赖用户材料）",
+    "evidence": "data/reports/round06/plan.md"
+  },
+  "hypothesis": "把识别器的证据暴露出来并画在帧上，『识别结果与帧的对应关系』就能从口头说明变成可复核的证据（截图 + sha256 + 审计行）。",
+  "minimal_function": "第一屏：导入截图入口 + 证据字段 + 命中框绘制 + imported_frame 审计。",
+  "raw_materials": [
+    "astralpilot/gui/first_screen.py",
+    "astralpilot/core/types.py (LOGICAL_W/LOGICAL_H)",
+    "scripts/capture_first_screen.py",
+    "data/real_frames/login_live_20261129/frame_00_initial.png"
+  ],
+  "success_criteria": [
+    "导入真实帧后界面给出场景/可信度/拒识原因/命中数/sha256",
+    "模板命中框画在帧上",
+    "审计有 imported_frame 事件",
+    "坏文件显示失败不假装成功",
+    "导入全程 0 次真实键鼠输入",
+    "底栏仍恰好三按钮"
+  ],
+  "failure_criteria": [
+    "只有结论没有证据",
+    "框画错位置",
+    "审计缺字段",
+    "底栏按钮数变了",
+    "导入触发输入"
+  ],
+  "implementation_files": [
+    "astralpilot/gui/first_screen.py",
+    "scripts/capture_first_screen.py",
+    "tests/test_first_screen_import.py"
+  ],
+  "measured_results": {
+    "import_ui_tests": {
+      "passed": 4,
+      "note": "tests/test_first_screen_import.py"
+    },
+    "first_screen_tests_total": {
+      "passed": 13,
+      "note": "test_first_screen_import.py 4 + test_first_screen.py 9"
+    },
+    "real_frame_import_result": {
+      "frame": "data/real_frames/login_live_20261129/frame_00_initial.png",
+      "sha256_prefix": "d85b22c06f70",
+      "screen_id": "unknown",
+      "known": false,
+      "confidence": 0.883,
+      "elapsed_ms": 766.3,
+      "rejection_reason": "模型自己判为 unknown 类，OOD 陌生度 0.817 超阈值，模板与文字证据均不足",
+      "template_hits": 0,
+      "nn_top1": "unknown",
+      "nn_top1_prob": 0.77,
+      "ood_score": 0.8167,
+      "state_text": "已识别导入截图（离线，只读）"
+    },
+    "visual_evidence": "data/reports/round06/first_screen_import.png",
+    "full_regression": {
+      "tests": 1955,
+      "passed": 1947,
+      "skipped": 8,
+      "failed": 0,
+      "errors": 0,
+      "seconds": 353.687,
+      "exit_code": 0,
+      "log": "data/reports/round06/full_regression.log",
+      "junit": "data/reports/round06/full_regression.junit.xml",
+      "note": "含 4 条新增导入链路测试（1951 + 4 = 1955）"
+    }
+  },
+  "bugs_found_and_fixed": [
+    "write_audit 的字段名 path 与位置参数 path 撞名 -> TypeError，导入审计写不进去、坏文件状态不更新；改为 image_path",
+    "证据抓取脚本固定等待导致拍到『识别中』半成品 -> 改为等出结果或失败再截图"
+  ],
+  "known_limitations": [
+    "导入的帧只做识别，不驱动任何任务（任务链属候选 D）",
+    "命中框只画模板命中，OCR 文本框没画",
+    "第一屏（产品配置 Torch 后端）与 round04 冻结评测（ONNX 后端）同帧 OOD 分数不同（0.8167 vs 0.4666），跨后端分数不可直接比较",
+    "阈值冻结口径仍待用户确认（data/reports/round04/freeze_proposal.json）"
+  ],
+  "safety": {
+    "mode": "learning_first_read_only",
+    "real_input_authorized": false,
+    "keyboard_mouse_input_sent": false,
+    "game_window_connected": false,
+    "note": "导入与实时观察都是只读；导入链路不接触输入控制器，审计事件带 real_input=false。"
+  },
+  "github_sync": {
+    "status": "pending",
+    "pushed": false,
+    "branch": "main",
+    "last_successful_commit_sha": "97b4eee292156913ef0f3fa9b72f8382c4dc25f3",
+    "reason_not_pushed": "推送属外部可见动作，尚未取得用户确认；本地提交已就绪。"
+  },
+  "next_candidates": [
+    {
+      "id": "D",
+      "title": "四类任务接线",
+      "note": "第一屏「开始」从只读观察升级为 dry-run 跑完整任务链并判定后置条件"
+    },
+    {
+      "id": "F",
+      "title": "真实模板与按钮级语料采集",
+      "note": "需要用户开着游戏配合；命中框能立刻看出补模板有没有用"
+    },
+    {
+      "id": "G2p",
+      "title": "拒识原因入审计结构化字段",
+      "note": "把『是哪一路拒的』写进 first_screen_audit.jsonl 的结构化字段，便于统计"
+    }
+  ],
+  "resume": {
+    "command": "/goal resume",
+    "first_action": "读 data/reports/round06/round06_state.json 与 data/reports/round04/freeze_proposal.json；确认阈值口径后选 D/F/G2p。"
+  }
+}

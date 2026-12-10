@@ -1,5 +1,16 @@
 # AstralPilot / Marvis 当前执行状态
 
+## 2026-12-10 round06 状态（最新）
+
+- 本轮：**第一屏证据化**（导入真实截图 → 识别结论 + 模板命中框 + 拒识原因 + sha256 + 审计）。状态文件：`data/reports/round06/round06_state.json`；六节报告：`data/reports/round06/report.md`；方案：`data/reports/round06/plan.md`。
+- 动机：目标提示词 §2 验收第 3 条"喂真实截图，识别结果与帧的对应关系可复核"此前**未满足**——第一屏只能看实时窗口。
+- 交付：左栏新增「导入截图（离线识别）」；识别器输出六组证据字段（模板命中/OCR 文本/NN top1+OOD+拒识原因/结论句）；帧上画命中框与 ASCII 结论条；审计写 `imported_frame`（含 sha256、结论、拒识原因、命中列表、real_input=false）；底栏仍恰好三按钮。
+- 实测（真实标题屏帧 `login_live_20261129/frame_00_initial.png`）：`unknown（拒识）· 可信度 0.883 · 耗时 766.3 ms`，拒识原因"模型自己判为 unknown 类，OOD 陌生度 0.817 超阈值，模板与文字证据均不足"，模板命中 0 个。可视证据：`data/reports/round06/first_screen_import.png`。
+- 修掉一个真 bug：审计字段名 `path` 与 `write_audit` 位置参数撞名 → TypeError（导入审计写不进去、坏文件状态不更新），改为 `image_path`。
+- 已知限制：导入只识别不驱动任务（任务链属候选 D）；第一屏（Torch 后端）与 round04 评测（ONNX 后端）同帧 OOD 分数不可直接比较。
+- 安全口径不变：只读，0 次真实键鼠输入，未连游戏，未推 GitHub。
+- 下一轮候选：**D 四类任务接线** / **F 真实模板与按钮级语料采集（需用户配合）** / **G2' 拒识原因入审计结构化字段**。
+
 ## 2026-12-10 round05 状态（最新）
 
 - 本轮：**G OOD 拒识修复**（round04 候选里唯一不依赖用户材料的一条）。状态文件：`data/reports/round05/round05_state.json`；六节报告：`data/reports/round05/report.md`；方案：`data/reports/round05/plan.md`。

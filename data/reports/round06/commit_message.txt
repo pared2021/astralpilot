@@ -1,0 +1,29 @@
+round06(first-screen-evidence): let the first screen take a real screenshot and show verifiable evidence
+
+Objective section 2 requires that a real recording or screenshot can be fed in and that the
+recognition result's correspondence with the frame can be reviewed. That was not met: the first
+screen could only watch the live window, drew no hit boxes, and never said why it rejected.
+
+- astralpilot/gui/first_screen.py
+  - the recognizer now returns evidence: template hits, OCR texts, NN top-1/probability/OOD/
+    rejection reason, plus a one-line decision sentence
+  - draw_evidence() paints the template hit boxes and an ASCII summary strip onto the frame
+    (ASCII only: cv2's Hershey font cannot render CJK)
+  - new "import screenshot (offline)" entry in the left panel; import_frame() runs recognition in
+    a worker thread and audits an imported_frame event (sha256, decision, rejection reason, hit
+    list, real_input=false)
+  - the bottom bar still has exactly three buttons
+- scripts/capture_first_screen.py: --import captures a first-screen evidence screenshot
+- tests/test_first_screen_import.py: 4 behaviour tests (evidence shown, boxes drawn, unreadable
+  file fails loudly, no input is ever sent)
+
+Fixed a real bug the tests caught: the audit field name "path" collided with write_audit's
+positional "path" argument -> TypeError, so imported frames were never audited and the failure
+state was not updated. Renamed to image_path.
+
+Measured on a real title-screen frame: unknown (rejected), confidence 0.883, 766.3 ms, rejection
+reason "the model itself says unknown class, OOD 0.817 over threshold, no template or text
+evidence", 0 template hits, sha256 d85b22c06f70 - evidence:
+data/reports/round06/first_screen_import.png
+
+- safety: read-only, no game connection, no keyboard/mouse input sent, not pushed to GitHub
