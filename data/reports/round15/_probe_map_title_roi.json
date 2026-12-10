@@ -1,0 +1,97 @@
+{
+  "template": "real/map/title_real",
+  "mode": "runtime_roi",
+  "corpus_frames": 288,
+  "hits_ge_0_78": 22,
+  "hits": [
+    {
+      "score": 0.8286,
+      "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\mapscan_03.png"
+    },
+    {
+      "score": 0.8282,
+      "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\tp_world_01.png"
+    },
+    {
+      "score": 0.8281,
+      "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\mapscan_02.png"
+    },
+    {
+      "score": 0.8275,
+      "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\wp_world_02.png"
+    },
+    {
+      "score": 0.8272,
+      "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\mapscan_00.png"
+    },
+    {
+      "score": 0.8263,
+      "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\current_state.png"
+    },
+    {
+      "score": 0.8256,
+      "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\tp_world_03.png"
+    },
+    {
+      "score": 0.8243,
+      "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\mapscan_01.png"
+    },
+    {
+      "score": 0.8235,
+      "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\mapscan_04.png"
+    },
+    {
+      "score": 0.8232,
+      "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\mapscan_05.png"
+    },
+    {
+      "score": 0.8223,
+      "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\wp_world_00.png"
+    },
+    {
+      "score": 0.821,
+      "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\tp_world_02.png"
+    },
+    {
+      "score": 0.8207,
+      "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\wp_map_selected.png"
+    },
+    {
+      "score": 0.818,
+      "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\tp_world_04.png"
+    },
+    {
+      "score": 0.8168,
+      "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\tnav_0.png"
+    },
+    {
+      "score": 0.8163,
+      "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\mapscan_07.png"
+    },
+    {
+      "score": 0.8153,
+      "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\wp_world_03.png"
+    },
+    {
+      "score": 0.8153,
+      "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\tp_anchor.png"
+    },
+    {
+      "score": 0.815,
+      "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\enav_0.png"
+    },
+    {
+      "score": 0.8149,
+      "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\tp_world_00.png"
+    },
+    {
+      "score": 0.8147,
+      "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\mapscan_06.png"
+    },
+    {
+      "score": 0.8121,
+      "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\wp_world_01.png"
+    }
+  ],
+  "max_below_0_78": 0.3894
+}

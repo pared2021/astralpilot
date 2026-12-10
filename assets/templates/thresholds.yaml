@@ -25,7 +25,9 @@ thresholds:
   mock/story_complete/item2: 0.915
   mock/world/bar_hotkey: 0.945
   real/battle/wave_counter: 0.9
-  real/map/title_real: 0.9
+  # round15 标定：运行时 ROI 口径实测正样本 0.8121~0.8286、负样本最高 0.3894；
+  # 原阈值 0.9 高于正样本最高分 → 真实 map 帧一帧都命不中（模板形同虚设）。
+  real/map/title_real: 0.8
   real/world/poi_currency_wars: 0.9
   real/interact_prompt/btn_currency_wars: 0.9
   real/world/btn_map_real: 0.92

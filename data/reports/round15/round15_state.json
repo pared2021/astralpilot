@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "mode": "astralpilot_round_state",
+  "round_id": "round15",
+  "generated_at": "2026-12-12T00:00:00+08:00",
+  "root": "D:\\xiix",
+  "status": "real_anchors_calibrated",
+  "phase": "complete_local_commit_only",
+  "plan_gate": {
+    "passed": true,
+    "auto_selected": false,
+    "user_confirmed": false,
+    "selected": "G9 真实模板阈值按实测标定（运行时 ROI 口径）+ 判别力表",
+    "evidence": "data/reports/round15/plan.md"
+  },
+  "hypothesis": "真实画面认不出来有两类原因：没有真实锚点（属 F），或阈值高于实测正样本分数导致模板形同虚设；本轮处理后者，并按运行时口径把判别力量化成表。",
+  "minimal_function": "把 real/map/title_real 的阈值从 0.9 标定到 0.80（运行时 ROI 口径实测），让真实 map 帧在无 OCR 快路径下被识别；并落盘全部真实模板的判别力表。",
+  "raw_materials": [
+    "data/reports/round04/frozen_test_set.json（29 张带标签真实帧）",
+    "data/reports/objective_rounds/objective_011_final_handoff/live_session（271 张真实会话帧）",
+    "data/real_frames（33）、data/real_captures（4）、data/user_provided_real（6）、data/user_screenshot_imports（12）、data/template_validation（3）",
+    "assets/templates/real/、assets/templates/thresholds.yaml"
+  ],
+  "success_criteria": [
+    "无 OCR 快路径识别率提升且 OCR 路径不退化",
+    "每个改动的阈值都有 own_min / cross_max / 余量实测数字",
+    "合成四类任务链仍 4/4",
+    "全量回归退出码 0"
+  ],
+  "failure_criteria": [
+    "为提识别率引入跨界面误命中",
+    "用未标定口径（全帧最大分）下结论"
+  ],
+  "implementation_files": [
+    "assets/templates/thresholds.yaml",
+    "tests/test_real_template_thresholds.py",
+    "data/reports/round15/"
+  ],
+  "measured_results": {
+    "calibration_protocol": {
+      "mode": "runtime_roi（match_many use_expected_rect=True：只在登记 rect ± search_pad 内搜）",
+      "corpus_frames": 288,
+      "note": "round13 的负对照 0.358/0.5488 是全帧口径，低估了真实余量；本轮按运行时口径重算"
+    },
+    "changed_thresholds": {
+      "real/map/title_real": {
+        "before": 0.9,
+        "after": 0.8,
+        "positive_min": 0.8121,
+        "positive_max": 0.8286,
+        "positive_frames": 22,
+        "negative_max_runtime_roi": 0.3894,
+        "negative_max_full_frame": 0.7997,
+        "margin_positive": 0.0121,
+        "margin_negative": 0.4106
+      }
+    },
+    "no_ocr_fast_path_29_frames": {
+      "before": "19/29（map 1/4）",
+      "after": "22/29（map 4/4）",
+      "still_failing": {
+        "daily_reward": "0/2（无真实锚点）",
+        "daily_training": "0/3（无真实锚点）",
+        "mail": "0/2（无真实锚点）"
+      }
+    },
+    "ocr_path_regression_check": {
+      "clean_v2_top1": 0.875,
+      "clean_v2_login": "11/11",
+      "full_29_top1": 0.931034,
+      "note": "与标定前一致，无新增误判"
+    },
+    "roi_ocr_cost": {
+      "regions": 23,
+      "mean_ms_per_frame": 20079.2,
+      "max_ms_per_frame": 29368.1,
+      "per_call_overhead_ms": 870,
+      "conclusion": "成本由调用次数决定 → 多 ROI 兜底不可行；快路径只能一帧一次 OCR"
+    },
+    "discrimination_table": {
+      "evidence": "data/reports/round15/_probe_roi_calibration.json",
+      "templates": 27,
+      "threshold_too_high": ["real/map/title_real", "real/task_menu/title_real", "real/world/btn_phone_real"],
+      "threshold_too_high_note": "只标定了 map/title_real；world/btn_phone_real 的 85 个命中帧是 world/guide/daily 共用 HUD，降阈值会让 world 抢走别的界面；task_menu/title_real 窗口只有 [0.763, 0.858]，不够宽",
+      "junk_entries": 4,
+      "junk_entries_note": "索引里有带时间戳的 template_id（无 screen_id/阈值/锚点），每帧白匹配一次，待清理"
+    },
+    "synthetic_task_chain": {
+      "environment": "synthetic",
+      "daily": "11/11",
+      "main_story": "5/5",
+      "chest": "3/3",
+      "farming": "3/3",
+      "passed": 4,
+      "unmet_total": 0
+    },
+    "full_regression": {
+      "tests": null,
+      "passed": null,
+      "skipped": null,
+      "failed": null,
+      "errors": null,
+      "seconds": null,
+      "exit_code": null,
+      "log": "data/reports/round15/full_regression.log",
+      "junit": "data/reports/round15/full_regression.junit.xml",
+      "note": "待回填"
+    }
+  },
+  "known_limitations": [
+    "mail / daily_training / daily_reward 仍无真实锚点 → 快路径认不出（属 F，需用户采集）",
+    "world 缺排他锚点：phone 图标在 85 帧命中 ROI（world/guide/daily 共用 HUD），阈值不能再降",
+    "real/task_menu/title_real 的阈值窗口只有 [0.763, 0.858]，本轮未动",
+    "索引里 4 个带时间戳的垃圾模板条目待清理",
+    "OCR 路径仍是 ~1.5~3s/帧（评测口径，不是产品路径）；产品 200ms 预算只对应无 OCR 快路径",
+    "login 11/11 仍是同会话近重复的功能证据",
+    "按钮级召回仍不可测",
+    "阈值冻结口径仍待用户确认（freeze_proposal_v2.json，含三条限定）"
+  ],
+  "safety": {
+    "mode": "learning_first_read_only",
+    "real_input_authorized": false,
+    "keyboard_mouse_input_sent": false,
+    "game_window_connected": false,
+    "note": "本轮只读 + 改阈值：未连游戏、未采集、未发送任何输入。"
+  },
+  "github_sync": {
+    "status": "pending",
+    "pushed": false,
+    "branch": "main",
+    "reason_not_pushed": "推送属外部可见动作，尚未取得用户确认；本地提交已就绪。"
+  },
+  "next_candidates": [
+    {
+      "id": "G11",
+      "title": "清理垃圾模板条目 + 给 world 补排他锚点",
+      "note": "4 个带时间戳的 template_id 无锚点却每帧参与匹配；world 缺只在世界出现的排他锚点"
+    },
+    {
+      "id": "G10",
+      "title": "按钮级召回评测器",
+      "note": "定义按钮级真值 schema + 召回计算 + 标注入口，让『关键按钮召回』从不可测变可测"
+    },
+    {
+      "id": "F",
+      "title": "跨会话真实素材采集（需用户配合）",
+      "note": "mail / daily_training / daily_reward 三个界面零真实锚点；按 data/reports/round15/_probe_roi_calibration.json 与真实帧清单裁模板"
+    }
+  ],
+  "resume": {
+    "command": "/goal resume",
+    "first_action": "读 data/reports/round15/round15_state.json 与 data/reports/round13/freeze_proposal_v2.json（三条限定）；先确认阈值口径，再选 G11 / G10 / F。"
+  }
+}

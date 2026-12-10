@@ -1,0 +1,1365 @@
+{
+  "corpus_frames": 288,
+  "templates": {
+    "real/battle/wave_counter": {
+      "screen_id": "battle",
+      "current_threshold": 0.9,
+      "hits_ge_0_80": 0,
+      "hit_min": null,
+      "hit_max": null,
+      "negative_max": 0.4759,
+      "negative_labels": [],
+      "hit_labels": [],
+      "top_hits": [],
+      "top_negatives": [
+        {
+          "score": 0.4759,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dr_claim_100.png",
+          "label": null
+        },
+        {
+          "score": 0.4759,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dr_popup_100.png",
+          "label": null
+        },
+        {
+          "score": 0.4616,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dv_02_guide.png",
+          "label": null
+        },
+        {
+          "score": 0.4616,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dv_03_daily_a.png",
+          "label": null
+        }
+      ],
+      "verdict": "ok"
+    },
+    "real/interact_prompt/btn_currency_wars": {
+      "screen_id": "interact_prompt",
+      "current_threshold": 0.9,
+      "hits_ge_0_80": 0,
+      "hit_min": null,
+      "hit_max": null,
+      "negative_max": 0.5833,
+      "negative_labels": [],
+      "hit_labels": [],
+      "top_hits": [],
+      "top_negatives": [
+        {
+          "score": 0.5833,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_04_after_enter2.png",
+          "label": null
+        },
+        {
+          "score": 0.571,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_10_before_bg.png",
+          "label": null
+        },
+        {
+          "score": 0.5692,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_01_before_enter.png",
+          "label": null
+        },
+        {
+          "score": 0.5647,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_06_after_enter3.png",
+          "label": null
+        }
+      ],
+      "verdict": "ok"
+    },
+    "real/login/icon_logout_real": {
+      "screen_id": "login",
+      "current_threshold": 0.9,
+      "hits_ge_0_80": 12,
+      "hit_min": 0.9939,
+      "hit_max": 1.0,
+      "negative_max": 0.3663,
+      "negative_labels": [],
+      "hit_labels": [],
+      "top_hits": [
+        {
+          "score": 1.0,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_00_initial.png",
+          "label": null
+        },
+        {
+          "score": 0.9999,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_04_after_enter2.png",
+          "label": null
+        },
+        {
+          "score": 0.9999,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_11_after_bg.png",
+          "label": null
+        },
+        {
+          "score": 0.9998,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_01_before_enter.png",
+          "label": null
+        },
+        {
+          "score": 0.9998,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_05_before_enter3.png",
+          "label": null
+        },
+        {
+          "score": 0.9998,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_06_after_enter3.png",
+          "label": null
+        }
+      ],
+      "top_negatives": [
+        {
+          "score": 0.3663,
+          "frame": "data\\template_validation\\mock_negatives\\main_menu_101.png",
+          "label": null
+        },
+        {
+          "score": 0.3465,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_34_after_elevated_f.png",
+          "label": null
+        },
+        {
+          "score": 0.3244,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\hs_01_phone.png",
+          "label": null
+        },
+        {
+          "score": 0.3244,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\pc_01_phone.png",
+          "label": null
+        }
+      ],
+      "verdict": "ok"
+    },
+    "real/login/icon_update_real": {
+      "screen_id": "login",
+      "current_threshold": 0.9,
+      "hits_ge_0_80": 12,
+      "hit_min": 0.9996,
+      "hit_max": 1.0,
+      "negative_max": 0.3355,
+      "negative_labels": [],
+      "hit_labels": [],
+      "top_hits": [
+        {
+          "score": 1.0,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_00_initial.png",
+          "label": null
+        },
+        {
+          "score": 0.9998,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_02_after_enter.png",
+          "label": null
+        },
+        {
+          "score": 0.9998,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_03_before_enter2.png",
+          "label": null
+        },
+        {
+          "score": 0.9998,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_05_before_enter3.png",
+          "label": null
+        },
+        {
+          "score": 0.9998,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_07_before_direct.png",
+          "label": null
+        },
+        {
+          "score": 0.9998,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_08_after_direct.png",
+          "label": null
+        }
+      ],
+      "top_negatives": [
+        {
+          "score": 0.3355,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\smart_20.png",
+          "label": null
+        },
+        {
+          "score": 0.3272,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\si_02.png",
+          "label": null
+        },
+        {
+          "score": 0.327,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\so_02.png",
+          "label": null
+        },
+        {
+          "score": 0.3266,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\se_02.png",
+          "label": null
+        }
+      ],
+      "verdict": "ok"
+    },
+    "real/map/title_real": {
+      "screen_id": "map",
+      "current_threshold": 0.9,
+      "hits_ge_0_80": 22,
+      "hit_min": 0.8121,
+      "hit_max": 0.8286,
+      "negative_max": 0.3894,
+      "negative_labels": [],
+      "hit_labels": [],
+      "top_hits": [
+        {
+          "score": 0.8286,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\mapscan_03.png",
+          "label": null
+        },
+        {
+          "score": 0.8282,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\tp_world_01.png",
+          "label": null
+        },
+        {
+          "score": 0.8281,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\mapscan_02.png",
+          "label": null
+        },
+        {
+          "score": 0.8275,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\wp_world_02.png",
+          "label": null
+        },
+        {
+          "score": 0.8272,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\mapscan_00.png",
+          "label": null
+        },
+        {
+          "score": 0.8263,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\current_state.png",
+          "label": null
+        }
+      ],
+      "top_negatives": [
+        {
+          "score": 0.3894,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dt_01.png",
+          "label": null
+        },
+        {
+          "score": 0.3806,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\current_state3.png",
+          "label": null
+        },
+        {
+          "score": 0.3806,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dt_00.png",
+          "label": null
+        },
+        {
+          "score": 0.3806,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\mm_01_settings.png",
+          "label": null
+        }
+      ],
+      "verdict": "threshold_too_high"
+    },
+    "real/phone_menu/btn_close_real": {
+      "screen_id": "phone_menu",
+      "current_threshold": 0.9,
+      "hits_ge_0_80": 0,
+      "hit_min": null,
+      "hit_max": null,
+      "negative_max": 0.7409,
+      "negative_labels": [],
+      "hit_labels": [],
+      "top_hits": [],
+      "top_negatives": [
+        {
+          "score": 0.7409,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\current_state_probe.png",
+          "label": null
+        },
+        {
+          "score": 0.7409,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\se_tmp.png",
+          "label": null
+        },
+        {
+          "score": 0.7409,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\si_05.png",
+          "label": null
+        },
+        {
+          "score": 0.7409,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\si_tmp.png",
+          "label": null
+        }
+      ],
+      "verdict": "ok"
+    },
+    "real/phone_menu/btn_tasks_real": {
+      "screen_id": "phone_menu",
+      "current_threshold": 0.9,
+      "hits_ge_0_80": 47,
+      "hit_min": 0.9382,
+      "hit_max": 0.955,
+      "negative_max": 0.2654,
+      "negative_labels": [],
+      "hit_labels": [],
+      "top_hits": [
+        {
+          "score": 0.955,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\mnav_1.png",
+          "label": null
+        },
+        {
+          "score": 0.9546,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dt_00_after_close.png",
+          "label": null
+        },
+        {
+          "score": 0.9546,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_70_world_angle.png",
+          "label": null
+        },
+        {
+          "score": 0.9546,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_71_world_angle.png",
+          "label": null
+        },
+        {
+          "score": 0.9546,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\gnav_3.png",
+          "label": null
+        },
+        {
+          "score": 0.9546,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\nav_2.png",
+          "label": null
+        }
+      ],
+      "top_negatives": [
+        {
+          "score": 0.2654,
+          "frame": "data\\template_validation\\mock_negatives\\world_103.png",
+          "label": null
+        },
+        {
+          "score": 0.1847,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\hs_04_scroll1.png",
+          "label": null
+        },
+        {
+          "score": 0.1847,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\hs_05_scroll2.png",
+          "label": null
+        },
+        {
+          "score": 0.1847,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\hs_06_scroll3.png",
+          "label": null
+        }
+      ],
+      "verdict": "ok"
+    },
+    "real/phone_menu/btn_travel_stories_real": {
+      "screen_id": "phone_menu",
+      "current_threshold": 0.9,
+      "hits_ge_0_80": 0,
+      "hit_min": null,
+      "hit_max": null,
+      "negative_max": 0.5661,
+      "negative_labels": [],
+      "hit_labels": [],
+      "top_hits": [],
+      "top_negatives": [
+        {
+          "score": 0.5661,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_36_phone_menu.png",
+          "label": null
+        },
+        {
+          "score": 0.5253,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\se_00.png",
+          "label": null
+        },
+        {
+          "score": 0.5154,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\event_01.png",
+          "label": null
+        },
+        {
+          "score": 0.5113,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\m2_00_mail.png",
+          "label": null
+        }
+      ],
+      "verdict": "ok"
+    },
+    "real/task_menu/item_main_story_real": {
+      "screen_id": "task_menu",
+      "current_threshold": 0.9,
+      "hits_ge_0_80": 0,
+      "hit_min": null,
+      "hit_max": null,
+      "negative_max": 0.7585,
+      "negative_labels": [],
+      "hit_labels": [],
+      "top_hits": [],
+      "top_negatives": [
+        {
+          "score": 0.7585,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\task_02.png",
+          "label": null
+        },
+        {
+          "score": 0.7556,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\task_01.png",
+          "label": null
+        },
+        {
+          "score": 0.755,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\gnav_0.png",
+          "label": null
+        },
+        {
+          "score": 0.7548,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\task_04.png",
+          "label": null
+        }
+      ],
+      "verdict": "ok"
+    },
+    "real/task_menu/tab_01_real": {
+      "screen_id": "task_menu",
+      "current_threshold": 0.9,
+      "hits_ge_0_80": 4,
+      "hit_min": 0.9946,
+      "hit_max": 0.9946,
+      "negative_max": 0.3911,
+      "negative_labels": [],
+      "hit_labels": [],
+      "top_hits": [
+        {
+          "score": 0.9946,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtab_00.png",
+          "label": null
+        },
+        {
+          "score": 0.9946,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtab_01.png",
+          "label": null
+        },
+        {
+          "score": 0.9946,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtab_02.png",
+          "label": null
+        },
+        {
+          "score": 0.9946,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtab_03.png",
+          "label": null
+        }
+      ],
+      "top_negatives": [
+        {
+          "score": 0.3911,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\smart_00.png",
+          "label": null
+        },
+        {
+          "score": 0.3901,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dt_03_daily_b.png",
+          "label": null
+        },
+        {
+          "score": 0.3828,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dt_04_daily_c.png",
+          "label": null
+        },
+        {
+          "score": 0.3784,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dt_tmp.png",
+          "label": null
+        }
+      ],
+      "verdict": "ok"
+    },
+    "real/task_menu/tab_01_selected_real": {
+      "screen_id": "task_menu",
+      "current_threshold": 0.9,
+      "hits_ge_0_80": 7,
+      "hit_min": 0.9797,
+      "hit_max": 0.9853,
+      "negative_max": 0.5116,
+      "negative_labels": [],
+      "hit_labels": [],
+      "top_hits": [
+        {
+          "score": 0.9853,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\task_04.png",
+          "label": null
+        },
+        {
+          "score": 0.9836,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\task_02.png",
+          "label": null
+        },
+        {
+          "score": 0.9822,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\task_01.png",
+          "label": null
+        },
+        {
+          "score": 0.9808,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\task_00.png",
+          "label": null
+        },
+        {
+          "score": 0.9804,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\gnav_0.png",
+          "label": null
+        },
+        {
+          "score": 0.9802,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\task_03.png",
+          "label": null
+        }
+      ],
+      "top_negatives": [
+        {
+          "score": 0.5116,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\event_01.png",
+          "label": null
+        },
+        {
+          "score": 0.5079,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\so_00.png",
+          "label": null
+        },
+        {
+          "score": 0.5032,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\se_00.png",
+          "label": null
+        },
+        {
+          "score": 0.5006,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\m2_01_confirm.png",
+          "label": null
+        }
+      ],
+      "verdict": "ok"
+    },
+    "real/task_menu/tab_02_real": {
+      "screen_id": "task_menu",
+      "current_threshold": 0.9,
+      "hits_ge_0_80": 10,
+      "hit_min": 0.9992,
+      "hit_max": 0.9992,
+      "negative_max": 0.4696,
+      "negative_labels": [],
+      "hit_labels": [],
+      "top_hits": [
+        {
+          "score": 0.9992,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtab_01.png",
+          "label": null
+        },
+        {
+          "score": 0.9992,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtab_02.png",
+          "label": null
+        },
+        {
+          "score": 0.9992,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtab_03.png",
+          "label": null
+        },
+        {
+          "score": 0.9992,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtab_04.png",
+          "label": null
+        },
+        {
+          "score": 0.9992,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\gnav_0.png",
+          "label": null
+        },
+        {
+          "score": 0.9992,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\task_00.png",
+          "label": null
+        }
+      ],
+      "top_negatives": [
+        {
+          "score": 0.4696,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtab_00.png",
+          "label": null
+        },
+        {
+          "score": 0.4619,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\se_00.png",
+          "label": null
+        },
+        {
+          "score": 0.456,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\event_02.png",
+          "label": null
+        },
+        {
+          "score": 0.4538,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\gnav_1.png",
+          "label": null
+        }
+      ],
+      "verdict": "ok"
+    },
+    "real/task_menu/tab_02_selected_real": {
+      "screen_id": "task_menu",
+      "current_threshold": 0.9,
+      "hits_ge_0_80": 1,
+      "hit_min": 0.9781,
+      "hit_max": 0.9781,
+      "negative_max": 0.4873,
+      "negative_labels": [],
+      "hit_labels": [],
+      "top_hits": [
+        {
+          "score": 0.9781,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtab_00.png",
+          "label": null
+        }
+      ],
+      "top_negatives": [
+        {
+          "score": 0.4873,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_710_world_angle.png",
+          "label": null
+        },
+        {
+          "score": 0.4641,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_711_world_angle.png",
+          "label": null
+        },
+        {
+          "score": 0.4623,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_79_world_angle.png",
+          "label": null
+        },
+        {
+          "score": 0.4595,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_78_world_angle.png",
+          "label": null
+        }
+      ],
+      "verdict": "ok"
+    },
+    "real/task_menu/tab_03_real": {
+      "screen_id": "task_menu",
+      "current_threshold": 0.9,
+      "hits_ge_0_80": 10,
+      "hit_min": 0.9974,
+      "hit_max": 0.9997,
+      "negative_max": 0.4485,
+      "negative_labels": [],
+      "hit_labels": [],
+      "top_hits": [
+        {
+          "score": 0.9997,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtab_00.png",
+          "label": null
+        },
+        {
+          "score": 0.9997,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtab_03.png",
+          "label": null
+        },
+        {
+          "score": 0.9997,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtab_04.png",
+          "label": null
+        },
+        {
+          "score": 0.9997,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\gnav_0.png",
+          "label": null
+        },
+        {
+          "score": 0.9997,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\task_00.png",
+          "label": null
+        },
+        {
+          "score": 0.9997,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\task_01.png",
+          "label": null
+        }
+      ],
+      "top_negatives": [
+        {
+          "score": 0.4485,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\event_04.png",
+          "label": null
+        },
+        {
+          "score": 0.4339,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\so_events.png",
+          "label": null
+        },
+        {
+          "score": 0.4262,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\event_03.png",
+          "label": null
+        },
+        {
+          "score": 0.4173,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtab_01.png",
+          "label": null
+        }
+      ],
+      "verdict": "ok"
+    },
+    "real/task_menu/tab_03_selected_real": {
+      "screen_id": "task_menu",
+      "current_threshold": 0.9,
+      "hits_ge_0_80": 1,
+      "hit_min": 0.9791,
+      "hit_max": 0.9791,
+      "negative_max": 0.4492,
+      "negative_labels": [],
+      "hit_labels": [],
+      "top_hits": [
+        {
+          "score": 0.9791,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtab_01.png",
+          "label": null
+        }
+      ],
+      "top_negatives": [
+        {
+          "score": 0.4492,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_41_world_clean.png",
+          "label": null
+        },
+        {
+          "score": 0.4418,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_36_phone_menu.png",
+          "label": null
+        },
+        {
+          "score": 0.4021,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\se_02.png",
+          "label": null
+        },
+        {
+          "score": 0.4003,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\si_02.png",
+          "label": null
+        }
+      ],
+      "verdict": "ok"
+    },
+    "real/task_menu/tab_04_real": {
+      "screen_id": "task_menu",
+      "current_threshold": 0.9,
+      "hits_ge_0_80": 10,
+      "hit_min": 0.9939,
+      "hit_max": 0.9992,
+      "negative_max": 0.5966,
+      "negative_labels": [],
+      "hit_labels": [],
+      "top_hits": [
+        {
+          "score": 0.9992,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtab_00.png",
+          "label": null
+        },
+        {
+          "score": 0.9992,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtab_01.png",
+          "label": null
+        },
+        {
+          "score": 0.9992,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtab_04.png",
+          "label": null
+        },
+        {
+          "score": 0.9992,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\gnav_0.png",
+          "label": null
+        },
+        {
+          "score": 0.9992,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\task_00.png",
+          "label": null
+        },
+        {
+          "score": 0.9992,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\task_01.png",
+          "label": null
+        }
+      ],
+      "top_negatives": [
+        {
+          "score": 0.5966,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_22_peer_phone.png",
+          "label": null
+        },
+        {
+          "score": 0.5893,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_17_before_dinput_esc.png",
+          "label": null
+        },
+        {
+          "score": 0.5792,
+          "frame": "data\\real_frames\\world_live_20261130\\attempt_04\\frame.png",
+          "label": null
+        },
+        {
+          "score": 0.539,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_53_world_burst.png",
+          "label": null
+        }
+      ],
+      "verdict": "ok"
+    },
+    "real/task_menu/tab_04_selected_real": {
+      "screen_id": "task_menu",
+      "current_threshold": 0.9,
+      "hits_ge_0_80": 1,
+      "hit_min": 0.9786,
+      "hit_max": 0.9786,
+      "negative_max": 0.4741,
+      "negative_labels": [],
+      "hit_labels": [],
+      "top_hits": [
+        {
+          "score": 0.9786,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtab_02.png",
+          "label": null
+        }
+      ],
+      "top_negatives": [
+        {
+          "score": 0.4741,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_03_before_enter2.png",
+          "label": null
+        },
+        {
+          "score": 0.4634,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_11_after_bg.png",
+          "label": null
+        },
+        {
+          "score": 0.4528,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_09_after_center_enter.png",
+          "label": null
+        },
+        {
+          "score": 0.4511,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_04_after_enter2.png",
+          "label": null
+        }
+      ],
+      "verdict": "ok"
+    },
+    "real/task_menu/tab_05_real": {
+      "screen_id": "task_menu",
+      "current_threshold": 0.9,
+      "hits_ge_0_80": 10,
+      "hit_min": 0.9998,
+      "hit_max": 0.9998,
+      "negative_max": 0.5246,
+      "negative_labels": [],
+      "hit_labels": [],
+      "top_hits": [
+        {
+          "score": 0.9998,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtab_00.png",
+          "label": null
+        },
+        {
+          "score": 0.9998,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtab_01.png",
+          "label": null
+        },
+        {
+          "score": 0.9998,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtab_02.png",
+          "label": null
+        },
+        {
+          "score": 0.9998,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtab_04.png",
+          "label": null
+        },
+        {
+          "score": 0.9998,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\gnav_0.png",
+          "label": null
+        },
+        {
+          "score": 0.9998,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\task_00.png",
+          "label": null
+        }
+      ],
+      "top_negatives": [
+        {
+          "score": 0.5246,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtab_03.png",
+          "label": null
+        },
+        {
+          "score": 0.5241,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\so_02.png",
+          "label": null
+        },
+        {
+          "score": 0.5224,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\se_02.png",
+          "label": null
+        },
+        {
+          "score": 0.5221,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\si_02.png",
+          "label": null
+        }
+      ],
+      "verdict": "ok"
+    },
+    "real/task_menu/title_real": {
+      "screen_id": "task_menu",
+      "current_threshold": 0.9,
+      "hits_ge_0_80": 10,
+      "hit_min": 0.858,
+      "hit_max": 0.9945,
+      "negative_max": 0.763,
+      "negative_labels": [],
+      "hit_labels": [],
+      "top_hits": [
+        {
+          "score": 0.9945,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\task_04.png",
+          "label": null
+        },
+        {
+          "score": 0.9944,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\task_01.png",
+          "label": null
+        },
+        {
+          "score": 0.9926,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\task_03.png",
+          "label": null
+        },
+        {
+          "score": 0.99,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\gnav_0.png",
+          "label": null
+        },
+        {
+          "score": 0.9894,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\task_02.png",
+          "label": null
+        },
+        {
+          "score": 0.989,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\task_00.png",
+          "label": null
+        }
+      ],
+      "top_negatives": [
+        {
+          "score": 0.763,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtab_01.png",
+          "label": null
+        },
+        {
+          "score": 0.5085,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\si_04.png",
+          "label": null
+        },
+        {
+          "score": 0.5085,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\so_04.png",
+          "label": null
+        },
+        {
+          "score": 0.5084,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\se_04.png",
+          "label": null
+        }
+      ],
+      "verdict": "threshold_too_high"
+    },
+    "real/travel_stories/title_real": {
+      "screen_id": "travel_stories",
+      "current_threshold": 0.9,
+      "hits_ge_0_80": 20,
+      "hit_min": 0.9377,
+      "hit_max": 0.9776,
+      "negative_max": 0.7343,
+      "negative_labels": [],
+      "hit_labels": [],
+      "top_hits": [
+        {
+          "score": 0.9776,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\event_04.png",
+          "label": null
+        },
+        {
+          "score": 0.9774,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\so_00.png",
+          "label": null
+        },
+        {
+          "score": 0.9767,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\current_state2.png",
+          "label": null
+        },
+        {
+          "score": 0.9763,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\event_01.png",
+          "label": null
+        },
+        {
+          "score": 0.9759,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\se_00.png",
+          "label": null
+        },
+        {
+          "score": 0.9755,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\event_03.png",
+          "label": null
+        }
+      ],
+      "top_negatives": [
+        {
+          "score": 0.7343,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\se_03.png",
+          "label": null
+        },
+        {
+          "score": 0.6805,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\si_03.png",
+          "label": null
+        },
+        {
+          "score": 0.5983,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\so_03.png",
+          "label": null
+        },
+        {
+          "score": 0.3463,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\task_01.png",
+          "label": null
+        }
+      ],
+      "verdict": "ok"
+    },
+    "real/world/btn_map_real": {
+      "screen_id": "world",
+      "current_threshold": 0.92,
+      "hits_ge_0_80": 0,
+      "hit_min": null,
+      "hit_max": null,
+      "negative_max": 0.799,
+      "negative_labels": [],
+      "hit_labels": [],
+      "top_hits": [],
+      "top_negatives": [
+        {
+          "score": 0.799,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_26_scancode_phone.png",
+          "label": null
+        },
+        {
+          "score": 0.7977,
+          "frame": "data\\real_frames\\world_live_20261130\\attempt_04\\frame.png",
+          "label": null
+        },
+        {
+          "score": 0.7894,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_16_after_esc_close.png",
+          "label": null
+        },
+        {
+          "score": 0.7857,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_21_before_peer_esc.png",
+          "label": null
+        }
+      ],
+      "verdict": "ok"
+    },
+    "real/world/btn_map_real_1795590739447748000": {
+      "screen_id": "",
+      "current_threshold": 0.82,
+      "hits_ge_0_80": 0,
+      "hit_min": null,
+      "hit_max": null,
+      "negative_max": 0.5152,
+      "negative_labels": [],
+      "hit_labels": [],
+      "top_hits": [],
+      "top_negatives": [
+        {
+          "score": 0.5152,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dp_04_popup.png",
+          "label": null
+        },
+        {
+          "score": 0.4809,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dp_03_collect.png",
+          "label": null
+        },
+        {
+          "score": 0.4174,
+          "frame": "data\\template_validation\\mock_negatives\\world_103.png",
+          "label": null
+        },
+        {
+          "score": 0.3028,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtab_01.png",
+          "label": null
+        }
+      ],
+      "verdict": "ok"
+    },
+    "real/world/btn_minimap_real": {
+      "screen_id": "world",
+      "current_threshold": 0.95,
+      "hits_ge_0_80": 0,
+      "hit_min": null,
+      "hit_max": null,
+      "negative_max": 0.6303,
+      "negative_labels": [],
+      "hit_labels": [],
+      "top_hits": [],
+      "top_negatives": [
+        {
+          "score": 0.6303,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_61_map_minimap.png",
+          "label": null
+        },
+        {
+          "score": 0.6294,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\se_03.png",
+          "label": null
+        },
+        {
+          "score": 0.6035,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_60_world_check.png",
+          "label": null
+        },
+        {
+          "score": 0.5988,
+          "frame": "data\\user_provided_real\\mail_20261129_a\\frames\\mail_20261129_042239_825320.png",
+          "label": null
+        }
+      ],
+      "verdict": "ok"
+    },
+    "real/world/btn_minimap_real_1795591194621988500": {
+      "screen_id": "",
+      "current_threshold": 0.82,
+      "hits_ge_0_80": 0,
+      "hit_min": null,
+      "hit_max": null,
+      "negative_max": 0.4863,
+      "negative_labels": [],
+      "hit_labels": [],
+      "top_hits": [],
+      "top_negatives": [
+        {
+          "score": 0.4863,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_47_map_zoom.png",
+          "label": null
+        },
+        {
+          "score": 0.4851,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dp_02_assign.png",
+          "label": null
+        },
+        {
+          "score": 0.4838,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_46_map_tab3.png",
+          "label": null
+        },
+        {
+          "score": 0.4816,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\task_01.png",
+          "label": null
+        }
+      ],
+      "verdict": "ok"
+    },
+    "real/world/btn_phone_real": {
+      "screen_id": "world",
+      "current_threshold": 0.95,
+      "hits_ge_0_80": 85,
+      "hit_min": 0.8078,
+      "hit_max": 0.9916,
+      "negative_max": 0.5693,
+      "negative_labels": [],
+      "hit_labels": [],
+      "top_hits": [
+        {
+          "score": 0.9916,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\pc_norm_0.png",
+          "label": null
+        },
+        {
+          "score": 0.9894,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dg_00_start.png",
+          "label": null
+        },
+        {
+          "score": 0.9269,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dv_00_start.png",
+          "label": null
+        },
+        {
+          "score": 0.9268,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dp_00_start.png",
+          "label": null
+        },
+        {
+          "score": 0.9266,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\hs_00_start.png",
+          "label": null
+        },
+        {
+          "score": 0.9265,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dn_01_guide.png",
+          "label": null
+        }
+      ],
+      "top_negatives": [
+        {
+          "score": 0.5693,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\task_01.png",
+          "label": null
+        },
+        {
+          "score": 0.5691,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\gnav_0.png",
+          "label": null
+        },
+        {
+          "score": 0.5687,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtab_01.png",
+          "label": null
+        },
+        {
+          "score": 0.568,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\task_03.png",
+          "label": null
+        }
+      ],
+      "verdict": "threshold_too_high"
+    },
+    "real/world/btn_phone_real_1795592342939385600": {
+      "screen_id": "",
+      "current_threshold": 0.82,
+      "hits_ge_0_80": 84,
+      "hit_min": 0.8008,
+      "hit_max": 0.9385,
+      "negative_max": 0.7674,
+      "negative_labels": [],
+      "hit_labels": [],
+      "top_hits": [
+        {
+          "score": 0.9385,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\pc_norm_0.png",
+          "label": null
+        },
+        {
+          "score": 0.9304,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dg_00_start.png",
+          "label": null
+        },
+        {
+          "score": 0.8606,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dn_01_guide.png",
+          "label": null
+        },
+        {
+          "score": 0.8604,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dn_02_daily_a.png",
+          "label": null
+        },
+        {
+          "score": 0.8604,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dn_04_daily_c.png",
+          "label": null
+        },
+        {
+          "score": 0.8603,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_15_phone_menu.png",
+          "label": null
+        }
+      ],
+      "top_negatives": [
+        {
+          "score": 0.7674,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\nav_3.png",
+          "label": null
+        },
+        {
+          "score": 0.6586,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\gnav_0.png",
+          "label": null
+        },
+        {
+          "score": 0.6557,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\task_03.png",
+          "label": null
+        },
+        {
+          "score": 0.6546,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtab_02.png",
+          "label": null
+        }
+      ],
+      "verdict": "threshold_too_high"
+    },
+    "real/world/poi_currency_wars": {
+      "screen_id": "world",
+      "current_threshold": 0.9,
+      "hits_ge_0_80": 0,
+      "hit_min": null,
+      "hit_max": null,
+      "negative_max": 0.6062,
+      "negative_labels": [],
+      "hit_labels": [],
+      "top_hits": [],
+      "top_negatives": [
+        {
+          "score": 0.6062,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dp_02_assign.png",
+          "label": null
+        },
+        {
+          "score": 0.6062,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_45_map_tab2.png",
+          "label": null
+        },
+        {
+          "score": 0.6061,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_46_map_tab3.png",
+          "label": null
+        },
+        {
+          "score": 0.6061,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_47_map_zoom.png",
+          "label": null
+        }
+      ],
+      "verdict": "ok"
+    }
+  }
+}
