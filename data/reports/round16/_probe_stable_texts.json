@@ -1,0 +1,1109 @@
+{
+  "daily_reward": {
+    "frames": [
+      "dr_popup_100.png",
+      "dp_04_popup.png"
+    ],
+    "stable_texts": {
+      "30": [
+        {
+          "frame": "dp_04_popup.png",
+          "rect": [
+            760,
+            580,
+            26,
+            21
+          ],
+          "score": 0.999
+        },
+        {
+          "frame": "dp_04_popup.png",
+          "rect": [
+            946,
+            578,
+            30,
+            25
+          ],
+          "score": 0.999
+        }
+      ],
+      "60": [
+        {
+          "frame": "dp_04_popup.png",
+          "rect": [
+            574,
+            581,
+            25,
+            20
+          ],
+          "score": 0.999
+        },
+        {
+          "frame": "dp_04_popup.png",
+          "rect": [
+            1136,
+            582,
+            25,
+            20
+          ],
+          "score": 0.999
+        }
+      ],
+      "UID:174052567": [
+        {
+          "frame": "dr_popup_100.png",
+          "rect": [
+            36,
+            1041,
+            126,
+            23
+          ],
+          "score": 0.996
+        },
+        {
+          "frame": "dp_04_popup.png",
+          "rect": [
+            35,
+            1040,
+            126,
+            23
+          ],
+          "score": 0.995
+        }
+      ],
+      "信用点": [
+        {
+          "frame": "dr_popup_100.png",
+          "rect": [
+            1114,
+            609,
+            65,
+            29
+          ],
+          "score": 0.998
+        },
+        {
+          "frame": "dp_04_popup.png",
+          "rect": [
+            1300,
+            607,
+            67,
+            32
+          ],
+          "score": 0.998
+        }
+      ],
+      "点击空白处关闭": [
+        {
+          "frame": "dr_popup_100.png",
+          "rect": [
+            876,
+            777,
+            170,
+            27
+          ],
+          "score": 0.998
+        },
+        {
+          "frame": "dp_04_popup.png",
+          "rect": [
+            875,
+            776,
+            172,
+            30
+          ],
+          "score": 0.966
+        }
+      ],
+      "获得物品": [
+        {
+          "frame": "dr_popup_100.png",
+          "rect": [
+            909,
+            159,
+            101,
+            31
+          ],
+          "score": 0.998
+        },
+        {
+          "frame": "dp_04_popup.png",
+          "rect": [
+            909,
+            159,
+            102,
+            31
+          ],
+          "score": 0.998
+        }
+      ]
+    }
+  },
+  "daily_training": {
+    "frames": [
+      "dv_03_daily_a.png",
+      "hs_03_base.png",
+      "hs_04_scroll1.png"
+    ],
+    "stable_texts": {
+      "0": [
+        {
+          "frame": "dv_03_daily_a.png",
+          "rect": [
+            417,
+            343,
+            15,
+            21
+          ],
+          "score": 0.986
+        },
+        {
+          "frame": "hs_03_base.png",
+          "rect": [
+            417,
+            343,
+            16,
+            21
+          ],
+          "score": 0.989
+        },
+        {
+          "frame": "hs_04_scroll1.png",
+          "rect": [
+            417,
+            343,
+            16,
+            21
+          ],
+          "score": 0.988
+        }
+      ],
+      "200": [
+        {
+          "frame": "dv_03_daily_a.png",
+          "rect": [
+            858,
+            344,
+            47,
+            26
+          ],
+          "score": 0.999
+        },
+        {
+          "frame": "hs_03_base.png",
+          "rect": [
+            858,
+            344,
+            47,
+            26
+          ],
+          "score": 0.999
+        },
+        {
+          "frame": "hs_04_scroll1.png",
+          "rect": [
+            858,
+            343,
+            47,
+            27
+          ],
+          "score": 0.999
+        }
+      ],
+      "300": [
+        {
+          "frame": "dv_03_daily_a.png",
+          "rect": [
+            1102,
+            343,
+            46,
+            27
+          ],
+          "score": 0.999
+        },
+        {
+          "frame": "hs_03_base.png",
+          "rect": [
+            1102,
+            343,
+            46,
+            27
+          ],
+          "score": 0.999
+        },
+        {
+          "frame": "hs_04_scroll1.png",
+          "rect": [
+            1102,
+            343,
+            46,
+            27
+          ],
+          "score": 0.999
+        }
+      ],
+      "400": [
+        {
+          "frame": "dv_03_daily_a.png",
+          "rect": [
+            1344,
+            342,
+            49,
+            30
+          ],
+          "score": 1.0
+        },
+        {
+          "frame": "hs_03_base.png",
+          "rect": [
+            1345,
+            343,
+            47,
+            27
+          ],
+          "score": 1.0
+        },
+        {
+          "frame": "hs_04_scroll1.png",
+          "rect": [
+            1344,
+            342,
+            49,
+            30
+          ],
+          "score": 1.0
+        }
+      ],
+      "500": [
+        {
+          "frame": "dv_03_daily_a.png",
+          "rect": [
+            1588,
+            343,
+            47,
+            27
+          ],
+          "score": 0.999
+        },
+        {
+          "frame": "hs_03_base.png",
+          "rect": [
+            1588,
+            343,
+            47,
+            27
+          ],
+          "score": 0.999
+        },
+        {
+          "frame": "hs_04_scroll1.png",
+          "rect": [
+            1588,
+            343,
+            47,
+            27
+          ],
+          "score": 0.999
+        }
+      ],
+      "UID:174052567": [
+        {
+          "frame": "dv_03_daily_a.png",
+          "rect": [
+            36,
+            1041,
+            125,
+            23
+          ],
+          "score": 0.983
+        },
+        {
+          "frame": "hs_03_base.png",
+          "rect": [
+            36,
+            1041,
+            125,
+            23
+          ],
+          "score": 0.983
+        },
+        {
+          "frame": "hs_04_scroll1.png",
+          "rect": [
+            36,
+            1041,
+            125,
+            23
+          ],
+          "score": 0.983
+        }
+      ],
+      "使用支援角色并获": [
+        {
+          "frame": "dv_03_daily_a.png",
+          "rect": [
+            1308,
+            480,
+            214,
+            32
+          ],
+          "score": 1.0
+        },
+        {
+          "frame": "hs_03_base.png",
+          "rect": [
+            1308,
+            481,
+            213,
+            30
+          ],
+          "score": 1.0
+        },
+        {
+          "frame": "hs_04_scroll1.png",
+          "rect": [
+            1308,
+            480,
+            214,
+            32
+          ],
+          "score": 1.0
+        }
+      ],
+      "力": [
+        {
+          "frame": "dv_03_daily_a.png",
+          "rect": [
+            637,
+            512,
+            30,
+            31
+          ],
+          "score": 1.0
+        },
+        {
+          "frame": "hs_03_base.png",
+          "rect": [
+            637,
+            512,
+            30,
+            31
+          ],
+          "score": 1.0
+        },
+        {
+          "frame": "hs_04_scroll1.png",
+          "rect": [
+            637,
+            512,
+            30,
+            31
+          ],
+          "score": 1.0
+        }
+      ],
+      "委托奖励": [
+        {
+          "frame": "dv_03_daily_a.png",
+          "rect": [
+            302,
+            514,
+            109,
+            31
+          ],
+          "score": 0.999
+        },
+        {
+          "frame": "hs_03_base.png",
+          "rect": [
+            302,
+            514,
+            109,
+            31
+          ],
+          "score": 0.999
+        },
+        {
+          "frame": "hs_04_scroll1.png",
+          "rect": [
+            302,
+            514,
+            109,
+            31
+          ],
+          "score": 0.999
+        }
+      ],
+      "得战斗胜利1次": [
+        {
+          "frame": "dv_03_daily_a.png",
+          "rect": [
+            1308,
+            514,
+            177,
+            30
+          ],
+          "score": 0.997
+        },
+        {
+          "frame": "hs_03_base.png",
+          "rect": [
+            1308,
+            514,
+            177,
+            30
+          ],
+          "score": 0.997
+        },
+        {
+          "frame": "hs_04_scroll1.png",
+          "rect": [
+            1308,
+            514,
+            177,
+            30
+          ],
+          "score": 0.997
+        }
+      ],
+      "星际和平指南": [
+        {
+          "frame": "dv_03_daily_a.png",
+          "rect": [
+            101,
+            37,
+            121,
+            29
+          ],
+          "score": 0.998
+        },
+        {
+          "frame": "hs_03_base.png",
+          "rect": [
+            101,
+            37,
+            121,
+            29
+          ],
+          "score": 0.998
+        },
+        {
+          "frame": "hs_04_scroll1.png",
+          "rect": [
+            101,
+            37,
+            121,
+            29
+          ],
+          "score": 0.998
+        }
+      ],
+      "每日实训": [
+        {
+          "frame": "dv_03_daily_a.png",
+          "rect": [
+            101,
+            63,
+            103,
+            34
+          ],
+          "score": 0.998
+        },
+        {
+          "frame": "hs_03_base.png",
+          "rect": [
+            101,
+            63,
+            103,
+            34
+          ],
+          "score": 0.998
+        },
+        {
+          "frame": "hs_04_scroll1.png",
+          "rect": [
+            101,
+            63,
+            103,
+            34
+          ],
+          "score": 0.998
+        }
+      ],
+      "派遣委托或收取1次": [
+        {
+          "frame": "dv_03_daily_a.png",
+          "rect": [
+            304,
+            483,
+            227,
+            27
+          ],
+          "score": 0.994
+        },
+        {
+          "frame": "hs_03_base.png",
+          "rect": [
+            304,
+            483,
+            227,
+            27
+          ],
+          "score": 0.996
+        },
+        {
+          "frame": "hs_04_scroll1.png",
+          "rect": [
+            304,
+            483,
+            227,
+            27
+          ],
+          "score": 0.996
+        }
+      ],
+      "累计消灭20个敌人": [
+        {
+          "frame": "dv_03_daily_a.png",
+          "rect": [
+            976,
+            483,
+            215,
+            27
+          ],
+          "score": 0.998
+        },
+        {
+          "frame": "hs_03_base.png",
+          "rect": [
+            976,
+            483,
+            215,
+            27
+          ],
+          "score": 0.998
+        },
+        {
+          "frame": "hs_04_scroll1.png",
+          "rect": [
+            976,
+            483,
+            215,
+            27
+          ],
+          "score": 0.998
+        }
+      ],
+      "累计消耗120点开拓": [
+        {
+          "frame": "dv_03_daily_a.png",
+          "rect": [
+            640,
+            483,
+            231,
+            27
+          ],
+          "score": 0.998
+        },
+        {
+          "frame": "hs_03_base.png",
+          "rect": [
+            640,
+            483,
+            231,
+            27
+          ],
+          "score": 0.998
+        },
+        {
+          "frame": "hs_04_scroll1.png",
+          "rect": [
+            640,
+            483,
+            231,
+            27
+          ],
+          "score": 0.998
+        }
+      ],
+      "进": [
+        {
+          "frame": "dv_03_daily_a.png",
+          "rect": [
+            1640,
+            421,
+            20,
+            28
+          ],
+          "score": 0.988
+        },
+        {
+          "frame": "hs_03_base.png",
+          "rect": [
+            1640,
+            421,
+            20,
+            28
+          ],
+          "score": 0.989
+        },
+        {
+          "frame": "hs_04_scroll1.png",
+          "rect": [
+            1640,
+            421,
+            20,
+            28
+          ],
+          "score": 0.989
+        }
+      ],
+      "进度0/120": [
+        {
+          "frame": "dv_03_daily_a.png",
+          "rect": [
+            633,
+            420,
+            135,
+            27
+          ],
+          "score": 0.991
+        },
+        {
+          "frame": "hs_03_base.png",
+          "rect": [
+            632,
+            420,
+            135,
+            27
+          ],
+          "score": 0.983
+        },
+        {
+          "frame": "hs_04_scroll1.png",
+          "rect": [
+            633,
+            420,
+            135,
+            27
+          ],
+          "score": 0.991
+        }
+      ],
+      "进度0/20": [
+        {
+          "frame": "dv_03_daily_a.png",
+          "rect": [
+            969,
+            420,
+            121,
+            27
+          ],
+          "score": 0.994
+        },
+        {
+          "frame": "hs_03_base.png",
+          "rect": [
+            969,
+            420,
+            121,
+            27
+          ],
+          "score": 0.994
+        },
+        {
+          "frame": "hs_04_scroll1.png",
+          "rect": [
+            969,
+            420,
+            121,
+            27
+          ],
+          "score": 0.994
+        }
+      ]
+    }
+  },
+  "mail": {
+    "frames": [
+      "m2_00_mail.png",
+      "m2_02_after_cancel.png"
+    ],
+    "stable_texts": {
+      "10000": [
+        {
+          "frame": "m2_00_mail.png",
+          "rect": [
+            891,
+            800,
+            54,
+            21
+          ],
+          "score": 0.999
+        },
+        {
+          "frame": "m2_02_after_cancel.png",
+          "rect": [
+            891,
+            800,
+            54,
+            21
+          ],
+          "score": 0.999
+        }
+      ],
+      "11天": [
+        {
+          "frame": "m2_00_mail.png",
+          "rect": [
+            499,
+            574,
+            51,
+            29
+          ],
+          "score": 0.999
+        },
+        {
+          "frame": "m2_02_after_cancel.png",
+          "rect": [
+            499,
+            574,
+            51,
+            29
+          ],
+          "score": 0.999
+        }
+      ],
+      "2026-09-2300:15": [
+        {
+          "frame": "m2_00_mail.png",
+          "rect": [
+            1651,
+            181,
+            188,
+            25
+          ],
+          "score": 0.986
+        },
+        {
+          "frame": "m2_02_after_cancel.png",
+          "rect": [
+            1651,
+            181,
+            188,
+            25
+          ],
+          "score": 0.986
+        }
+      ],
+      "23天": [
+        {
+          "frame": "m2_00_mail.png",
+          "rect": [
+            496,
+            449,
+            55,
+            28
+          ],
+          "score": 1.0
+        },
+        {
+          "frame": "m2_02_after_cancel.png",
+          "rect": [
+            496,
+            449,
+            55,
+            28
+          ],
+          "score": 1.0
+        }
+      ],
+      "4.7版本例行维护补偿": [
+        {
+          "frame": "m2_00_mail.png",
+          "rect": [
+            201,
+            393,
+            242,
+            32
+          ],
+          "score": 0.999
+        },
+        {
+          "frame": "m2_02_after_cancel.png",
+          "rect": [
+            201,
+            393,
+            242,
+            32
+          ],
+          "score": 0.999
+        }
+      ],
+      "4.7版本问题修复补偿": [
+        {
+          "frame": "m2_00_mail.png",
+          "rect": [
+            204,
+            521,
+            237,
+            27
+          ],
+          "score": 0.998
+        },
+        {
+          "frame": "m2_02_after_cancel.png",
+          "rect": [
+            204,
+            521,
+            237,
+            27
+          ],
+          "score": 0.998
+        }
+      ],
+      "4/1000": [
+        {
+          "frame": "m2_00_mail.png",
+          "rect": [
+            102,
+            66,
+            89,
+            27
+          ],
+          "score": 0.997
+        },
+        {
+          "frame": "m2_02_after_cancel.png",
+          "rect": [
+            102,
+            66,
+            89,
+            27
+          ],
+          "score": 0.997
+        }
+      ],
+      "UID:174052567": [
+        {
+          "frame": "m2_00_mail.png",
+          "rect": [
+            36,
+            1041,
+            125,
+            23
+          ],
+          "score": 0.962
+        },
+        {
+          "frame": "m2_02_after_cancel.png",
+          "rect": [
+            36,
+            1041,
+            125,
+            23
+          ],
+          "score": 0.962
+        }
+      ],
+      "《崩坏：星穹铁道》预约..": [
+        {
+          "frame": "m2_00_mail.png",
+          "rect": [
+            212,
+            272,
+            318,
+            26
+          ],
+          "score": 0.931
+        },
+        {
+          "frame": "m2_02_after_cancel.png",
+          "rect": [
+            212,
+            272,
+            318,
+            26
+          ],
+          "score": 0.931
+        }
+      ],
+      "全部领取": [
+        {
+          "frame": "m2_00_mail.png",
+          "rect": [
+            408,
+            971,
+            91,
+            27
+          ],
+          "score": 0.997
+        },
+        {
+          "frame": "m2_02_after_cancel.png",
+          "rect": [
+            409,
+            971,
+            90,
+            27
+          ],
+          "score": 0.997
+        }
+      ],
+      "删除": [
+        {
+          "frame": "m2_00_mail.png",
+          "rect": [
+            1648,
+            967,
+            56,
+            34
+          ],
+          "score": 1.0
+        },
+        {
+          "frame": "m2_02_after_cancel.png",
+          "rect": [
+            1648,
+            967,
+            56,
+            34
+          ],
+          "score": 1.0
+        }
+      ],
+      "删除已读": [
+        {
+          "frame": "m2_00_mail.png",
+          "rect": [
+            162,
+            970,
+            90,
+            28
+          ],
+          "score": 0.999
+        },
+        {
+          "frame": "m2_02_after_cancel.png",
+          "rect": [
+            162,
+            970,
+            90,
+            28
+          ],
+          "score": 0.999
+        }
+      ],
+      "帕姆": [
+        {
+          "frame": "m2_00_mail.png",
+          "rect": [
+            201,
+            320,
+            68,
+            31
+          ],
+          "score": 1.0
+        },
+        {
+          "frame": "m2_02_after_cancel.png",
+          "rect": [
+            201,
+            320,
+            68,
+            31
+          ],
+          "score": 1.0
+        }
+      ],
+      "规则说明": [
+        {
+          "frame": "m2_00_mail.png",
+          "rect": [
+            1662,
+            49,
+            104,
+            33
+          ],
+          "score": 1.0
+        },
+        {
+          "frame": "m2_02_after_cancel.png",
+          "rect": [
+            1662,
+            49,
+            104,
+            33
+          ],
+          "score": 1.0
+        }
+      ],
+      "请在附件中，收取《崩坏：星穹铁道》登录奖励」的所含内容。愿您旅途愉快。": [
+        {
+          "frame": "m2_00_mail.png",
+          "rect": [
+            603,
+            222,
+            858,
+            29
+          ],
+          "score": 0.979
+        },
+        {
+          "frame": "m2_02_after_cancel.png",
+          "rect": [
+            603,
+            222,
+            858,
+            29
+          ],
+          "score": 0.979
+        }
+      ],
+      "邮件附件": [
+        {
+          "frame": "m2_00_mail.png",
+          "rect": [
+            606,
+            696,
+            103,
+            34
+          ],
+          "score": 0.998
+        },
+        {
+          "frame": "m2_02_after_cancel.png",
+          "rect": [
+            606,
+            696,
+            103,
+            34
+          ],
+          "score": 0.998
+        }
+      ],
+      "邮箱": [
+        {
+          "frame": "m2_00_mail.png",
+          "rect": [
+            101,
+            39,
+            45,
+            26
+          ],
+          "score": 1.0
+        },
+        {
+          "frame": "m2_02_after_cancel.png",
+          "rect": [
+            101,
+            38,
+            45,
+            27
+          ],
+          "score": 0.999
+        }
+      ]
+    }
+  }
+}

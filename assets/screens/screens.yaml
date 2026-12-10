@@ -801,6 +801,7 @@ screens:
       mock/daily_training/btn_goto4: 0.95
       mock/daily_training/btn_goto5: 0.95
       mock/daily_training/btn_claim: 0.95
+      real/daily_training/title_real: 1.0
     keywords:
     - 每日实训
     - 活跃度
@@ -883,6 +884,7 @@ screens:
     anchors:
       mock/daily_reward/title: 1.0
       mock/daily_reward/btn_confirm: 0.95
+      real/daily_reward/title_real: 1.0
     keywords:
     - 获得
     - 确认
@@ -939,6 +941,7 @@ screens:
     exclude_templates: []
     required_anchors:
     - mock/daily_reward/title
+    - real/daily_reward/title_real
   mail:
     cn_name: 邮件
     anchors:
@@ -949,6 +952,7 @@ screens:
       mock/mail/list_item5: 0.7
       mock/mail/text_content: 0.8
       mock/mail/btn_claim_all: 0.475
+      real/mail/title_real: 1.0
     keywords:
     - 邮件
     - 一键领取

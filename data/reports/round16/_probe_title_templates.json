@@ -1,0 +1,231 @@
+{
+  "corpus_frames": 288,
+  "candidates": {
+    "daily_training": {
+      "text": "每日实训",
+      "rect": [
+        101,
+        63,
+        103,
+        34
+      ],
+      "source_frame": "data\\real_frames\\daily_training_live_20261130\\dv_03_daily_a.png",
+      "own_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "own_min": 1.0,
+      "own_max": 1.0,
+      "other_max": 1.0,
+      "other_labeled_max": 0.3524,
+      "other_labeled_top": [
+        {
+          "score": 0.3524,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dr_popup_100.png",
+          "label": "daily_reward"
+        },
+        {
+          "score": 0.3172,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\m2_02_after_cancel.png",
+          "label": "mail"
+        },
+        {
+          "score": 0.3151,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\m2_00_mail.png",
+          "label": "mail"
+        },
+        {
+          "score": 0.2881,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\mm_02.png",
+          "label": "main_menu"
+        },
+        {
+          "score": 0.2849,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\mm_04.png",
+          "label": "main_menu"
+        }
+      ],
+      "unlabeled_max": 1.0,
+      "unlabeled_frames_at_or_above_0_9": 32,
+      "other_top": [
+        {
+          "score": 1.0,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dg_02_base.png",
+          "label": null
+        },
+        {
+          "score": 1.0,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dg_03_drag1.png",
+          "label": null
+        },
+        {
+          "score": 1.0,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dg_04_drag2.png",
+          "label": null
+        },
+        {
+          "score": 1.0,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dr_02_daily.png",
+          "label": null
+        },
+        {
+          "score": 1.0,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dr_claim_200.png",
+          "label": null
+        }
+      ],
+      "window_ok": false
+    },
+    "mail": {
+      "text": "邮箱",
+      "rect": [
+        101,
+        39,
+        45,
+        26
+      ],
+      "source_frame": "data\\real_frames\\mail_live_20261130\\m2_00_mail.png",
+      "own_scores": [
+        1.0,
+        0.9993
+      ],
+      "own_min": 0.9993,
+      "own_max": 1.0,
+      "other_max": 0.9994,
+      "other_labeled_max": 0.5288,
+      "other_labeled_top": [
+        {
+          "score": 0.5288,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\hs_03_base.png",
+          "label": "daily_training"
+        },
+        {
+          "score": 0.5288,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\hs_04_scroll1.png",
+          "label": "daily_training"
+        },
+        {
+          "score": 0.5287,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dv_03_daily_a.png",
+          "label": "daily_training"
+        },
+        {
+          "score": 0.4526,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\mm_02.png",
+          "label": "main_menu"
+        },
+        {
+          "score": 0.4521,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\mm_04.png",
+          "label": "main_menu"
+        }
+      ],
+      "unlabeled_max": 0.9994,
+      "unlabeled_frames_at_or_above_0_9": 11,
+      "other_top": [
+        {
+          "score": 0.9994,
+          "frame": "data\\user_provided_real\\mail_20261129_a\\frames\\mail_20261129_042231_619350.png",
+          "label": null
+        },
+        {
+          "score": 0.9991,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_40_mail_open.png",
+          "label": null
+        },
+        {
+          "score": 0.9991,
+          "frame": "data\\user_provided_real\\mail_20261129_b\\frames\\mail_20261129_042336_778401.png",
+          "label": null
+        },
+        {
+          "score": 0.9989,
+          "frame": "data\\user_provided_real\\mail_20261129_b\\frames\\mail_20261129_042340_877377.png",
+          "label": null
+        },
+        {
+          "score": 0.9989,
+          "frame": "data\\user_provided_real\\mail_20261129_b\\frames\\mail_20261129_042344_947676.png",
+          "label": null
+        }
+      ],
+      "window_ok": false
+    },
+    "daily_reward": {
+      "text": "获得物品",
+      "rect": [
+        909,
+        159,
+        101,
+        31
+      ],
+      "source_frame": "data\\real_frames\\daily_reward_live_20261130\\dr_popup_100.png",
+      "own_scores": [
+        1.0,
+        0.9995
+      ],
+      "own_min": 0.9995,
+      "own_max": 1.0,
+      "other_max": 1.0,
+      "other_labeled_max": 0.358,
+      "other_labeled_top": [
+        {
+          "score": 0.358,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\m2_00_mail.png",
+          "label": "mail"
+        },
+        {
+          "score": 0.358,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\m2_02_after_cancel.png",
+          "label": "mail"
+        },
+        {
+          "score": 0.2741,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dv_03_daily_a.png",
+          "label": "daily_training"
+        },
+        {
+          "score": 0.2719,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\hs_03_base.png",
+          "label": "daily_training"
+        },
+        {
+          "score": 0.2719,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\hs_04_scroll1.png",
+          "label": "daily_training"
+        }
+      ],
+      "unlabeled_max": 1.0,
+      "unlabeled_frames_at_or_above_0_9": 2,
+      "other_top": [
+        {
+          "score": 1.0,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dr_claim_100.png",
+          "label": null
+        },
+        {
+          "score": 0.9995,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dp_03_collect.png",
+          "label": null
+        },
+        {
+          "score": 0.358,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\m2_00_mail.png",
+          "label": "mail"
+        },
+        {
+          "score": 0.358,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\m2_02_after_cancel.png",
+          "label": "mail"
+        },
+        {
+          "score": 0.358,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\m2_tmp.png",
+          "label": null
+        }
+      ],
+      "window_ok": false
+    }
+  }
+}

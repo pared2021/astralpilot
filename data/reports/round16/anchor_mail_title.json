@@ -1,0 +1,20 @@
+{
+  "template_id": "real/mail/title_real",
+  "screen_id": "mail",
+  "rect": [
+    101,
+    39,
+    45,
+    26
+  ],
+  "kind": "title",
+  "label": "邮箱",
+  "text": "邮箱",
+  "threshold": 0.9,
+  "search": 30,
+  "path": "D:\\xiix\\assets\\templates\\real\\mail\\title_real_1796917029870907600.png",
+  "sha256": "8cad5cb492de41b8839d87237774f9081001efaddab872755eb172a0f0abed5e",
+  "source_image": "data\\real_frames\\mail_live_20261130\\m2_00_mail.png",
+  "source_sha256": "eccfecbdaafbca3593592ced4186698b1d0e9a754ed116f82c67c816e16488ce",
+  "located_text": "邮箱"
+}

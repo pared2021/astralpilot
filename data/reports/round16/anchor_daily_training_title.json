@@ -1,0 +1,20 @@
+{
+  "template_id": "real/daily_training/title_real",
+  "screen_id": "daily_training",
+  "rect": [
+    101,
+    63,
+    103,
+    34
+  ],
+  "kind": "title",
+  "label": "每日实训",
+  "text": "每日实训",
+  "threshold": 0.9,
+  "search": 30,
+  "path": "D:\\xiix\\assets\\templates\\real\\daily_training\\title_real_1796917038759909100.png",
+  "sha256": "7f70ff19dd8093bfa15d1ccd1a30dfdae3c87f60075b5c16339b005e5cc429c6",
+  "source_image": "data\\real_frames\\daily_training_live_20261130\\dv_03_daily_a.png",
+  "source_sha256": "1237cff4266c9027a6c90d119544d6985d54892329c37bcca2ee77217da1709b",
+  "located_text": "每日实训"
+}

@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "mode": "astralpilot_round_state",
+  "round_id": "round16",
+  "generated_at": "2026-12-12T00:20:00+08:00",
+  "root": "D:\\xiix",
+  "status": "title_anchors_added",
+  "phase": "complete_local_commit_only",
+  "plan_gate": {
+    "passed": true,
+    "auto_selected": false,
+    "user_confirmed": false,
+    "selected": "G12 从真实帧的界面标题文字自动裁出真实锚点（mail / daily_training / daily_reward）",
+    "evidence": "data/reports/round16/plan.md"
+  },
+  "hypothesis": "界面标题文字是天然排他锚点；把它从真实帧自动裁出来并登记，就能补齐零锚点界面，让无 OCR 快路径也能认出它们。",
+  "minimal_function": "新增可复用工具 scripts/cut_real_title_anchor.py（按标题文字定位→裁剪→登记），并用它给三个零锚点界面补上真实锚点并接线。",
+  "raw_materials": [
+    "data/real_frames/{mail,daily_training,daily_reward}_live_20261130/",
+    "data/reports/objective_rounds/objective_011_final_handoff/live_session（288 张全域真实语料）",
+    "assets/templates/real/index.yaml、assets/screens/screens.yaml"
+  ],
+  "success_criteria": [
+    "三个真实锚点登记齐全并接线",
+    "无 OCR 快路径 29 帧识别率提升",
+    "OCR 路径不退化",
+    "负对照（带标签异屏）不越阈",
+    "合成四类任务链仍 4/4",
+    "全量回归退出码 0"
+  ],
+  "failure_criteria": [
+    "拿无标签帧当负样本下结论",
+    "把同会话证据写成泛化证据",
+    "使用含账号信息的像素"
+  ],
+  "implementation_files": [
+    "scripts/cut_real_title_anchor.py",
+    "scripts/build_screen_graph.py",
+    "assets/screens/screens.yaml",
+    "assets/templates/real/{mail,daily_training,daily_reward}/（本地素材，不入库）",
+    "tests/test_real_title_anchors.py"
+  ],
+  "measured_results": {
+    "new_anchors": {
+      "real/mail/title_real": {
+        "text": "邮箱",
+        "rect": [101, 39, 45, 26],
+        "own_min": 0.9993,
+        "own_max": 1.0,
+        "labeled_negative_max": 0.5288,
+        "unlabeled_frames_ge_0_9": 11,
+        "unlabeled_note": "无标签帧多为同一画面的其它副本（live_session / 用户导入），无标签 = 未验证"
+      },
+      "real/daily_training/title_real": {
+        "text": "每日实训",
+        "rect": [101, 63, 103, 34],
+        "own_min": 1.0,
+        "own_max": 1.0,
+        "labeled_negative_max": 0.3524,
+        "unlabeled_frames_ge_0_9": 32,
+        "caveat": "每日实训页签在 daily_reward 弹窗背后仍可见 → 两个界面可同时命中模板"
+      },
+      "real/daily_reward/title_real": {
+        "text": "获得物品",
+        "rect": [909, 159, 101, 31],
+        "own_min": 0.9995,
+        "own_max": 1.0,
+        "labeled_negative_max": 0.358,
+        "unlabeled_frames_ge_0_9": 2
+      }
+    },
+    "no_ocr_fast_path_29_frames": {
+      "before": "22/29",
+      "after": "29/29",
+      "per_label": {
+        "daily_reward": "2/2",
+        "daily_training": "3/3",
+        "login": "12/12",
+        "mail": "2/2",
+        "main_menu": "2/2",
+        "map": "4/4",
+        "world": "4/4"
+      }
+    },
+    "ocr_path": {
+      "clean_v2_top1": 1.0,
+      "clean_v2_before": 0.875,
+      "full_29_top1": 1.0,
+      "full_29_before": 0.931034
+    },
+    "synthetic_task_chain": {
+      "environment": "synthetic",
+      "passed": 4,
+      "unmet_total": 0,
+      "note": "daily 11/11、main_story 5/5、chest 3/3、farming 3/3，与 round15 同口径"
+    },
+    "full_regression": {
+      "tests": null,
+      "passed": null,
+      "skipped": null,
+      "failed": null,
+      "errors": null,
+      "seconds": null,
+      "exit_code": null,
+      "log": "data/reports/round16/full_regression.log",
+      "junit": "data/reports/round16/full_regression.junit.xml",
+      "note": "待回填（round15 为 1987 条，本轮新增 4 条标题锚点测试）"
+    }
+  },
+  "known_limitations": [
+    "top-1 = 1.0 建立在**同会话**帧上（模板裁自各自会话的帧，held-out 也是同会话），不是跨会话泛化证据",
+    "无标签语料里有 32 / 11 / 2 帧命中 ≥0.9，多为同屏副本但**没有标签** = 未验证",
+    "daily_training 页签在 daily_reward 弹窗背后可见 → 两界面可同时命中模板",
+    "真实模板素材按既有 .gitignore 留在本地；干净克隆里这三个锚点不存在 → 那三个界面退回 unknown（不崩）",
+    "world 仍缺排他锚点；4 张重复模板 PNG 待清理；按钮级召回仍不可测",
+    "阈值冻结口径仍待用户确认（freeze_proposal_v2.json，含三条限定）"
+  ],
+  "safety": {
+    "mode": "learning_first_read_only",
+    "real_input_authorized": false,
+    "keyboard_mouse_input_sent": false,
+    "game_window_connected": false,
+    "note": "本轮只读 + 写素材/接线：未连游戏、未采集、未发送任何输入；工具明确拒绝含账号信息的文字（UID）。"
+  },
+  "github_sync": {
+    "status": "pending",
+    "pushed": false,
+    "branch": "main",
+    "reason_not_pushed": "推送属外部可见动作，尚未取得用户确认；本地提交已就绪。"
+  },
+  "next_candidates": [
+    {
+      "id": "F",
+      "title": "跨会话真实素材采集（需用户配合）",
+      "note": "现在有 scripts/cut_real_title_anchor.py + 判别力表：每采到一张新界面真实帧，跑一条命令即得一个可验证的排他锚点"
+    },
+    {
+      "id": "G11",
+      "title": "清理 4 张重复模板 PNG + 给 world 补排他锚点",
+      "note": "重复 PNG 每帧白匹配一次；world 的 HUD 模板在 85 帧上命中，缺只在世界出现的锚点"
+    },
+    {
+      "id": "G10",
+      "title": "按钮级召回评测器",
+      "note": "定义按钮级真值 schema + 召回计算 + 标注入口，让『关键按钮召回』从不可测变可测"
+    }
+  ],
+  "resume": {
+    "command": "/goal resume",
+    "first_action": "读 data/reports/round16/round16_state.json 与 data/reports/round13/freeze_proposal_v2.json（三条限定）；先确认阈值口径，再选 F / G11 / G10。"
+  }
+}

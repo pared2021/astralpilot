@@ -274,6 +274,10 @@ REAL_ANCHORS: dict[str, dict[str, float]] = {
     "map": {"real/map/title_real": 1.0},
     # 真实标题屏（登录界面）：只有 mock 锚点时真实画面必然落 unknown/world（G8）。
     "login": {"real/login/icon_update_real": 1.0, "real/login/icon_logout_real": 1.0},
+    # G12：界面标题文字是天然排他锚点（实测自有帧 0.9993~1.0，其它界面最高 0.358）。
+    "mail": {"real/mail/title_real": 1.0},
+    "daily_training": {"real/daily_training/title_real": 1.0},
+    "daily_reward": {"real/daily_reward/title_real": 1.0},
 }
 
 #: 已在真实窗口验证过的主动边；不参与 mock 判别力审计。

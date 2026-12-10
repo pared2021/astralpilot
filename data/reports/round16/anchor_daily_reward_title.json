@@ -1,0 +1,20 @@
+{
+  "template_id": "real/daily_reward/title_real",
+  "screen_id": "daily_reward",
+  "rect": [
+    909,
+    159,
+    101,
+    31
+  ],
+  "kind": "title",
+  "label": "获得物品",
+  "text": "获得物品",
+  "threshold": 0.9,
+  "search": 30,
+  "path": "D:\\xiix\\assets\\templates\\real\\daily_reward\\title_real_1796917041975907600.png",
+  "sha256": "34937ee2fc05be1ee696f75b971f5fa7c9dfa91f11a720a0f1e81c7bc6412571",
+  "source_image": "data\\real_frames\\daily_reward_live_20261130\\dr_popup_100.png",
+  "source_sha256": "34bfcad55df1fcf424966ffc57cd37e1e0aaf0b6b94356153d8ca208e0db2491",
+  "located_text": "获得物品"
+}
