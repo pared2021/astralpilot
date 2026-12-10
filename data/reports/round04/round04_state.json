@@ -2,7 +2,7 @@
   "schema_version": 1,
   "mode": "astralpilot_round_state",
   "round_id": "round04",
-  "generated_at": "2026-12-10T20:05:00+08:00",
+  "generated_at": "2026-12-10T20:12:00+08:00",
   "root": "D:\\xiix",
   "status": "baseline_measured_thresholds_not_frozen",
   "phase": "complete_local_commit_only",
@@ -174,7 +174,8 @@
     "data/frames/unknown（586 帧）是系统自己判 unknown 后落盘的，用它测拒识是自我循环，本轮未用",
     "关键按钮召回需要按钮级标注 + 真实模板，现有语料两者皆无 → 该指标阻塞",
     "首帧 1.2 s 是 NN 预热，不是稳态延迟",
-    "复审发现的模块级私有可改写问题只做到『可审计』级别，未做到不可达（Python 进程内无法真正私有）"
+    "复审发现的模块级私有可改写问题只做到『可审计』级别，未做到不可达（Python 进程内无法真正私有）",
+    "本轮修复后的门禁状态未经独立 Agent 复审（复审子 Agent 未产出最终报告）：Q-10 在这一层是 unverified"
   ],
   "safety": {
     "mode": "learning_first_read_only",
@@ -263,7 +264,9 @@
       ],
       "residual_risk": "authorization._GATE_TOKEN / _EXECUTION_STORE 仍是模块级私有（同进程敌意代码不在防护目标内）；此类用法必然写 gate_state 审计",
       "evidence": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\round04_review\\review.md, review.json",
-      "not_re_reviewed": "本轮修复后的状态尚未跑第三轮独立复审"
+      "not_re_reviewed": "本轮修复后的状态尚未跑第三轮独立复审",
+      "final_report": "未产出：子 Agent 产出探针结果后长时间无进展，已停止；其关键发现（3 类）已读取并修复，修复后的树未获独立复审（Q-10 该层 unverified）",
+      "probe_evidence": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\round04_review\\gate_probe_results.json, gate_probe2_results.json（可直接复跑）"
     }
   }
 }

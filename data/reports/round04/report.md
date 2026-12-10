@@ -137,6 +137,11 @@ login 0/12（11 帧 unknown、1 帧 world）。
 新增回归 `test_controller_side_forgery_cannot_open_the_gate` 与控制脚本场景
 `controller_side_forgery_is_useless`（控制脚本 18/18 PASS）。
 
+**复审的最终报告未产出（如实记录）**：该复审子 Agent 产出了探针结果后长时间无进展（最后写入 19:35，
+探针结果我已直接读取并据此修复），未能给出最终 verdict。因此**本轮修复后的树没有被独立 Agent 复审过**——
+Q-10 在这一层仍是 unverified，下一轮应补一次（探针脚本可直接复用：
+`C:\Users\Administrator\AppData\Local\Temp\round04_review\gate_probe*.py`）。
+
 **残余风险（未修，是设计取舍，需要你知道）**：`authorization._GATE_TOKEN` 与
 `authorization._EXECUTION_STORE` 仍属模块级私有——拿到它们就能伪造授权态或直接进入授权执行态。
 Python 进程内无法真正做到私有。本轮的处理是把这类用法降级为"**必然留痕**"
@@ -166,3 +171,7 @@ Python 进程内无法真正做到私有。本轮的处理是把这类用法降�
   - **D 四类任务接线**：第一屏「开始」从只读观察升级为 dry-run 跑完整任务链并判定后置条件。
 - 恢复方式：`/goal resume`；恢复后第一动作 = 读 `data/reports/round04/round04_state.json` 与
   `data/reports/round04/freeze_proposal.json`，先确认阈值口径，再选 F/G/D。
+- 本轮提交（本地，未推送）：`613f954` 基线实测 → `e5539a9` 冻结集修复与口径修正 →
+  `01ddaa9` 门禁权威状态迁移 → `c919d4a` 最终证据。
+- 最终全量回归（最终代码树）：**tests=1947 failures=0 errors=0 skipped=8（1939 passed），
+  345.0s，退出码 0**（`data/reports/round04/full_regression.junit.xml`）。
