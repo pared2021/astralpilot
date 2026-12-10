@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "mode": "astralpilot_round_state",
+  "round_id": "round07",
+  "generated_at": "2026-12-10T20:35:00+08:00",
+  "root": "D:\\xiix",
+  "status": "four_tasks_wired_and_measured",
+  "phase": "complete_local_commit_only",
+  "plan_gate": {
+    "passed": true,
+    "auto_selected": false,
+    "user_confirmed": false,
+    "selected": "D 四类任务接线（round06 收尾候选；目标提示词 §1 要求四类任务跑完一遍的判定）",
+    "evidence": "data/reports/round07/plan.md"
+  },
+  "hypothesis": "任务链（子目标 + 领域处理器）本身可运行，缺的是判定口径与接线；先在合成环境跑一遍就能拿到任务逻辑跑不跑得通的可复核数据。",
+  "minimal_function": "任务链 dry-run（合成环境）+ 后置条件逐条判定 + 第一屏展示与审计。",
+  "raw_materials": [
+    "astralpilot/tasks/{base,daily,mainstory,chest,farming}.py",
+    "astralpilot/runtime/{engine,bootstrap}.py",
+    "mockgame/env.py",
+    "astralpilot/gui/first_screen.py"
+  ],
+  "success_criteria": [
+    "四类任务都能跑完并给出逐条判定",
+    "未达成项逐条点名（宝箱给差额）",
+    "界面与审计标注 environment=synthetic、real_input=false",
+    "底栏仍三按钮、0 次真实输入"
+  ],
+  "failure_criteria": [
+    "用 mock 结果冒充真实任务结果",
+    "判定只给布尔不给数值",
+    "未达成项说不清差多少",
+    "任务链跑挂"
+  ],
+  "implementation_files": [
+    "astralpilot/gui/task_dryrun.py",
+    "astralpilot/gui/first_screen.py",
+    "scripts/capture_first_screen.py",
+    "tests/test_first_screen_task.py",
+    "data/reports/round07/run_all_task_dryruns.py"
+  ],
+  "measured_results": {
+    "tasks_tested": 4,
+    "passed": 2,
+    "unmet_total": 4,
+    "per_task": {
+      "daily": {
+        "verdict": "通过",
+        "status": "success",
+        "steps": 49,
+        "seconds": 40.72,
+        "conditions": "5/5 达成"
+      },
+      "main_story": {
+        "verdict": "通过",
+        "status": "success",
+        "steps": 87,
+        "seconds": 12.35,
+        "conditions": "2/2 达成（对话 36 步、战斗 3 次、章节 4）"
+      },
+      "chest": {
+        "verdict": "未通过",
+        "status": "failed",
+        "steps": 150,
+        "seconds": 28.3,
+        "unmet": "未开启 6 个（清单 12，本次开启 6）"
+      },
+      "farming": {
+        "verdict": "未通过",
+        "status": "failed",
+        "steps": 150,
+        "seconds": 27.9,
+        "unmet": "击杀 4/目标 6；采集 3/目标 8"
+      }
+    },
+    "batch_report": "data/reports/round07/task_dryrun_results.json",
+    "visual_evidence": "data/reports/round07/first_screen_task.png",
+    "gui_tests": {
+      "passed": 17,
+      "note": "test_first_screen_task.py 4 + test_first_screen.py 9 + test_first_screen_import.py 4"
+    },
+    "full_regression": {
+      "tests": 1959,
+      "passed": 1951,
+      "skipped": 8,
+      "failed": 0,
+      "errors": 0,
+      "seconds": 298.521,
+      "exit_code": 0,
+      "log": "data/reports/round07/full_regression.log",
+      "junit": "data/reports/round07/full_regression.junit.xml",
+      "note": "含 4 条新增任务链 GUI 测试（1955 + 4 = 1959）"
+    }
+  },
+  "bugs_found_and_fixed": [
+    "既有测试语义漂移：「开始」改为跑任务链后，3 条依赖『点开始就有帧』的用例改为走左栏「观察实时窗口」，并给窗口注入假任务执行器（单测不跑 40 秒真实任务链）",
+    "新增审计字段统一避开 write_audit 的位置参数名（沿用 round06 的教训）"
+  ],
+  "known_limitations": [
+    "全部结论来自合成环境：验证任务链逻辑与判定口径，不是真实游戏里的任务完成",
+    "宝箱/锄大地在合成环境未达成（步数预算用尽），未区分『预算不足』与『逻辑缺陷』",
+    "合成环境的清单/路线是 mock 给的，与真实宝箱清单、锄大地路线不同（F 的内容）",
+    "阈值冻结口径仍待用户确认（data/reports/round04/freeze_proposal.json）"
+  ],
+  "safety": {
+    "mode": "learning_first_read_only",
+    "real_input_authorized": false,
+    "keyboard_mouse_input_sent": false,
+    "game_window_connected": false,
+    "note": "任务链 dry-run 全程在合成环境 + mock 控制器里，审计事件标注 environment=synthetic、real_input=false。"
+  },
+  "github_sync": {
+    "status": "pending",
+    "pushed": false,
+    "branch": "main",
+    "last_successful_commit_sha": "97b4eee292156913ef0f3fa9b72f8382c4dc25f3",
+    "reason_not_pushed": "推送属外部可见动作，尚未取得用户确认；本地提交已就绪。"
+  },
+  "next_candidates": [
+    {
+      "id": "F",
+      "title": "真实模板与按钮级语料采集",
+      "note": "需要用户开着游戏配合：补真实锚点、按钮级标注、真实宝箱清单与锄大地路线——把『合成环境通过』变成『真实游戏通过』的必要输入"
+    },
+    {
+      "id": "D2",
+      "title": "步数预算与探索效率",
+      "note": "在 F 的真实语料上重跑宝箱/锄大地，判定到底是 150 步预算不够还是任务逻辑缺陷"
+    },
+    {
+      "id": "G2p",
+      "title": "拒识原因入审计结构化字段",
+      "note": "把『是哪一路拒的』写进 first_screen_audit.jsonl 的结构化字段，便于统计"
+    }
+  ],
+  "resume": {
+    "command": "/goal resume",
+    "first_action": "读 data/reports/round07/round07_state.json 与 data/reports/round04/freeze_proposal.json；确认阈值口径后选 F/D2/G2p。"
+  }
+}

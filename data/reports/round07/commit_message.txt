@@ -1,0 +1,26 @@
+round07(four-tasks-wired): run the four task chains from the first screen and judge the post-conditions
+
+Objective section 1 requires a verdict for "the four tasks ran once"; the first screen's start
+button only observed the window, so the four task entries had no task semantics at all.
+
+- astralpilot/gui/task_dryrun.py (new): runs a task chain in the synthetic environment and
+  judges each post-condition separately (boolean + value + shortfall), following the section 1
+  wording: daily = sign-in/mail/assign/re-dispatch/training rewards; main story = continuous
+  dialogue plus one settlement; chest = opened count equals the checklist (shortfall named);
+  farming = enemies cleared and harvest done against their targets
+- astralpilot/gui/first_screen.py: the bottom-bar start button now runs the task chain; two new
+  status rows (verdict, post-conditions); live observation moved to a left-panel entry so the
+  bottom bar still has exactly three buttons; audits a dry_run_task event with
+  environment=synthetic and real_input=false
+- scripts/capture_first_screen.py: --task captures the verdict screenshot
+- tests/test_first_screen_task.py: 4 GUI behaviour tests
+
+First measured verdicts (synthetic environment, no real input):
+- daily: PASS - 5/5 post-conditions, 49 steps, 40.7s
+- main_story: PASS - dialogue 36 steps, battles 3, chapter 4, 87 steps, 12.4s
+- chest: FAIL - step budget exhausted (150), 6 of 12 opened, shortfall named
+- farming: FAIL - step budget exhausted (150), kills 4/6, harvests 3/8
+- 4 tasks, 2 passed, 4 unmet items in total
+
+These verdicts are about task-chain logic and the judging rules in the synthetic environment -
+they are not real in-game task completions, and the UI and audit say so.

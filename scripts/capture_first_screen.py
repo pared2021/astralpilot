@@ -79,6 +79,8 @@ def main() -> int:
     parser.add_argument("--no-window", action="store_true", help="用真实画面源（本机无游戏窗口时应显示失败）")
     parser.add_argument("--import", dest="import_path", default="",
                         help="导入一张真实截图做离线识别（画命中框 + 给结论与拒识原因）")
+    parser.add_argument("--task", default="",
+                        help="跑一遍任务链 dry-run（合成环境）并截取后置条件判定")
     parser.add_argument("--out", required=True, help="输出 PNG 路径")
     parser.add_argument("--wait", type=float, default=2.0, help="截图前等待秒数")
     args = parser.parse_args()
@@ -92,16 +94,24 @@ def main() -> int:
     app.processEvents()
     if args.import_path:
         window.import_frame(args.import_path)
-    else:
+    elif args.task:
+        window._select_task(args.task)
         window.on_start()
+    else:
+        window.on_observe()
     # 等到真有结果再截图：导入识别要加载模型并跑 OCR，固定等待会拍到半成品。
     limit = max(args.wait, 60.0) if args.import_path else args.wait
+    if args.task:
+        limit = max(limit, 600.0)
     deadline = __import__("time").perf_counter() + limit
     while __import__("time").perf_counter() < deadline:
         app.processEvents()
         state = window.lb_state.text()
         if args.import_path:
             if state.startswith("已识别") or state.startswith("失败"):
+                break
+        elif args.task:
+            if state.startswith("任务链已结束") or state.startswith("失败"):
                 break
         elif not window.shot.pixmap().isNull() or state.startswith("失败"):
             break
@@ -114,8 +124,12 @@ def main() -> int:
     pixmap.save(str(out))
     summary = {
         "out": str(out),
-        "mode": "import" if args.import_path else ("demo" if args.demo else "real_window"),
+        "mode": ("import" if args.import_path else
+                 ("task" if args.task else ("demo" if args.demo else "real_window"))),
         "import_path": args.import_path,
+        "task": args.task,
+        "verdict": window.lb_verdict.text(),
+        "conditions": window.lb_conditions.text(),
         "state": window.lb_state.text(),
         "scene": window.lb_scene.text(),
         "confidence": window.lb_conf.text(),

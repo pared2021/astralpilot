@@ -113,7 +113,14 @@ def window(qapp, tmp_path, monkeypatch):
     gate = AuthorizationGate(tmp_path / "auth_audit.jsonl")
     set_gate(gate)
     win = fs.FirstScreenWindow(source=FakeSource(_frame()), recognizer=FakeRecognizer(),
-                               audit_path=tmp_path / "first_screen_audit.jsonl")
+                               audit_path=tmp_path / "first_screen_audit.jsonl",
+                               task_runner=lambda task_id: {
+                                   "task_id": task_id, "verdict": "通过", "verdict_ok": True,
+                                   "status": "success", "steps_done": 1, "steps_total": 1,
+                                   "elapsed_ms": 1.0, "message": "", "conditions": [],
+                                   "unmet": [], "metrics": {}, "environment": "synthetic",
+                                   "real_input": False,
+                               })
     win.resize(1180, 720)
     win.show()
     qapp.processEvents()
@@ -172,7 +179,8 @@ def test_emergency_stop_without_worker_reports_immediately(window, qapp) -> None
 
 def test_dry_run_updates_status_and_screenshot(window, qapp) -> None:
     win, tmp = window
-    QTest.mouseClick(win.btn_start, Qt.LeftButton)
+    # 实时观察是左栏的独立入口（底栏「开始」跑的是任务链）
+    win.on_observe()
     assert _wait_until(qapp, lambda: win.lb_scene.text() != "—"), "dry-run 未产出识别结果"
     assert win.lb_scene.text() == "daily_training"
     assert win.lb_conf.text() == "0.930"
@@ -187,7 +195,7 @@ def test_dry_run_updates_status_and_screenshot(window, qapp) -> None:
 def test_failure_is_reported_as_failure_not_success(window, qapp) -> None:
     win, tmp = window
     win._source = FakeSource(error=fs.ObservationError("未找到游戏窗口：游戏未启动"))
-    QTest.mouseClick(win.btn_start, Qt.LeftButton)
+    win.on_observe()
     assert _wait_until(qapp, lambda: win.lb_state.text().startswith("失败"))
     assert "未找到游戏窗口" in win.lb_state.text()
     assert win.shot.text() == "无画面（失败）"
@@ -207,7 +215,7 @@ def test_authorize_button_responds_but_creates_no_grant(window, qapp) -> None:
 
 def test_emergency_stop_stops_within_one_second(window, qapp) -> None:
     win, tmp = window
-    QTest.mouseClick(win.btn_start, Qt.LeftButton)
+    win.on_observe()
     assert _wait_until(qapp, lambda: win.lb_scene.text() != "—")
     QTest.mouseClick(win.btn_stop, Qt.LeftButton)
     assert _wait_until(qapp, lambda: "急停生效" in win.lb_stop.text())
@@ -222,7 +230,7 @@ def test_emergency_stop_stops_within_one_second(window, qapp) -> None:
 
 def test_dry_run_never_sends_real_input(window, qapp) -> None:
     win, tmp = window
-    QTest.mouseClick(win.btn_start, Qt.LeftButton)
+    win.on_observe()
     assert _wait_until(qapp, lambda: win.lb_scene.text() != "—")
     gate = get_gate()
     assert gate.current_grant is None

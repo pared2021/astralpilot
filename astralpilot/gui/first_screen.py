@@ -285,6 +285,32 @@ def draw_evidence(image: np.ndarray, result: dict[str, Any]) -> np.ndarray:
 # --------------------------------------------------------------------------- #
 # 工作线程
 # --------------------------------------------------------------------------- #
+class TaskDryRunWorker(QThread):
+    """任务链 dry-run 线程（合成环境；不触碰任何真实输入控制器）。"""
+
+    finished_ok = Signal(dict)
+    failed = Signal(str)
+
+    def __init__(self, task_id: str, runner: Any = None,
+                 parent: QThread | None = None) -> None:
+        super().__init__(parent)
+        self._task_id = task_id
+        self._runner = runner
+
+    def run(self) -> None:  # noqa: D102
+        runner = self._runner
+        if runner is None:
+            from astralpilot.gui.task_dryrun import run_task_dryrun
+
+            runner = run_task_dryrun
+        try:
+            result = runner(self._task_id)
+        except Exception as exc:  # noqa: BLE001
+            self.failed.emit(f"任务链 dry-run 失败：{type(exc).__name__}: {exc}")
+            return
+        self.finished_ok.emit(result)
+
+
 class SingleFrameWorker(QThread):
     """识别单张（导入的）截图：一次识别 -> 发信号。绝不触碰输入控制器。"""
 
@@ -366,6 +392,7 @@ class FirstScreenWindow(QMainWindow):
         source: Any = None,
         recognizer: Any = None,
         audit_path: Path | None = None,
+        task_runner: Any = None,
         parent: QWidget | None = None,
     ) -> None:
         super().__init__(parent)
@@ -375,9 +402,11 @@ class FirstScreenWindow(QMainWindow):
         self._ctx = ctx
         self._source = source if source is not None else WindowObservationSource()
         self._recognizer = recognizer if recognizer is not None else SceneRecognizer()
+        self._task_runner = task_runner
         self._audit_path = Path(audit_path) if audit_path else DEFAULT_AUDIT_PATH
         self._worker: ObservationWorker | None = None
         self._import_worker: SingleFrameWorker | None = None
+        self._task_worker: TaskDryRunWorker | None = None
         self._seq = 0
         self._last_result: dict[str, Any] | None = None
         self._stop_requested_at: float | None = None
@@ -448,6 +477,11 @@ class FirstScreenWindow(QMainWindow):
         note.setStyleSheet("color:#c8a23a;font-size:11px;")
         layout.addWidget(note)
         layout.addStretch(1)
+        # 观察实时窗口入口放在左栏：底栏必须恰好是三个按钮。
+        self.btn_observe = QPushButton("观察实时窗口（只读）", panel)
+        self.btn_observe.setToolTip("只读观察游戏窗口：显示最近一帧与识别证据，不发送任何输入。")
+        self.btn_observe.clicked.connect(self.on_observe)
+        layout.addWidget(self.btn_observe)
         # 导入截图入口放在左栏：底栏必须恰好是三个按钮。
         self.btn_import = QPushButton("导入截图（离线识别）", panel)
         self.btn_import.setToolTip("喂一张真实截图：给出识别结论、模板命中框与拒识原因。")
@@ -504,6 +538,11 @@ class FirstScreenWindow(QMainWindow):
         self.lb_state = value(8, "待机")
         key(9, "急停")
         self.lb_stop = value(9, "—")
+        key(10, "任务判定")
+        self.lb_verdict = value(10, "—")
+        key(11, "后置条件")
+        self.lb_conditions = value(11, "—")
+        self.lb_conditions.setMinimumHeight(96)
         grid.setColumnStretch(1, 1)
         layout.addWidget(status_box)
 
@@ -582,7 +621,27 @@ class FirstScreenWindow(QMainWindow):
         return "、".join(sorted(ids)[:6]) if ids else "—"
 
     def on_start(self) -> None:
-        """开始（dry-run）：只读观察，不发送任何输入。"""
+        """开始（dry-run）：在**合成环境**里跑一遍当前任务链，给出后置条件判定。
+
+        诚实口径：这是模拟环境（合成画面 + mock 控制器），验证任务链逻辑与判定口径，
+        **不是**真实游戏里的任务完成；界面与审计都标注 environment=synthetic。
+        """
+        if self._task_worker is not None and self._task_worker.isRunning():
+            self._set_state("任务链运行中（dry-run）")
+            return
+        self._set_state("任务链运行中（dry-run，合成环境）")
+        self.lb_verdict.setText("运行中…")
+        self.lb_conditions.setText("—")
+        write_audit(self._audit_path, "dry_run_task_started", task=self._current_task,
+                    environment="synthetic", real_input=False)
+        worker = TaskDryRunWorker(self._current_task, self._task_runner, parent=self)
+        worker.finished_ok.connect(self._on_task_result)
+        worker.failed.connect(self._on_failed)
+        self._task_worker = worker
+        worker.start()
+
+    def on_observe(self) -> None:
+        """观察实时窗口：只读抓帧 + 识别，不发送任何输入。"""
         if self._worker is not None and self._worker.isRunning():
             self._set_state("观察中（dry-run）")
             return
@@ -598,6 +657,41 @@ class FirstScreenWindow(QMainWindow):
         worker.stopped.connect(self._on_worker_stopped)
         self._worker = worker
         worker.start()
+
+    def _on_task_result(self, result: dict[str, Any]) -> None:
+        """展示任务链判定：结论 + 逐条后置条件 + 未达成项。"""
+        verdict = str(result.get("verdict") or "未通过")
+        ok = bool(result.get("verdict_ok"))
+        self.lb_verdict.setText(
+            f"{verdict}（{result.get('status')}，{result.get('steps_done')} 步，"
+            f"{result.get('elapsed_ms')} ms，{result.get('environment')}）"
+        )
+        # 标记用 ASCII：[OK]/[NG]。勾叉字符（U+2713）在部分字体环境里没有字形，
+        # 界面上会显示成方框；ASCII 在任何环境都能渲染。
+        lines: list[str] = []
+        for condition in result.get("conditions") or []:
+            mark = "[OK]" if condition.get("passed") else "[NG]"
+            value = condition.get("value")
+            suffix = "" if value is None else f"：{value}"
+            lines.append(f"{mark} {condition.get('name')}{suffix}")
+        for item in result.get("unmet") or []:
+            lines.append(f"[NG] {item}")
+        self.lb_conditions.setText("\n".join(lines) or "—")
+        self._set_state("任务链已结束（dry-run，合成环境）")
+        write_audit(
+            self._audit_path, "dry_run_task",
+            task=str(result.get("task_id") or self._current_task),
+            verdict=verdict, verdict_ok=ok,
+            status=str(result.get("status") or ""),
+            message=str(result.get("message") or ""),
+            steps_done=result.get("steps_done"), steps_total=result.get("steps_total"),
+            elapsed_ms=result.get("elapsed_ms"),
+            conditions=[{"key": c.get("key"), "name": c.get("name"), "passed": c.get("passed")}
+                        for c in (result.get("conditions") or [])],
+            unmet=list(result.get("unmet") or []),
+            metrics=result.get("metrics") or {},
+            environment="synthetic", real_input=False,
+        )
 
     def on_import(self) -> None:
         """导入一张真实截图做离线识别（只读，不碰游戏，不发输入）。"""
@@ -826,6 +920,9 @@ class FirstScreenWindow(QMainWindow):
         import_worker = self._import_worker
         if import_worker is not None and import_worker.isRunning():
             import_worker.wait(3000)
+        task_worker = self._task_worker
+        if task_worker is not None and task_worker.isRunning():
+            task_worker.wait(3000)
         try:
             self._source.close()
         except Exception:  # noqa: BLE001
