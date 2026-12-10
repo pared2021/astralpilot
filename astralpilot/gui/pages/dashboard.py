@@ -115,6 +115,9 @@ class DashboardPage(PageBase):
         self.lb_reason = val_label(7)
         key_label(8, "识别耗时")
         self.lb_elapsed = val_label(8)
+        key_label(9, "安全拒绝")
+        self.lb_refusals = val_label(9, "0 次")
+        self.lb_refusals.setToolTip("同名控件歧义而拒绝点击的次数（硬线相关）")
         sg.setColumnStretch(1, 1)
         right.addWidget(status_card)
 
@@ -201,6 +204,17 @@ class DashboardPage(PageBase):
         bridge.action.connect(self._on_action)
         bridge.step.connect(self._on_step)
         bridge.engine.connect(self._on_engine)
+        bridge.control_refused.connect(self._on_control_refused)
+
+    # ------------------------------------------------------------------ #
+    def _on_control_refused(self, data: dict) -> None:
+        """同名控件歧义导致的拒绝点击（硬线相关）——工作台也要看得见。"""
+        count = int(data.get("refusals") or 0)
+        if count <= 0:
+            return
+        reason = str(data.get("last_reason") or "")
+        self.lb_refusals.setText(f"{count} 次")
+        self.lb_refusals.setToolTip(reason or "同名控件歧义，未点击")
 
     # ------------------------------------------------------------------ #
     def _refresh_preview(self) -> None:

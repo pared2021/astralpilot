@@ -1,0 +1,15 @@
+{
+  "generated_at": "2026-12-10T19:09:02.715743+00:00",
+  "algorithm": "SHA-256",
+  "files": {
+    "astralpilot/gui/pages/dashboard.py": "ecf8a273aa30a2071e3d088690defb65a8674ef6f573a19d11b97e33abd49050",
+    "astralpilot/gui/bridge.py": "e71f80b926d99dae77666b8934395e1b01388e9212733ee1c88d20be285d3f19",
+    "tests/test_gui_dashboard_refusal.py": "e748f9a020dcfbaa5dd6c5bbc9c603331a5ef78ac385acdc76bdc07b66eb0b47",
+    "data/reports/round25/plan.md": "be5a0e3cb2a5d88ebf508ddf3e379fd7e5ea3d88a78add40407622fbba76a3b4",
+    "data/reports/round25/report.md": "cfb5bbb0ff7e0adf895d9a9612dcd2d48698b4ff00dd1c6300909fd3b7f807cd",
+    "data/reports/round25/round25_state.json": "f7e3b881cff10713db00ba91e7f5ed7e764fba95178f28d7c072e54f17a3e40e",
+    "data/reports/round25/mock_dryruns.log": "ce604e72a1f5365980e96d86fcf0efc58b504c373ba536081e60d0c3760ca451",
+    "data/reports/round25/full_regression.log": "25cbbf75adf4c477f750744bdff4c1757b760b74ac9ca0b0ae772e0fa671a252",
+    "data/reports/round25/full_regression.junit.xml": "9ab2af113b4ba1939ba0de919cf1d9ca51820cce73ed6f3231ed0453fa5a4612"
+  }
+}
