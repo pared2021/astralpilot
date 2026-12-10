@@ -75,7 +75,8 @@
       "seconds": 396.77,
       "exit_code": 0,
       "log": "data/reports/round31/full_regression.log",
-      "note": "round30 的 2024 + 本轮新增 6 条委托页守卫测试"
+      "note": "round30 的 2024 + 本轮新增 6 条委托页守卫测试",
+      "targeted_retest": "17 条（wiring + 委托页守卫 + scoped 组）全通过"
     },
     "label_noise_audit": {
       "reviewed_errors": 7,
@@ -88,7 +89,8 @@
         "m2_01_confirm.png"
       ],
       "evidence": "data/reports/round31/label_audit.json"
-    }
+    },
+    "clean_clone_note": "新增测试 tests/test_assign_real_anchor.py 不依赖真实素材（用合成 TemplateHit），干净克隆里可运行；依赖真实素材的既有测试按 round14 建立的 skip 守卫处理。"
   },
   "known_limitations": [
     "按弱标签口径 top-1 仍是 0.966 —— 这 4 帧的弱标签写的是 phone_menu，冻结口径必须由用户定",
@@ -107,10 +109,13 @@
     "note": "本轮只读 + 裁剪本地素材 + 接线：未连游戏、未发送任何输入、未改评测集标签。"
   },
   "github_sync": {
-    "status": "pending",
+    "status": "pending_user_confirmation",
     "pushed": false,
     "branch": "main",
-    "reason_not_pushed": "推送属外部可见动作，尚未取得用户确认；本地提交已就绪。"
+    "reason_not_pushed": "推送属外部可见动作，尚未取得用户确认；本地提交已就绪。",
+    "local_commits_ahead": 48,
+    "commit": "dd7c532",
+    "note": "本轮已本地提交 dd7c532；推送属外部可见动作，尚未取得用户确认。继承的未提交文件（HANDOFF.md / handoff.json / github_sync.json / data/reports/handoff/validation.json / data/reports/objective_completion_audit/* / data/reports/round08|09/*）按规则保留未动、未提交。"
   },
   "next_candidates": [
     {
