@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-12-10T18:00:41.951934+00:00",
+  "algorithm": "SHA-256",
+  "files": {
+    "scripts/build_button_gt.py": "53837c75a7403a8de7bd14482b56e3b6baa955eb1f1713df2a66c9c6bda308e6",
+    "scripts/evaluate_button_recall.py": "ce418fad9db3782a3a82402fb72823c172cb6d4cb9795f318783fe11d391079e",
+    "tests/test_button_recall_metric.py": "141a3e6eb4f8482603751cfeb2154dfe03477a99c83776bc6abd8c7f47aa4c5d",
+    "data/reports/round18/plan.md": "92c5aaed37f078efa00b26f3a29235ccbe401adfed2adf337e96303be6e4e4eb",
+    "data/reports/round18/report.md": "5cbe12db3cd496e4bd69eb18b4abefc1143e91d7013f9041285e6bc5527ec0c8",
+    "data/reports/round18/round18_state.json": "d843f762e470aaaa155dd6afc1bc38340706557b4bd446c0f13e8eb391362735",
+    "data/reports/round18/button_gt.json": "ef2ccb2cb8fc11919403e65528e6737fc4bfa81c08cd492f3f03cca738872dd9",
+    "data/reports/round18/button_recall.json": "59c3e200914101e0b508e03dc99bb254b81610d47bc6b297ef3d5388380cf2d8",
+    "data/reports/round18/full_regression.log": "363eba2921b2c98b5de09c315ebed315bc6f1565c4b53e5b7601b9cf1f1b16b9",
+    "data/reports/round18/full_regression.junit.xml": "7381ba27aca8a398f6f698454fed41c8512a8928231d5d1f32377b95d4f1b879"
+  }
+}

@@ -72,16 +72,16 @@
       "note": "四个阈值第一次同时有实测数字（仍待用户确认冻结口径）"
     },
     "full_regression": {
-      "tests": null,
-      "passed": null,
-      "skipped": null,
-      "failed": null,
-      "errors": null,
-      "seconds": null,
-      "exit_code": null,
+      "tests": 1998,
+      "passed": 1990,
+      "skipped": 8,
+      "failed": 0,
+      "errors": 0,
+      "seconds": 340.0,
+      "exit_code": 0,
       "log": "data/reports/round18/full_regression.log",
       "junit": "data/reports/round18/full_regression.junit.xml",
-      "note": "待回填"
+      "note": "round17 的 1995 + 本轮新增 3 条按钮召回守卫测试"
     }
   },
   "known_limitations": [
