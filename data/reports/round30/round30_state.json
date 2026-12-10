@@ -92,7 +92,8 @@
       "seconds": 334.81,
       "exit_code": 0,
       "log": "data/reports/round30/full_regression.log",
-      "note": "round29 的 2017 + 本轮新增 7 条 scoped 组测试"
+      "note": "round29 的 2017 + 本轮新增 7 条 scoped 组测试",
+      "targeted_retest": "29 条（scoped 组 + 语义组 + 界面图一致性 + esc_menu 锚点 + 命名空间）全通过"
     },
     "label_noise_audit": {
       "reviewed_errors": 7,
@@ -129,10 +130,13 @@
     "note": "本轮只读 + 改识别逻辑 + 裁临时图：未连游戏、未发送任何输入、未改评测集标签。"
   },
   "github_sync": {
-    "status": "pending",
+    "status": "pending_user_confirmation",
     "pushed": false,
     "branch": "main",
-    "reason_not_pushed": "推送属外部可见动作，尚未取得用户确认；本地提交已就绪。"
+    "reason_not_pushed": "推送属外部可见动作，尚未取得用户确认；本地提交已就绪。",
+    "local_commits_ahead": 46,
+    "commit": "f4a774d",
+    "note": "本轮已本地提交 f4a774d；推送属外部可见动作，尚未取得用户确认，继承的未提交文件（HANDOFF.md / handoff.json / github_sync.json / data/reports/handoff/validation.json / data/reports/objective_completion_audit/*）按规则保留未动、未提交。"
   },
   "next_candidates": [
     {
