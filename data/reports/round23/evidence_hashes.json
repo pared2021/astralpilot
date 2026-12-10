@@ -1,0 +1,15 @@
+{
+  "generated_at": "2026-12-10T18:52:38.398804+00:00",
+  "algorithm": "SHA-256",
+  "files": {
+    "astralpilot/core/logger.py": "8cf91e7a9a8386c61176471f49efac6a40477310646788fa3437fcffa0df35f7",
+    "astralpilot/runtime/engine.py": "6aeaadae5a9e492b84b461b10de92a1180a95ca0fb21cbf3d5ec9f0c7ae2ed12",
+    "tests/test_control_refusal_event.py": "1b430131a0da6b64e76926607963294834d4632ce2c99c2d9a23022d975fbfa2",
+    "data/reports/round23/plan.md": "081b1dc2f4d108a5fd792accf96a2d1cf75604bb0c4b893d1e6c4ae90b993832",
+    "data/reports/round23/report.md": "f24a04d434721c02f02ab51a52edc26bdd2aab1b09ddd68aa39af9818fb5bb49",
+    "data/reports/round23/round23_state.json": "173b08f572ef2d93d093a4d1cbadf142072fc0b59870e14d632bb801f3353dbc",
+    "data/reports/round23/mock_dryruns.log": "149dd0b80012fd7eff26e7ac637afa7d0e8931c15393793f024215478105e18a",
+    "data/reports/round23/full_regression.log": "6540bf86a11e676b3565f9ffda80f119c356ee257fd148bbfde61eb4d00c7083",
+    "data/reports/round23/full_regression.junit.xml": "a6b0b45357e28b2322a54c9b35000712b1ec5df311c01f73de37dabc5a3da809"
+  }
+}
