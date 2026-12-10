@@ -975,7 +975,11 @@ class FirstScreenWindow(QMainWindow):
             self.lb_refusals.setText(f"{count} 次（同名控件歧义，未点击）")
         write_audit(self._audit_path, "control_refused", refusals=count, reason=reason,
                     screen_id=str(data.get("screen_id") or ""),
-                    task_id=str(data.get("task_id") or ""))
+                    task_id=str(data.get("task_id") or ""),
+                    keywords=list(data.get("keywords") or []),
+                    candidate_count=int(data.get("candidate_count") or 0),
+                    candidate_rects=list(data.get("candidate_rects") or []),
+                    expected_rects=list(data.get("expected_rects") or []))
 
     def _refresh_refusals(self, result: dict | None = None) -> None:
         """安全侧计数：同名控件歧义而**拒绝点击**的次数（硬线相关，必须让用户看见）。

@@ -37,6 +37,14 @@ def test_control_refusal_event_is_published() -> None:
         ctx = TaskContext()
         ctx.ambiguity_refusals = 1
         ctx.ambiguity_last_reason = "前往 命中 2 个同名候选，但都不在期望位置"
+        ctx.ambiguity_last_event = {
+            "keywords": ["前往"],
+            "candidate_count": 2,
+            "candidate_rects": [[400, 805, 50, 30], [1200, 805, 50, 30]],
+            "expected_rects": [[700, 800, 55, 33]],
+            "matched_count": 0,
+            "reason": ctx.ambiguity_last_reason,
+        }
         after = engine._publish_control_refusal(0, "daily_training", "daily", ctx)
         assert after == 1
         assert events, "没有发布拒绝事件"
@@ -46,6 +54,10 @@ def test_control_refusal_event_is_published() -> None:
         assert "期望位置" in ev.data["last_reason"]
         assert ev.data["screen_id"] == "daily_training"
         assert ev.data["task_id"] == "daily"
+        # 结构化字段也要在事件里（审计要按字段比对）
+        assert ev.data["keywords"] == ["前往"]
+        assert ev.data["candidate_count"] == 2
+        assert ev.data["expected_rects"] == [[700, 800, 55, 33]]
     finally:
         experience.close()
 

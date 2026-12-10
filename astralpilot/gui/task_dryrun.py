@@ -163,11 +163,13 @@ def run_task_dryrun(
     # 安全侧可观测：同名控件歧义而拒绝点击的次数（硬线相关；每任务计数，来自引擎 metrics）
     refusal_count = int(metrics.get("ambiguity_refusals") or 0)
     refusal_reason = str(metrics.get("ambiguity_last_reason") or "")
+    refusal_event = dict(metrics.get("ambiguity_last_event") or {})
 
     return {
         "task_id": task_id,
         "ambiguity_refusals": refusal_count,
         "ambiguity_last_reason": refusal_reason,
+        "ambiguity_last_event": refusal_event,
         "task_name": TASK_CN_NAME.get(task_id, task_id),
         "environment": "synthetic",
         "environment_note": "合成环境（合成画面 + mock 控制器）；验证任务链逻辑与判定口径，不是真实游戏结果",

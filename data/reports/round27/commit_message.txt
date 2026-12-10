@@ -1,0 +1,10 @@
+round27(G23): 拒绝原因结构化——人话 + 字段并存
+
+- TaskContext 新增 ambiguity_last_event（结构化明细）；find_control 拒绝时写：
+  keywords / candidate_count / candidate_rects / expected_rects / matched_count / reason
+- Ev.CONTROL_REFUSED 事件、control_refused 审计、任务 metrics 三处都带结构化字段
+- dry-run 结果新增 ambiguity_last_event
+- 为什么：只有一句人话时无法按字段聚合统计（哪类控件最易被拒、候选数分布、期望位置缺失率）
+- 实测：11 条拒绝相关测试通过；合成四类任务链 4/4；全量回归见状态文件
+- 已知限制：只记最后一次拒绝的明细；真实按钮类模板还没进正式库；真机未验证
+- 安全：只读，0 次真实键鼠输入，未连游戏，未推远端

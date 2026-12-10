@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-12-10T19:22:30.511543+00:00",
+  "algorithm": "SHA-256",
+  "files": {
+    "astralpilot/tasks/base.py": "207dbb09a09d7b59262fd3102e19429f787946839e5b75343cccbb8dc091931a",
+    "astralpilot/tasks/common.py": "e190b5b5a3c36ef7c1daa888d92048d6900582b755b8aca020ec17693236e7c0",
+    "astralpilot/runtime/engine.py": "3abb3ad7ed5d2cbd3760fb4af90def75b31c2f396040ac770fdda05941b605bd",
+    "astralpilot/gui/first_screen.py": "3414c38cd78892b348f16f4aacdad0cfc41916856dc55327410781b34723865b",
+    "astralpilot/gui/task_dryrun.py": "7675e21938baf8286b42bbebcd5a2441b879998651693cef35693152aaafcdee",
+    "tests/test_ambiguity_refusal.py": "4a4dcad5f6d6962483397881876c478ac7a121e5bd687b37f7f88e3c55b7866e",
+    "tests/test_control_refusal_event.py": "99ad84aa035018670f87d90f358bbd45e06f4dd0bfe024157bd675f7054e1039",
+    "data/reports/round27/plan.md": "2b88fed753fd6f864e665a8a1c0a39efeac306b9b8b60a3ebd3c56135899d76a",
+    "data/reports/round27/mock_dryruns.log": "ddc1da2bc2aa70c55b8dc6a8675b0acc789f9cbac2b2fa47907a6c63d43e82a1",
+    "data/reports/round27/full_regression.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

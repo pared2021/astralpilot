@@ -1,6 +1,16 @@
 # AstralPilot / Marvis 当前执行状态
 
 
+## 2026-12-13 round27 状态（最新）
+
+- 本轮：**G23 拒绝原因结构化**（人话 + 字段并存）。状态文件：`data/reports/round27/round27_state.json`；六节报告：`data/reports/round27/report.md`。
+- **改什么**：每次拒绝记一份结构化明细（keywords / candidate_count / candidate_rects / expected_rects / matched_count / reason），随事件、审计、metrics 三处一起传；人话原因仍保留（用户看得懂）。
+- **为什么**：只有一句人话时，"哪类控件最容易触发拒绝""候选数分布""期望位置缺失率"都没法统计；现在可以按字段聚合。
+- **实测**：11 条拒绝相关测试通过（含结构化字段断言）；合成四类任务链 4/4；全量回归见状态文件。
+- 已知限制：只记**最后一次**拒绝的明细（不是全部历史）；真实按钮类模板还没进正式库 → 真机上暂时不会产生拒绝；真机未验证。
+- 安全：只读，0 次真实键鼠输入，未连游戏，未推 GitHub。
+- 下一轮候选：**F 跨会话真实素材采集（需用户配合）** / **G24 拒绝历史累计** / **G14 阈值冻结口径定档**。
+
 ## 2026-12-13 round26 状态（最新）
 
 - 本轮：**G22 拒绝计数从"进程级全局"改成"每任务"**。状态文件：`data/reports/round26/round26_state.json`；六节报告：`data/reports/round26/report.md`。

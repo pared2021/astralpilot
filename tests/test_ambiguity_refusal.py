@@ -43,6 +43,13 @@ def test_ambiguity_without_expected_position_is_refused() -> None:
     assert find_control(ctx, ["前往"], store=store) is None
     assert ctx.ambiguity_refusals == 1
     assert "期望位置" in ctx.ambiguity_last_reason
+    # 结构化明细：统计与审计要按字段比对，不能只有一句人话
+    event = ctx.ambiguity_last_event
+    assert event["keywords"] == ["前往"]
+    assert event["candidate_count"] == 2
+    assert len(event["candidate_rects"]) == 2
+    assert event["expected_rects"] == [[700, 800, 55, 33]]
+    assert event["matched_count"] == 0
 
 
 def test_resolvable_ambiguity_still_clicks() -> None:

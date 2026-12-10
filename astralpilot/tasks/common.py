@@ -117,9 +117,20 @@ def find_control(
             # 知道这个控件"该长在哪"，但没有一个候选落在那儿 → 那些命中是**别的实例**。
             # 此时取第一个就是在点错东西（领取/删除这类不可逆操作尤其危险）→ 拒绝执行。
             ctx.ambiguity_refusals += 1
-            ctx.ambiguity_last_reason = (
-                f"{'/'.join(kws)} 命中 {len(ocr_cands)} 个同名候选，但都不在期望位置 "
-                f"{[(r.x, r.y, r.w, r.h) for r in expected]}，已拒绝点击")
+            candidate_rects = [[c[0].x, c[0].y, c[0].w, c[0].h] for c in ocr_cands]
+            expected_rects = [[r.x, r.y, r.w, r.h] for r in expected]
+            ctx.ambiguity_last_event = {
+                "keywords": list(kws),
+                "candidate_count": len(ocr_cands),
+                "candidate_rects": candidate_rects,
+                "expected_rects": expected_rects,
+                "matched_count": 0,
+                "reason": (
+                    f"{'/'.join(kws)} 命中 {len(ocr_cands)} 个同名候选，但都不在期望位置 "
+                    f"{expected_rects}，已拒绝点击"
+                ),
+            }
+            ctx.ambiguity_last_reason = ctx.ambiguity_last_event["reason"]
             log.warning("同名控件歧义拒绝：%s", ctx.ambiguity_last_reason)
             return None
         log.debug("同形控件歧义：%s 命中 %d 个且无期望位置可用，取第一个", kws, len(ocr_cands))

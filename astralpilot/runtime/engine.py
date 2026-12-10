@@ -507,10 +507,15 @@ class Engine:
         if after <= before:
             return after
         reason = str(getattr(ctx, "ambiguity_last_reason", "") or "")
+        detail = dict(getattr(ctx, "ambiguity_last_event", {}) or {})
         log.warning("同名控件歧义：拒绝点击（%s）", reason)
         self.bus.publish(
             Ev.CONTROL_REFUSED, level="warn",
             refusals=after, last_reason=reason,
+            keywords=list(detail.get("keywords") or []),
+            candidate_count=int(detail.get("candidate_count") or 0),
+            candidate_rects=list(detail.get("candidate_rects") or []),
+            expected_rects=list(detail.get("expected_rects") or []),
             screen_id=screen_id, task_id=task_id,
         )
         return after
@@ -694,6 +699,7 @@ class Engine:
             # 硬线相关：同名控件歧义而拒绝点击的次数（每任务计数）
             "ambiguity_refusals": int(ctx.ambiguity_refusals),
             "ambiguity_last_reason": str(ctx.ambiguity_last_reason or ""),
+            "ambiguity_last_event": dict(ctx.ambiguity_last_event or {}),
         }
         if hasattr(self.controller, "take_feedback"):
             metrics["oracle_reward"] = round(sum(h.get("reward", 0.0) for h in self.history), 3)

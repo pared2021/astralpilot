@@ -63,6 +63,8 @@ class TaskContext:
     ambiguity_refusals: int = 0
     #: 最近一次拒绝的原因（人话）
     ambiguity_last_reason: str = ""
+    #: 最近一次拒绝的**结构化**明细（便于统计与审计按字段比对）
+    ambiguity_last_event: dict[str, Any] = field(default_factory=dict)
     messages: list[str] = field(default_factory=list)
 
     def log(self, msg: str) -> None:
