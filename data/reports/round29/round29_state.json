@@ -78,27 +78,42 @@
       "dialog": "0/26（候选被否）"
     },
     "ocr_path_206_frames": {
-      "before": "0.84466",
-      "after": null,
-      "note": "待回填"
+      "before": 0.84466,
+      "after": 0.917476,
+      "correct": "189/206",
+      "per_screen": {
+        "daily_training": "35/35",
+        "dialog": "26/26",
+        "map": "22/22",
+        "esc_menu": "15/15",
+        "travel_stories": "20/30",
+        "phone_menu": "47/51",
+        "mail": "13/14",
+        "task_menu": "11/12",
+        "login": "0/1"
+      },
+      "evidence": "data/reports/round29/eval_weak_206_after_esc.json"
     },
     "synthetic_task_chain": {
       "environment": "synthetic",
-      "passed": null,
-      "unmet_total": null,
-      "note": "待回填"
+      "daily": "11/11",
+      "main_story": "5/5",
+      "chest": "3/3",
+      "farming": "3/3",
+      "passed": 4,
+      "unmet_total": 0
     },
     "full_regression": {
-      "tests": null,
-      "passed": null,
-      "skipped": null,
-      "failed": null,
-      "errors": null,
-      "seconds": null,
-      "exit_code": null,
+      "tests": 2017,
+      "passed": 2009,
+      "skipped": 8,
+      "failed": 0,
+      "errors": 0,
+      "seconds": 636.89,
+      "exit_code": 0,
       "log": "data/reports/round29/full_regression.log",
       "junit": "data/reports/round29/full_regression.junit.xml",
-      "note": "待回填"
+      "note": "round28 的 2014 + 本轮新增 3 条 esc_menu 锚点测试"
     }
   },
   "known_limitations": [

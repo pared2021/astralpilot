@@ -85,12 +85,12 @@
   "proposed_thresholds": {
     "note": "三档：当前实测基线（守护回归）/ 过渡目标（一轮可达）/ 目标值（目标提示词建议值）",
     "screen_top1": {
-      "baseline": 0.845,
-      "transition": 0.845,
+      "baseline": 0.917,
+      "transition": 0.917,
       "target": 0.95,
-      "gate": "以 206 帧弱监督集为准：OCR 路径 0.845 / 纯模板快路径 0.718；esc_menu 无真实锚点（0/15）、travel_stories 10 帧仍落 world → 到 0.95 需要补素材（F）",
+      "gate": "206 帧弱监督集：OCR 路径 0.917（189/206）、无 OCR 快路径 0.791（163/206）；剩余错判集中在 travel_stories（10 帧落 world）与 phone_menu（4 帧落 main_menu），属状态差异与素材缺口，要到 0.95 需要跨会话素材 + 人工标注",
       "caveat": "206 帧的标签是 OCR 弱监督 derived，不是人工标注；样本来自单一采集会话",
-      "baseline_fast_path": 0.718
+      "baseline_fast_path": 0.791
     },
     "key_anchor_recall": {
       "baseline": null,
@@ -120,27 +120,39 @@
   "mandatory_caveats": [
     "login 11/11 是同会话近重复的功能证据，不是泛化证据：12 帧两两汉明 <=8 的对数 57/66、最小 2，held-out 帧相对裁剪来源帧汉明 4~10；跨会话泛化仍属 F 的采集范围。",
     "『识别到标题屏 -> 按 Enter 进游戏』目前只在 mock 成立：login 的 4 条出边全指向 mock 模板或文字『开始游戏』，真实标题屏是『点击进入』；规划器发出的 key(enter) intent 为空会被授权门判untagged_action 拒绝（fail-closed）；历史实测 Enter 与点击在登录界面都被反作弊拦下，需用户手点。",
-    "『全量回归 0 失败』只在工作树成立：真实素材按 .gitignore 不入库，依赖它们的用例在干净克隆里必须是 skip 而不是 fail（round14 已补守卫；round13 曾有 4 条新增失败）。"
+    "『全量回归 0 失败』只在工作树成立：真实素材按 .gitignore 不入库，依赖它们的用例在干净克隆里必须是 skip 而不是 fail（round14 已补守卫；round13 曾有 4 条新增失败）。",
+    "206 帧基线是 OCR 弱监督 derived 标签、同会话样本 -> 不是跨会话泛化证据；跨会话数字待 F 采集后重出。",
+    "无 OCR 快路径 0.791 与 OCR 路径 0.917 是两条不同的能力线，冻结时要分别写明，不能混用。"
   ],
   "measured_baseline_weak_206": {
-    "manifest": "data/reports/round17/manifest_weak_186.json（206 帧，OCR 关键词弱监督 derived 标签）",
+    "manifest": "data/reports/round17/manifest_weak_186.json（206 帧，9 个界面，OCR 关键词弱监督 derived 标签）",
     "frames": 206,
     "screens": 9,
     "label_nature": "derived（弱监督，非人工标注）；已抽检 2 张目视复核正确",
-    "caveat": "与已裁模板同属一个采集会话 → 不是跨会话泛化证据",
-    "ocr_path_top1": 0.84466,
+    "caveat": "标签为 OCR 弱监督 derived（不是人工标注），且与模板同属一个采集会话 -> 不是跨会话泛化证据；travel_stories 的 10 帧与 dialog 的候选锚点问题说明部分界面的状态差异仍需真实素材与人工核对",
+    "ocr_path_top1": 0.917476,
     "pure_template_fast_path_top1": 0.71845,
     "per_screen_ocr_path": {
       "daily_training": "35/35",
       "dialog": "26/26",
       "map": "22/22",
+      "esc_menu": "15/15",
       "travel_stories": "20/30",
-      "task_menu": "11/12",
       "phone_menu": "47/51",
       "mail": "13/14",
-      "esc_menu": "0/15（无真实锚点）",
-      "login": "0/1（该帧是转场帧）"
+      "task_menu": "11/12",
+      "login": "0/1"
     },
-    "why_this_is_the_honest_baseline": "29 帧上 top-1=1.0 是小样本 + 同会话的乐观值；206 帧上 OCR 路径 0.845、纯模板快路径 0.718，才接近真实水平"
+    "why_this_is_the_honest_baseline": "29 帧上 top-1=1.0 是小样本 + 同会话的乐观值；206 帧上 OCR 路径 0.845、纯模板快路径 0.718，才接近真实水平",
+    "ocr_path_correct": 189,
+    "fast_path_top1": 0.791262,
+    "fast_path_correct": 163,
+    "remaining_errors": {
+      "travel_stories": "10 帧落 world（同会话同页面不同状态）",
+      "phone_menu": "4 帧落 main_menu",
+      "mail": "1 帧落 world",
+      "task_menu": "1 帧 unknown",
+      "login": "1 帧落 world（转场帧）"
+    }
   }
 }
