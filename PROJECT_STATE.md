@@ -1,6 +1,16 @@
 # AstralPilot / Marvis 当前执行状态
 
 
+## 2026-12-13 round22 状态（最新）
+
+- 本轮：**G18 把「歧义拒绝」暴露到第一屏与审计**。状态文件：`data/reports/round22/round22_state.json`；六节报告：`data/reports/round22/report.md`。
+- **改什么**：第一屏「当前状态」新增第 12 行 **「安全拒绝」**（次数 + 最近一次原因，默认"0 次（同名控件歧义，未点击）"）；dry-run 结果与审计带 `ambiguity_refusals` / `ambiguity_last_reason`；计数**每轮开始时清零**（是"本轮"的数，不是历史累计）。
+- **证据**：`data/reports/round22/first_screen_refusals.png` 里能看到该行；3 条新测试通过；聚焦回归 15 passed；全量回归见状态文件。
+- **过程中的两个真 bug**：① 计数被自己清零（reset 放在读取之后 → 永远是 0）→ 移到任务开始处并加断言；② 测试里窗口构造方式错了（`create_first_screen()` 返回的是 QApplication）→ 按仓库范式用 `FirstScreenWindow(...)`。
+- 已知限制：只统计 dry-run/观察路径（真实执行路径的拒绝仍在日志里）；计数是进程级全局（单任务串行可接受）；真机未验证。
+- 安全：只读，0 次真实键鼠输入，未连游戏，未推 GitHub。
+- 下一轮候选：**F 跨会话真实素材采集（需用户配合）** / **G19 真实执行路径的拒绝事件** / **G14 阈值冻结口径定档**。
+
 ## 2026-12-13 round21 状态（最新）
 
 - 本轮：**G17 歧义即拦——不可逆动作的最后一道闸**。状态文件：`data/reports/round21/round21_state.json`；六节报告：`data/reports/round21/report.md`。

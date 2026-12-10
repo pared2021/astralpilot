@@ -1,0 +1,11 @@
+round22(G18): 把"歧义拒绝"暴露到第一屏与审计
+
+- 第一屏「当前状态」新增第 12 行「安全拒绝」：次数 + 最近一次原因（默认"0 次（同名控件歧义，未点击）"）
+- astralpilot/tasks/common.py：新增 ambiguity_stats() / reset_ambiguity_stats()，并记录最近一次拒绝原因
+- astralpilot/gui/task_dryrun.py：每轮开始清零计数；结果带 ambiguity_refusals / ambiguity_last_reason
+- astralpilot/gui/first_screen.py：_refresh_refusals() 在任务结果与每帧刷新
+- 证据：data/reports/round22/first_screen_refusals.png（第一屏可见该行）
+- 新增 3 条测试；聚焦回归 15 passed
+- 过程中的两个真 bug：计数被自己清零（reset 放在读取之后 → 永远 0）→ 移到任务开始处并加断言；
+  测试里窗口构造方式错了（create_first_screen() 返回 QApplication）→ 按仓库范式用 FirstScreenWindow(...)
+- 安全：只读，0 次真实键鼠输入，未连游戏，未推远端

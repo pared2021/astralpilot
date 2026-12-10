@@ -548,6 +548,8 @@ class FirstScreenWindow(QMainWindow):
         key(11, "后置条件")
         self.lb_conditions = value(11, "—")
         self.lb_conditions.setMinimumHeight(96)
+        key(12, "安全拒绝")
+        self.lb_refusals = value(12, "0 次（同名控件歧义，未点击）")
         grid.setColumnStretch(1, 1)
         layout.addWidget(status_box)
 
@@ -682,6 +684,7 @@ class FirstScreenWindow(QMainWindow):
         for item in result.get("unmet") or []:
             lines.append(f"[NG] {item}")
         self.lb_conditions.setText("\n".join(lines) or "—")
+        self._refresh_refusals(result)
         self._set_state("任务链已结束（dry-run，合成环境）")
         write_audit(
             self._audit_path, "dry_run_task",
@@ -886,6 +889,7 @@ class FirstScreenWindow(QMainWindow):
     # 槽函数
     # ------------------------------------------------------------------ #
     def _on_frame(self, image: np.ndarray, label: str, result: dict[str, Any]) -> None:
+        self._refresh_refusals()
         if self._frozen:
             return
         self._last_result = result
@@ -938,6 +942,25 @@ class FirstScreenWindow(QMainWindow):
     # ------------------------------------------------------------------ #
     def _set_state(self, text: str) -> None:
         self.lb_state.setText(text)
+
+    def _refresh_refusals(self, result: dict | None = None) -> None:
+        """安全侧计数：同名控件歧义而**拒绝点击**的次数（硬线相关，必须让用户看见）。"""
+        if result is not None:
+            count = int(result.get("ambiguity_refusals") or 0)
+            reason = str(result.get("ambiguity_last_reason") or "")
+        else:
+            try:
+                from astralpilot.tasks.common import ambiguity_stats
+
+                stats = ambiguity_stats()
+            except Exception:  # noqa: BLE001
+                stats = {}
+            count = int(stats.get("refusals") or 0)
+            reason = str(stats.get("last_reason") or "")
+        if count <= 0:
+            self.lb_refusals.setText("0 次（同名控件歧义，未点击）")
+        else:
+            self.lb_refusals.setText(f"{count} 次（同名控件歧义，未点击）\n{reason}")
 
     def _refresh_authorization_state(self) -> None:
         try:
