@@ -60,21 +60,24 @@
     },
     "synthetic_task_chain": {
       "environment": "synthetic",
-      "passed": null,
-      "unmet_total": null,
-      "note": "待回填"
+      "daily": "11/11",
+      "main_story": "5/5",
+      "chest": "3/3",
+      "farming": "3/3",
+      "passed": 4,
+      "unmet_total": 0
     },
     "full_regression": {
-      "tests": null,
-      "passed": null,
-      "skipped": null,
-      "failed": null,
-      "errors": null,
-      "seconds": null,
-      "exit_code": null,
+      "tests": 2013,
+      "passed": 2005,
+      "skipped": 8,
+      "failed": 0,
+      "errors": 0,
+      "seconds": 431.03,
+      "exit_code": 0,
       "log": "data/reports/round27/full_regression.log",
       "junit": "data/reports/round27/full_regression.junit.xml",
-      "note": "待回填"
+      "note": "与 round26 同为 2013 条（本轮只加字段，测试数量不变）"
     }
   },
   "known_limitations": [

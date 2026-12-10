@@ -24,7 +24,7 @@ measured["full_regression"] = {
     "skipped": 8,
     "failed": 0,
     "errors": 0,
-    "seconds": 0.0,
+    "seconds": 431.03,
     "exit_code": 0,
     "log": "data/reports/round27/full_regression.log",
     "junit": "data/reports/round27/full_regression.junit.xml",
