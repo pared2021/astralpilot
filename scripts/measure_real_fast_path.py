@@ -29,6 +29,10 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="无 OCR 快路径在真实帧上的识别实测")
     parser.add_argument("--manifest", default=str(FROZEN), help="带标签真实帧清单")
     parser.add_argument("--out", default=str(ROOT / "data/reports/round16/_probe_no_ocr_matrix.json"))
+    parser.add_argument("--skip-template-matrix", action="store_true",
+                        help="跳过逐模板全帧打分（标定用；大清单上很慢）")
+    parser.add_argument("--no-ocr", action="store_true",
+                        help="完全关掉 OCR：只量『纯模板』判定能力（产品策略在弱命中时会自己触发整屏 OCR，很慢）")
     args = parser.parse_args()
 
     frames = json.loads(Path(args.manifest).read_text(encoding="utf-8"))["frames"]
@@ -37,6 +41,10 @@ def main() -> int:
     store = AssetStore(root=Path("assets/templates").resolve(), namespaces=("real",))
     store.load_index(force=True)
     perception = build_perception(cfg, store, graph)
+    if args.no_ocr:
+        from astralpilot.perception.fusion import PerceptionConfig
+
+        perception.cfg.enable_ocr = False
     estimator = StateEstimator(graph, FusionConfig())
 
     import cv2
@@ -52,9 +60,10 @@ def main() -> int:
         perc = perception.perceive(frame)
         estimate = estimator.estimate(perc)
         scores = {}
-        for tid in real_ids:
-            hits = perception.matcher.match_one(frame, tid, threshold=0.0)
-            scores[tid] = round(max((h.score for h in hits), default=0.0), 4)
+        if not args.skip_template_matrix:
+            for tid in real_ids:
+                hits = perception.matcher.match_one(frame, tid, threshold=0.0)
+                scores[tid] = round(max((h.score for h in hits), default=0.0), 4)
         rows.append({
             "label": spec["label"],
             "name": path.name,
@@ -81,7 +90,7 @@ def main() -> int:
             "predictions": {p: sum(1 for r in subset if r["screen_id"] == p)
                             for p in sorted({r["screen_id"] for r in subset})},
         }
-    for tid in real_ids:
+    for tid in (() if args.skip_template_matrix else real_ids):
         own = {}
         for label in out["by_label"]:
             subset = [r for r in rows if r["label"] == label]

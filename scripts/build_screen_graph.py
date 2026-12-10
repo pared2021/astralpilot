@@ -269,9 +269,21 @@ OCR_EXCLUDE_GROUPS: dict[str, list[list[str]]] = {
 
 #: 已验证的真实模板锚点；与 mock 锚点一起参与运行时融合。
 REAL_ANCHORS: dict[str, dict[str, float]] = {
-    "world": {"real/world/poi_currency_wars": 1.0},
+    # round17：把"索引里有、界面图上却没挂上"的真实模板全部接上（原来 14/27 是孤儿）。
+    "world": {
+        "real/world/poi_currency_wars": 1.0,
+        "real/world/btn_phone_real": 1.0,
+        "real/world/btn_map_real": 1.0,
+        "real/world/btn_minimap_real": 1.0,
+    },
     "interact_prompt": {"real/interact_prompt/btn_currency_wars": 1.0},
     "map": {"real/map/title_real": 1.0},
+    "phone_menu": {
+        "real/phone_menu/btn_tasks_real": 1.0,
+        "real/phone_menu/btn_close_real": 1.0,
+        "real/phone_menu/btn_travel_stories_real": 1.0,
+    },
+    "battle": {"real/battle/wave_counter": 1.0},
     # 真实标题屏（登录界面）：只有 mock 锚点时真实画面必然落 unknown/world（G8）。
     "login": {"real/login/icon_update_real": 1.0, "real/login/icon_logout_real": 1.0},
     # G12：界面标题文字是天然排他锚点（实测自有帧 0.9993~1.0，其它界面最高 0.358）。
@@ -287,6 +299,12 @@ ACTIVE_EXTRA_EDGES: dict[str, dict[str, dict[str, Any]]] = {
             "target": "task_menu",
             "kind": "click_template",
             "template_id": "real/phone_menu/btn_tasks_real",
+            "cost": 1.0,
+        },
+        "click_btn_travel_stories_real": {
+            "target": "travel_stories",
+            "kind": "click_template",
+            "template_id": "real/phone_menu/btn_travel_stories_real",
             "cost": 1.0,
         },
     },
@@ -326,6 +344,25 @@ def real_screen_nodes() -> dict[str, dict[str, Any]]:
                 "capture_only": True,
                 "entry_verified": False,
             },
+        },
+        "travel_stories": {
+            "cn_name": "旅情事记",
+            "anchors": {
+                "real/travel_stories/title_real": 1.0,
+            },
+            "keywords": ["旅情事记", "事件", "剧情", "回顾"],
+            "min_anchors": 1,
+            "overlay": False,
+            "dismiss": True,
+            "actionable": True,
+            "tags": [],
+            "edges": {
+                "key_esc": {"target": "phone_menu", "kind": "key", "key": "esc", "cost": 1.1},
+            },
+            "ocr_regions": [[20, 20, 700, 120]],
+            "needs_ocr": True,
+            "meta": {"real_only": True, "capture_only": True, "entry_verified": False},
+            "exclude_templates": [],
         },
         "task_menu": {
             "cn_name": "任务",

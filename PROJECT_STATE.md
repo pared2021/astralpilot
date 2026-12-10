@@ -1,6 +1,17 @@
 # AstralPilot / Marvis 当前执行状态
 
 
+## 2026-12-13 round17 状态（最新）
+
+- 本轮：**G13 评测集扩容到 206 帧 + 孤儿模板清零 + 强证据门槛按真实尺度标定**。状态文件：`data/reports/round17/round17_state.json`；六节报告：`data/reports/round17/report.md`；方案：`data/reports/round17/plan.md`。
+- **最重要的发现**：27 个真实模板里 **14 个是"孤儿"**（索引里有、界面图上从没挂上；travel_stories 甚至没有节点）——录了、标了、却没进过识别链。这是快路径认不出真实画面的主因。
+- **修完**：14 → **0 孤儿**；新增 travel_stories 节点与 phone_menu→travel_stories 真实点击边；强证据门槛参数化 `FusionConfig.strong_template_score`（0.85 → **0.80**，旧值是 mock 时代定的，真实模板在自有画面上只打 0.80~0.83 会被 NN 的 unknown 翻掉）；3 个未被索引引用的 PNG 移入 `assets/templates/_quarantine/`（不再每帧白匹配）。
+- **评测集扩容**：29 帧（7 界面）→ **206 帧（9 界面）**，标签由 OCR 关键词**弱监督**自动生成（标题区优先，derived 非人工，已抽检）。
+- **实测**：纯模板快路径（产品 200ms 预算路径）**24/186 = 12.9% → 148/206 = 71.8%**（map 1/22→22/22、phone_menu 0/47→47/47）；OCR 路径 **0.715 → 0.8447（206 帧）**；合成四类任务链仍 **4/4、0 条未达成**（界面图 28 节点 / 678 条可达路径）；全量回归见状态文件。
+- **必须写明的限定**：206 帧标签是弱监督 derived、且与模板同属一个采集会话 → **不是跨会话泛化证据**；esc_menu 0/15、dialog 纯模板 0/26 仍无真实锚点（属 F）；**29 帧上的 top-1=1.0 是小样本乐观值，不能作为阈值冻结依据**（冻结提案已按 206 帧重出：0.845 / 0.718）。
+- 安全：只读，0 次真实键鼠输入，未连游戏，未推 GitHub。
+- 下一轮候选：**F 跨会话真实素材采集（需用户配合，优先 esc_menu/dialog/travel_stories）** / **G14 阈值按 206 帧基线定档** / **G10 按钮级召回评测器**。
+
 ## 2026-12-12 round16 状态（最新）
 
 - 本轮：**G12 从真实帧的界面标题文字自动裁出真实锚点**。状态文件：`data/reports/round16/round16_state.json`；六节报告：`data/reports/round16/report.md`；方案：`data/reports/round16/plan.md`。

@@ -52,6 +52,11 @@ class FusionConfig:
     nn_top_n: int = 3
     #: 无模板证据时，NN 单独判定所需的最小概率
     nn_only_threshold: float = 0.80
+    #: 模板证据达到这个分数才算"强证据"（NN 不能推翻它）。
+    #: 旧口径写死 0.85，那是按 mock 模板定的；真实模板按实测标定在 0.80~0.90，
+    #: 在自己的真实画面上通常只打 0.80~0.83（例：real/map/title_real 实测 0.8121~0.8286），
+    #: 于是会被 NN 的 unknown（0.80 左右）翻掉（G17 实测：map 帧判成 unknown）。
+    strong_template_score: float = 0.80
     #: 融合分低于此值但 NN 极自信时，仍接受 NN 结论（弱证据兜底）
     accept_nn_fallback: bool = True
     #: 记录每路明细，供 GUI 展示与调试
@@ -225,7 +230,7 @@ class StateEstimator:
             if b.veto:
                 continue
             s = b.template + b.ocr
-            if (b.template >= 0.85 or b.ocr_semantic) and s > strong_score:
+            if (b.template >= self.cfg.strong_template_score or b.ocr_semantic) and s > strong_score:
                 strong_score, strong_b = s, b
         for b in breakdowns:
             if b.veto:
@@ -330,7 +335,7 @@ class StateEstimator:
                                   reason="模板/OCR/神经网络均无有效证据")
 
         # 情况 2：模板 + OCR 强证据（即使 NN 不同意也接受，但记录分歧）
-        strong = (best.template >= 0.85 and best.ocr > 0.2) or best.ocr_semantic
+        strong = (best.template >= self.cfg.strong_template_score and best.ocr > 0.2) or best.ocr_semantic
         # 情况 3：分数太低 -> 拒识，不再把低置信最高分当作已知界面。
         if best.total < self.cfg.unknown_threshold and not strong:
             # 置信度必须落在 [0,1]：best.total 是三路加权之和，可能 >1

@@ -1,0 +1,1190 @@
+{
+  "frames_scanned": 281,
+  "assigned_frames": 186,
+  "screens": {
+    "phone_menu": {
+      "frames": 47,
+      "has_real_anchor": true,
+      "real_anchors": [
+        "real/phone_menu/btn_close_real",
+        "real/phone_menu/btn_travel_stories_real",
+        "real/phone_menu/btn_tasks_real"
+      ],
+      "stable_texts": {
+        "商店": {
+          "frames": 47,
+          "rect": [
+            1300,
+            395,
+            45,
+            27
+          ],
+          "drift_px": 0
+        },
+        "旅情事记": {
+          "frames": 47,
+          "rect": [
+            1299,
+            524,
+            84,
+            27
+          ],
+          "drift_px": 0
+        },
+        "开拓等级65": {
+          "frames": 47,
+          "rect": [
+            1285,
+            250,
+            125,
+            27
+          ],
+          "drift_px": 0
+        },
+        "合成": {
+          "frames": 47,
+          "rect": [
+            1579,
+            524,
+            46,
+            27
+          ],
+          "drift_px": 0
+        },
+        "联机玩法": {
+          "frames": 47,
+          "rect": [
+            1429,
+            783,
+            84,
+            28
+          ],
+          "drift_px": 0
+        },
+        "好友": {
+          "frames": 47,
+          "rect": [
+            1578,
+            394,
+            46,
+            27
+          ],
+          "drift_px": 0
+        },
+        "UID174052567": {
+          "frames": 47,
+          "rect": [
+            1286,
+            23,
+            174,
+            23
+          ],
+          "drift_px": 0
+        },
+        "暂无简介": {
+          "frames": 47,
+          "rect": [
+            1293,
+            175,
+            89,
+            27
+          ],
+          "drift_px": 0
+        },
+        "短信": {
+          "frames": 47,
+          "rect": [
+            1319,
+            655,
+            45,
+            26
+          ],
+          "drift_px": 1
+        },
+        "背包": {
+          "frames": 47,
+          "rect": [
+            1449,
+            913,
+            45,
+            26
+          ],
+          "drift_px": 1
+        },
+        "游戏工具": {
+          "frames": 47,
+          "rect": [
+            1688,
+            913,
+            84,
+            27
+          ],
+          "drift_px": 1
+        },
+        "成就": {
+          "frames": 47,
+          "rect": [
+            1709,
+            524,
+            46,
+            27
+          ],
+          "drift_px": 1
+        },
+        "任务": {
+          "frames": 47,
+          "rect": [
+            1579,
+            913,
+            45,
+            27
+          ],
+          "drift_px": 1
+        },
+        "编队": {
+          "frames": 47,
+          "rect": [
+            1319,
+            913,
+            45,
+            26
+          ],
+          "drift_px": 1
+        },
+        "教学目录": {
+          "frames": 47,
+          "rect": [
+            1689,
+            783,
+            83,
+            27
+          ],
+          "drift_px": 1
+        },
+        "委托": {
+          "frames": 47,
+          "rect": [
+            1708,
+            393,
+            47,
+            30
+          ],
+          "drift_px": 1
+        },
+        "均衡等级6i": {
+          "frames": 47,
+          "rect": [
+            1389,
+            124,
+            145,
+            30
+          ],
+          "drift_px": 1
+        },
+        "无名勋礼": {
+          "frames": 47,
+          "rect": [
+            1429,
+            652,
+            83,
+            30
+          ],
+          "drift_px": 2
+        },
+        "跃迁": {
+          "frames": 47,
+          "rect": [
+            1579,
+            654,
+            45,
+            26
+          ],
+          "drift_px": 2
+        },
+        "指南": {
+          "frames": 47,
+          "rect": [
+            1318,
+            782,
+            48,
+            30
+          ],
+          "drift_px": 3
+        },
+        "导航": {
+          "frames": 47,
+          "rect": [
+            1580,
+            783,
+            44,
+            27
+          ],
+          "drift_px": 3
+        },
+        "梦境护照": {
+          "frames": 47,
+          "rect": [
+            70,
+            201,
+            93,
+            27
+          ],
+          "drift_px": 3
+        },
+        "角色": {
+          "frames": 47,
+          "rect": [
+            1709,
+            654,
+            44,
+            27
+          ],
+          "drift_px": 4
+        },
+        "展开": {
+          "frames": 47,
+          "rect": [
+            81,
+            253,
+            56,
+            33
+          ],
+          "drift_px": 4
+        },
+        "里程38905/65070": {
+          "frames": 43,
+          "rect": [
+            1592,
+            250,
+            199,
+            26
+          ],
+          "drift_px": 1
+        }
+      },
+      "sample_frames": [
+        "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dg_01_phone.png",
+        "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dp_01_phone.png",
+        "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dr_01_phone.png"
+      ]
+    },
+    "task_menu": {
+      "frames": 41,
+      "has_real_anchor": true,
+      "real_anchors": [
+        "real/task_menu/title_real",
+        "real/task_menu/tab_02_real",
+        "real/task_menu/tab_01_selected_real",
+        "real/task_menu/tab_03_real",
+        "real/task_menu/tab_02_selected_real",
+        "real/task_menu/tab_04_real",
+        "real/task_menu/tab_03_selected_real",
+        "real/task_menu/tab_05_real",
+        "real/task_menu/tab_04_selected_real",
+        "real/task_menu/tab_01_real",
+        "real/task_menu/item_main_story_real"
+      ],
+      "stable_texts": {
+        "货币战争·入画奇航": {
+          "frames": 41,
+          "rect": [
+            1364,
+            225,
+            477,
+            53
+          ],
+          "drift_px": 1300
+        },
+        "开拓任务": {
+          "frames": 39,
+          "rect": [
+            62,
+            541,
+            114,
+            23
+          ],
+          "drift_px": 476
+        },
+        "奇库寻遗": {
+          "frames": 33,
+          "rect": [
+            65,
+            732,
+            82,
+            23
+          ],
+          "drift_px": 451
+        },
+        "星际和平盛典：成名之路": {
+          "frames": 33,
+          "rect": [
+            64,
+            635,
+            172,
+            26
+          ],
+          "drift_px": 1287
+        },
+        "位面分裂": {
+          "frames": 33,
+          "rect": [
+            64,
+            443,
+            83,
+            27
+          ],
+          "drift_px": 1553
+        },
+        "开场好礼先抱走": {
+          "frames": 30,
+          "rect": [
+            78,
+            211,
+            158,
+            27
+          ],
+          "drift_px": 5
+        },
+        "旅情事记": {
+          "frames": 30,
+          "rect": [
+            101,
+            39,
+            84,
+            27
+          ],
+          "drift_px": 8
+        },
+        "锋芒崭露": {
+          "frames": 30,
+          "rect": [
+            67,
+            830,
+            78,
+            20
+          ],
+          "drift_px": 1563
+        },
+        "奖励进度：54%": {
+          "frames": 29,
+          "rect": [
+            408,
+            57,
+            136,
+            23
+          ],
+          "drift_px": 8
+        },
+        "活动札记": {
+          "frames": 23,
+          "rect": [
+            103,
+            66,
+            100,
+            27
+          ],
+          "drift_px": 7
+        },
+        "重返群星之旅": {
+          "frames": 22,
+          "rect": [
+            66,
+            923,
+            120,
+            23
+          ],
+          "drift_px": 3
+        },
+        "奖励预览": {
+          "frames": 20,
+          "rect": [
+            1376,
+            763,
+            90,
+            27
+          ],
+          "drift_px": 767
+        }
+      },
+      "sample_frames": [
+        "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\current_state2.png",
+        "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\current_state_probe.png",
+        "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtab_00.png"
+      ]
+    },
+    "guide_page": {
+      "frames": 35,
+      "has_real_anchor": false,
+      "real_anchors": [],
+      "stable_texts": {
+        "活跃度": {
+          "frames": 140,
+          "rect": [
+            736,
+            723,
+            70,
+            28
+          ],
+          "drift_px": 672
+        },
+        "+100": {
+          "frames": 84,
+          "rect": [
+            1405,
+            687,
+            80,
+            38
+          ],
+          "drift_px": 1039
+        },
+        "前往": {
+          "frames": 66,
+          "rect": [
+            1080,
+            810,
+            53,
+            33
+          ],
+          "drift_px": 704
+        },
+        "100": {
+          "frames": 56,
+          "rect": [
+            615,
+            342,
+            47,
+            30
+          ],
+          "drift_px": 298
+        },
+        "+200": {
+          "frames": 56,
+          "rect": [
+            1071,
+            689,
+            79,
+            36
+          ],
+          "drift_px": 368
+        },
+        "进行中": {
+          "frames": 56,
+          "rect": [
+            1384,
+            807,
+            86,
+            35
+          ],
+          "drift_px": 368
+        },
+        "进度0/1": {
+          "frames": 50,
+          "rect": [
+            632,
+            420,
+            104,
+            27
+          ],
+          "drift_px": 672
+        },
+        "星际和平指南": {
+          "frames": 35,
+          "rect": [
+            101,
+            37,
+            121,
+            29
+          ],
+          "drift_px": 0
+        },
+        "每日实训": {
+          "frames": 35,
+          "rect": [
+            101,
+            63,
+            103,
+            34
+          ],
+          "drift_px": 0
+        },
+        "500": {
+          "frames": 35,
+          "rect": [
+            1588,
+            343,
+            47,
+            27
+          ],
+          "drift_px": 1
+        },
+        "300": {
+          "frames": 35,
+          "rect": [
+            1102,
+            343,
+            46,
+            27
+          ],
+          "drift_px": 1
+        },
+        "200": {
+          "frames": 35,
+          "rect": [
+            858,
+            344,
+            47,
+            26
+          ],
+          "drift_px": 2
+        },
+        "400": {
+          "frames": 35,
+          "rect": [
+            1345,
+            343,
+            47,
+            27
+          ],
+          "drift_px": 6
+        },
+        "委托奖励": {
+          "frames": 35,
+          "rect": [
+            636,
+            512,
+            112,
+            34
+          ],
+          "drift_px": 367
+        },
+        "力": {
+          "frames": 35,
+          "rect": [
+            974,
+            514,
+            26,
+            28
+          ],
+          "drift_px": 368
+        },
+        "派遣委托或收取1次": {
+          "frames": 35,
+          "rect": [
+            639,
+            483,
+            227,
+            27
+          ],
+          "drift_px": 368
+        },
+        "累计消耗120点开拓": {
+          "frames": 34,
+          "rect": [
+            974,
+            480,
+            233,
+            32
+          ],
+          "drift_px": 367
+        },
+        "进度0/120": {
+          "frames": 34,
+          "rect": [
+            969,
+            420,
+            134,
+            27
+          ],
+          "drift_px": 369
+        },
+        "累计消灭20个敌人": {
+          "frames": 33,
+          "rect": [
+            1311,
+            483,
+            214,
+            27
+          ],
+          "drift_px": 368
+        },
+        "进度0/20": {
+          "frames": 33,
+          "rect": [
+            1304,
+            420,
+            120,
+            27
+          ],
+          "drift_px": 368
+        },
+        "进": {
+          "frames": 28,
+          "rect": [
+            1640,
+            421,
+            20,
+            27
+          ],
+          "drift_px": 334
+        },
+        "得战斗胜利1次": {
+          "frames": 21,
+          "rect": [
+            1308,
+            514,
+            177,
+            30
+          ],
+          "drift_px": 33
+        },
+        "使用支援角色并获": {
+          "frames": 19,
+          "rect": [
+            1308,
+            481,
+            213,
+            30
+          ],
+          "drift_px": 33
+        },
+        "进度1/1": {
+          "frames": 18,
+          "rect": [
+            297,
+            420,
+            103,
+            27
+          ],
+          "drift_px": 27
+        },
+        "领取": {
+          "frames": 18,
+          "rect": [
+            411,
+            813,
+            53,
+            29
+          ],
+          "drift_px": 34
+        },
+        "0": {
+          "frames": 17,
+          "rect": [
+            417,
+            343,
+            16,
+            22
+          ],
+          "drift_px": 1
+        }
+      },
+      "sample_frames": [
+        "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\d2_00.png",
+        "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\d2_01.png",
+        "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\d2_02.png"
+      ]
+    },
+    "dialog": {
+      "frames": 26,
+      "has_real_anchor": false,
+      "real_anchors": [],
+      "stable_texts": {
+        "Enter": {
+          "frames": 26,
+          "rect": [
+            79,
+            961,
+            73,
+            34
+          ],
+          "drift_px": 0
+        },
+        "状态效果": {
+          "frames": 26,
+          "rect": [
+            1766,
+            230,
+            91,
+            28
+          ],
+          "drift_px": 1
+        },
+        "真珠": {
+          "frames": 26,
+          "rect": [
+            1728,
+            400,
+            52,
+            29
+          ],
+          "drift_px": 1
+        },
+        "我如何遇到你的父亲": {
+          "frames": 26,
+          "rect": [
+            43,
+            282,
+            253,
+            27
+          ],
+          "drift_px": 2
+        },
+        "与同伴们商讨对策": {
+          "frames": 26,
+          "rect": [
+            80,
+            319,
+            172,
+            29
+          ],
+          "drift_px": 2
+        },
+        "请前往二相乐园-渡画泉隐": {
+          "frames": 26,
+          "rect": [
+            116,
+            358,
+            243,
+            26
+          ],
+          "drift_px": 2
+        },
+        "旁听": {
+          "frames": 26,
+          "rect": [
+            1208,
+            597,
+            62,
+            33
+          ],
+          "drift_px": 82
+        },
+        "5": {
+          "frames": 25,
+          "rect": [
+            1693,
+            844,
+            12,
+            15
+          ],
+          "drift_px": 2
+        },
+        "扑大哥": {
+          "frames": 23,
+          "rect": [
+            1228,
+            391,
+            78,
+            33
+          ],
+          "drift_px": 6
+        },
+        "晖长石号": {
+          "frames": 23,
+          "rect": [
+            58,
+            16,
+            85,
+            24
+          ],
+          "drift_px": 9
+        },
+        "星神★阿哈": {
+          "frames": 21,
+          "rect": [
+            1670,
+            586,
+            109,
+            30
+          ],
+          "drift_px": 4
+        }
+      },
+      "sample_frames": [
+        "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_13_world_fg.png",
+        "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_14_before_esc.png",
+        "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_15_phone_menu.png"
+      ]
+    },
+    "map": {
+      "frames": 22,
+      "has_real_anchor": true,
+      "real_anchors": [
+        "real/map/title_real"
+      ],
+      "stable_texts": {
+        "300/300": {
+          "frames": 22,
+          "rect": [
+            1636,
+            50,
+            103,
+            31
+          ],
+          "drift_px": 0
+        },
+        "导航": {
+          "frames": 22,
+          "rect": [
+            101,
+            39,
+            46,
+            27
+          ],
+          "drift_px": 1
+        },
+        "星轨航图": {
+          "frames": 22,
+          "rect": [
+            1617,
+            146,
+            106,
+            28
+          ],
+          "drift_px": 3
+        },
+        "流梦礁": {
+          "frames": 22,
+          "rect": [
+            1480,
+            435,
+            95,
+            38
+          ],
+          "drift_px": 3
+        },
+        "匹诺康尼大剧院": {
+          "frames": 22,
+          "rect": [
+            1485,
+            631,
+            199,
+            30
+          ],
+          "drift_px": 4
+        },
+        "匹诺康尼": {
+          "frames": 22,
+          "rect": [
+            102,
+            65,
+            102,
+            34
+          ],
+          "drift_px": 4
+        },
+        "匹诺康尼折纸大学学院": {
+          "frames": 22,
+          "rect": [
+            1485,
+            821,
+            282,
+            35
+          ],
+          "drift_px": 5
+        },
+        "晖长石号": {
+          "frames": 22,
+          "rect": [
+            1480,
+            721,
+            121,
+            41
+          ],
+          "drift_px": 7
+        },
+        "克劳克影视乐园": {
+          "frames": 22,
+          "rect": [
+            1463,
+            342,
+            220,
+            33
+          ],
+          "drift_px": 15
+        },
+        "苏乐达TM热砂海选会场": {
+          "frames": 18,
+          "rect": [
+            1462,
+            532,
+            301,
+            35
+          ],
+          "drift_px": 5
+        },
+        "1层": {
+          "frames": 17,
+          "rect": [
+            45,
+            949,
+            42,
+            31
+          ],
+          "drift_px": 85
+        },
+        "2层": {
+          "frames": 17,
+          "rect": [
+            45,
+            865,
+            41,
+            27
+          ],
+          "drift_px": 89
+        },
+        "朝露公馆": {
+          "frames": 13,
+          "rect": [
+            1455,
+            246,
+            146,
+            34
+          ],
+          "drift_px": 3
+        },
+        "490": {
+          "frames": 11,
+          "rect": [
+            1511,
+            53,
+            47,
+            25
+          ],
+          "drift_px": 1
+        }
+      },
+      "sample_frames": [
+        "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\current_state.png",
+        "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\enav_0.png",
+        "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\mapscan_00.png"
+      ]
+    },
+    "mail": {
+      "frames": 14,
+      "has_real_anchor": true,
+      "real_anchors": [
+        "real/mail/title_real"
+      ],
+      "stable_texts": {
+        "列车组": {
+          "frames": 26,
+          "rect": [
+            202,
+            446,
+            86,
+            27
+          ],
+          "drift_px": 125
+        },
+        "系统邮件": {
+          "frames": 26,
+          "rect": [
+            204,
+            198,
+            104,
+            26
+          ],
+          "drift_px": 402
+        },
+        "296天": {
+          "frames": 14,
+          "rect": [
+            484,
+            325,
+            66,
+            27
+          ],
+          "drift_px": 125
+        },
+        "规则说明": {
+          "frames": 13,
+          "rect": [
+            1662,
+            49,
+            104,
+            33
+          ],
+          "drift_px": 0
+        },
+        "帕姆": {
+          "frames": 13,
+          "rect": [
+            201,
+            320,
+            68,
+            31
+          ],
+          "drift_px": 0
+        },
+        "删除已读": {
+          "frames": 13,
+          "rect": [
+            162,
+            970,
+            90,
+            28
+          ],
+          "drift_px": 0
+        },
+        "10000": {
+          "frames": 13,
+          "rect": [
+            891,
+            800,
+            54,
+            21
+          ],
+          "drift_px": 0
+        },
+        "邮件附件": {
+          "frames": 13,
+          "rect": [
+            606,
+            696,
+            103,
+            34
+          ],
+          "drift_px": 0
+        },
+        "请在附件中，收取《崩坏：星穹铁道》登录奖励」的所含内容。愿您旅途愉快。": {
+          "frames": 13,
+          "rect": [
+            603,
+            222,
+            858,
+            29
+          ],
+          "drift_px": 0
+        },
+        "23天": {
+          "frames": 13,
+          "rect": [
+            496,
+            449,
+            55,
+            28
+          ],
+          "drift_px": 1
+        },
+        "4.7版本例行维护补偿": {
+          "frames": 13,
+          "rect": [
+            202,
+            393,
+            241,
+            32
+          ],
+          "drift_px": 1
+        },
+        "邮箱": {
+          "frames": 13,
+          "rect": [
+            101,
+            38,
+            45,
+            27
+          ],
+          "drift_px": 1
+        },
+        "全部领取": {
+          "frames": 13,
+          "rect": [
+            408,
+            971,
+            91,
+            27
+          ],
+          "drift_px": 1
+        },
+        "4.7版本问题修复补偿": {
+          "frames": 13,
+          "rect": [
+            204,
+            520,
+            237,
+            27
+          ],
+          "drift_px": 1
+        },
+        "「登录奖励」领取": {
+          "frames": 13,
+          "rect": [
+            211,
+            143,
+            195,
+            32
+          ],
+          "drift_px": 1
+        },
+        "2026-09-2300:15": {
+          "frames": 13,
+          "rect": [
+            1651,
+            182,
+            188,
+            25
+          ],
+          "drift_px": 1
+        },
+        "删除": {
+          "frames": 13,
+          "rect": [
+            1647,
+            965,
+            58,
+            37
+          ],
+          "drift_px": 3
+        },
+        "4/1000": {
+          "frames": 13,
+          "rect": [
+            102,
+            66,
+            89,
+            27
+          ],
+          "drift_px": 5
+        },
+        "297天": {
+          "frames": 12,
+          "rect": [
+            484,
+            325,
+            66,
+            27
+          ],
+          "drift_px": 125
+        },
+        "12天": {
+          "frames": 10,
+          "rect": [
+            497,
+            574,
+            53,
+            29
+          ],
+          "drift_px": 4
+        }
+      },
+      "sample_frames": [
+        "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_37_mail_list.png",
+        "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_38_mail_scroll.png",
+        "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_39_mail_scroll2.png"
+      ]
+    },
+    "login": {
+      "frames": 1,
+      "has_real_anchor": true,
+      "real_anchors": [
+        "real/login/icon_update_real",
+        "real/login/icon_logout_real"
+      ],
+      "stable_texts": {},
+      "sample_frames": [
+        "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_34_after_elevated_f.png"
+      ]
+    }
+  }
+}

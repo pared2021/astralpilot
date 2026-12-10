@@ -85,11 +85,12 @@
   "proposed_thresholds": {
     "note": "三档：当前实测基线（守护回归）/ 过渡目标（一轮可达）/ 目标值（目标提示词建议值）",
     "screen_top1": {
-      "baseline": 0.875,
-      "transition": 0.875,
+      "baseline": 0.845,
+      "transition": 0.845,
       "target": 0.95,
-      "gate": "0.875 已是 v2 干净集实测值；到 0.95 需要 daily_reward 与 chest_reward 的语义拆分 + 更多带标签真实帧",
-      "caveat": "login 类 11/11 含近重复帧；按类别加权后的总体值会随新采集下降，别把 0.875 当作泛化水平"
+      "gate": "以 206 帧弱监督集为准：OCR 路径 0.845 / 纯模板快路径 0.718；esc_menu 无真实锚点（0/15）、travel_stories 10 帧仍落 world → 到 0.95 需要补素材（F）",
+      "caveat": "206 帧的标签是 OCR 弱监督 derived，不是人工标注；样本来自单一采集会话",
+      "baseline_fast_path": 0.718
     },
     "key_anchor_recall": {
       "baseline": null,
@@ -111,14 +112,35 @@
     }
   },
   "blocking_inputs_needing_user": [
-    "真实素材与按钮级标注：需要开着《崩坏：星穹铁道》按 scripts/plan_real_capture.py 的清单采集",
-    "阈值冻结口径：采纳本 v2 三档 / 直接冻结建议值 / 暂不冻结",
-    "GitHub 推送确认：本地 16 个提交待推送"
+    "真实素材与按钮级标注：需要开着《崩坏：星穹铁道》采集；优先 esc_menu / dialog / travel_stories",
+    "阈值冻结口径：采纳 206 帧基线（0.845 / 0.718）还是等跨会话素材补齐再定",
+    "GitHub 推送确认：本地提交待推送"
   ],
-  "revised_by": "round14（独立复核 VERDICT: PARTIAL 后的口径修正）",
+  "revised_by": "round17（206 帧弱监督评测集基线；29 帧的小样本数字不再作为冻结依据）",
   "mandatory_caveats": [
     "login 11/11 是同会话近重复的功能证据，不是泛化证据：12 帧两两汉明 <=8 的对数 57/66、最小 2，held-out 帧相对裁剪来源帧汉明 4~10；跨会话泛化仍属 F 的采集范围。",
     "『识别到标题屏 -> 按 Enter 进游戏』目前只在 mock 成立：login 的 4 条出边全指向 mock 模板或文字『开始游戏』，真实标题屏是『点击进入』；规划器发出的 key(enter) intent 为空会被授权门判untagged_action 拒绝（fail-closed）；历史实测 Enter 与点击在登录界面都被反作弊拦下，需用户手点。",
     "『全量回归 0 失败』只在工作树成立：真实素材按 .gitignore 不入库，依赖它们的用例在干净克隆里必须是 skip 而不是 fail（round14 已补守卫；round13 曾有 4 条新增失败）。"
-  ]
+  ],
+  "measured_baseline_weak_206": {
+    "manifest": "data/reports/round17/manifest_weak_186.json（206 帧，OCR 关键词弱监督 derived 标签）",
+    "frames": 206,
+    "screens": 9,
+    "label_nature": "derived（弱监督，非人工标注）；已抽检 2 张目视复核正确",
+    "caveat": "与已裁模板同属一个采集会话 → 不是跨会话泛化证据",
+    "ocr_path_top1": 0.84466,
+    "pure_template_fast_path_top1": 0.71845,
+    "per_screen_ocr_path": {
+      "daily_training": "35/35",
+      "dialog": "26/26",
+      "map": "22/22",
+      "travel_stories": "20/30",
+      "task_menu": "11/12",
+      "phone_menu": "47/51",
+      "mail": "13/14",
+      "esc_menu": "0/15（无真实锚点）",
+      "login": "0/1（该帧是转场帧）"
+    },
+    "why_this_is_the_honest_baseline": "29 帧上 top-1=1.0 是小样本 + 同会话的乐观值；206 帧上 OCR 路径 0.845、纯模板快路径 0.718，才接近真实水平"
+  }
 }

@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "mode": "astralpilot_round_state",
+  "round_id": "round17",
+  "generated_at": "2026-12-13T02:00:00+08:00",
+  "root": "D:\\xiix",
+  "status": "corpus_wired_and_rebaselined",
+  "phase": "complete_local_commit_only",
+  "plan_gate": {
+    "passed": true,
+    "auto_selected": false,
+    "user_confirmed": false,
+    "selected": "G13 评测集扩容到 206 帧 + 孤儿模板清零 + 强证据门槛按真实尺度标定",
+    "evidence": "data/reports/round17/plan.md"
+  },
+  "hypothesis": "快路径认不出真实画面，主因不是素材数量，而是素材没接线（14/27 真实模板是孤儿）+ 强证据门槛按 mock 标定（0.85）。",
+  "minimal_function": "弱监督自动标注扩容评测集到 206 帧；把 14 个孤儿模板全部接线并新增 travel_stories 节点；强证据门槛参数化并按真实模板实测尺度调到 0.80；隔离 3 个未被索引引用的 PNG。",
+  "raw_materials": [
+    "281 张真实窗口截图（live_session 271 / real_frames 33 / 用户导入 18）",
+    "27 个真实模板 + assets/screens/screens.yaml",
+    "data/reports/round04/frozen_test_set.json（29 帧旧基线）"
+  ],
+  "success_criteria": [
+    "评测集 >= 200 帧且抽检标签正确",
+    "孤儿模板归零",
+    "快路径识别率显著高于扩容前",
+    "合成四类任务链仍 4/4",
+    "全量回归退出码 0"
+  ],
+  "failure_criteria": [
+    "拿无标签帧当负样本",
+    "把弱监督标签当人工标注",
+    "把 29 帧的小样本结果当泛化结论"
+  ],
+  "implementation_files": [
+    "scripts/ocr_corpus_titles.py",
+    "scripts/build_weak_labeled_eval_set.py",
+    "scripts/measure_real_fast_path.py",
+    "astralpilot/cognition/state.py",
+    "assets/screens/screens.yaml",
+    "scripts/build_screen_graph.py",
+    "assets/templates/_quarantine/（3 个未引用 PNG 移出命名空间）"
+  ],
+  "measured_results": {
+    "weak_eval_set": {
+      "frames": 206,
+      "screens": 9,
+      "by_label": {
+        "daily_training": 35,
+        "dialog": 26,
+        "phone_menu": 51,
+        "travel_stories": 30,
+        "map": 22,
+        "esc_menu": 15,
+        "mail": 14,
+        "task_menu": 12,
+        "login": 1
+      },
+      "label_nature": "derived（OCR 关键词弱监督，标题区优先）；抽检 2 张目视复核正确",
+      "manifest": "data/reports/round17/manifest_weak_186.json"
+    },
+    "orphan_audit": {
+      "before": 14,
+      "after": 0,
+      "screens_without_node_before": ["travel_stories"],
+      "screens_without_node_after": [],
+      "evidence": "data/reports/round17/_orphan_templates.json"
+    },
+    "quarantine": {
+      "files": 3,
+      "path": "assets/templates/_quarantine/",
+      "reason": "未被 index.yaml 引用 → 被素材库兜底注册成垃圾模板，每帧多匹配一次",
+      "template_count_effect": "170 -> 167",
+      "template_ms_effect": "11.15 -> 10.78ms/帧（空闲机器实测，噪声量级）"
+    },
+    "strong_evidence_bar": {
+      "before": 0.85,
+      "after": 0.8,
+      "config_field": "FusionConfig.strong_template_score",
+      "why": "真实模板按实测标定在 0.80~0.90，在自有真实画面上只打 0.80~0.83（real/map/title_real 0.8121~0.8286），旧门槛会让 NN 的 unknown（~0.80）翻掉它"
+    },
+    "fast_path_pure_template": {
+      "before": "24/186 = 0.129",
+      "after": "148/206 = 0.718",
+      "per_screen_after": {
+        "daily_training": "35/35",
+        "map": "22/22",
+        "phone_menu": "47/51",
+        "travel_stories": "20/30",
+        "task_menu": "11/12",
+        "mail": "13/14",
+        "dialog": "0/26（无真实锚点）",
+        "esc_menu": "0/15（无真实锚点）"
+      }
+    },
+    "ocr_path": {
+      "before": "186 帧 0.715",
+      "after": "206 帧 0.84466（174/206）",
+      "per_screen": {
+        "daily_training": "35/35",
+        "dialog": "26/26",
+        "map": "22/22",
+        "travel_stories": "20/30",
+        "task_menu": "11/12",
+        "phone_menu": "47/51",
+        "mail": "13/14",
+        "esc_menu": "0/15",
+        "login": "0/1"
+      }
+    },
+    "synthetic_task_chain": {
+      "environment": "synthetic",
+      "daily": "11/11",
+      "main_story": "5/5",
+      "chest": "3/3",
+      "farming": "3/3",
+      "passed": 4,
+      "unmet_total": 0,
+      "graph": "28 节点 / 678 条可达路径"
+    },
+    "full_regression": {
+      "tests": null,
+      "passed": null,
+      "skipped": null,
+      "failed": null,
+      "errors": null,
+      "seconds": null,
+      "exit_code": null,
+      "log": "data/reports/round17/full_regression.log",
+      "junit": "data/reports/round17/full_regression.junit.xml",
+      "note": "待回填"
+    }
+  },
+  "known_limitations": [
+    "206 帧的标签是 OCR 弱监督（derived），不是人工标注；样本与模板同属一个采集会话 → 不是跨会话泛化证据",
+    "esc_menu 0/15、dialog 纯模板路径 0/26：这两个界面没有真实锚点（素材缺口，属 F）",
+    "travel_stories 10 帧仍落 world（同一会话同页面不同状态）",
+    "29 帧旧基线上的 top-1=1.0 是小样本乐观值，不能作为阈值冻结依据；冻结提案已按 206 帧重出（0.845 / 0.718）",
+    "按钮级召回仍不可测；真实素材按既有 .gitignore 只在本地",
+    "阈值冻结口径仍待用户确认（data/reports/round13/freeze_proposal_v2.json）"
+  ],
+  "safety": {
+    "mode": "learning_first_read_only",
+    "real_input_authorized": false,
+    "keyboard_mouse_input_sent": false,
+    "game_window_connected": false,
+    "note": "本轮只读 + 接线 + 改口径：未连游戏、未采集新素材、未发送任何输入；只移动了 3 个未引用 PNG（未删除）。"
+  },
+  "github_sync": {
+    "status": "pending",
+    "pushed": false,
+    "branch": "main",
+    "reason_not_pushed": "推送属外部可见动作，尚未取得用户确认；本地提交已就绪。"
+  },
+  "next_candidates": [
+    {
+      "id": "F",
+      "title": "跨会话真实素材采集（需用户配合）",
+      "note": "优先补 esc_menu / dialog / travel_stories 三个界面；素材到手后用 scripts/cut_real_title_anchor.py 或新补的稳定元素锚点一键产锚点"
+    },
+    {
+      "id": "G14",
+      "title": "阈值冻结口径按 206 帧基线定档",
+      "note": "freeze_proposal_v2.json 已按 206 帧重出（OCR 0.845 / 纯模板 0.718），等用户确认"
+    },
+    {
+      "id": "G10",
+      "title": "按钮级召回评测器",
+      "note": "定义按钮级真值 schema + 召回计算 + 标注入口，让『关键按钮召回』从不可测变可测"
+    }
+  ],
+  "resume": {
+    "command": "/goal resume",
+    "first_action": "读 data/reports/round17/round17_state.json 与 data/reports/round13/freeze_proposal_v2.json（206 帧基线）；先确认阈值口径，再选 F / G10。"
+  }
+}

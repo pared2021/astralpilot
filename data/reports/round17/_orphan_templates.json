@@ -1,0 +1,195 @@
+{
+  "rows": [
+    {
+      "template_id": "real/battle/wave_counter",
+      "screen_id": "battle",
+      "wired": true,
+      "kind": "text",
+      "threshold": 0.9
+    },
+    {
+      "template_id": "real/map/title_real",
+      "screen_id": "map",
+      "wired": true,
+      "kind": "title",
+      "threshold": 0.9
+    },
+    {
+      "template_id": "real/world/poi_currency_wars",
+      "screen_id": "world",
+      "wired": true,
+      "kind": "text",
+      "threshold": 0.9
+    },
+    {
+      "template_id": "real/interact_prompt/btn_currency_wars",
+      "screen_id": "interact_prompt",
+      "wired": true,
+      "kind": "button",
+      "threshold": 0.9
+    },
+    {
+      "template_id": "real/world/btn_map_real",
+      "screen_id": "world",
+      "wired": true,
+      "kind": "button",
+      "threshold": 0.92
+    },
+    {
+      "template_id": "real/world/btn_minimap_real",
+      "screen_id": "world",
+      "wired": true,
+      "kind": "button",
+      "threshold": 0.95
+    },
+    {
+      "template_id": "real/world/btn_phone_real",
+      "screen_id": "world",
+      "wired": true,
+      "kind": "button",
+      "threshold": 0.95
+    },
+    {
+      "template_id": "real/phone_menu/btn_close_real",
+      "screen_id": "phone_menu",
+      "wired": true,
+      "kind": "button",
+      "threshold": 0.9
+    },
+    {
+      "template_id": "real/phone_menu/btn_travel_stories_real",
+      "screen_id": "phone_menu",
+      "wired": true,
+      "kind": "button",
+      "threshold": 0.9
+    },
+    {
+      "template_id": "real/travel_stories/title_real",
+      "screen_id": "travel_stories",
+      "wired": true,
+      "kind": "title",
+      "threshold": 0.9
+    },
+    {
+      "template_id": "real/phone_menu/btn_tasks_real",
+      "screen_id": "phone_menu",
+      "wired": true,
+      "kind": "button",
+      "threshold": 0.9
+    },
+    {
+      "template_id": "real/task_menu/title_real",
+      "screen_id": "task_menu",
+      "wired": true,
+      "kind": "title",
+      "threshold": 0.9
+    },
+    {
+      "template_id": "real/task_menu/tab_02_real",
+      "screen_id": "task_menu",
+      "wired": true,
+      "kind": "button",
+      "threshold": 0.9
+    },
+    {
+      "template_id": "real/task_menu/tab_01_selected_real",
+      "screen_id": "task_menu",
+      "wired": true,
+      "kind": "icon",
+      "threshold": 0.9
+    },
+    {
+      "template_id": "real/task_menu/tab_03_real",
+      "screen_id": "task_menu",
+      "wired": true,
+      "kind": "button",
+      "threshold": 0.9
+    },
+    {
+      "template_id": "real/task_menu/tab_02_selected_real",
+      "screen_id": "task_menu",
+      "wired": true,
+      "kind": "icon",
+      "threshold": 0.9
+    },
+    {
+      "template_id": "real/task_menu/tab_04_real",
+      "screen_id": "task_menu",
+      "wired": true,
+      "kind": "button",
+      "threshold": 0.9
+    },
+    {
+      "template_id": "real/task_menu/tab_03_selected_real",
+      "screen_id": "task_menu",
+      "wired": true,
+      "kind": "icon",
+      "threshold": 0.9
+    },
+    {
+      "template_id": "real/task_menu/tab_05_real",
+      "screen_id": "task_menu",
+      "wired": true,
+      "kind": "button",
+      "threshold": 0.9
+    },
+    {
+      "template_id": "real/task_menu/tab_04_selected_real",
+      "screen_id": "task_menu",
+      "wired": true,
+      "kind": "icon",
+      "threshold": 0.9
+    },
+    {
+      "template_id": "real/task_menu/tab_01_real",
+      "screen_id": "task_menu",
+      "wired": true,
+      "kind": "button",
+      "threshold": 0.9
+    },
+    {
+      "template_id": "real/task_menu/item_main_story_real",
+      "screen_id": "task_menu",
+      "wired": true,
+      "kind": "text",
+      "threshold": 0.9
+    },
+    {
+      "template_id": "real/login/icon_update_real",
+      "screen_id": "login",
+      "wired": true,
+      "kind": "icon",
+      "threshold": 0.9
+    },
+    {
+      "template_id": "real/login/icon_logout_real",
+      "screen_id": "login",
+      "wired": true,
+      "kind": "icon",
+      "threshold": 0.9
+    },
+    {
+      "template_id": "real/mail/title_real",
+      "screen_id": "mail",
+      "wired": true,
+      "kind": "title",
+      "threshold": 0.9
+    },
+    {
+      "template_id": "real/daily_training/title_real",
+      "screen_id": "daily_training",
+      "wired": true,
+      "kind": "title",
+      "threshold": 0.9
+    },
+    {
+      "template_id": "real/daily_reward/title_real",
+      "screen_id": "daily_reward",
+      "wired": true,
+      "kind": "title",
+      "threshold": 0.9
+    }
+  ],
+  "orphans": [],
+  "screens_without_node": []
+}

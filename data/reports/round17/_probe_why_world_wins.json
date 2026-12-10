@@ -1,0 +1,166 @@
+{
+  "phone_menu": {
+    "frame": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dg_01_phone.png",
+    "top": [
+      {
+        "template": "real/phone_menu/btn_tasks_real",
+        "score": 0.9515,
+        "threshold": 0.9,
+        "hits": true
+      },
+      {
+        "template": "real/phone_menu/btn_close_real",
+        "score": 0.6292,
+        "threshold": 0.9,
+        "hits": false
+      },
+      {
+        "template": "real/world/btn_minimap_real",
+        "score": 0.5261,
+        "threshold": 0.95,
+        "hits": false
+      },
+      {
+        "template": "real/task_menu/tab_02_selected_real",
+        "score": 0.4138,
+        "threshold": 0.9,
+        "hits": false
+      },
+      {
+        "template": "real/task_menu/tab_02_real",
+        "score": 0.3412,
+        "threshold": 0.9,
+        "hits": false
+      },
+      {
+        "template": "real/login/icon_logout_real",
+        "score": 0.3242,
+        "threshold": 0.9,
+        "hits": false
+      }
+    ]
+  },
+  "task_menu": {
+    "frame": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\current_state2.png",
+    "top": [
+      {
+        "template": "real/travel_stories/title_real",
+        "score": 0.9767,
+        "threshold": 0.9,
+        "hits": true
+      },
+      {
+        "template": "real/phone_menu/btn_close_real",
+        "score": 0.6283,
+        "threshold": 0.9,
+        "hits": false
+      },
+      {
+        "template": "real/mail/title_real",
+        "score": 0.5248,
+        "threshold": 0.9,
+        "hits": false
+      },
+      {
+        "template": "real/task_menu/title_real",
+        "score": 0.504,
+        "threshold": 0.9,
+        "hits": false
+      },
+      {
+        "template": "real/world/btn_minimap_real",
+        "score": 0.4551,
+        "threshold": 0.95,
+        "hits": false
+      },
+      {
+        "template": "real/task_menu/tab_01_selected_real",
+        "score": 0.4468,
+        "threshold": 0.9,
+        "hits": false
+      }
+    ]
+  },
+  "dialog": {
+    "frame": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_13_world_fg.png",
+    "top": [
+      {
+        "template": "real/world/btn_phone_real",
+        "score": 0.9178,
+        "threshold": 0.95,
+        "hits": false
+      },
+      {
+        "template": "real/world/btn_map_real",
+        "score": 0.7288,
+        "threshold": 0.92,
+        "hits": false
+      },
+      {
+        "template": "real/world/btn_minimap_real",
+        "score": 0.5903,
+        "threshold": 0.95,
+        "hits": false
+      },
+      {
+        "template": "real/phone_menu/btn_close_real",
+        "score": 0.466,
+        "threshold": 0.9,
+        "hits": false
+      },
+      {
+        "template": "real/mail/title_real",
+        "score": 0.4266,
+        "threshold": 0.9,
+        "hits": false
+      },
+      {
+        "template": "real/task_menu/tab_04_real",
+        "score": 0.33,
+        "threshold": 0.9,
+        "hits": false
+      }
+    ]
+  },
+  "map": {
+    "frame": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\current_state.png",
+    "top": [
+      {
+        "template": "real/map/title_real",
+        "score": 0.8263,
+        "threshold": 0.8,
+        "hits": true
+      },
+      {
+        "template": "real/phone_menu/btn_close_real",
+        "score": 0.5728,
+        "threshold": 0.9,
+        "hits": false
+      },
+      {
+        "template": "real/world/btn_minimap_real",
+        "score": 0.4123,
+        "threshold": 0.95,
+        "hits": false
+      },
+      {
+        "template": "real/world/btn_phone_real",
+        "score": 0.3038,
+        "threshold": 0.95,
+        "hits": false
+      },
+      {
+        "template": "real/login/icon_update_real",
+        "score": 0.2486,
+        "threshold": 0.9,
+        "hits": false
+      },
+      {
+        "template": "real/mail/title_real",
+        "score": 0.2414,
+        "threshold": 0.9,
+        "hits": false
+      }
+    ]
+  }
+}

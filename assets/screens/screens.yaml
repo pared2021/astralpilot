@@ -255,6 +255,9 @@ screens:
       mock/world/btn_map: 0.3167
       mock/world/bar_hotkey: 0.7
       real/world/poi_currency_wars: 1.0
+      real/world/btn_phone_real: 1.0
+      real/world/btn_map_real: 1.0
+      real/world/btn_minimap_real: 1.0
     keywords:
     - 交互
     - 宝箱
@@ -541,6 +544,7 @@ screens:
     cn_name: 战斗
     anchors:
       mock/battle/skill4: 0.7
+      real/battle/wave_counter: 1.0
       mock/battle/btn_auto: 0.95
       mock/battle/text_round: 0.8
       mock/battle/bar_enemy_hp: 0.7
@@ -658,6 +662,9 @@ screens:
       mock/phone_menu/icon_mail: 0.95
       mock/phone_menu/icon_assign: 0.3167
       mock/phone_menu/icon_shop: 0.95
+      real/phone_menu/btn_tasks_real: 1.0
+      real/phone_menu/btn_close_real: 1.0
+      real/phone_menu/btn_travel_stories_real: 1.0
     keywords:
     - 每日实训
     - 邮件
@@ -717,6 +724,11 @@ screens:
         target: task_menu
         kind: click_template
         template_id: real/phone_menu/btn_tasks_real
+        cost: 1.0
+      click_btn_travel_stories_real:
+        target: travel_stories
+        kind: click_template
+        template_id: real/phone_menu/btn_travel_stories_real
         cost: 1.0
       text_icon_daily:
         target: daily_training
@@ -1768,10 +1780,47 @@ screens:
       capture_only: true
       entry_verified: false
     exclude_templates: []
+  travel_stories:
+    cn_name: 旅情事记
+    anchors:
+      real/travel_stories/title_real: 1.0
+    keywords:
+    - 旅情事记
+    - 事件
+    - 剧情
+    - 回顾
+    min_anchors: 1
+    overlay: false
+    dismiss: true
+    actionable: true
+    tags: []
+    edges:
+      key_esc:
+        target: phone_menu
+        kind: key
+        key: esc
+        cost: 1.1
+    ocr_regions:
+    - - 20
+      - 20
+      - 700
+      - 120
+    needs_ocr: true
+    meta:
+      real_only: true
+      capture_only: true
+      entry_verified: false
+    exclude_templates: []
   task_menu:
     cn_name: 任务
     anchors:
       real/task_menu/title_real: 1.0
+      real/task_menu/tab_01_real: 1.0
+      real/task_menu/tab_02_real: 1.0
+      real/task_menu/tab_03_real: 1.0
+      real/task_menu/tab_04_real: 1.0
+      real/task_menu/tab_05_real: 1.0
+      real/task_menu/item_main_story_real: 1.0
       real/task_menu/tab_01_selected_real: 1.0
       real/task_menu/tab_02_selected_real: 1.0
       real/task_menu/tab_03_selected_real: 1.0
