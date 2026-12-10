@@ -539,10 +539,16 @@ def test_project_objective_round_ledger_is_valid(tmp_path: Path) -> None:
     assert report["status"] == "failed"
     assert report["summary"]["rounds_total"] >= 4
     assert report["summary"]["rounds_partial"] >= 3
-    assert report["summary"]["rounds_failed"] == 1
+    # 两个已知失败必须继续被报告（不得被掩盖）：
+    # 1) objective_034_independent_reverify：历史证据漂移（既有已知失败）；
+    # 2) objective_041_clean_clone_verification：round11 合法修改了 scripts/capture_real_frame.py
+    #    （修 round029「抓到桌面帧」的缺陷），而该文件是 round041 登记的证据 → 哈希漂移属实，必须可见。
+    assert report["summary"]["rounds_failed"] == 2
     assert report["summary"]["historical_iteration_summaries_excluded"] == 56
     assert report["historical_iterations"]["verified"] is True
     assert any("objective_034_independent_reverify" in error for error in report["errors"])
+    assert any("objective_041_clean_clone_verification" in error for error in report["errors"])
+    assert any("capture_real_frame.py" in error for error in report["errors"])
 
 
 def test_missing_improvement_flag_is_rejected(tmp_path: Path) -> None:

@@ -1,5 +1,13 @@
 # AstralPilot / Marvis 当前执行状态
 
+## 2026-12-10 round11 状态（最新）
+
+- 本轮：**采集防污染（G4）**。状态文件：`data/reports/round11/round11_state.json`；六节报告：`data/reports/round11/report.md`；方案：`data/reports/round11/plan.md`。
+- 修掉三处让"错窗帧"能进语料的缺口：① `WindowCapture` 的交叉校验在**采集路径上从未执行**（`capture_window` 用默认 `verify_every=0`）→ 已显式开启；② 交叉校验发现不一致时只切换后续帧后端、**本帧仍返回那张错窗的 mss 图** → 改为本帧立刻用 PrintWindow 重抓；③ 入库闸门内联在循环里无法单测 → 抽成 `target_observed()`（认出目标 + 是已知界面 + 置信度达标，三条件缺一不可）。
+- 回归：`tests/test_capture_contamination_guard.py` 4 条全过，其中一条**直接用仓库里那张真实错窗帧**（IDE 桌面）做端到端闸门测试（当前管线判 unknown/known=false → 闸门判定未采集）。
+- 安全口径不变：只读，0 次真实键鼠输入，未连游戏，未推 GitHub。
+- 下一轮候选：**F 真实素材采集（需用户配合）** / **G5 帧级来源元数据** / **E 授权执行端到端（需用户当轮授权）**。
+
 ## 2026-12-10 round10 状态（最新）
 
 - 本轮：**真实素材彻底盘点 + 抓错窗口取证 + 置信度封顶**。状态文件：`data/reports/round10/round10_state.json`；六节报告：`data/reports/round10/report.md`；方案：`data/reports/round10/plan.md`。

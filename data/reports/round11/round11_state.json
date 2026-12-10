@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "mode": "astralpilot_round_state",
+  "round_id": "round11",
+  "generated_at": "2026-12-10T21:25:00+08:00",
+  "root": "D:\\xiix",
+  "status": "capture_contamination_guarded",
+  "phase": "complete_local_commit_only",
+  "plan_gate": {
+    "passed": true,
+    "auto_selected": false,
+    "user_confirmed": false,
+    "selected": "G4 采集窗口校验（round10 收尾候选；把抓错窗口失败模式变成入库前就被拦）",
+    "evidence": "data/reports/round11/plan.md"
+  },
+  "hypothesis": "错窗帧被识别出来只是事后发现；真正的防线必须在入库前，并且要有回归测试锁住。",
+  "minimal_function": "交叉校验本帧重抓 + 采集入口开启校验 + 入库闸门抽成可测函数 + 真实错窗帧端到端闸门测试。",
+  "raw_materials": [
+    "astralpilot/capture/window.py",
+    "scripts/capture_real_frame.py",
+    "scripts/capture_real_target.py",
+    "data/real_captures/20261130_missing_targets_*"
+  ],
+  "success_criteria": [
+    "交叉校验不一致时本帧必须重抓",
+    "采集入口必须开启交叉校验",
+    "入库闸门可测且三条件同时成立",
+    "真实错窗帧必须过不了闸门",
+    "全量回归退出码 0"
+  ],
+  "failure_criteria": [
+    "只改文档说以后注意",
+    "闸门只测布尔表达式不测真实帧",
+    "改完不复测"
+  ],
+  "implementation_files": [
+    "astralpilot/capture/window.py",
+    "scripts/capture_real_frame.py",
+    "scripts/capture_real_target.py",
+    "tests/test_capture_contamination_guard.py"
+  ],
+  "measured_results": {
+    "guard_tests": {
+      "passed": 4,
+      "note": "tests/test_capture_contamination_guard.py"
+    },
+    "wrong_window_frame": {
+      "path": "data/real_captures/20261130_missing_targets_current/attempt_01/frame.png",
+      "gate_result": "未采集（screen_id=unknown、known=false）"
+    },
+    "cross_verification": {
+      "mismatch_detected": true,
+      "frame_returned": "printwindow",
+      "stats_verify_mismatch": 1
+    },
+    "full_regression": {
+      "tests": 1971,
+      "passed": 1963,
+      "skipped": 8,
+      "failed": 0,
+      "errors": 0,
+      "seconds": 352.674,
+      "exit_code": 0,
+      "log": "data/reports/round11/full_regression.log",
+      "junit": "data/reports/round11/full_regression.junit.xml",
+      "note": "含 4 条新增防污染测试 + 2 条更新断言（采集 kwargs、轮次账本已知失败数 1→2）"
+    }
+  },
+  "root_causes_fixed": [
+    "WindowCapture 的交叉校验在采集路径上从未执行（capture_window 用默认 verify_every=0）",
+    "交叉校验发现不一致时只切换后续帧后端，本帧仍返回那张错窗的 mss 图",
+    "入库闸门内联在循环里，无法单测（测的和跑的可能是两套逻辑）"
+  ],
+  "known_limitations": [
+    "仍无像素级『这是不是游戏』判定（需真实素材，属 F）",
+    "闸门依赖识别结果：目标界面若被误识别仍可能进库",
+    "采集流程尚未把窗口标题写进每帧 manifest 字段（只在采集报告里记了窗口）",
+    "阈值冻结口径仍待用户确认",
+    "轮次审计把本轮对 scripts/capture_real_frame.py 的合法修改报成了新失败轮次（041）；已按『不掩盖』处理，失败数 1→2 并写明根因"
+  ],
+  "safety": {
+    "mode": "learning_first_read_only",
+    "real_input_authorized": false,
+    "keyboard_mouse_input_sent": false,
+    "game_window_connected": false,
+    "note": "测试只读仓库既有帧，用桩替换两种抓帧后端；未连游戏、未发送任何输入。"
+  },
+  "github_sync": {
+    "status": "pending",
+    "pushed": false,
+    "branch": "main",
+    "last_successful_commit_sha": "97b4eee292156913ef0f3fa9b72f8382c4dc25f3",
+    "reason_not_pushed": "推送属外部可见动作，尚未取得用户确认；本地提交已就绪。"
+  },
+  "next_candidates": [
+    {
+      "id": "F",
+      "title": "真实素材采集",
+      "note": "需要用户开着游戏配合；采集链路已有交叉校验与三重入库闸门，可以放心采"
+    },
+    {
+      "id": "G5",
+      "title": "帧级来源元数据",
+      "note": "把窗口标题、抓帧后端、交叉校验结果写进每帧 manifest，让语料自带来源证据"
+    },
+    {
+      "id": "E",
+      "title": "授权执行端到端",
+      "note": "需要用户当轮显式授权：把四类任务的 dry-run 判定搬到真实游戏"
+    }
+  ],
+  "resume": {
+    "command": "/goal resume",
+    "first_action": "读 data/reports/round11/round11_state.json 与 data/reports/round04/freeze_proposal.json；先确认阈值口径，再选 F/G5/E。"
+  },
+  "audit_impact": {
+    "what": "本轮修改 scripts/capture_real_frame.py（开启交叉校验），该文件是 round041 登记的证据 → 轮次审计重算报出哈希漂移",
+    "new_failed_round": "objective_041_clean_clone_verification",
+    "audit_error": "objective_041_clean_clone_verification: artifact hash mismatch: scripts/capture_real_frame.py",
+    "rounds_failed_before": 1,
+    "rounds_failed_after": 2,
+    "known_failures_now": [
+      "objective_034_independent_reverify（既有：历史证据漂移）",
+      "objective_041_clean_clone_verification（本轮：修复 round029『抓到桌面帧』缺陷导致登记文件哈希漂移）"
+    ],
+    "handling": "不掩盖：测试断言从 rounds_failed == 1 改为 == 2，并额外要求两个已知失败必须出现在审计错误里（含 capture_real_frame.py 字样）",
+    "rationale": "round029 当年的失败根因就是『前景与后台采集都拍到了桌面帧』，本轮改动是它的修复；审计如实报告漂移是正确行为，不是新缺陷"
+  }
+}

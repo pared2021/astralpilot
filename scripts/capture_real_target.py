@@ -130,6 +130,17 @@ def _perceive(
     return results[0]
 
 
+def target_observed(matched_target: str, known: bool, confidence: float, threshold: float) -> bool:
+    """入库闸门：必须**同时**满足"认出了目标界面 + 该界面是已知 + 置信度达标"。
+
+    三个条件缺一不可：
+    - 只看置信度会放过"抓错窗口"的帧（mss 抓到别的程序时模板也可能给高分）；
+    - 只看 known 会放过"乱猜"的帧；
+    - 只看 matched_target 会放过低置信的误判。
+    """
+    return bool(matched_target) and bool(known) and float(confidence) >= float(threshold)
+
+
 def capture_target(
     out_dir: str | Path,
     *,
@@ -275,8 +286,8 @@ def capture_target(
                 "duplicate": duplicate,
                 "duplicate_frames": duplicate_frames,
                 "static_frame_limit": static_frame_limit,
-                "target_observed": bool(
-                    matched_target and known and confidence >= threshold
+                "target_observed": target_observed(
+                    matched_target, known, confidence, threshold
                 ),
                 "path": str(image_path),
             }
@@ -286,7 +297,7 @@ def capture_target(
             write_report(report_path, report)
             if progress_callback is not None:
                 progress_callback(event)
-            if matched_target and known and confidence >= threshold:
+            if target_observed(matched_target, known, confidence, threshold):
                 saved = capture_real_frame.save_capture(
                     image=image,
                     out_dir=directory / "corpus",

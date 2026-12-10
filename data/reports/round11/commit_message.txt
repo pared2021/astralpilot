@@ -1,0 +1,31 @@
+round11(capture-guard): stop wrong-window frames from entering the corpus
+
+Round10 proved the failure mode with evidence: the capture report of
+data/real_captures/20261130_missing_targets_current records the window as the game
+(title 崩坏：星穹铁道, UnityWndClass, hwnd 5180558) while the pixels are my own IDE desktop.
+The historical objective_029 round failed for exactly this reason ("foreground and background
+requests captured desktop frames").
+
+Three fixes:
+- astralpilot/capture/window.py: when the mss <-> PrintWindow cross-check finds a mismatch, this
+  frame is now re-grabbed with PrintWindow. Before, only the backend for *later* frames was
+  switched and the wrong mss frame was still returned to the caller.
+- scripts/capture_real_frame.py: the corpus capture path now enables the cross-check
+  (verify_every=1). It was constructed with the default verify_every=0, i.e. the cross-check
+  never ran on the capture path at all.
+- scripts/capture_real_target.py: the admission gate is now a testable function,
+  target_observed(matched_target, known, confidence, threshold) - all three conditions must hold.
+
+tests/test_capture_contamination_guard.py (4 tests): gate needs all three conditions; the real
+wrong-window frame from the repo must not pass the gate; a mismatching frame must be re-grabbed
+instead of returned; captured frames must carry source_kind and sha256.
+
+Also recorded honestly: this round legitimately changed scripts/capture_real_frame.py, which is
+registered evidence of round041, so the round audit now reports a second failed round
+(objective_041_clean_clone_verification: artifact hash mismatch). It is not hidden: the ledger
+test now expects rounds_failed == 2 and requires BOTH known failures to be reported.
+
+Full regression on the final tree: 1971 tests, 0 failures, 0 errors, 8 skipped (1963 passed),
+352.7s, exit code 0.
+
+- safety: read-only, no game connection, no keyboard/mouse input sent, not pushed to GitHub

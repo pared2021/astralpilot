@@ -365,21 +365,27 @@ class WindowCapture(CaptureSource):
         self._grab_count += 1
         self.stats["last_ms"] = (time.perf_counter() - t0) * 1000
 
-        # 交叉校验：确认"快路径"拍到的确实是游戏画面而不是盖在上面的窗口
+        # 交叉校验：确认"快路径"拍到的确实是游戏画面而不是盖在上面的窗口。
+        # 不一致时**本帧必须重抓**：错窗帧一旦返回给调用方，就会被当成真实语料写进 manifest
+        # （2026-11-30 就发生过一次：报告写着游戏窗口，像素却是别的程序）。
         if (self.verify_every and backend == "mss"
                 and self._grab_count % self.verify_every == 0):
+            mismatch = False
             try:
                 ref = self._grab_printwindow()
                 if self.region:
                     x, y, w, h = self.region
                     ref = ref[y : y + h, x : x + w]
-                if looks_like_channel_swap(img, ref) or _frame_diff(img, ref) > 0.18:
-                    self.stats["verify_mismatch"] += 1
-                    log.warning("mss 与 PrintWindow 画面不一致（diff 超阈值）——游戏可能被遮挡，"
-                                "后续帧强制 PrintWindow")
-                    self.backend_pref = "printwindow"
+                mismatch = looks_like_channel_swap(img, ref) or _frame_diff(img, ref) > 0.18
             except Exception as e:  # noqa: BLE001
                 log.debug("交叉校验失败: %s", e)
+            if mismatch:
+                self.stats["verify_mismatch"] += 1
+                log.warning("mss 与 PrintWindow 画面不一致（diff 超阈值）——画面可能被别的窗口盖住；"
+                            "本帧改用 PrintWindow 重抓，后续帧强制 PrintWindow")
+                self.backend_pref = "printwindow"
+                img = self._grab_printwindow()
+                self.backend = "printwindow"
         return img
 
     def _grab_mss(self) -> np.ndarray:

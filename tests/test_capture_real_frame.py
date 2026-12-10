@@ -173,7 +173,9 @@ def test_window_capture_uses_only_capture_and_closes(image, tmp_path, monkeypatc
 
     assert report["written"] is True
     assert report["source_kind"] == "window_capture"
-    assert made[0].kwargs == {"backend": "printwindow", "background": True}
+    # 采集路径必须开启 mss ↔ PrintWindow 交叉校验：
+    # 2026-11-30 出现过"报告写着游戏窗口、像素却是别的程序"的帧（round029 的失败根因）。
+    assert made[0].kwargs == {"backend": "printwindow", "background": True, "verify_every": 1}
     assert made[0].closed is True
     record = json.loads((out / "manifest.json").read_text(encoding="utf-8"))["frames"][0]
     assert record["window_title"] == "崩坏：星穹铁道"

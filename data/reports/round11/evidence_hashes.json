@@ -1,0 +1,17 @@
+{
+  "generated_at": "2026-12-10T21:25:00+08:00",
+  "algorithm": "SHA-256",
+  "files": {
+    "astralpilot/capture/window.py": "79d9499d6e438d56f46d35f37a130e4c21ae1974aba04d7c46e71afaa7174e4a",
+    "scripts/capture_real_frame.py": "176ea701395fe09379110e477610b770b858a8be73e91dc85def3783b4d2a1e2",
+    "scripts/capture_real_target.py": "c730bac2089f0c76de00fb1cb04e2807feded018035e818dec94e7a5ef76822b",
+    "tests/test_capture_contamination_guard.py": "a55c4f959841991a701a7285435d180b3d6ef607fbf42cc52cd21267f707e31d",
+    "tests/test_capture_real_frame.py": "ffa7f8f2e64a4401ba8a24dd98929b74022cb363c2c126ba16ddec82672a6b74",
+    "tests/test_audit_objective_rounds.py": "24d11d93abe302fb5bf49da023923d9337abd91523d71b28ce13c5e4b35c203f",
+    "data/reports/round11/plan.md": "ae927b94f51b7b548ef1a987df4c20b0d736fdd62eef98eda8781ff5917a5c57",
+    "data/reports/round11/report.md": "c4340e801f3ab17a27404569261f4e6decd055fecb3e36d874a5486d958fd568",
+    "data/reports/round11/round11_state.json": "65aec9d20d044e65c64fc9e0e7b3e9b9ced577c121d71d87c9946a8aec7d4cf7",
+    "data/reports/round11/full_regression.log": "cd9530c98f535d30db907975565be877906deba92d8cdfc7c3efa6d0160e96ea",
+    "data/reports/round11/full_regression.junit.xml": "07bab3dc1f53aea74560da7bef5124209583cbb3442e0d8e497869d515b93d69"
+  }
+}

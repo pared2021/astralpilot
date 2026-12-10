@@ -275,7 +275,9 @@ def capture_window(
 ) -> dict[str, Any]:
     from astralpilot.capture.window import WindowCapture
 
-    capture = WindowCapture(backend=backend, background=background)
+    # verify_every=1：每一帧都做 mss ↔ PrintWindow 交叉校验，
+    # 避免"抓到别的窗口"的帧被当成真实语料写进 manifest。
+    capture = WindowCapture(backend=backend, background=background, verify_every=1)
     try:
         capture.open()
         image = capture.grab()
