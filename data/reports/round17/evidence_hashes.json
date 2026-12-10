@@ -1,0 +1,24 @@
+{
+  "generated_at": "2026-12-10T17:50:44.288786+00:00",
+  "algorithm": "SHA-256",
+  "files": {
+    "astralpilot/cognition/state.py": "859f0c63bc486163e68dfb9d7bb14e97111e4dbe760a1462abb27b8efc775542",
+    "assets/screens/screens.yaml": "ad24fb452fd232f81daf8b4c6e72adb2e155f5bfa62421e22ccf7105d47d890a",
+    "scripts/build_screen_graph.py": "8c47d5f75b1efedc050a9cbc0557b39ca5856410c324edb96ebb61c29a961a7a",
+    "scripts/ocr_corpus_titles.py": "11fb668db84c277a4290384e5d5761a969df92cdfee15671fa711e06072f8b6f",
+    "scripts/build_weak_labeled_eval_set.py": "bb27f57dd7d7552c300ba8441ab97dc34a86f1f172460b67459e9b883bdf38df",
+    "scripts/measure_real_fast_path.py": "1c000cf4b482d6bea7d937fc1369725ca6664b32ad9946f8f30e02ff492d81a2",
+    "data/reports/round13/freeze_proposal_v2.json": "af015a14009fe97eb8c8f5b70f0b92b5b35f1bec4bac1c2414c2c91aa4dad43a",
+    "data/reports/round17/plan.md": "85f59712b1db47c57b8adbc0d62dd34f5ad64fec38be3fc7dbcdfb8a05c8de82",
+    "data/reports/round17/report.md": "f6029942e65d4484b1663438ce350a86b1f6c9c1a54642d67c3fc3ea994d9319",
+    "data/reports/round17/round17_state.json": "583c17698b97d00c19435ada401a3ca11a224d13306d3aeb4f4e643ed869d184",
+    "data/reports/round17/manifest_weak_186.json": "fececaab1c255c905cd207d5e3059387c8fb01f859f9810a844476e85ca4f690",
+    "data/reports/round17/corpus_screen_groups.json": "e2a5c5ea88326f543422c3c69d252c0d165149649eedf8d204f3d7e7ffb76e9c",
+    "data/reports/round17/_orphan_templates.json": "8fa184b1e2d57bb71735226f2a0c9627bda1f373c702c682480086b8dab9dba5",
+    "data/reports/round17/_probe_weak_fast_path.json": "264caec2baa2328275b96f4e8c42c79d9ea521b32f9dda5cfefcf54b2fbe6c06",
+    "data/reports/round17/eval_weak_206.json": "5ba179b0543de7a9f465e8a7af84a4b2eb707c3bde3f81cd3160696258365f3c",
+    "data/reports/round17/mock_dryruns.log": "480176002391c70355148fb381bdba21fa46ba8a56be811710fcb651759d3196",
+    "data/reports/round17/full_regression.log": "e122d1b5d0fa9c4879efc52a03d0e533a29a0c53c4f202b87e48fb232bdc2548",
+    "data/reports/round17/full_regression.junit.xml": "b13fc5822f69d0d3ef614d574101c7051a463d3006e69fcaa27453a593a327bd"
+  }
+}

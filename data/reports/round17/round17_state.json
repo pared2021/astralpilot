@@ -62,7 +62,9 @@
     "orphan_audit": {
       "before": 14,
       "after": 0,
-      "screens_without_node_before": ["travel_stories"],
+      "screens_without_node_before": [
+        "travel_stories"
+      ],
       "screens_without_node_after": [],
       "evidence": "data/reports/round17/_orphan_templates.json"
     },
@@ -119,16 +121,16 @@
       "graph": "28 节点 / 678 条可达路径"
     },
     "full_regression": {
-      "tests": null,
-      "passed": null,
-      "skipped": null,
-      "failed": null,
-      "errors": null,
-      "seconds": null,
-      "exit_code": null,
+      "tests": 1995,
+      "passed": 1987,
+      "skipped": 8,
+      "failed": 0,
+      "errors": 0,
+      "seconds": 340.56,
+      "exit_code": 0,
       "log": "data/reports/round17/full_regression.log",
       "junit": "data/reports/round17/full_regression.junit.xml",
-      "note": "待回填"
+      "note": "round16 的 1991 + 本轮新增 4 条接线守卫测试"
     }
   },
   "known_limitations": [

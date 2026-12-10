@@ -103,6 +103,8 @@ data/jsonl_finetune_prod/
 /assets/models_iteration23/
 /assets/templates/mock/
 /assets/templates/real/
+# 隔离区：未被索引引用、但先保留不删的真实模板（round17）
+/assets/templates/_quarantine/
 
 # 数据集、帧、训练产物与运行日志目录
 /data/_dbg21/
