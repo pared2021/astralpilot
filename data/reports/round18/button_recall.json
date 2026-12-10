@@ -1,0 +1,1487 @@
+{
+  "schema_version": 1,
+  "mode": "button_recall_evaluation",
+  "protocol": {
+    "ground_truth": "data/reports/round18/button_gt.json（OCR 稳定短动作文字，derived 弱监督）",
+    "detector": "真实按钮模板 + 运行时 ROI 口径（rect 附近 search_pad=30）",
+    "threshold": 0.9,
+    "negative_control": "同一模板在其它界面帧上的最高分"
+  },
+  "summary": {
+    "buttons_measured": 15,
+    "gt_buttons_total": 245,
+    "hits_total": 225,
+    "button_recall": 0.9184,
+    "false_positive_buttons": 0,
+    "same_screen_duplicate_buttons": 1,
+    "note": "按钮级召回按『按钮实例』计（每个按钮在它出现的每一帧算一个正样本）"
+  },
+  "buttons": [
+    {
+      "screen_id": "phone_menu",
+      "button_text": "合成",
+      "rect": [
+        1579,
+        524,
+        46,
+        27
+      ],
+      "frames": 47,
+      "drift_px": 0,
+      "frame_paths": [
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dg_01_phone.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dp_01_phone.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dr_01_phone.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dt_00_after_close.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dv_01_phone.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\enav_2.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\enav_4.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_36_phone_menu.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_44_map_default.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_50_world_burst.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_51_world_burst.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_52_world_burst.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_53_world_burst.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_54_world_burst.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_55_world_burst.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_56_world_burst.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_57_world_burst.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_58_world_burst.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_59_world_burst.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_70_world_angle.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_710_world_angle.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_711_world_angle.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_71_world_angle.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_72_world_angle.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_73_world_angle.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_74_world_angle.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_75_world_angle.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_76_world_angle.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_77_world_angle.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_78_world_angle.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_79_world_angle.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\gnav_1.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\gnav_3.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\gnav_5.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\hs_01_phone.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\mnav_1.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\nav_0.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\nav_2.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\nav_4.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\pc_00_start.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\pc_01_phone.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\pp_00_phone.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\smart_08.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\smart_21.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\wpnav_1.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\wpnav_3.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\wpnav_5.png"
+      ],
+      "frame_sha256": [
+        "03057fe31d19e1576ce974594f179882d6736718192ed7692e309a4243535217",
+        "044cdb27ca4506d700319058910aa37e2115e0b736c6645e770405d9c1f6243b",
+        "04b859d8777f1ba64e487850aeee7e6a29b9beec6b05cc08a770a2ea7be446c9",
+        "16963a3390c546889d88caa17aad4685fd52adbd5ec5f0ec313e764d5e5c9b30",
+        "190a14d37a99932c23eab4d2b1715e387aad55cfcba8f22f70b99b1e85546f7e",
+        "2e29a60f696e35aed871bbb6fb8ce17d1f1b451a32da51778e9f4d271721c3a3",
+        "320195ccbbb5c126656c55e537cf2f36b21239d9ca8679447d90f63d22b31d90",
+        "36debc8c9efdd77f00e62c599b6a94ec6c3f1b87ab4b2d113f098b00d16ce625",
+        "374c6ae168b908837cfa97ebff00828237251da8ee3ae01cea445e33c81a6014",
+        "3dc7332fc473d037f7fdfc18c89ed91a0522c641c6b45811c3da6a1673c7fe95",
+        "3ede96dae1c918c5472c6c163d8825c0c7ff59acaac3925bf190b61b666b9915",
+        "431a7eb3ad6487e71af9be04832a4c75b1e81f49b0bdc05069dc62651eef8ca8",
+        "4696ca1d754618468ea44d80edd6ffafa235f54e59299ba592e6a126b75f4efa",
+        "586a0aef4d77d6b0f1769a775180b4fe6057bf3c0694fb5f71aa76fa3f3d597a",
+        "58efc7729a5d1a9bcf04bf53f026900d42443f5ced2444e5c49c05b0cd3ef2f2",
+        "5b691632e5b96f4dc72b1945ae048f31043157bf31e40a544471e428c5efe6d5",
+        "5d088de3296ea60f755af5dc9609eb48e9bdc5736830b6050d2709610b6f8bf7",
+        "5e89264929532b54aac53cfd329ac48644ea1ef038f4274694a3bb071cea480b",
+        "5ee372976ca0810763527c6257252d0b42adccce9d6641f9560b817a6a582aa8",
+        "65b0215f9b51344559c0aeb9db1232dac2df2fe08b3249dbca7af77f6bfbd2e9",
+        "68fb7b83d611758d2d2c9f9b43d9c48389b0673daad6c8cab6a13dc2a31310aa",
+        "6ae01d565659221536486d26d0605df478cd778371d2c56cac06696b673d9587",
+        "6bf7977c7d696902978059ce7087530af51e40dbb604c84f750b0e6f3f6da6b3",
+        "6f0311b92ed63b9909a9ef4af40514c3f762ae3dacfb8fc63e89391246b2a546",
+        "709ad891b830078162dd33ce934d81b136d4f4e513ccda8c35e2bd6240e34019",
+        "79aa5a1dee7d830e39975db389b67fa85152be02787e2480d5e1063d419a0ee6",
+        "79f587bc578b888f5f5cfd13d95a6a2a8df50c9db6781ada2dd99a952058fcb1",
+        "82e3b808fc2915192d28e671405de798767adf8cf9519fe6dadc8f4f4b6b42d6",
+        "85bd2fc0be855afcac8c73ea113075357c812fd3bfaef0dd5840d27d1a31e560",
+        "880bcfa88b0bd48454a68fe629b6234ad715effd7c06e2ec72c787743bc32800",
+        "94b2105650fea57f4afb905b04dacf0346193cab9dfbd233ab146630670116a2",
+        "a0c6ab9f3e323b06b0d42e690d30f32405f851e270059e8c9e11bba255535b12",
+        "a0e3562dd3719a14b39a23fe6d17452368dbb2784bf5a6b8d217541ecd27d669",
+        "a2176297a3b2abc28c0e520b7be14f491fe0a5a197a5b655f7b9b5af22c10ffc",
+        "a30fbc068677faf0c325798eb3ae31daed55eb710470089f0f7af3692d0fc9e9",
+        "aa82389f89de753697973c3d2d6d6a4d18495f275ef62ae57e50e0d2cf00499f",
+        "b636c8b7580d941856a2360522ac94fc33c4d6d3f20e5578c38137610b1219c0",
+        "bfaf14b1dd1cdbf87ff176d322999abad889bb9a3b775cd2ee48c902b36718cf",
+        "c1569cf5f0d64219b3994315952cfe520d6b2d4dab87e33dc9ccbd2d74f9fd36",
+        "d0c37ac020eadb82403bbb8f5d97d4d17cfa3529387c3805a37137fe799b6cd0",
+        "dcdfb8abc63fdd5fd11f5ee543d3f6e622e53471fa4d24de22cb7386ed27d813",
+        "e0a03c1a0c2191cd50176cda953ff6152e33bbae8c28dd5cd3c1551af9de0677",
+        "e8978334b79252a33990ac52741a4d563cd6d42d5f21870d7334130f2ec1de65",
+        "f107e18291c4c69b12d988f8ba19203c655e33f6a0a3efb5c9debcf7057e5092",
+        "f4882de24bdd77007e9cf51819923a93c73d790c1fd40e013b2d5e954b28d829",
+        "f98a3dfd93040d2cf8bfcb1787789c78fea1608a5f1dfea528d9d22f8d04e355",
+        "fa602feb2617a632073a0caa35c986e6b9a42a89aaeabc8d3ce80a64ab5d399f"
+      ],
+      "gt_source": "ocr（稳定短动作文字 + 位置聚类，漂移<=8px）",
+      "label_nature": "derived（弱监督，非人工标注）",
+      "status": "measured",
+      "template_id": "eval/phone_menu/btn_synthesize_real",
+      "rect_used": [
+        1579,
+        524,
+        46,
+        27
+      ],
+      "hits": 47,
+      "gt_frames": 47,
+      "recall": 1.0,
+      "min_score": 0.9979,
+      "mean_score": 0.9995,
+      "negative_max": 0.3087,
+      "negative_top": [
+        {
+          "score": 0.3087,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\event_00.png"
+        },
+        {
+          "score": 0.2793,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dr_claim_500.png"
+        },
+        {
+          "score": 0.2682,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\se_00.png"
+        }
+      ],
+      "cross_screen_fp": false,
+      "same_screen_duplicate": false
+    },
+    {
+      "screen_id": "phone_menu",
+      "button_text": "展开",
+      "rect": [
+        81,
+        253,
+        56,
+        33
+      ],
+      "frames": 47,
+      "drift_px": 4,
+      "frame_paths": [
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dg_01_phone.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dp_01_phone.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dr_01_phone.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dt_00_after_close.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dv_01_phone.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\enav_2.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\enav_4.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_36_phone_menu.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_44_map_default.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_50_world_burst.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_51_world_burst.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_52_world_burst.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_53_world_burst.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_54_world_burst.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_55_world_burst.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_56_world_burst.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_57_world_burst.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_58_world_burst.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_59_world_burst.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_70_world_angle.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_710_world_angle.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_711_world_angle.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_71_world_angle.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_72_world_angle.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_73_world_angle.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_74_world_angle.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_75_world_angle.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_76_world_angle.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_77_world_angle.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_78_world_angle.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_79_world_angle.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\gnav_1.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\gnav_3.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\gnav_5.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\hs_01_phone.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\mnav_1.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\nav_0.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\nav_2.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\nav_4.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\pc_00_start.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\pc_01_phone.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\pp_00_phone.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\smart_08.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\smart_21.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\wpnav_1.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\wpnav_3.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\wpnav_5.png"
+      ],
+      "frame_sha256": [
+        "03057fe31d19e1576ce974594f179882d6736718192ed7692e309a4243535217",
+        "044cdb27ca4506d700319058910aa37e2115e0b736c6645e770405d9c1f6243b",
+        "04b859d8777f1ba64e487850aeee7e6a29b9beec6b05cc08a770a2ea7be446c9",
+        "16963a3390c546889d88caa17aad4685fd52adbd5ec5f0ec313e764d5e5c9b30",
+        "190a14d37a99932c23eab4d2b1715e387aad55cfcba8f22f70b99b1e85546f7e",
+        "2e29a60f696e35aed871bbb6fb8ce17d1f1b451a32da51778e9f4d271721c3a3",
+        "320195ccbbb5c126656c55e537cf2f36b21239d9ca8679447d90f63d22b31d90",
+        "36debc8c9efdd77f00e62c599b6a94ec6c3f1b87ab4b2d113f098b00d16ce625",
+        "374c6ae168b908837cfa97ebff00828237251da8ee3ae01cea445e33c81a6014",
+        "3dc7332fc473d037f7fdfc18c89ed91a0522c641c6b45811c3da6a1673c7fe95",
+        "3ede96dae1c918c5472c6c163d8825c0c7ff59acaac3925bf190b61b666b9915",
+        "431a7eb3ad6487e71af9be04832a4c75b1e81f49b0bdc05069dc62651eef8ca8",
+        "4696ca1d754618468ea44d80edd6ffafa235f54e59299ba592e6a126b75f4efa",
+        "586a0aef4d77d6b0f1769a775180b4fe6057bf3c0694fb5f71aa76fa3f3d597a",
+        "58efc7729a5d1a9bcf04bf53f026900d42443f5ced2444e5c49c05b0cd3ef2f2",
+        "5b691632e5b96f4dc72b1945ae048f31043157bf31e40a544471e428c5efe6d5",
+        "5d088de3296ea60f755af5dc9609eb48e9bdc5736830b6050d2709610b6f8bf7",
+        "5e89264929532b54aac53cfd329ac48644ea1ef038f4274694a3bb071cea480b",
+        "5ee372976ca0810763527c6257252d0b42adccce9d6641f9560b817a6a582aa8",
+        "65b0215f9b51344559c0aeb9db1232dac2df2fe08b3249dbca7af77f6bfbd2e9",
+        "68fb7b83d611758d2d2c9f9b43d9c48389b0673daad6c8cab6a13dc2a31310aa",
+        "6ae01d565659221536486d26d0605df478cd778371d2c56cac06696b673d9587",
+        "6bf7977c7d696902978059ce7087530af51e40dbb604c84f750b0e6f3f6da6b3",
+        "6f0311b92ed63b9909a9ef4af40514c3f762ae3dacfb8fc63e89391246b2a546",
+        "709ad891b830078162dd33ce934d81b136d4f4e513ccda8c35e2bd6240e34019",
+        "79aa5a1dee7d830e39975db389b67fa85152be02787e2480d5e1063d419a0ee6",
+        "79f587bc578b888f5f5cfd13d95a6a2a8df50c9db6781ada2dd99a952058fcb1",
+        "82e3b808fc2915192d28e671405de798767adf8cf9519fe6dadc8f4f4b6b42d6",
+        "85bd2fc0be855afcac8c73ea113075357c812fd3bfaef0dd5840d27d1a31e560",
+        "880bcfa88b0bd48454a68fe629b6234ad715effd7c06e2ec72c787743bc32800",
+        "94b2105650fea57f4afb905b04dacf0346193cab9dfbd233ab146630670116a2",
+        "a0c6ab9f3e323b06b0d42e690d30f32405f851e270059e8c9e11bba255535b12",
+        "a0e3562dd3719a14b39a23fe6d17452368dbb2784bf5a6b8d217541ecd27d669",
+        "a2176297a3b2abc28c0e520b7be14f491fe0a5a197a5b655f7b9b5af22c10ffc",
+        "a30fbc068677faf0c325798eb3ae31daed55eb710470089f0f7af3692d0fc9e9",
+        "aa82389f89de753697973c3d2d6d6a4d18495f275ef62ae57e50e0d2cf00499f",
+        "b636c8b7580d941856a2360522ac94fc33c4d6d3f20e5578c38137610b1219c0",
+        "bfaf14b1dd1cdbf87ff176d322999abad889bb9a3b775cd2ee48c902b36718cf",
+        "c1569cf5f0d64219b3994315952cfe520d6b2d4dab87e33dc9ccbd2d74f9fd36",
+        "d0c37ac020eadb82403bbb8f5d97d4d17cfa3529387c3805a37137fe799b6cd0",
+        "dcdfb8abc63fdd5fd11f5ee543d3f6e622e53471fa4d24de22cb7386ed27d813",
+        "e0a03c1a0c2191cd50176cda953ff6152e33bbae8c28dd5cd3c1551af9de0677",
+        "e8978334b79252a33990ac52741a4d563cd6d42d5f21870d7334130f2ec1de65",
+        "f107e18291c4c69b12d988f8ba19203c655e33f6a0a3efb5c9debcf7057e5092",
+        "f4882de24bdd77007e9cf51819923a93c73d790c1fd40e013b2d5e954b28d829",
+        "f98a3dfd93040d2cf8bfcb1787789c78fea1608a5f1dfea528d9d22f8d04e355",
+        "fa602feb2617a632073a0caa35c986e6b9a42a89aaeabc8d3ce80a64ab5d399f"
+      ],
+      "gt_source": "ocr（稳定短动作文字 + 位置聚类，漂移<=8px）",
+      "label_nature": "derived（弱监督，非人工标注）",
+      "status": "measured",
+      "template_id": "eval/phone_menu/btn_expand_real",
+      "rect_used": [
+        81,
+        253,
+        56,
+        33
+      ],
+      "hits": 47,
+      "gt_frames": 47,
+      "recall": 1.0,
+      "min_score": 0.9987,
+      "mean_score": 0.9989,
+      "negative_max": 0.3227,
+      "negative_top": [
+        {
+          "score": 0.3227,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\so_00.png"
+        },
+        {
+          "score": 0.3198,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\event_05.png"
+        },
+        {
+          "score": 0.3188,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\event_00.png"
+        }
+      ],
+      "cross_screen_fp": false,
+      "same_screen_duplicate": false
+    },
+    {
+      "screen_id": "daily_training",
+      "button_text": "前往",
+      "rect": [
+        744,
+        811,
+        55,
+        33
+      ],
+      "frames": 29,
+      "drift_px": 1,
+      "frame_paths": [
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\d2_00.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dg_02_base.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dg_03_drag1.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dg_04_drag2.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dr_00_guide.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dr_01_reward.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dr_02_after.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dr_02_daily.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dr_claim_200.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dr_claim_300.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dr_claim_400.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dr_claim_500.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dr_tmp.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dv_02_guide.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dv_03_daily_a.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dv_04_daily_b.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\guide_00.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\guide_01.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\guide_02.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\guide_03.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\guide_04.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\guide_05.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\hs_02_guide.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\hs_03_base.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\hs_04_scroll1.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\hs_05_scroll2.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\hs_06_scroll3.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\pc_02_daily_postclaim.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\wpnav_0.png"
+      ],
+      "frame_sha256": [
+        "0a055560a1e88ad6c5a4ea39f3da162b31345f5fd27c6c089ccc40dfef8afe3f",
+        "1237cff4266c9027a6c90d119544d6985d54892329c37bcca2ee77217da1709b",
+        "1891b635cbea2686bfb2ab3d55d88798bf946ec621b41bd8710162acd7e423dc",
+        "32cb3cf2a0d5b52f9e212cda1fa94938884dbedfd508625561832c708bcaf0e9",
+        "32e69c182fc803d50fc4df55320151950df577770def3e8c0b88b2f5fa4c68d8",
+        "3592a0efa8dc215bd947d7dafaf856b490e0c6a35bc601ec3a8b737b2664a326",
+        "458a96eff4933b07945031a8105387ce82d016afd57c8015ce4a304eb2a6ab1a",
+        "4bac2c29460e7626851f8975a9b378de72b03b775a00e23a0dd6d6dbb65ea7ce",
+        "54941f451044490fe60c80d5c8e3bc3d33368c8f3307abfcdb03f32cdec26882",
+        "56cb991e0fc1b2984fdec00da2b27f4cf073b7e5d5aaa6434171d1f1d92ef7d7",
+        "60162e73127e76c0ea537c1ce8efe6dfac8b478ecbf902df9726857e693c8d1f",
+        "6a20fb08d349e339a34015ab28bd513b1418411aca96accf7015ff3719bc218a",
+        "78fe36c7fed9342a4585c51983b0bee5650079e29686d6a0335745e0f9c04fd9",
+        "7a3a4e24225ba1675c461500b745d3bc8c89d12e740a92d4a4caa37540e0cef7",
+        "7d00bce476290b6ceebc8215f2bac4be971c3bbadef143137e006a026a220d5e",
+        "7edefe7f912d4eee9fb7b0d930afee8080e650e7b7daa30a0ec005453051ebf4",
+        "80a247da6f78ac6d1836e51b7e26240e93bb34f79a55039e0194d37c921d07a9",
+        "949a2861e2fcf0ebec048562701eddf8b3d19cd3f425393111e1e92a38edcde6",
+        "97fdb7fd491c482c94eae322b4064a04ed90b231fcbd7fa6bf21c0f2773235ea",
+        "9e4d7ab32aa5a5c15dafdbe3309cfefc363bbaabb3c6eefdc7bef5dce64a6335",
+        "a39a326519ae37cdeecb231136003ada0105e7db106445616e33d170fa325816",
+        "b01e0cc3f8a9966ec2388059ba13fcd45567cfaa6f30a7d9960dd0c929f2e44f",
+        "cd1f41a1aa2a36508bbc39d4dadc4b5f5e631000fa00b22a83882ae41fb9a23d",
+        "d0ab519e294442167e968b58f2e9d8e97b54a2d431a901b3c567cb5892112da4",
+        "d37d1d9c649af53f2eef62b5cfde2c1bc0ac9d0493b7f3c947c683c27d30f2b4",
+        "d7401a1e53392d2473aba3f481ec491301a5b91fe86404921812ae482c14ec5e",
+        "db53709fdf021a901e7cb942929e847a82ee26568ffd3f015cfc9057db468581",
+        "e2afc096caf47263ca86f15c66c78b774bb83c6cc86c78cf4a2a44797230a289",
+        "ec22f0e44d71cb6875d67283379ba689e2d4cc8f3a511591caac74ae4f45e6a7"
+      ],
+      "gt_source": "ocr（稳定短动作文字 + 位置聚类，漂移<=8px）",
+      "label_nature": "derived（弱监督，非人工标注）",
+      "status": "measured",
+      "template_id": "eval/daily_training/btn_goto_real",
+      "rect_used": [
+        1080,
+        810,
+        53,
+        33
+      ],
+      "hits": 9,
+      "gt_frames": 29,
+      "recall": 0.3103,
+      "min_score": 0.2139,
+      "mean_score": 0.4579,
+      "negative_max": 0.3907,
+      "negative_top": [
+        {
+          "score": 0.3907,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_36_phone_menu.png"
+        },
+        {
+          "score": 0.3773,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\si_03.png"
+        },
+        {
+          "score": 0.3757,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\se_03.png"
+        }
+      ],
+      "cross_screen_fp": false,
+      "same_screen_duplicate": false
+    },
+    {
+      "screen_id": "daily_training",
+      "button_text": "前往",
+      "rect": [
+        409,
+        811,
+        55,
+        33
+      ],
+      "frames": 16,
+      "drift_px": 0,
+      "frame_paths": [
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dr_01_reward.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dr_02_after.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dr_02_daily.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dr_claim_200.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dr_claim_300.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dr_claim_400.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dr_claim_500.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dr_tmp.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dv_02_guide.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dv_03_daily_a.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dv_04_daily_b.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\hs_02_guide.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\hs_03_base.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\hs_04_scroll1.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\hs_05_scroll2.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\hs_06_scroll3.png"
+      ],
+      "frame_sha256": [
+        "1237cff4266c9027a6c90d119544d6985d54892329c37bcca2ee77217da1709b",
+        "32e69c182fc803d50fc4df55320151950df577770def3e8c0b88b2f5fa4c68d8",
+        "3592a0efa8dc215bd947d7dafaf856b490e0c6a35bc601ec3a8b737b2664a326",
+        "458a96eff4933b07945031a8105387ce82d016afd57c8015ce4a304eb2a6ab1a",
+        "4bac2c29460e7626851f8975a9b378de72b03b775a00e23a0dd6d6dbb65ea7ce",
+        "56cb991e0fc1b2984fdec00da2b27f4cf073b7e5d5aaa6434171d1f1d92ef7d7",
+        "6a20fb08d349e339a34015ab28bd513b1418411aca96accf7015ff3719bc218a",
+        "78fe36c7fed9342a4585c51983b0bee5650079e29686d6a0335745e0f9c04fd9",
+        "7a3a4e24225ba1675c461500b745d3bc8c89d12e740a92d4a4caa37540e0cef7",
+        "7d00bce476290b6ceebc8215f2bac4be971c3bbadef143137e006a026a220d5e",
+        "7edefe7f912d4eee9fb7b0d930afee8080e650e7b7daa30a0ec005453051ebf4",
+        "80a247da6f78ac6d1836e51b7e26240e93bb34f79a55039e0194d37c921d07a9",
+        "97fdb7fd491c482c94eae322b4064a04ed90b231fcbd7fa6bf21c0f2773235ea",
+        "9e4d7ab32aa5a5c15dafdbe3309cfefc363bbaabb3c6eefdc7bef5dce64a6335",
+        "cd1f41a1aa2a36508bbc39d4dadc4b5f5e631000fa00b22a83882ae41fb9a23d",
+        "d0ab519e294442167e968b58f2e9d8e97b54a2d431a901b3c567cb5892112da4"
+      ],
+      "gt_source": "ocr（稳定短动作文字 + 位置聚类，漂移<=8px）",
+      "label_nature": "derived（弱监督，非人工标注）",
+      "status": "measured",
+      "template_id": "eval/daily_training/btn_goto_real",
+      "rect_used": [
+        409,
+        811,
+        55,
+        33
+      ],
+      "hits": 16,
+      "gt_frames": 16,
+      "recall": 1.0,
+      "min_score": 0.9995,
+      "mean_score": 0.9995,
+      "negative_max": 0.4587,
+      "negative_top": [
+        {
+          "score": 0.4587,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\guide_03.png"
+        },
+        {
+          "score": 0.4585,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\wpnav_0.png"
+        },
+        {
+          "score": 0.4584,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dg_02_base.png"
+        }
+      ],
+      "cross_screen_fp": false,
+      "same_screen_duplicate": false
+    },
+    {
+      "screen_id": "esc_menu",
+      "button_text": "设置",
+      "rect": [
+        100,
+        36,
+        46,
+        30
+      ],
+      "frames": 15,
+      "drift_px": 3,
+      "frame_paths": [
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\cl_state.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\cl_tmp.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\current_state3.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dt_00.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dt_01.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dt_02.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dt_03.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtcl_00.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtcl_01.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtcl_02.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtcl_03.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\mm_01_settings.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\mm_02.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\mm_03.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\mm_04.png"
+      ],
+      "frame_sha256": [
+        "21f7d2aac47bb68a031d5594635dd87e7e6019decb42dbb2a4d33b6ccfd1196d",
+        "4cad3e02e32e3edced3ff8dc97bec20be14f09ec20ab9e4d17f8c5b752b42c7e",
+        "60873379cc0913b73235386b8c978ca722d49c4f4872bb925c8e7cee916b5c03",
+        "63c85b812b26e357dab6c3b8c533e6b16d419a7c44ea788130a5382961071014",
+        "6c992b98b78af18a462956d9fe5a5e5de48bc44b8bee4c263d90fd0641d081cf",
+        "704bc49fb3e2a9f03385a91b573c7b78708c2e6ca70e2af2e9b3226c2a03a5f1",
+        "91e6f1425525185aeb8af0004e48a6624366a74c1f3457b90c8967ee3a3dcca1",
+        "923d494ea599de3fdeb053f858ee1451bb3e1bd83a671c9f2beceba97997e1ac",
+        "9ac7b1294559235a6e0bc93fa4a930e22032ff2d17e2ecb467dd90669a71c419",
+        "b7743b4898640bbada33cfc9d2a5073daf443e085f528e3da702f821d4822d5a",
+        "c459a35b31199ed12cfd53167b0b11c03ddf197052479afc7c502b1562e66c3e",
+        "d6374b94885ed904ae0d7d6562d8c23aef1dd4833683b7642dafe82e0926d895",
+        "dc01f0a518c9617157c64a72d655a1872f4e5a1d016518af734e6f3d5da9144e",
+        "dfedab6c80e03a388310b63f6d4a91124547628a3771a87714f1d9279fb631ee",
+        "eb452a2f8961a9a9e6d49fc962860e690af8ca1452a2f8e6cbdb560bda8bcbb5"
+      ],
+      "gt_source": "ocr（稳定短动作文字 + 位置聚类，漂移<=8px）",
+      "label_nature": "derived（弱监督，非人工标注）",
+      "status": "no_template_configured"
+    },
+    {
+      "screen_id": "travel_stories",
+      "button_text": "前往参与",
+      "rect": [
+        1605,
+        970,
+        98,
+        28
+      ],
+      "frames": 14,
+      "drift_px": 3,
+      "frame_paths": [
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\current_state2.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\event_00.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\event_01.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\event_02.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\event_03.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\event_04.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\event_05.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\se_00.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\se_03.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\si_00.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\si_03.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\so_00.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\so_03.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\so_events.png"
+      ],
+      "frame_sha256": [
+        "1138999f3e07146a9b87ca06b0be6bb7d37be1ed8c4b9425cda8492b3e20246b",
+        "1c30134935b9fabc41396f5a0ab5eb1521fd121e9cdab7b8395b35de772b2d3c",
+        "2551cdeab9ab10d527765aea6186a26534ae49b3666282c372887c0b2ca00084",
+        "2a297f9e60a7e0cc746e13b385d3779a026d76701e50495c568979c4aeab2b55",
+        "3010a1db5e150ba5c89bc92984037a8b778898a94a590be8e65857aefb0e554e",
+        "49b772406504ac111422a554e4db8c7c55c75cec42b25dc8354f8d23aaddf65d",
+        "68d2500ddb5ff8141cb3c0b4b42ecaad78f866537f1357fce69d319e00b4dcb6",
+        "9855e37c15f9b842a25885ee4752448b0f976cd4079af571bedf497e77387009",
+        "a274047c87bfe1626709c464024b193b90d9b04554dece29e5ca967896e77e51",
+        "ab12febd6d1e9d0a0f7efcb8f9e6fd032e9044b96a737863bb81f4094910f06f",
+        "ab9103732cd04cbaf70966dac6f862480dff4c58029ab1fdd39322d3ba1fb220",
+        "ddb000d67341d7dcd66514582de162f65ed29506b38ad4aff9dba6156ac3e38d",
+        "de4fe186f77fda23b001f6fa3e2cbb3cdbcc3273f6db9b1b1cfb1c996db1022a",
+        "ff007e34f6fbd723cb90e6f35965778fe6ee6d31c5cabc604be37e97c41216ea"
+      ],
+      "gt_source": "ocr（稳定短动作文字 + 位置聚类，漂移<=8px）",
+      "label_nature": "derived（弱监督，非人工标注）",
+      "status": "measured",
+      "template_id": "eval/travel_stories/btn_join_real",
+      "rect_used": [
+        1605,
+        970,
+        98,
+        28
+      ],
+      "hits": 14,
+      "gt_frames": 14,
+      "recall": 1.0,
+      "min_score": 0.9872,
+      "mean_score": 0.9986,
+      "negative_max": 0.3399,
+      "negative_top": [
+        {
+          "score": 0.3399,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\se_tmp.png"
+        },
+        {
+          "score": 0.3394,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\so_05.png"
+        },
+        {
+          "score": 0.3394,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\so_tmp.png"
+        }
+      ],
+      "cross_screen_fp": false,
+      "same_screen_duplicate": false
+    },
+    {
+      "screen_id": "daily_training",
+      "button_text": "领取",
+      "rect": [
+        411,
+        813,
+        53,
+        29
+      ],
+      "frames": 13,
+      "drift_px": 3,
+      "frame_paths": [
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\d2_00.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dg_02_base.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dg_03_drag1.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dg_04_drag2.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dr_00_guide.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\guide_00.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\guide_01.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\guide_02.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\guide_03.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\guide_04.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\guide_05.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\pc_02_daily_postclaim.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\wpnav_0.png"
+      ],
+      "frame_sha256": [
+        "0a055560a1e88ad6c5a4ea39f3da162b31345f5fd27c6c089ccc40dfef8afe3f",
+        "1891b635cbea2686bfb2ab3d55d88798bf946ec621b41bd8710162acd7e423dc",
+        "32cb3cf2a0d5b52f9e212cda1fa94938884dbedfd508625561832c708bcaf0e9",
+        "54941f451044490fe60c80d5c8e3bc3d33368c8f3307abfcdb03f32cdec26882",
+        "60162e73127e76c0ea537c1ce8efe6dfac8b478ecbf902df9726857e693c8d1f",
+        "949a2861e2fcf0ebec048562701eddf8b3d19cd3f425393111e1e92a38edcde6",
+        "a39a326519ae37cdeecb231136003ada0105e7db106445616e33d170fa325816",
+        "b01e0cc3f8a9966ec2388059ba13fcd45567cfaa6f30a7d9960dd0c929f2e44f",
+        "d37d1d9c649af53f2eef62b5cfde2c1bc0ac9d0493b7f3c947c683c27d30f2b4",
+        "d7401a1e53392d2473aba3f481ec491301a5b91fe86404921812ae482c14ec5e",
+        "db53709fdf021a901e7cb942929e847a82ee26568ffd3f015cfc9057db468581",
+        "e2afc096caf47263ca86f15c66c78b774bb83c6cc86c78cf4a2a44797230a289",
+        "ec22f0e44d71cb6875d67283379ba689e2d4cc8f3a511591caac74ae4f45e6a7"
+      ],
+      "gt_source": "ocr（稳定短动作文字 + 位置聚类，漂移<=8px）",
+      "label_nature": "derived（弱监督，非人工标注）",
+      "status": "measured",
+      "template_id": "eval/daily_training/btn_claim_real",
+      "rect_used": [
+        411,
+        813,
+        53,
+        29
+      ],
+      "hits": 13,
+      "gt_frames": 13,
+      "recall": 1.0,
+      "min_score": 0.9992,
+      "mean_score": 0.9996,
+      "negative_max": 0.4256,
+      "negative_top": [
+        {
+          "score": 0.4256,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dr_01_reward.png"
+        },
+        {
+          "score": 0.4194,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dr_02_after.png"
+        },
+        {
+          "score": 0.4194,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dr_02_daily.png"
+        }
+      ],
+      "cross_screen_fp": false,
+      "same_screen_duplicate": false
+    },
+    {
+      "screen_id": "mail",
+      "button_text": "全部领取",
+      "rect": [
+        408,
+        971,
+        91,
+        27
+      ],
+      "frames": 13,
+      "drift_px": 1,
+      "frame_paths": [
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_37_mail_list.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_38_mail_scroll.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_39_mail_scroll2.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_40_mail_open.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\m2_00_mail.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\m2_02_after_cancel.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\m2_tmp.png",
+        "D:\\xiix\\data\\user_provided_real\\mail_20261129_a\\frames\\mail_20261129_042231_619350.png",
+        "D:\\xiix\\data\\user_provided_real\\mail_20261129_a\\frames\\mail_20261129_042235_689365.png",
+        "D:\\xiix\\data\\user_provided_real\\mail_20261129_a\\frames\\mail_20261129_042239_825320.png",
+        "D:\\xiix\\data\\user_provided_real\\mail_20261129_b\\frames\\mail_20261129_042336_778401.png",
+        "D:\\xiix\\data\\user_provided_real\\mail_20261129_b\\frames\\mail_20261129_042340_877377.png",
+        "D:\\xiix\\data\\user_provided_real\\mail_20261129_b\\frames\\mail_20261129_042344_947676.png"
+      ],
+      "frame_sha256": [
+        "0cc479db042c54237038731b2ea13fecce1f354108c8db5d8541445dcae456b5",
+        "386947d1a8aaef46ad23749fe4d91e7ea0a8ed840e99a6ee49461138182d2939",
+        "3f0d27afa3ac33f41dad3e5a0da007df60b6afedc1ec90b59f5a2db8d0ecad28",
+        "52fe5c8ef822318987898aae077eaa4d93926ce7ea9a94dd9b7d391512b5a5e6",
+        "780e8fc62ea775f403650cb0ca6199f9afcccedafe15905a6b992027b157105f",
+        "804ed2fa8fd1508f4e7cdf16a1f0b2c927794e1ecb81c235c6911a3a3439a9e9",
+        "9ffebc3481faaddd81c76af7986191ecf9683628239c042d10446dff8fec78ed",
+        "bf110eba6f3c7a962d075d1604cfb8d66174aee020cd0e6ad301a2f310455de0",
+        "cc78877b9db295c426f084a4e8393ca9efd66b8d6707b5fb6ec2f4c6d9a07163",
+        "dbcc86a0d3ae071bd6a967e242ebd5cc7f0cc3bbd44a0debb4129a464d115202",
+        "e22021feec23f1a42c429b841e173b4d2ed626b9a2ae1fd063d0a5182f78b198",
+        "eccfecbdaafbca3593592ced4186698b1d0e9a754ed116f82c67c816e16488ce",
+        "ee463c176072426e2a165fd232d66bdeeba50d92b6d9b54a6f7a68e35efa95d1"
+      ],
+      "gt_source": "ocr（稳定短动作文字 + 位置聚类，漂移<=8px）",
+      "label_nature": "derived（弱监督，非人工标注）",
+      "status": "measured",
+      "template_id": "eval/mail/btn_claim_all_real",
+      "rect_used": [
+        408,
+        971,
+        91,
+        27
+      ],
+      "hits": 13,
+      "gt_frames": 13,
+      "recall": 1.0,
+      "min_score": 0.991,
+      "mean_score": 0.9979,
+      "negative_max": 0.3554,
+      "negative_top": [
+        {
+          "score": 0.3554,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtcl_01.png"
+        },
+        {
+          "score": 0.3545,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\se_03.png"
+        },
+        {
+          "score": 0.3461,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\d2_00.png"
+        }
+      ],
+      "cross_screen_fp": false,
+      "same_screen_duplicate": false
+    },
+    {
+      "screen_id": "mail",
+      "button_text": "删除",
+      "rect": [
+        1647,
+        965,
+        58,
+        37
+      ],
+      "frames": 13,
+      "drift_px": 3,
+      "frame_paths": [
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_37_mail_list.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_38_mail_scroll.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_39_mail_scroll2.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_40_mail_open.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\m2_00_mail.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\m2_02_after_cancel.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\m2_tmp.png",
+        "D:\\xiix\\data\\user_provided_real\\mail_20261129_a\\frames\\mail_20261129_042231_619350.png",
+        "D:\\xiix\\data\\user_provided_real\\mail_20261129_a\\frames\\mail_20261129_042235_689365.png",
+        "D:\\xiix\\data\\user_provided_real\\mail_20261129_a\\frames\\mail_20261129_042239_825320.png",
+        "D:\\xiix\\data\\user_provided_real\\mail_20261129_b\\frames\\mail_20261129_042336_778401.png",
+        "D:\\xiix\\data\\user_provided_real\\mail_20261129_b\\frames\\mail_20261129_042340_877377.png",
+        "D:\\xiix\\data\\user_provided_real\\mail_20261129_b\\frames\\mail_20261129_042344_947676.png"
+      ],
+      "frame_sha256": [
+        "0cc479db042c54237038731b2ea13fecce1f354108c8db5d8541445dcae456b5",
+        "386947d1a8aaef46ad23749fe4d91e7ea0a8ed840e99a6ee49461138182d2939",
+        "3f0d27afa3ac33f41dad3e5a0da007df60b6afedc1ec90b59f5a2db8d0ecad28",
+        "52fe5c8ef822318987898aae077eaa4d93926ce7ea9a94dd9b7d391512b5a5e6",
+        "780e8fc62ea775f403650cb0ca6199f9afcccedafe15905a6b992027b157105f",
+        "804ed2fa8fd1508f4e7cdf16a1f0b2c927794e1ecb81c235c6911a3a3439a9e9",
+        "9ffebc3481faaddd81c76af7986191ecf9683628239c042d10446dff8fec78ed",
+        "bf110eba6f3c7a962d075d1604cfb8d66174aee020cd0e6ad301a2f310455de0",
+        "cc78877b9db295c426f084a4e8393ca9efd66b8d6707b5fb6ec2f4c6d9a07163",
+        "dbcc86a0d3ae071bd6a967e242ebd5cc7f0cc3bbd44a0debb4129a464d115202",
+        "e22021feec23f1a42c429b841e173b4d2ed626b9a2ae1fd063d0a5182f78b198",
+        "eccfecbdaafbca3593592ced4186698b1d0e9a754ed116f82c67c816e16488ce",
+        "ee463c176072426e2a165fd232d66bdeeba50d92b6d9b54a6f7a68e35efa95d1"
+      ],
+      "gt_source": "ocr（稳定短动作文字 + 位置聚类，漂移<=8px）",
+      "label_nature": "derived（弱监督，非人工标注）",
+      "status": "measured",
+      "template_id": "eval/mail/btn_delete_real",
+      "rect_used": [
+        1647,
+        965,
+        58,
+        37
+      ],
+      "hits": 13,
+      "gt_frames": 13,
+      "recall": 1.0,
+      "min_score": 0.9995,
+      "mean_score": 0.9999,
+      "negative_max": 0.4603,
+      "negative_top": [
+        {
+          "score": 0.4603,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtab_00.png"
+        },
+        {
+          "score": 0.4603,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtab_04.png"
+        },
+        {
+          "score": 0.4603,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\gnav_0.png"
+        }
+      ],
+      "cross_screen_fp": false,
+      "same_screen_duplicate": false
+    },
+    {
+      "screen_id": "mail",
+      "button_text": "删除已读",
+      "rect": [
+        162,
+        970,
+        90,
+        28
+      ],
+      "frames": 13,
+      "drift_px": 0,
+      "frame_paths": [
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_37_mail_list.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_38_mail_scroll.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_39_mail_scroll2.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_40_mail_open.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\m2_00_mail.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\m2_02_after_cancel.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\m2_tmp.png",
+        "D:\\xiix\\data\\user_provided_real\\mail_20261129_a\\frames\\mail_20261129_042231_619350.png",
+        "D:\\xiix\\data\\user_provided_real\\mail_20261129_a\\frames\\mail_20261129_042235_689365.png",
+        "D:\\xiix\\data\\user_provided_real\\mail_20261129_a\\frames\\mail_20261129_042239_825320.png",
+        "D:\\xiix\\data\\user_provided_real\\mail_20261129_b\\frames\\mail_20261129_042336_778401.png",
+        "D:\\xiix\\data\\user_provided_real\\mail_20261129_b\\frames\\mail_20261129_042340_877377.png",
+        "D:\\xiix\\data\\user_provided_real\\mail_20261129_b\\frames\\mail_20261129_042344_947676.png"
+      ],
+      "frame_sha256": [
+        "0cc479db042c54237038731b2ea13fecce1f354108c8db5d8541445dcae456b5",
+        "386947d1a8aaef46ad23749fe4d91e7ea0a8ed840e99a6ee49461138182d2939",
+        "3f0d27afa3ac33f41dad3e5a0da007df60b6afedc1ec90b59f5a2db8d0ecad28",
+        "52fe5c8ef822318987898aae077eaa4d93926ce7ea9a94dd9b7d391512b5a5e6",
+        "780e8fc62ea775f403650cb0ca6199f9afcccedafe15905a6b992027b157105f",
+        "804ed2fa8fd1508f4e7cdf16a1f0b2c927794e1ecb81c235c6911a3a3439a9e9",
+        "9ffebc3481faaddd81c76af7986191ecf9683628239c042d10446dff8fec78ed",
+        "bf110eba6f3c7a962d075d1604cfb8d66174aee020cd0e6ad301a2f310455de0",
+        "cc78877b9db295c426f084a4e8393ca9efd66b8d6707b5fb6ec2f4c6d9a07163",
+        "dbcc86a0d3ae071bd6a967e242ebd5cc7f0cc3bbd44a0debb4129a464d115202",
+        "e22021feec23f1a42c429b841e173b4d2ed626b9a2ae1fd063d0a5182f78b198",
+        "eccfecbdaafbca3593592ced4186698b1d0e9a754ed116f82c67c816e16488ce",
+        "ee463c176072426e2a165fd232d66bdeeba50d92b6d9b54a6f7a68e35efa95d1"
+      ],
+      "gt_source": "ocr（稳定短动作文字 + 位置聚类，漂移<=8px）",
+      "label_nature": "derived（弱监督，非人工标注）",
+      "status": "measured",
+      "template_id": "eval/mail/btn_delete_read_real",
+      "rect_used": [
+        162,
+        970,
+        90,
+        28
+      ],
+      "hits": 13,
+      "gt_frames": 13,
+      "recall": 1.0,
+      "min_score": 1.0,
+      "mean_score": 1.0,
+      "negative_max": 0.3954,
+      "negative_top": [
+        {
+          "score": 0.3954,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtab_00.png"
+        },
+        {
+          "score": 0.3954,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtab_04.png"
+        },
+        {
+          "score": 0.3954,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\gnav_0.png"
+        }
+      ],
+      "cross_screen_fp": false,
+      "same_screen_duplicate": false
+    },
+    {
+      "screen_id": "daily_training",
+      "button_text": "前往",
+      "rect": [
+        1080,
+        810,
+        53,
+        33
+      ],
+      "frames": 9,
+      "drift_px": 0,
+      "frame_paths": [
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\d2_00.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dr_00_guide.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\guide_00.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\guide_01.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\guide_02.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\guide_03.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\guide_04.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\guide_05.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\wpnav_0.png"
+      ],
+      "frame_sha256": [
+        "1891b635cbea2686bfb2ab3d55d88798bf946ec621b41bd8710162acd7e423dc",
+        "60162e73127e76c0ea537c1ce8efe6dfac8b478ecbf902df9726857e693c8d1f",
+        "949a2861e2fcf0ebec048562701eddf8b3d19cd3f425393111e1e92a38edcde6",
+        "a39a326519ae37cdeecb231136003ada0105e7db106445616e33d170fa325816",
+        "b01e0cc3f8a9966ec2388059ba13fcd45567cfaa6f30a7d9960dd0c929f2e44f",
+        "d37d1d9c649af53f2eef62b5cfde2c1bc0ac9d0493b7f3c947c683c27d30f2b4",
+        "db53709fdf021a901e7cb942929e847a82ee26568ffd3f015cfc9057db468581",
+        "e2afc096caf47263ca86f15c66c78b774bb83c6cc86c78cf4a2a44797230a289",
+        "ec22f0e44d71cb6875d67283379ba689e2d4cc8f3a511591caac74ae4f45e6a7"
+      ],
+      "gt_source": "ocr（稳定短动作文字 + 位置聚类，漂移<=8px）",
+      "label_nature": "derived（弱监督，非人工标注）",
+      "status": "measured",
+      "template_id": "eval/daily_training/btn_goto_real",
+      "rect_used": [
+        1080,
+        810,
+        53,
+        33
+      ],
+      "hits": 9,
+      "gt_frames": 9,
+      "recall": 1.0,
+      "min_score": 1.0,
+      "mean_score": 1.0,
+      "negative_max": 0.3907,
+      "negative_top": [
+        {
+          "score": 0.3907,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_36_phone_menu.png"
+        },
+        {
+          "score": 0.3773,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\si_03.png"
+        },
+        {
+          "score": 0.3757,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\se_03.png"
+        }
+      ],
+      "cross_screen_fp": false,
+      "same_screen_duplicate": false
+    },
+    {
+      "screen_id": "task_menu",
+      "button_text": "前往",
+      "rect": [
+        1647,
+        969,
+        55,
+        30
+      ],
+      "frames": 8,
+      "drift_px": 0,
+      "frame_paths": [
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtab_00.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtab_04.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\gnav_0.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\task_00.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\task_01.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\task_02.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\task_03.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\task_04.png"
+      ],
+      "frame_sha256": [
+        "38256209726c574dff6c9859f89eefc9afc7da162ecdc3e18c9f294748dec491",
+        "54196cc6e2e175ea845f6ca31fbfd27d92ffb63b1ea64b34fbb741de92308202",
+        "60a5c7699ce001991b5b63cabd33ac4d22a8ddea535e874b1553ec823489a346",
+        "77339783e216a32825aca4f5cf10d6cf32ddcbfcbd362bc2bd423a061934cb6a",
+        "7fed7cd54827cfcd5c745380f4adc2052063650a63c0d84388a7d7cc24c79923",
+        "843c16b980e78b867ddbc2112f4bb61633415a1616fc0a4318cc76836d52f721",
+        "90b46a6248a3f2986c2f1eda1f9a1aa26456a34ec490160b625fe4d97c44ec20",
+        "d5b848486103ed2470a4fe9076d4e59f676f485568b64482f6ef1f493a4482db"
+      ],
+      "gt_source": "ocr（稳定短动作文字 + 位置聚类，漂移<=8px）",
+      "label_nature": "derived（弱监督，非人工标注）",
+      "status": "measured",
+      "template_id": "eval/task_menu/btn_goto_real",
+      "rect_used": [
+        1647,
+        969,
+        55,
+        30
+      ],
+      "hits": 8,
+      "gt_frames": 8,
+      "recall": 1.0,
+      "min_score": 1.0,
+      "mean_score": 1.0,
+      "negative_max": 0.4478,
+      "negative_top": [
+        {
+          "score": 0.4478,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\si_00.png"
+        },
+        {
+          "score": 0.4474,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\se_03.png"
+        },
+        {
+          "score": 0.4473,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\event_05.png"
+        }
+      ],
+      "cross_screen_fp": false,
+      "same_screen_duplicate": false
+    },
+    {
+      "screen_id": "travel_stories",
+      "button_text": "前往跃迁",
+      "rect": [
+        1267,
+        964,
+        98,
+        28
+      ],
+      "frames": 7,
+      "drift_px": 0,
+      "frame_paths": [
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\current_state_probe.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\se_05.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\se_tmp.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\si_05.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\si_tmp.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\so_05.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\so_tmp.png"
+      ],
+      "frame_sha256": [
+        "001d8db797451e1393a7ea0a029d0a10cbef7f1f90863c22d314dd6608059c2d",
+        "1c7d1e02051b448c516f01eda233921440bea89835d4559688b78287e32f431b",
+        "3741c9b500b17cbff8997d2c7dc859cf7ed6c8dec1d1347727df7d83d37f8ada",
+        "48797b0dc5067d620b3dd6d1bd0e153af30c9a33d312572d5446145c136722ad",
+        "9d11e48b93beddac10ffddbb6538a6e957323e39c3eb96370ebd982da191c692",
+        "ac6bf86425b17e357664174f2a5627d003e06af022a82bc7a5c435f4b00fe957",
+        "fddb96243840e528317a656f6bd467fffc7e358842b671c18771fc73a24cbb44"
+      ],
+      "gt_source": "ocr（稳定短动作文字 + 位置聚类，漂移<=8px）",
+      "label_nature": "derived（弱监督，非人工标注）",
+      "status": "no_template_configured"
+    },
+    {
+      "screen_id": "travel_stories",
+      "button_text": "已领取",
+      "rect": [
+        1703,
+        867,
+        69,
+        27
+      ],
+      "frames": 7,
+      "drift_px": 0,
+      "frame_paths": [
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\current_state_probe.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\se_05.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\se_tmp.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\si_05.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\si_tmp.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\so_05.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\so_tmp.png"
+      ],
+      "frame_sha256": [
+        "001d8db797451e1393a7ea0a029d0a10cbef7f1f90863c22d314dd6608059c2d",
+        "1c7d1e02051b448c516f01eda233921440bea89835d4559688b78287e32f431b",
+        "3741c9b500b17cbff8997d2c7dc859cf7ed6c8dec1d1347727df7d83d37f8ada",
+        "48797b0dc5067d620b3dd6d1bd0e153af30c9a33d312572d5446145c136722ad",
+        "9d11e48b93beddac10ffddbb6538a6e957323e39c3eb96370ebd982da191c692",
+        "ac6bf86425b17e357664174f2a5627d003e06af022a82bc7a5c435f4b00fe957",
+        "fddb96243840e528317a656f6bd467fffc7e358842b671c18771fc73a24cbb44"
+      ],
+      "gt_source": "ocr（稳定短动作文字 + 位置聚类，漂移<=8px）",
+      "label_nature": "derived（弱监督，非人工标注）",
+      "status": "measured",
+      "template_id": "eval/travel_stories/btn_claimed_real",
+      "rect_used": [
+        1703,
+        867,
+        69,
+        27
+      ],
+      "hits": 7,
+      "gt_frames": 7,
+      "recall": 1.0,
+      "min_score": 1.0,
+      "mean_score": 1.0,
+      "negative_max": 0.3067,
+      "negative_top": [
+        {
+          "score": 0.3067,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\se_03.png"
+        },
+        {
+          "score": 0.3062,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\si_03.png"
+        },
+        {
+          "score": 0.306,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\so_events.png"
+        }
+      ],
+      "cross_screen_fp": false,
+      "same_screen_duplicate": false
+    },
+    {
+      "screen_id": "travel_stories",
+      "button_text": "开始试用",
+      "rect": [
+        1622,
+        962,
+        101,
+        31
+      ],
+      "frames": 7,
+      "drift_px": 1,
+      "frame_paths": [
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\current_state_probe.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\se_05.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\se_tmp.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\si_05.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\si_tmp.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\so_05.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\so_tmp.png"
+      ],
+      "frame_sha256": [
+        "001d8db797451e1393a7ea0a029d0a10cbef7f1f90863c22d314dd6608059c2d",
+        "1c7d1e02051b448c516f01eda233921440bea89835d4559688b78287e32f431b",
+        "3741c9b500b17cbff8997d2c7dc859cf7ed6c8dec1d1347727df7d83d37f8ada",
+        "48797b0dc5067d620b3dd6d1bd0e153af30c9a33d312572d5446145c136722ad",
+        "9d11e48b93beddac10ffddbb6538a6e957323e39c3eb96370ebd982da191c692",
+        "ac6bf86425b17e357664174f2a5627d003e06af022a82bc7a5c435f4b00fe957",
+        "fddb96243840e528317a656f6bd467fffc7e358842b671c18771fc73a24cbb44"
+      ],
+      "gt_source": "ocr（稳定短动作文字 + 位置聚类，漂移<=8px）",
+      "label_nature": "derived（弱监督，非人工标注）",
+      "status": "no_template_configured"
+    },
+    {
+      "screen_id": "daily_training",
+      "button_text": "使用",
+      "rect": [
+        1607,
+        477,
+        57,
+        37
+      ],
+      "frames": 6,
+      "drift_px": 3,
+      "frame_paths": [
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\d2_01.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\d2_02.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\d2_03.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\d2_04.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\d2_tmp.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dv_05_daily_c.png"
+      ],
+      "frame_sha256": [
+        "091f72b7c0c6b42d12a563494cd769feb920d7acca12aa9f39bcbf355bb8cda2",
+        "3a509607bf9acd1beb9114c83bb87216adad42e2cfc4def9ecf037ab9a79f5b5",
+        "54bb284c5e41e5ed84ef2a2999e4fac5dd38075ef158fc3aace7b2e8c867333a",
+        "b76c6b8429e1a2f5da02b3f8052e7c9d5aa72ed4c4f5d794b6eaf8b806901d14",
+        "d9703ea376859717031d10848e986c8fa39d03eabf23d0ade803f8d324a0c1f0",
+        "dd30f469ef0bf155c5757b601864042c06bb5e779fb1d396491131630e35e59e"
+      ],
+      "gt_source": "ocr（稳定短动作文字 + 位置聚类，漂移<=8px）",
+      "label_nature": "derived（弱监督，非人工标注）",
+      "status": "no_template_configured"
+    },
+    {
+      "screen_id": "daily_training",
+      "button_text": "前往",
+      "rect": [
+        711,
+        811,
+        55,
+        33
+      ],
+      "frames": 6,
+      "drift_px": 0,
+      "frame_paths": [
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\d2_01.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\d2_02.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\d2_03.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\d2_04.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\d2_tmp.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dv_05_daily_c.png"
+      ],
+      "frame_sha256": [
+        "091f72b7c0c6b42d12a563494cd769feb920d7acca12aa9f39bcbf355bb8cda2",
+        "3a509607bf9acd1beb9114c83bb87216adad42e2cfc4def9ecf037ab9a79f5b5",
+        "54bb284c5e41e5ed84ef2a2999e4fac5dd38075ef158fc3aace7b2e8c867333a",
+        "b76c6b8429e1a2f5da02b3f8052e7c9d5aa72ed4c4f5d794b6eaf8b806901d14",
+        "d9703ea376859717031d10848e986c8fa39d03eabf23d0ade803f8d324a0c1f0",
+        "dd30f469ef0bf155c5757b601864042c06bb5e779fb1d396491131630e35e59e"
+      ],
+      "gt_source": "ocr（稳定短动作文字 + 位置聚类，漂移<=8px）",
+      "label_nature": "derived（弱监督，非人工标注）",
+      "status": "measured",
+      "template_id": "eval/daily_training/btn_goto_real",
+      "rect_used": [
+        711,
+        811,
+        55,
+        33
+      ],
+      "hits": 6,
+      "gt_frames": 6,
+      "recall": 1.0,
+      "min_score": 1.0,
+      "mean_score": 1.0,
+      "negative_max": 0.3975,
+      "negative_top": [
+        {
+          "score": 0.3975,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\current_state_probe.png"
+        },
+        {
+          "score": 0.3969,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\se_tmp.png"
+        },
+        {
+          "score": 0.3969,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\so_tmp.png"
+        }
+      ],
+      "cross_screen_fp": false,
+      "same_screen_duplicate": false
+    },
+    {
+      "screen_id": "esc_menu",
+      "button_text": "图像设置",
+      "rect": [
+        99,
+        141,
+        117,
+        37
+      ],
+      "frames": 6,
+      "drift_px": 3,
+      "frame_paths": [
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\current_state3.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dt_00.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\mm_01_settings.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\mm_02.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\mm_03.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\mm_04.png"
+      ],
+      "frame_sha256": [
+        "21f7d2aac47bb68a031d5594635dd87e7e6019decb42dbb2a4d33b6ccfd1196d",
+        "4cad3e02e32e3edced3ff8dc97bec20be14f09ec20ab9e4d17f8c5b752b42c7e",
+        "60873379cc0913b73235386b8c978ca722d49c4f4872bb925c8e7cee916b5c03",
+        "63c85b812b26e357dab6c3b8c533e6b16d419a7c44ea788130a5382961071014",
+        "704bc49fb3e2a9f03385a91b573c7b78708c2e6ca70e2af2e9b3226c2a03a5f1",
+        "eb452a2f8961a9a9e6d49fc962860e690af8ca1452a2f8e6cbdb560bda8bcbb5"
+      ],
+      "gt_source": "ocr（稳定短动作文字 + 位置聚类，漂移<=8px）",
+      "label_nature": "derived（弱监督，非人工标注）",
+      "status": "no_template_configured"
+    },
+    {
+      "screen_id": "daily_training",
+      "button_text": "前往",
+      "rect": [
+        1048,
+        812,
+        52,
+        31
+      ],
+      "frames": 5,
+      "drift_px": 0,
+      "frame_paths": [
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\d2_01.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\d2_02.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\d2_03.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\d2_04.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\d2_tmp.png"
+      ],
+      "frame_sha256": [
+        "3a509607bf9acd1beb9114c83bb87216adad42e2cfc4def9ecf037ab9a79f5b5",
+        "54bb284c5e41e5ed84ef2a2999e4fac5dd38075ef158fc3aace7b2e8c867333a",
+        "b76c6b8429e1a2f5da02b3f8052e7c9d5aa72ed4c4f5d794b6eaf8b806901d14",
+        "d9703ea376859717031d10848e986c8fa39d03eabf23d0ade803f8d324a0c1f0",
+        "dd30f469ef0bf155c5757b601864042c06bb5e779fb1d396491131630e35e59e"
+      ],
+      "gt_source": "ocr（稳定短动作文字 + 位置聚类，漂移<=8px）",
+      "label_nature": "derived（弱监督，非人工标注）",
+      "status": "measured",
+      "template_id": "eval/daily_training/btn_goto_real",
+      "rect_used": [
+        711,
+        811,
+        55,
+        33
+      ],
+      "hits": 5,
+      "gt_frames": 5,
+      "recall": 1.0,
+      "min_score": 1.0,
+      "mean_score": 1.0,
+      "negative_max": 1.0,
+      "negative_top": [
+        {
+          "score": 1.0,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dv_05_daily_c.png"
+        },
+        {
+          "score": 0.3975,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\current_state_probe.png"
+        },
+        {
+          "score": 0.3969,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\se_tmp.png"
+        }
+      ],
+      "cross_screen_fp": false,
+      "same_screen_duplicate": true
+    },
+    {
+      "screen_id": "daily_training",
+      "button_text": "领取",
+      "rect": [
+        378,
+        813,
+        54,
+        30
+      ],
+      "frames": 5,
+      "drift_px": 1,
+      "frame_paths": [
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\d2_01.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\d2_02.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\d2_03.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\d2_04.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\d2_tmp.png"
+      ],
+      "frame_sha256": [
+        "3a509607bf9acd1beb9114c83bb87216adad42e2cfc4def9ecf037ab9a79f5b5",
+        "54bb284c5e41e5ed84ef2a2999e4fac5dd38075ef158fc3aace7b2e8c867333a",
+        "b76c6b8429e1a2f5da02b3f8052e7c9d5aa72ed4c4f5d794b6eaf8b806901d14",
+        "d9703ea376859717031d10848e986c8fa39d03eabf23d0ade803f8d324a0c1f0",
+        "dd30f469ef0bf155c5757b601864042c06bb5e779fb1d396491131630e35e59e"
+      ],
+      "gt_source": "ocr（稳定短动作文字 + 位置聚类，漂移<=8px）",
+      "label_nature": "derived（弱监督，非人工标注）",
+      "status": "measured",
+      "template_id": "eval/daily_training/btn_claim_real",
+      "rect_used": [
+        378,
+        813,
+        54,
+        30
+      ],
+      "hits": 5,
+      "gt_frames": 5,
+      "recall": 1.0,
+      "min_score": 0.999,
+      "mean_score": 0.9993,
+      "negative_max": 0.4305,
+      "negative_top": [
+        {
+          "score": 0.4305,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dv_05_daily_c.png"
+        },
+        {
+          "score": 0.4099,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dr_01_reward.png"
+        },
+        {
+          "score": 0.4033,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dr_02_after.png"
+        }
+      ],
+      "cross_screen_fp": false,
+      "same_screen_duplicate": false
+    },
+    {
+      "screen_id": "phone_menu",
+      "button_text": "合成材料",
+      "rect": [
+        943,
+        156,
+        106,
+        35
+      ],
+      "frames": 4,
+      "drift_px": 1,
+      "frame_paths": [
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dp_02_assign.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_45_map_tab2.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_46_map_tab3.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_47_map_zoom.png"
+      ],
+      "frame_sha256": [
+        "06f4ccbeb9983b9d5b4e56888f89626d616321ff19f9668f648c5d6ed9265554",
+        "12dfc3204eaf254f5214f0890db04516dde95b1f0dec017cff0c9c75fb3d40dd",
+        "49fe3699b63ee9ade7ff0900e28c9be6ab5a9602c01b32ec95f3d7d2515edca2",
+        "cbd85415101b6a1156c35062cdfc0ec19daec1a5be0c8e2aedf4d6c654728d78"
+      ],
+      "gt_source": "ocr（稳定短动作文字 + 位置聚类，漂移<=8px）",
+      "label_nature": "derived（弱监督，非人工标注）",
+      "status": "no_template_configured"
+    },
+    {
+      "screen_id": "phone_menu",
+      "button_text": "领取奖励",
+      "rect": [
+        1457,
+        910,
+        120,
+        34
+      ],
+      "frames": 4,
+      "drift_px": 2,
+      "frame_paths": [
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dp_02_assign.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_45_map_tab2.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_46_map_tab3.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_47_map_zoom.png"
+      ],
+      "frame_sha256": [
+        "06f4ccbeb9983b9d5b4e56888f89626d616321ff19f9668f648c5d6ed9265554",
+        "12dfc3204eaf254f5214f0890db04516dde95b1f0dec017cff0c9c75fb3d40dd",
+        "49fe3699b63ee9ade7ff0900e28c9be6ab5a9602c01b32ec95f3d7d2515edca2",
+        "cbd85415101b6a1156c35062cdfc0ec19daec1a5be0c8e2aedf4d6c654728d78"
+      ],
+      "gt_source": "ocr（稳定短动作文字 + 位置聚类，漂移<=8px）",
+      "label_nature": "derived（弱监督，非人工标注）",
+      "status": "no_template_configured"
+    },
+    {
+      "screen_id": "travel_stories",
+      "button_text": "前往装备",
+      "rect": [
+        1446,
+        738,
+        107,
+        30
+      ],
+      "frames": 3,
+      "drift_px": 0,
+      "frame_paths": [
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\se_04.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\si_04.png",
+        "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\so_04.png"
+      ],
+      "frame_sha256": [
+        "6417d5b4e22d30a8cab10af56dd2aabf30c84f3655abebbdfc72235bf4830597",
+        "8616f1ca55d80f18b19c2d2110b66ca2c763402b073dc7972d4a27e4b5025b46",
+        "b46e560ab537f8cfef9eae3a74f0e6d032b224c502a37d9127ab9bbd560fae7a"
+      ],
+      "gt_source": "ocr（稳定短动作文字 + 位置聚类，漂移<=8px）",
+      "label_nature": "derived（弱监督，非人工标注）",
+      "status": "no_template_configured"
+    }
+  ]
+}

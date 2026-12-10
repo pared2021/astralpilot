@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "mode": "astralpilot_round_state",
+  "round_id": "round18",
+  "generated_at": "2026-12-13T03:00:00+08:00",
+  "root": "D:\\xiix",
+  "status": "button_recall_measurable",
+  "phase": "complete_local_commit_only",
+  "plan_gate": {
+    "passed": true,
+    "auto_selected": false,
+    "user_confirmed": false,
+    "selected": "G10 按钮级真值 schema + 召回评测器（把最后一个不可测的阈值变成可测）",
+    "evidence": "data/reports/round18/plan.md"
+  },
+  "hypothesis": "界面可点击控件在 OCR 文本上是稳定短动作词，按文字+位置聚类即可当按钮真值；用真实按钮模板做检测器就能测出按钮级召回。",
+  "minimal_function": "建立按钮级真值 schema + 构建器 + 召回评测器，并在真实语料上实测出第一个按钮召回数字。",
+  "raw_materials": [
+    "round17 的 206 帧弱标注真实帧 + 281 帧 OCR 结果",
+    "data/reports/round17/manifest_weak_186.json"
+  ],
+  "success_criteria": [
+    "按钮真值可复算且带像素矩形与帧列表",
+    "召回数字有分母、有负对照",
+    "跨界面误命中为 0",
+    "评测资产不进正式素材库",
+    "全量回归退出码 0"
+  ],
+  "failure_criteria": [
+    "把无标签帧当负样本",
+    "把弱监督真值当人工标注",
+    "把评测资产混进正式素材库"
+  ],
+  "implementation_files": [
+    "scripts/build_button_gt.py",
+    "scripts/evaluate_button_recall.py",
+    "tests/test_button_recall_metric.py",
+    "data/reports/round18/"
+  ],
+  "measured_results": {
+    "button_ground_truth": {
+      "buttons": 23,
+      "by_screen": {
+        "daily_training": 8,
+        "travel_stories": 5,
+        "phone_menu": 4,
+        "mail": 3,
+        "esc_menu": 2,
+        "task_menu": 1
+      },
+      "gt_source": "OCR 稳定短动作文字（长度<=6）+ 同界面位置聚类（漂移<=8px）",
+      "label_nature": "derived（弱监督，非人工标注）",
+      "evidence": "data/reports/round18/button_gt.json"
+    },
+    "button_recall": {
+      "buttons_measured": 15,
+      "gt_button_instances": 245,
+      "hits": 225,
+      "button_recall": 0.9184,
+      "cross_screen_false_positive": 0,
+      "same_screen_duplicate": 1,
+      "lowest_entry": "daily_training 前往 9/29（min 0.2139）——同页多个同形按钮 + 启用/禁用态",
+      "note": "按按钮实例计（每个按钮在它出现的每一帧算一个正样本）",
+      "evidence": "data/reports/round18/button_recall.json"
+    },
+    "four_thresholds_status": {
+      "screen_top1_weak206_ocr_path": 0.845,
+      "screen_top1_weak206_fast_path": 0.718,
+      "key_button_recall": 0.9184,
+      "unknown_reject_nn": 0.909,
+      "latency_ms_p50_product": 19.81,
+      "note": "四个阈值第一次同时有实测数字（仍待用户确认冻结口径）"
+    },
+    "full_regression": {
+      "tests": null,
+      "passed": null,
+      "skipped": null,
+      "failed": null,
+      "errors": null,
+      "seconds": null,
+      "exit_code": null,
+      "log": "data/reports/round18/full_regression.log",
+      "junit": "data/reports/round18/full_regression.junit.xml",
+      "note": "待回填"
+    }
+  },
+  "known_limitations": [
+    "按钮真值是 OCR 弱监督（derived），且与模板同会话 → 不是跨会话泛化证据",
+    "按钮检测是文字级：同界面多个同形按钮无法区分实例（daily_training 前往 9/29）",
+    "按钮模板只作评测资产（data/reports/round18/button_templates/），刻意没接进正式素材库（跨界面同形风险）",
+    "23 个真值按钮里只有 15 个能测",
+    "esc_menu / dialog 仍无真实锚点；真实素材按既有 .gitignore 只在本地",
+    "阈值冻结口径仍待用户确认（freeze_proposal_v2.json 已含 206 帧基线）"
+  ],
+  "safety": {
+    "mode": "learning_first_read_only",
+    "real_input_authorized": false,
+    "keyboard_mouse_input_sent": false,
+    "game_window_connected": false,
+    "note": "本轮只读 + 评测资产：未连游戏、未采集、未发送任何输入；误登记进正式索引的 10 条按钮模板已清理复原。"
+  },
+  "github_sync": {
+    "status": "pending",
+    "pushed": false,
+    "branch": "main",
+    "reason_not_pushed": "推送属外部可见动作，尚未取得用户确认；本地提交已就绪。"
+  },
+  "next_candidates": [
+    {
+      "id": "G15",
+      "title": "按钮实例级识别",
+      "note": "用按钮周边上下文（图标/边框/行位置）代替纯文字裁剪，区分同界面的同形按钮实例"
+    },
+    {
+      "id": "F",
+      "title": "跨会话真实素材采集（需用户配合）",
+      "note": "补 esc_menu / dialog / travel_stories 三个界面，并人工标注按钮，把 derived 真值升级成人工真值"
+    },
+    {
+      "id": "G14",
+      "title": "阈值冻结口径定档",
+      "note": "四个阈值第一次同时有实测数字：top-1 0.845（快路径 0.718）/ 按钮召回 0.9184 / 拒识 0.909 / 延迟 p50 19.8ms"
+    }
+  ],
+  "resume": {
+    "command": "/goal resume",
+    "first_action": "读 data/reports/round18/round18_state.json 与 data/reports/round13/freeze_proposal_v2.json；先确认阈值口径，再选 G15 / F。"
+  }
+}
