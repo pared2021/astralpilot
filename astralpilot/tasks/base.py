@@ -59,6 +59,10 @@ class TaskContext:
     options: dict[str, Any] = field(default_factory=dict)
     #: 环境真值（仅合成环境可用；真实运行时为空，任务不得依赖它做决策）
     truth: dict[str, Any] = field(default_factory=dict)
+    #: 因同名控件歧义而**拒绝点击**的次数（每任务计数，不跨任务污染；硬线相关）
+    ambiguity_refusals: int = 0
+    #: 最近一次拒绝的原因（人话）
+    ambiguity_last_reason: str = ""
     messages: list[str] = field(default_factory=list)
 
     def log(self, msg: str) -> None:

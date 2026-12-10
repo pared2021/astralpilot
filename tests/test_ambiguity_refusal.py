@@ -1,9 +1,8 @@
-"""G17：同名控件歧义无法消歧时，**拒绝点击**（不可逆动作的最后一道闸）。"""
+"""G22：同名控件歧义无法消歧时，**拒绝点击**（不可逆动作的最后一道闸）；计数是**每任务**的。"""
 from __future__ import annotations
 
 import numpy as np
 
-import astralpilot.tasks.common as common
 from astralpilot.core.types import Frame, OcrHit, Perception, Rect
 from astralpilot.tasks.base import TaskContext
 from astralpilot.tasks.common import find_control
@@ -33,16 +32,17 @@ def _ctx(perc: Perception) -> TaskContext:
 
 
 def test_ambiguity_without_expected_position_is_refused() -> None:
-    """知道控件该长在哪、但候选都不在那儿 → 拒绝点（而不是点第一个）。"""
+    """知道控件该长在哪、但候选都不在那儿 -> 拒绝（并记在**本任务**上）。"""
     store = _Store({"real/daily_training/btn_goto_real": _Asset("前往", "前往", "button", Rect(700, 800, 55, 33))})
     frame = Frame(np.zeros((1080, 1920, 3), np.uint8))
     perc = Perception(frame, texts=[
         OcrHit(text="前往", rect=Rect(400, 805, 50, 30), score=0.99),
         OcrHit(text="前往", rect=Rect(1200, 805, 50, 30), score=0.98),
     ])
-    before = common.AMBIGUOUS_REFUSALS
-    assert find_control(_ctx(perc), ["前往"], store=store) is None
-    assert common.AMBIGUOUS_REFUSALS == before + 1
+    ctx = _ctx(perc)
+    assert find_control(ctx, ["前往"], store=store) is None
+    assert ctx.ambiguity_refusals == 1
+    assert "期望位置" in ctx.ambiguity_last_reason
 
 
 def test_resolvable_ambiguity_still_clicks() -> None:
@@ -52,8 +52,10 @@ def test_resolvable_ambiguity_still_clicks() -> None:
         OcrHit(text="前往", rect=Rect(400, 805, 50, 30), score=0.99),
         OcrHit(text="前往", rect=Rect(718, 808, 50, 30), score=0.98),
     ])
-    pt = find_control(_ctx(perc), ["前往"], store=store)
+    ctx = _ctx(perc)
+    pt = find_control(ctx, ["前往"], store=store)
     assert pt is not None and pt[0] >= 700 and pt[0] <= 770, pt
+    assert ctx.ambiguity_refusals == 0
 
 
 def test_no_expected_position_keeps_old_behavior() -> None:
@@ -64,5 +66,23 @@ def test_no_expected_position_keeps_old_behavior() -> None:
         OcrHit(text="前往", rect=Rect(400, 805, 50, 30), score=0.99),
         OcrHit(text="前往", rect=Rect(1200, 805, 50, 30), score=0.98),
     ])
-    pt = find_control(_ctx(perc), ["前往"], store=store)
+    ctx = _ctx(perc)
+    pt = find_control(ctx, ["前往"], store=store)
     assert pt is not None
+    assert ctx.ambiguity_refusals == 0
+
+
+def test_counters_are_per_task_not_process_global() -> None:
+    """两个任务各拒一次 -> 各自计数，互不污染（第一屏与工作台可能在同一进程各跑任务）。"""
+    store = _Store({"real/daily_training/btn_goto_real": _Asset("前往", "前往", "button", Rect(700, 800, 55, 33))})
+    frame = Frame(np.zeros((1080, 1920, 3), np.uint8))
+    perc = Perception(frame, texts=[
+        OcrHit(text="前往", rect=Rect(400, 805, 50, 30), score=0.99),
+        OcrHit(text="前往", rect=Rect(1200, 805, 50, 30), score=0.98),
+    ])
+    first = _ctx(perc)
+    second = _ctx(perc)
+    find_control(first, ["前往"], store=store)
+    find_control(second, ["前往"], store=store)
+    assert first.ambiguity_refusals == 1
+    assert second.ambiguity_refusals == 1

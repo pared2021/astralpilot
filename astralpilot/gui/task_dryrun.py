@@ -131,10 +131,6 @@ def run_task_dryrun(
     """在合成环境里跑一遍任务链，返回后置条件判定结果。"""
     if task_id not in TASK_SCENARIO:
         raise ValueError(f"未知任务：{task_id}")
-    # 本轮重新计数（歧义拒绝是"本轮"的安全指标）
-    from astralpilot.tasks.common import reset_ambiguity_stats
-
-    reset_ambiguity_stats()
     from mockgame.env import MockHSREnv
 
     from astralpilot.core.types import TaskStatus
@@ -164,15 +160,14 @@ def run_task_dryrun(
     verdict_ok = status_ok and all(item["passed"] for item in conditions)
     unmet = [item["name"] for item in conditions if not item["passed"]]
     unmet += _unmet_items(task_id, data)
-    # 安全侧可观测：同名控件歧义而拒绝点击的次数（硬线相关）
-    from astralpilot.tasks.common import ambiguity_stats
-
-    refusal_stats = ambiguity_stats()
+    # 安全侧可观测：同名控件歧义而拒绝点击的次数（硬线相关；每任务计数，来自引擎 metrics）
+    refusal_count = int(metrics.get("ambiguity_refusals") or 0)
+    refusal_reason = str(metrics.get("ambiguity_last_reason") or "")
 
     return {
         "task_id": task_id,
-        "ambiguity_refusals": int(refusal_stats.get("refusals") or 0),
-        "ambiguity_last_reason": str(refusal_stats.get("last_reason") or ""),
+        "ambiguity_refusals": refusal_count,
+        "ambiguity_last_reason": refusal_reason,
         "task_name": TASK_CN_NAME.get(task_id, task_id),
         "environment": "synthetic",
         "environment_note": "合成环境（合成画面 + mock 控制器）；验证任务链逻辑与判定口径，不是真实游戏结果",

@@ -416,6 +416,8 @@ class FirstScreenWindow(QMainWindow):
         self._frozen = False
         self._failed = False
         self._current_task = TASK_ENTRIES[0][0]
+        self._refusal_count = 0
+        self._refusal_reason = ""
 
         self._build_ui()
         self._set_task_labels(TASK_ENTRIES[0][0])
@@ -965,6 +967,8 @@ class FirstScreenWindow(QMainWindow):
         reason = str(data.get("last_reason") or "")
         if count <= 0:
             return
+        self._refusal_count = count
+        self._refusal_reason = reason
         if reason:
             self.lb_refusals.setText(f"{count} 次（同名控件歧义，未点击）\n{reason}")
         else:
@@ -974,19 +978,18 @@ class FirstScreenWindow(QMainWindow):
                     task_id=str(data.get("task_id") or ""))
 
     def _refresh_refusals(self, result: dict | None = None) -> None:
-        """安全侧计数：同名控件歧义而**拒绝点击**的次数（硬线相关，必须让用户看见）。"""
+        """安全侧计数：同名控件歧义而**拒绝点击**的次数（硬线相关，必须让用户看见）。
+
+        计数是**每任务**的（挂在 TaskContext 上），这里保留本窗口最后一次看到的值。
+        """
         if result is not None:
             count = int(result.get("ambiguity_refusals") or 0)
             reason = str(result.get("ambiguity_last_reason") or "")
+            self._refusal_count = count
+            self._refusal_reason = reason
         else:
-            try:
-                from astralpilot.tasks.common import ambiguity_stats
-
-                stats = ambiguity_stats()
-            except Exception:  # noqa: BLE001
-                stats = {}
-            count = int(stats.get("refusals") or 0)
-            reason = str(stats.get("last_reason") or "")
+            count = int(self._refusal_count)
+            reason = self._refusal_reason
         if count <= 0:
             self.lb_refusals.setText("0 次（同名控件歧义，未点击）")
         else:

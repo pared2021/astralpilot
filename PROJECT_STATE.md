@@ -1,6 +1,16 @@
 # AstralPilot / Marvis 当前执行状态
 
 
+## 2026-12-13 round26 状态（最新）
+
+- 本轮：**G22 拒绝计数从"进程级全局"改成"每任务"**。状态文件：`data/reports/round26/round26_state.json`；六节报告：`data/reports/round26/report.md`。
+- **为什么要改**：第一屏的 dry-run 与工作台的任务**可能在同一进程各跑各的任务**；用进程级全局时，A 任务的一次拒绝会显示在 B 任务的界面上 —— 计数语义错、会误导对硬线的判断。
+- **改法**：计数挂到 `TaskContext`（`ambiguity_refusals` / `ambiguity_last_reason`）；引擎按 ctx 增量发事件；任务结束把次数写进 progress.metrics；第一屏 / dry-run / 工作台都读同一份"本任务"的数。旧全局（`AMBIGUOUS_REFUSALS` 等）已删除，全仓检索残留 0。
+- **实测**：11 条相关测试通过（含新增"两任务各拒一次互不污染"）；合成四类任务链 4/4；全量回归见状态文件。
+- 已知限制：真实按钮类模板还没进正式库 → 真机上暂时不会产生拒绝；计数是任务内累计；真机未验证。
+- 安全：只读，0 次真实键鼠输入，未连游戏，未推 GitHub。
+- 下一轮候选：**F 跨会话真实素材采集（需用户配合）** / **G23 拒绝原因结构化** / **G14 阈值冻结口径定档**。
+
 ## 2026-12-13 round25 状态（最新）
 
 - 本轮：**G21 工作台也展示「安全拒绝」**。状态文件：`data/reports/round25/round25_state.json`；六节报告：`data/reports/round25/report.md`。

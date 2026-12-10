@@ -19,22 +19,8 @@ log = get_logger("tasks.common")
 
 _NUM = re.compile(r"-?\d+")
 
-#: 因同名控件歧义而**拒绝点击**的次数（可观测；硬线相关的安全计数）
-AMBIGUOUS_REFUSALS = 0
-#: 最近一次拒绝的原因（给人看的）
-LAST_REFUSAL_REASON = ""
-
-
-def ambiguity_stats() -> dict[str, object]:
-    """歧义拒绝的可观测统计（第一屏与审计都要显示它）。"""
-    return {"refusals": AMBIGUOUS_REFUSALS, "last_reason": LAST_REFUSAL_REASON}
-
-
-def reset_ambiguity_stats() -> None:
-    """清零（每轮任务开始前调用，保证计数是"本轮"的）。"""
-    global AMBIGUOUS_REFUSALS, LAST_REFUSAL_REASON
-    AMBIGUOUS_REFUSALS = 0
-    LAST_REFUSAL_REASON = ""
+#: 歧义拒绝的计数放在 **TaskContext** 上（每任务一份），不用模块全局：
+#: 第一屏的 dry-run 与工作台的任务可能在同一进程各跑各的任务，用全局会互相污染。
 
 
 def _expected_rects(store: AssetStore | None, keywords: Sequence[str]) -> list[Rect]:
@@ -130,12 +116,11 @@ def find_control(
                 return picked[0][0].center
             # 知道这个控件"该长在哪"，但没有一个候选落在那儿 → 那些命中是**别的实例**。
             # 此时取第一个就是在点错东西（领取/删除这类不可逆操作尤其危险）→ 拒绝执行。
-            global AMBIGUOUS_REFUSALS, LAST_REFUSAL_REASON
-            AMBIGUOUS_REFUSALS += 1
-            LAST_REFUSAL_REASON = (
+            ctx.ambiguity_refusals += 1
+            ctx.ambiguity_last_reason = (
                 f"{'/'.join(kws)} 命中 {len(ocr_cands)} 个同名候选，但都不在期望位置 "
                 f"{[(r.x, r.y, r.w, r.h) for r in expected]}，已拒绝点击")
-            log.warning("同名控件歧义拒绝：%s", LAST_REFUSAL_REASON)
+            log.warning("同名控件歧义拒绝：%s", ctx.ambiguity_last_reason)
             return None
         log.debug("同形控件歧义：%s 命中 %d 个且无期望位置可用，取第一个", kws, len(ocr_cands))
         return ocr_cands[0][0].center

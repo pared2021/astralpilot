@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-12-10T19:20:59.496755+00:00",
+  "algorithm": "SHA-256",
+  "files": {
+    "astralpilot/tasks/base.py": "1539f327611996983e02ec801c88a88ebb597b99b91c2f4bdbf3e895fa0f1c1c",
+    "astralpilot/tasks/common.py": "f09a0121bf3a6ae5c79d83f1f7d3441712459db6007211da45b647934e70a385",
+    "astralpilot/runtime/engine.py": "312fc4f9a0429b68c073b02b5e8fa5610fc01d6ccb78f324ca89ac04858cd6bb",
+    "astralpilot/gui/task_dryrun.py": "8a7d107621724f5627650e625a9357f5f27b27a39237f54d8d6bb4e74a7ad1c5",
+    "astralpilot/gui/first_screen.py": "bc99d191bea22755f2e02ca3c14d9d8c2dd49beb64f8bd8df42f3980cb8bd03a",
+    "tests/test_ambiguity_refusal.py": "9e89838f12dd95896a3c2441ea271e5ecf6eece579cedff01aab1d4f98ea752e",
+    "tests/test_refusal_visibility.py": "46bc0030da08f4d968330f49f4ecad28f82d84d3c7043186bb29558fc3725daf",
+    "tests/test_control_refusal_event.py": "bb4067457e3d87890f2d5a5fddd153bce49c226b530231501fdf11ca3b776206",
+    "data/reports/round26/plan.md": "a90e6ae34447a5fb52032360b841ff2cdaf3fca7e84de884230a13dc5750da26",
+    "data/reports/round26/report.md": "22ef76c6388416049334c8a6c6d649e9badba7bbb2f7aa396d62cbdf1318a422",
+    "data/reports/round26/round26_state.json": "7659f803f00bc89442d3d09772487c2dc627f39a7dc1a30f4f5e9b5a70032a86",
+    "data/reports/round26/mock_dryruns.log": "afd53c1176b3751efb79d66bc5654449924868f655de0b49ca2e1413878bd61c",
+    "data/reports/round26/full_regression.log": "bc1f56d39b33aa76cdf99ac53c0172927311cf51c65d28dad390d78da9d435dc",
+    "data/reports/round26/full_regression.junit.xml": "d8ed25b29c84186da936fca448c92d19756de287204f14b94acb67f046faaff1"
+  }
+}
