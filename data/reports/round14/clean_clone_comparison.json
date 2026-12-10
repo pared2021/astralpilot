@@ -1,0 +1,46 @@
+{
+  "generated_at": "2026-12-10T14:45:43.586192+00:00",
+  "method": "两个独立干净克隆各跑一次全量：round12 基线克隆(377f3b5) vs round14 克隆(b036c40)；外加同一克隆内 A/B 切换 tests/test_real_login_anchor.py 的两个版本。",
+  "round12_baseline_clone": {
+    "head": "377f3b5",
+    "failures_total": 25,
+    "failures_by_file": {
+      "tests/test_audit_objective_rounds.py": 1,
+      "tests/test_daily_flow.py": 2,
+      "tests/test_evaluate_new_model_probe.py": 1,
+      "tests/test_first_screen_import.py": 3,
+      "tests/test_objective_completion_audit.py": 14,
+      "tests/test_real_mode_tools.py": 2,
+      "tests/test_task_menu_integration.py": 1,
+      "tests/test_world_recognition.py": 1
+    }
+  },
+  "round14_clone": {
+    "head": "b036c40",
+    "failures_total": 25,
+    "failures_by_file": {
+      "tests/test_audit_objective_rounds.py": 1,
+      "tests/test_daily_flow.py": 2,
+      "tests/test_evaluate_new_model_probe.py": 1,
+      "tests/test_first_screen_import.py": 3,
+      "tests/test_objective_completion_audit.py": 14,
+      "tests/test_real_mode_tools.py": 2,
+      "tests/test_task_menu_integration.py": 1,
+      "tests/test_world_recognition.py": 1
+    },
+    "new_file_failures": 0
+  },
+  "delta": {
+    "introduced_by_round14": 0,
+    "new_test_file_failures_before_fix": 4,
+    "new_test_file_failures_after_fix": 0,
+    "ab_same_clone": {
+      "before_round13_test_file": "4 failed",
+      "after_round14_test_file": "2 passed + 6 skipped + 0 failed"
+    }
+  },
+  "conclusion": [
+    "round14 把本项目在干净克隆里新增的失败从 4 条降到 0 条；克隆里剩下的失败全部是",
+    "既有失败（依赖被 .gitignore 排除的真实素材），round12 基线克隆同样存在。"
+  ]
+}

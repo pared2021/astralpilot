@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "mode": "astralpilot_round_state",
+  "round_id": "round14",
+  "generated_at": "2026-12-10T22:50:00+08:00",
+  "root": "D:\\xiix",
+  "status": "evidence_hardened",
+  "phase": "complete_local_commit_only",
+  "plan_gate": {
+    "passed": true,
+    "auto_selected": false,
+    "user_confirmed": false,
+    "selected": "收口 round13 独立复核的 9 条发现（clean-clone 守卫 + 过期佐证 + 空跑探针 + 数字口径）",
+    "evidence": "data/reports/round14/plan.md"
+  },
+  "hypothesis": "round13 的核心结论正确，但支撑它的证据与口径有 5 处不严谨；补齐后结论在工作树与干净克隆两个口径下都成立。",
+  "minimal_function": "只修证据与口径，不改识别能力：补 skip 守卫、重生成佐证、修探针 glob、统一对外数字口径、补三条限定。",
+  "raw_materials": [
+    "verifier 子代理报告（VERDICT: PARTIAL，9 条发现）",
+    "tests/test_real_login_anchor.py",
+    "data/reports/round13/",
+    "scripts/build_screen_graph.py"
+  ],
+  "success_criteria": [
+    "工作树全量回归退出码 0",
+    "干净克隆里本轮新增测试由 fail 变 skip，不再引入新失败",
+    "生成器产物与入库 login/map 节点逐字段一致",
+    "错窗负对照拿到真实分值",
+    "报告与冻结提案补齐独立复核要求的三条限定"
+  ],
+  "failure_criteria": [
+    "靠改口径掩盖复核发现",
+    "干净克隆仍然被本轮改动弄红",
+    "把未修的发现写成已修"
+  ],
+  "implementation_files": [
+    "tests/test_real_login_anchor.py",
+    "data/reports/round13/_probe_crops.py",
+    "data/reports/round13/screens_regenerated.yaml",
+    "data/reports/round13/{report.md,round13_state.json,freeze_proposal_v2.json}",
+    "data/reports/round14/"
+  ],
+  "measured_results": {
+    "independent_review": {
+      "verdict": "PARTIAL",
+      "confirmed_by_reviewer": [
+        "真实标题屏 12/12 判成 login",
+        "真实非登录帧 0 误判（33 张）",
+        "模板匹配耗时无回归（Δmedian 1.6ms，噪声内）",
+        "生成器确定性一致",
+        "工作树全量回归 exit 0 / 1983 条"
+      ]
+    },
+    "fixes_applied": [
+      "clean-clone 守卫：依赖本地真实素材的用例改为 skip（范式同 tests/test_frozen_real_test_set.py）",
+      "错窗负对照拆成独立用例，且要求真的找到帧",
+      "_probe_crops.py 错窗 glob 修好并重跑：0.161 / 0.2463",
+      "screens_regenerated.yaml 用现版生成器重生成；login/map 与生成器逐字段一致",
+      "负对照分值补全三档口径；freeze_proposal min_score 0.9997 -> 0.9939"
+    ],
+    "clean_clone_check": {
+      "clone": "git clone D:/xiix（临时目录）",
+      "missing_in_clone": [
+        "assets/templates/real/",
+        "data/real_frames/",
+        "data/real_captures/"
+      ],
+      "new_test_file_result": "6 passed + 6 skipped + 0 failed（round13 时 4 failed）",
+      "full_suite_failing_files": [
+        "tests/test_audit_objective_rounds.py",
+        "tests/test_daily_flow.py",
+        "tests/test_evaluate_new_model_probe.py",
+        "tests/test_first_screen_import.py",
+        "tests/test_objective_completion_audit.py",
+        "tests/test_real_mode_tools.py",
+        "tests/test_task_menu_integration.py",
+        "tests/test_world_recognition.py"
+      ],
+      "full_suite_failing_files_note": "均为既有失败（依赖被 gitignore 的真实素材），不含本轮新增文件；round12 基线克隆同样红",
+      "round12_baseline_clone_failures_total": 25,
+      "round14_clone_failures_total": 25,
+      "delta_introduced_by_round14": 0,
+      "ab_same_clone": {
+        "before_round13_test_file": "4 failed",
+        "after_round14_test_file": "2 passed + 6 skipped + 0 failed"
+      },
+      "evidence": "data/reports/round14/clean_clone_comparison.json"
+    },
+    "generator_consistency": {
+      "evidence": "data/reports/round14/screens_regen_diff.json",
+      "login_identical": true,
+      "map_identical": true,
+      "pre_existing_drift_nodes": [
+        "daily_training",
+        "mail",
+        "phone_menu"
+      ],
+      "note": "三个漂移节点 HEAD 即存在，非 round13/round14 引入；本轮不追平以免混入无关改动"
+    },
+    "negative_control": {
+      "roi_pad60": {
+        "icon_update_real": 0.311,
+        "icon_logout_real": 0.358
+      },
+      "full_frame_conservative": 0.5488,
+      "live_session_frames": 0.6449,
+      "wrong_window_desktop": {
+        "icon_update_real": 0.161,
+        "icon_logout_real": 0.2463
+      },
+      "threshold": 0.9,
+      "margin_under_conservative_measure": 0.2551
+    },
+    "full_regression": {
+      "tests": 1984,
+      "skipped": 8,
+      "failed": 0,
+      "errors": 0,
+      "seconds": 431.9,
+      "exit_code": 0,
+      "log": "data/reports/round14/full_regression.log",
+      "junit": "data/reports/round14/full_regression.junit.xml",
+      "note": "round13 的 1983 + 本轮新增 1 条错窗负对照独立用例"
+    }
+  },
+  "known_limitations": [
+    "干净克隆的全量套件仍红（既有 8 个测试文件依赖被 gitignore 的素材；round12 基线克隆同样红）",
+    "real/map/title_real 在真实 map 帧只打 0.8286 < 阈值 0.9 → map 的真实必需锚点目前是惰性的（map 实为 OCR 语义组识别）",
+    "login 11/11 仍是同会话近重复的功能证据，不是泛化证据",
+    "真实游戏内 esc_menu/设置类界面的同款图标误命中无真实样本可测（真实帧只有 7 类）",
+    "『全量回归 0 失败』只在工作树成立",
+    "按钮级召回仍不可测",
+    "阈值冻结口径仍待用户确认（freeze_proposal_v2.json，含三条必须写明的限定）"
+  ],
+  "safety": {
+    "mode": "learning_first_read_only",
+    "real_input_authorized": false,
+    "keyboard_mouse_input_sent": false,
+    "game_window_connected": false,
+    "note": "本轮只改测试守卫、证据与口径：未连游戏、未采集、未发送任何输入。"
+  },
+  "github_sync": {
+    "status": "pending",
+    "pushed": false,
+    "branch": "main",
+    "reason_not_pushed": "推送属外部可见动作，尚未取得用户确认；本地提交已就绪。"
+  },
+  "next_candidates": [
+    {
+      "id": "G9",
+      "title": "真实渲染否决的其余界面 + map 真实锚点生效",
+      "note": "mail / sign_in / chest_reward / popup / network_error / story_complete / battle_victory 仍只有 mock 必需锚点；map 的 real/map/title_real 阈值 0.9 太高（实测 0.8286），可降到 0.82 但需负对照复核"
+    },
+    {
+      "id": "G10",
+      "title": "按钮级召回评测器",
+      "note": "定义按钮级真值 schema + 召回计算 + 标注入口，让『关键按钮召回』从不可测变可测"
+    },
+    {
+      "id": "F",
+      "title": "跨会话真实素材采集（需用户配合）",
+      "note": "采新会话的登录/世界/地图帧，把 login 的 11/11 换成真正的跨会话证据"
+    }
+  ],
+  "resume": {
+    "command": "/goal resume",
+    "first_action": "读 data/reports/round14/round14_state.json 与 data/reports/round13/freeze_proposal_v2.json（三条限定）；先确认阈值口径，再选 G9 / G10 / F。"
+  }
+}

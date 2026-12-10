@@ -1,6 +1,17 @@
 # AstralPilot / Marvis 当前执行状态
 
 
+## 2026-12-10 round14 状态（最新）
+
+- 本轮：**收口 round13 独立复核的 9 条发现**（能力未变，证据口径收口）。状态文件：`data/reports/round14/round14_state.json`；六节报告：`data/reports/round14/report.md`；方案：`data/reports/round14/plan.md`。
+- 触发：round13 的独立 verifier 子代理给出 **VERDICT: PARTIAL**——核心结论（真实标题屏判成 login、真实非登录帧 0 误判、产品配置 p50 19.81ms、合成任务链 4/4）被独立复现并成立，但发现 9 条问题。
+- 已修 5 条：① 新测试补 **skip 守卫**（真实素材按 .gitignore 不入库，干净克隆里 fail → skip）；② 错窗负对照拆成独立用例并要求真的找到帧；③ `_probe_crops.py` 的错窗 glob 修好并重跑（0.161 / 0.2463，此前**空跑**）；④ `screens_regenerated.yaml` 用现版生成器重生成（旧档过期），login/map 与生成器**逐字段一致**；⑤ 负对照分值补全三档口径（全帧最保守 0.5488、live_session 0.6449、阈值 0.9 下余量 0.2551），冻结提案 min_score 0.9997 → **0.9939**。
+- 实测：工作树全量回归 **1984 条 / 0 失败 / 退出码 0**；**干净克隆**里新增测试 6 passed + 6 skipped + 0 failed（round13 时 4 failed），全量失败集合只剩 8 个**既有**测试文件（依赖 gitignore 素材，round12 基线克隆同样红）。
+- **必须写明的三条限定**（已写进冻结提案与报告）：login 11/11 只是同会话近重复的功能证据；**「识别到标题屏 → 按 Enter 进游戏」只在 mock 成立**（真实标题屏是「点击进入」，且历史实测 Enter/点击都被反作弊拦下，需用户手点）；**「全量回归 0 失败」只在工作树成立**。
+- 已知限制：干净克隆全量仍红（既有缺陷）；`real/map/title_real` 阈值 0.9 太高（实测 0.8286）→ map 的真实必需锚点目前是惰性的；真实游戏内 esc_menu 同款图标误命中**无样本可测**。
+- 安全口径不变：只读，0 次真实键鼠输入，未连游戏，未推 GitHub。
+- 下一轮候选：**G9 真实渲染否决的其余界面 + map 真实锚点生效** / **G10 按钮级召回评测器** / **F 跨会话真实素材采集（需用户配合）**。
+
 ## 2026-12-10 round13 状态（最新）
 
 - 本轮：**真实标题屏（登录界面）真实锚点 G8 + 真实渲染否决口径修复**。状态文件：`data/reports/round13/round13_state.json`；六节报告：`data/reports/round13/report.md`；方案：`data/reports/round13/plan.md`。

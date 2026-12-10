@@ -1,0 +1,52 @@
+{
+  "committed_screens": 26,
+  "generated_screens": 26,
+  "diff_nodes": [
+    "daily_training",
+    "mail",
+    "phone_menu"
+  ],
+  "diff_node_count": 3,
+  "focus": {
+    "login": {
+      "identical": true,
+      "committed_required_anchors": [
+        "mock/login/title",
+        "real/login/icon_update_real"
+      ],
+      "generated_required_anchors": [
+        "mock/login/title",
+        "real/login/icon_update_real"
+      ]
+    },
+    "map": {
+      "identical": true,
+      "committed_required_anchors": [
+        "mock/map/title",
+        "real/map/title_real"
+      ],
+      "generated_required_anchors": [
+        "mock/map/title",
+        "real/map/title_real"
+      ]
+    },
+    "daily_training": {
+      "identical": false,
+      "committed_required_anchors": null,
+      "generated_required_anchors": null
+    },
+    "mail": {
+      "identical": false,
+      "committed_required_anchors": null,
+      "generated_required_anchors": null
+    },
+    "phone_menu": {
+      "identical": false,
+      "committed_required_anchors": null,
+      "generated_required_anchors": null
+    }
+  },
+  "login_identical": true,
+  "map_identical": true,
+  "note": "diff_nodes 是生成器复现不了的节点（既有漂移，HEAD 即存在，非 round13 引入）；round13 只做 login/map 的最小增量，所以这两个节点必须与生成器输出逐字段一致。"
+}

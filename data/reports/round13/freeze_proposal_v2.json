@@ -52,6 +52,28 @@
     "latency_ms_forced_ocr_eval": {
       "p50": 1757.8,
       "p90": 2312.39
+    },
+    "template_level": {
+      "held_out_login_frames": 11,
+      "hit_rate": 1.0,
+      "min_score_heldout": 0.9939,
+      "min_score_per_template": {
+        "real/login/icon_update_real": 0.9996,
+        "real/login/icon_logout_real": 0.9939
+      },
+      "negative_control_roi_pad60": {
+        "real/login/icon_update_real": 0.311,
+        "real/login/icon_logout_real": 0.358
+      },
+      "negative_control_full_frame_conservative": 0.5488,
+      "negative_control_live_session_frames": 0.6449,
+      "negative_control_wrong_window_desktop": {
+        "real/login/icon_update_real": 0.161,
+        "real/login/icon_logout_real": 0.2463
+      },
+      "threshold": 0.9,
+      "margin_under_conservative_measure": 0.2551,
+      "note": "负对照分值给三档口径：ROI(pad60) 是运行时搜索区口径，0.5488 是全帧口径（最保守），0.6449 来自真实游戏内会话帧；阈值 0.9 之下最保守余量 0.2551。错窗桌面帧的分数是 round14 修好探针 glob 后重跑的（旧探针匹配 0 个文件，空跑）。"
     }
   },
   "delta_vs_v1": {
@@ -92,5 +114,11 @@
     "真实素材与按钮级标注：需要开着《崩坏：星穹铁道》按 scripts/plan_real_capture.py 的清单采集",
     "阈值冻结口径：采纳本 v2 三档 / 直接冻结建议值 / 暂不冻结",
     "GitHub 推送确认：本地 16 个提交待推送"
+  ],
+  "revised_by": "round14（独立复核 VERDICT: PARTIAL 后的口径修正）",
+  "mandatory_caveats": [
+    "login 11/11 是同会话近重复的功能证据，不是泛化证据：12 帧两两汉明 <=8 的对数 57/66、最小 2，held-out 帧相对裁剪来源帧汉明 4~10；跨会话泛化仍属 F 的采集范围。",
+    "『识别到标题屏 -> 按 Enter 进游戏』目前只在 mock 成立：login 的 4 条出边全指向 mock 模板或文字『开始游戏』，真实标题屏是『点击进入』；规划器发出的 key(enter) intent 为空会被授权门判untagged_action 拒绝（fail-closed）；历史实测 Enter 与点击在登录界面都被反作弊拦下，需用户手点。",
+    "『全量回归 0 失败』只在工作树成立：真实素材按 .gitignore 不入库，依赖它们的用例在干净克隆里必须是 skip 而不是 fail（round14 已补守卫；round13 曾有 4 条新增失败）。"
   ]
 }

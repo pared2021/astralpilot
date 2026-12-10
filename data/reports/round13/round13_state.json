@@ -73,9 +73,21 @@
     "template_level": {
       "held_out_login_frames": 11,
       "hit_rate": 1.0,
-      "min_score": 0.9997,
+      "min_score": 0.9939,
       "negative_control_max_score_non_login_real_frames": 0.358,
-      "wrong_window_desktop_frames": "无命中"
+      "wrong_window_desktop_frames": "无命中",
+      "min_score_per_template": {
+        "real/login/icon_update_real": 0.9996,
+        "real/login/icon_logout_real": 0.9939
+      },
+      "negative_control_full_frame_conservative": 0.5488,
+      "negative_control_live_session_frames": 0.6449,
+      "negative_control_wrong_window_desktop": {
+        "real/login/icon_update_real": 0.161,
+        "real/login/icon_logout_real": 0.2463
+      },
+      "threshold": 0.9,
+      "margin_under_conservative_measure": 0.2551
     },
     "near_duplicate_caveat": {
       "login_frames": 12,
@@ -88,9 +100,15 @@
       "p90": 25.63,
       "max": 500.3,
       "budget": 200,
-      "round04_for_contrast": { "p50": 19.97, "p90": 21.17 }
+      "round04_for_contrast": {
+        "p50": 19.97,
+        "p90": 21.17
+      }
     },
-    "latency_ms_forced_ocr_eval": { "p50": 1757.8, "p90": 2312.39 },
+    "latency_ms_forced_ocr_eval": {
+      "p50": 1757.8,
+      "p90": 2312.39
+    },
     "nn_open_set_rejection": 0.909091,
     "key_button_recall": null,
     "key_button_recall_note": "按钮级真值仍为零，该指标依旧不可测；本轮只做到帧级锚点命中率",
@@ -119,6 +137,8 @@
     }
   },
   "known_limitations": [
+    "『识别到标题屏 → 按 Enter 进游戏』仅 mock 成立：login 出边全指向 mock 模板或文字『开始游戏』，真实标题屏是『点击进入』；规划器的 key(enter) intent 为空会被授权门判 untagged_action 拒绝",
+    "『全量回归 0 失败』只在工作树成立：真实素材按 .gitignore 不入库，依赖它们的用例在干净克隆里必须是 skip（round14 已补守卫）",
     "登录帧互为近重复 → login 命中率只是功能证据，跨会话泛化仍属 F 的采集范围",
     "按钮级召回仍不可测（缺按钮级真值标注）",
     "真实渲染被 mock 必需锚点否决的同类问题在 mail / sign_in / chest_reward / popup / network_error / story_complete / battle_victory 上依然存在",
@@ -161,5 +181,29 @@
   "resume": {
     "command": "/goal resume",
     "first_action": "读 data/reports/round13/round13_state.json 与 data/reports/round13/freeze_proposal_v2.json；先确认阈值口径，再选 F / G9 / G10。"
+  },
+  "independent_review": {
+    "reviewer": "verifier 子代理（独立复核）",
+    "verdict": "PARTIAL",
+    "confirmed": [
+      "真实标题屏 12/12 判成 login（独立复现）",
+      "真实非登录帧 0 误判（33 张）",
+      "模板匹配耗时无回归（Δmedian 1.6ms，噪声内）",
+      "生成器确定性一致（沙箱两次运行 sha256 相同）",
+      "工作树全量回归 exit 0 / 1983 条"
+    ],
+    "findings_fixed_in_round14": [
+      "新增测试无 skip 守卫 → clean clone 4 条失败（已补守卫，clone 内变 skip）",
+      "screens_regenerated.yaml 过期（已用现版生成器重生成）",
+      "_probe_crops.py 错窗 glob 空跑（已修并重跑，分值 0.161/0.2463）",
+      "负对照分值口径偏乐观（已补全帧 0.5488 与 live_session 0.6449）",
+      "freeze_proposal min_score 与探针数据不符（0.9997 → 0.9939）"
+    ],
+    "open_findings": [
+      "『识别到标题屏 → 按 Enter 进游戏』仅 mock 成立（已写进已知限制）",
+      "真实游戏内 esc_menu/设置类界面的同款图标误命中无真实样本可测（真实帧只有 7 类）",
+      "daily_training / mail / phone_menu 三个节点生成器复现不了（既有漂移，非本轮引入）",
+      "map 的真实必需锚点实际惰性：real/map/title_real 在真实 map 帧只打 0.8286 < 0.9，map 实为 OCR 语义组识别"
+    ]
   }
 }
