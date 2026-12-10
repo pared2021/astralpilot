@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "mode": "astralpilot_round_state",
+  "round_id": "round08",
+  "generated_at": "2026-12-10T21:00:00+08:00",
+  "root": "D:\\xiix",
+  "status": "budget_attributed_and_capture_gap_planned",
+  "phase": "complete_local_commit_only",
+  "plan_gate": {
+    "passed": true,
+    "auto_selected": false,
+    "user_confirmed": false,
+    "selected": "D2 步数预算归因 + F 采集前置（把『该采哪些界面』自动算出来）",
+    "evidence": "data/reports/round08/plan.md"
+  },
+  "hypothesis": "把步数预算当变量扫一遍能把『未通过』拆成预算问题与逻辑问题；而该补哪些真实素材可以从界面图+素材库+已采集清单自动算出来。",
+  "minimal_function": "预算敏感性探针（150/400/800）+ 真实素材缺口规划器 + 可被既有采集脚本消费的清单 + 第一屏一键入口。",
+  "raw_materials": [
+    "astralpilot/tasks/{chest,farming}.py",
+    "astralpilot/gui/task_dryrun.py",
+    "assets/screens/*.yaml",
+    "assets/templates/real/",
+    "data/real_frames/*/manifest.json",
+    "scripts/capture_real_checklist.py",
+    "scripts/import_historical_real_frames.py"
+  ],
+  "success_criteria": [
+    "给出可判读的归因结论",
+    "逐界面缺口清单",
+    "清单能被既有采集脚本读",
+    "第一屏一键给出缺口与命令",
+    "全程 0 次真实键鼠输入"
+  ],
+  "failure_criteria": [
+    "只给未通过不给归因",
+    "清单采集脚本读不了",
+    "跳过 schema 校验"
+  ],
+  "implementation_files": [
+    "astralpilot/perception/capture_plan.py",
+    "scripts/plan_real_capture.py",
+    "astralpilot/gui/first_screen.py",
+    "tests/test_capture_plan.py",
+    "data/reports/round08/_budget_probe.py"
+  ],
+  "measured_results": {
+    "budget_probe": {
+      "environment": "synthetic",
+      "real_input": false,
+      "chest": {
+        "150": {
+          "verdict": "未通过",
+          "opened": 6,
+          "total": 12,
+          "unmet": "未开启 6 个"
+        },
+        "400": {
+          "verdict": "未通过",
+          "opened": 10,
+          "total": 12,
+          "unmet": "未开启 2 个"
+        },
+        "800": {
+          "verdict": "未通过",
+          "opened": 10,
+          "total": 12,
+          "unmet": "未开启 2 个"
+        },
+        "conclusion": "预算 150→400 救回 4 个；400→800 无收益 → 卡在 10/12（探索/逻辑上限）"
+      },
+      "farming": {
+        "150": {
+          "verdict": "未通过",
+          "kills": 4,
+          "target_kills": 6,
+          "harvests": 3,
+          "target_harvests": 8
+        },
+        "400": {
+          "verdict": "未通过",
+          "kills": 5,
+          "target_kills": 6,
+          "harvests_met": true
+        },
+        "800": {
+          "verdict": "未通过",
+          "kills": 5,
+          "target_kills": 6,
+          "harvests_met": true
+        },
+        "conclusion": "预算 150→400 救回采集条件与 1 个击杀；400→800 无收益 → 卡在 5/6（探索/逻辑上限）"
+      },
+      "report": "data/reports/round08/budget_probe_results.json"
+    },
+    "capture_gap": {
+      "screens_total": 27,
+      "screens_needing_capture": 25,
+      "screens_with_real_anchor": 4,
+      "real_template_files_total": 25,
+      "captured_frames_total": 29,
+      "plan": "data/reports/round08/real_capture_plan.json",
+      "checklist": "data/reports/round08/real_capture_checklist.generated.json"
+    },
+    "capture_plan_tests": {
+      "passed": 4,
+      "note": "tests/test_capture_plan.py（清单能被既有采集脚本的 schema 校验读入）"
+    },
+    "full_regression": {
+      "tests": 1963,
+      "passed": 1955,
+      "skipped": 8,
+      "failed": 0,
+      "errors": 0,
+      "seconds": 307.19,
+      "exit_code": 0,
+      "log": "data/reports/round08/full_regression.log",
+      "junit": "data/reports/round08/full_regression.junit.xml",
+      "note": "含 4 条新增采集计划契约测试（1959 + 4 = 1963）"
+    }
+  },
+  "user_actions_required": [
+    "F 真实素材采集：跑 scripts/plan_real_capture.py 打印的两条命令（只读截图，需要游戏开着）",
+    "阈值冻结口径确认：data/reports/round04/freeze_proposal.json",
+    "GitHub 推送确认（本地已有 12+ 提交，未推送）"
+  ],
+  "known_limitations": [
+    "D2 结论只在合成环境成立（真实环境宝箱分布/敌人分布不同）",
+    "缺口计划覆盖 25 个界面，一次采完不现实（采集脚本按 Enter 逐项确认，可分次增量）",
+    "补了 real 锚点后 top-1 能到多少仍需真实语料才能测（F 的产出）",
+    "阈值冻结口径仍待用户确认"
+  ],
+  "safety": {
+    "mode": "learning_first_read_only",
+    "real_input_authorized": false,
+    "keyboard_mouse_input_sent": false,
+    "game_window_connected": false,
+    "note": "D2 在合成环境跑；缺口计划只读界面图/素材库/清单，不连游戏。"
+  },
+  "github_sync": {
+    "status": "pending",
+    "pushed": false,
+    "branch": "main",
+    "last_successful_commit_sha": "97b4eee292156913ef0f3fa9b72f8382c4dc25f3",
+    "reason_not_pushed": "推送属外部可见动作，尚未取得用户确认；本地提交已就绪。"
+  },
+  "next_candidates": [
+    {
+      "id": "F",
+      "title": "真实素材采集",
+      "note": "需要用户开着游戏配合：按自动生成的清单采集+导入；这是 top-1 与『关键按钮召回』两项指标的唯一前提"
+    },
+    {
+      "id": "D3",
+      "title": "探索逻辑定位",
+      "note": "定位宝箱剩下 2 个、锄大地最后 1 个到不了的具体原因（探索策略/小地图识别/目标筛选）"
+    },
+    {
+      "id": "G2p",
+      "title": "拒识原因入审计结构化字段",
+      "note": "把『是哪一路拒的』写进 first_screen_audit.jsonl 的结构化字段，便于统计"
+    }
+  ],
+  "resume": {
+    "command": "/goal resume",
+    "first_action": "读 data/reports/round08/round08_state.json 与 data/reports/round04/freeze_proposal.json；先确认阈值口径，再选 F/D3/G2p。"
+  }
+}

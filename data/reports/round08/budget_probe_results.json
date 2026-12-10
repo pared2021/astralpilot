@@ -1,0 +1,274 @@
+{
+  "schema_version": 1,
+  "mode": "task_dryrun_budget_probe",
+  "environment": "synthetic",
+  "real_input": false,
+  "rows": [
+    {
+      "task_id": "chest",
+      "task_name": "宝箱开启",
+      "environment": "synthetic",
+      "environment_note": "合成环境（合成画面 + mock 控制器）；验证任务链逻辑与判定口径，不是真实游戏结果",
+      "real_input": false,
+      "status": "failed",
+      "message": "子目标未达成：探测并开启宝箱",
+      "steps_done": 1,
+      "steps_total": 3,
+      "elapsed_ms": 29092.6,
+      "conditions": [
+        {
+          "key": "chests_opened",
+          "name": "开启数与清单一致",
+          "value": 6,
+          "passed": false
+        }
+      ],
+      "unmet": [
+        "开启数与清单一致",
+        "未开启 6 个（清单 12，本次开启 6）"
+      ],
+      "verdict": "未通过",
+      "verdict_ok": false,
+      "metrics": {
+        "chests_opened": 6,
+        "chests_this_run": 6,
+        "chests_total": 12,
+        "explore_steps": 111,
+        "battle_interrupts": 8,
+        "steps": 150,
+        "reward_total": 133.12,
+        "unknown_rate": 0.0,
+        "q_updates": 149,
+        "oracle_reward": 49.0
+      },
+      "max_steps": 150,
+      "wall_seconds": 29.21
+    },
+    {
+      "task_id": "chest",
+      "task_name": "宝箱开启",
+      "environment": "synthetic",
+      "environment_note": "合成环境（合成画面 + mock 控制器）；验证任务链逻辑与判定口径，不是真实游戏结果",
+      "real_input": false,
+      "status": "success",
+      "message": "完成 3/3 个子目标",
+      "steps_done": 1,
+      "steps_total": 3,
+      "elapsed_ms": 44390.0,
+      "conditions": [
+        {
+          "key": "chests_opened",
+          "name": "开启数与清单一致",
+          "value": 10,
+          "passed": false
+        }
+      ],
+      "unmet": [
+        "开启数与清单一致",
+        "未开启 2 个（清单 12，本次开启 10）"
+      ],
+      "verdict": "未通过",
+      "verdict_ok": false,
+      "metrics": {
+        "chests_opened": 10,
+        "chests_this_run": 10,
+        "chests_total": 12,
+        "explore_steps": 161,
+        "battle_interrupts": 24,
+        "steps": 253,
+        "reward_total": 220.96,
+        "unknown_rate": 0.0,
+        "q_updates": 252,
+        "oracle_reward": 109.6
+      },
+      "max_steps": 400,
+      "wall_seconds": 44.48
+    },
+    {
+      "task_id": "chest",
+      "task_name": "宝箱开启",
+      "environment": "synthetic",
+      "environment_note": "合成环境（合成画面 + mock 控制器）；验证任务链逻辑与判定口径，不是真实游戏结果",
+      "real_input": false,
+      "status": "success",
+      "message": "完成 3/3 个子目标",
+      "steps_done": 1,
+      "steps_total": 3,
+      "elapsed_ms": 44061.4,
+      "conditions": [
+        {
+          "key": "chests_opened",
+          "name": "开启数与清单一致",
+          "value": 10,
+          "passed": false
+        }
+      ],
+      "unmet": [
+        "开启数与清单一致",
+        "未开启 2 个（清单 12，本次开启 10）"
+      ],
+      "verdict": "未通过",
+      "verdict_ok": false,
+      "metrics": {
+        "chests_opened": 10,
+        "chests_this_run": 10,
+        "chests_total": 12,
+        "explore_steps": 161,
+        "battle_interrupts": 24,
+        "steps": 253,
+        "reward_total": 220.96,
+        "unknown_rate": 0.0,
+        "q_updates": 252,
+        "oracle_reward": 109.6
+      },
+      "max_steps": 800,
+      "wall_seconds": 44.16
+    },
+    {
+      "task_id": "farming",
+      "task_name": "锄大地",
+      "environment": "synthetic",
+      "environment_note": "合成环境（合成画面 + mock 控制器）；验证任务链逻辑与判定口径，不是真实游戏结果",
+      "real_input": false,
+      "status": "failed",
+      "message": "子目标未达成：巡逻锄大地",
+      "steps_done": 1,
+      "steps_total": 3,
+      "elapsed_ms": 27897.1,
+      "conditions": [
+        {
+          "key": "kills",
+          "name": "敌点清完（击杀 4/目标 6）",
+          "value": 4,
+          "passed": false
+        },
+        {
+          "key": "harvests",
+          "name": "采集达成（采集 3/目标 8）",
+          "value": 3,
+          "passed": false
+        }
+      ],
+      "unmet": [
+        "敌点清完（击杀 4/目标 6）",
+        "采集达成（采集 3/目标 8）"
+      ],
+      "verdict": "未通过",
+      "verdict_ok": false,
+      "metrics": {
+        "minutes": 0.46,
+        "battles": 25,
+        "kills": 4,
+        "harvests": 3,
+        "chests": 1,
+        "steps": 150,
+        "reward_total": 143.84,
+        "unknown_rate": 0.0,
+        "q_updates": 149,
+        "oracle_reward": 19.4
+      },
+      "max_steps": 150,
+      "wall_seconds": 27.98
+    },
+    {
+      "task_id": "farming",
+      "task_name": "锄大地",
+      "environment": "synthetic",
+      "environment_note": "合成环境（合成画面 + mock 控制器）；验证任务链逻辑与判定口径，不是真实游戏结果",
+      "real_input": false,
+      "status": "success",
+      "message": "完成 3/3 个子目标",
+      "steps_done": 1,
+      "steps_total": 3,
+      "elapsed_ms": 65789.0,
+      "conditions": [
+        {
+          "key": "kills",
+          "name": "敌点清完（击杀 5/目标 6）",
+          "value": 5,
+          "passed": false
+        },
+        {
+          "key": "harvests",
+          "name": "采集达成（采集 9/目标 8）",
+          "value": 9,
+          "passed": true
+        }
+      ],
+      "unmet": [
+        "敌点清完（击杀 5/目标 6）"
+      ],
+      "verdict": "未通过",
+      "verdict_ok": false,
+      "metrics": {
+        "minutes": 1.1,
+        "battles": 45,
+        "kills": 5,
+        "harvests": 9,
+        "chests": 3,
+        "steps": 364,
+        "reward_total": 333.08,
+        "unknown_rate": 0.0,
+        "q_updates": 363,
+        "oracle_reward": 39.4
+      },
+      "max_steps": 400,
+      "wall_seconds": 65.87
+    },
+    {
+      "task_id": "farming",
+      "task_name": "锄大地",
+      "environment": "synthetic",
+      "environment_note": "合成环境（合成画面 + mock 控制器）；验证任务链逻辑与判定口径，不是真实游戏结果",
+      "real_input": false,
+      "status": "success",
+      "message": "完成 3/3 个子目标",
+      "steps_done": 1,
+      "steps_total": 3,
+      "elapsed_ms": 67078.0,
+      "conditions": [
+        {
+          "key": "kills",
+          "name": "敌点清完（击杀 5/目标 6）",
+          "value": 5,
+          "passed": false
+        },
+        {
+          "key": "harvests",
+          "name": "采集达成（采集 9/目标 8）",
+          "value": 9,
+          "passed": true
+        }
+      ],
+      "unmet": [
+        "敌点清完（击杀 5/目标 6）"
+      ],
+      "verdict": "未通过",
+      "verdict_ok": false,
+      "metrics": {
+        "minutes": 1.12,
+        "battles": 45,
+        "kills": 5,
+        "harvests": 9,
+        "chests": 3,
+        "steps": 364,
+        "reward_total": 333.08,
+        "unknown_rate": 0.0,
+        "q_updates": 363,
+        "oracle_reward": 39.4
+      },
+      "max_steps": 800,
+      "wall_seconds": 67.17
+    }
+  ],
+  "conclusion": {
+    "chest": {
+      "pass_at_budgets": [],
+      "verdict": "逻辑/环境问题：预算加到 800 仍未达成"
+    },
+    "farming": {
+      "pass_at_budgets": [],
+      "verdict": "逻辑/环境问题：预算加到 800 仍未达成"
+    }
+  }
+}

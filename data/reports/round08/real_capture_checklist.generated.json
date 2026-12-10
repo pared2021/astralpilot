@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "screens": [
+    {
+      "label": "assign",
+      "note": "派遣｜需要真实锚点与帧（建议 5 帧）｜参考槽位：assign/slot1、assign/slot2、assign/slot3、assign/slot4、assign/btn_claim_all、assign/btn_dispatch_all"
+    },
+    {
+      "label": "battle",
+      "note": "战斗｜需要真实锚点与帧（建议 5 帧）｜参考槽位：battle/skill4、battle/btn_auto、battle/text_round、battle/bar_enemy_hp"
+    },
+    {
+      "label": "battle_victory",
+      "note": "战斗胜利｜需要真实锚点与帧（建议 5 帧）｜参考槽位：battle_victory/title、battle_victory/item1、battle_victory/item2、battle_victory/item3、battle_victory/text_continue"
+    },
+    {
+      "label": "chest_reward",
+      "note": "宝箱开启结算｜需要真实锚点与帧（建议 5 帧）｜参考槽位：chest_reward/icon_chest、chest_reward/btn_close"
+    },
+    {
+      "label": "cutscene",
+      "note": "过场动画｜需要真实锚点与帧（建议 5 帧）｜参考槽位：cutscene/btn_skip、cutscene/bar_black_top、cutscene/bar_black_bottom"
+    },
+    {
+      "label": "daily_reward",
+      "note": "实训奖励结算｜需要真实锚点与帧（建议 5 帧）｜参考槽位：daily_reward/title、daily_reward/btn_confirm"
+    },
+    {
+      "label": "daily_training",
+      "note": "每日实训｜需要真实锚点与帧（建议 5 帧）｜参考槽位：daily_training/bar_activity、daily_training/text_points、daily_training/text_task1、daily_training/text_task2、daily_training/text_task3、daily_training/text_task4"
+    },
+    {
+      "label": "dialog",
+      "note": "对话｜需要真实锚点与帧（建议 5 帧）｜参考槽位：dialog/box_main、dialog/text_speaker、dialog/btn_option1、dialog/btn_option2、dialog/btn_auto、dialog/btn_speed"
+    },
+    {
+      "label": "interact_prompt",
+      "note": "交互提示｜需要真实锚点与帧（建议 5 帧）｜参考槽位：interact_prompt/btn_action"
+    },
+    {
+      "label": "loading",
+      "note": "加载界面｜需要真实锚点与帧（建议 5 帧）｜参考槽位：loading/icon_spinner、loading/bar_progress、loading/text_tip"
+    },
+    {
+      "label": "mail",
+      "note": "邮件｜需要真实锚点与帧（建议 5 帧）｜参考槽位：mail/list_item1、mail/list_item2、mail/list_item3、mail/list_item4、mail/list_item5、mail/text_content"
+    },
+    {
+      "label": "main_menu",
+      "note": "主菜单｜需要真实锚点与帧（建议 5 帧）｜参考槽位：main_menu/icon_minimap、main_menu/btn_phone、main_menu/btn_map、main_menu/btn_adventure、main_menu/btn_farm、main_menu/text_tracker"
+    },
+    {
+      "label": "phone_menu",
+      "note": "手机菜单｜需要真实锚点与帧（建议 5 帧）｜参考槽位：phone_menu/panel、phone_menu/icon_mail、phone_menu/icon_assign、phone_menu/icon_shop"
+    },
+    {
+      "label": "popup",
+      "note": "活动公告弹窗｜需要真实锚点与帧（建议 5 帧）｜参考槽位：popup/panel、popup/title、popup/btn_close"
+    },
+    {
+      "label": "reward_popup",
+      "note": "获得物品弹窗｜需要真实锚点与帧（建议 5 帧）｜参考槽位：reward_popup/title、reward_popup/icon_item、reward_popup/text_count、reward_popup/btn_confirm"
+    },
+    {
+      "label": "sign_in",
+      "note": "签到｜需要真实锚点与帧（建议 5 帧）｜参考槽位：sign_in/title、sign_in/day1、sign_in/day2、sign_in/day3、sign_in/day4、sign_in/day5"
+    },
+    {
+      "label": "story_complete",
+      "note": "章节完成｜需要真实锚点与帧（建议 5 帧）｜参考槽位：story_complete/title、story_complete/item2、story_complete/btn_continue"
+    },
+    {
+      "label": "task_menu",
+      "note": "任务｜需要真实锚点与帧（建议 5 帧）｜参考槽位：无"
+    },
+    {
+      "label": "login",
+      "note": "登录界面｜需要真实锚点与帧（建议 5 帧）｜参考槽位：login/title、login/btn_start、login/text_ver"
+    },
+    {
+      "label": "esc_menu",
+      "note": "ESC菜单｜需要真实锚点与帧（建议 5 帧）｜参考槽位：esc_menu/item_settings、esc_menu/item_gallery、esc_menu/item_exit、esc_menu/panel_char、esc_menu/text_char、esc_menu/btn_back"
+    },
+    {
+      "label": "guide_page",
+      "note": "星际和平指南｜需要真实锚点与帧（建议 5 帧）｜参考槽位：无"
+    },
+    {
+      "label": "light_cone_detail",
+      "note": "光锥详情｜需要真实锚点与帧（建议 5 帧）｜参考槽位：无"
+    },
+    {
+      "label": "network_error",
+      "note": "网络异常｜需要真实锚点与帧（建议 5 帧）｜参考槽位：network_error/panel、network_error/text_title、network_error/btn_reconnect"
+    },
+    {
+      "label": "stamina_farm",
+      "note": "体力刷本｜需要真实锚点与帧（建议 5 帧）｜参考槽位：stamina_farm/text_dungeon、stamina_farm/text_stamina、stamina_farm/text_count、stamina_farm/icon_dungeon、stamina_farm/btn_challenge"
+    },
+    {
+      "label": "unknown",
+      "note": "未知界面｜需要真实锚点与帧（建议 5 帧）｜参考槽位：无"
+    }
+  ]
+}

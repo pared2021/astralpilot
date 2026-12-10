@@ -1,0 +1,25 @@
+round08(budget-attribution+capture-gap): attribute the two failing task chains and make the real-asset gap a one-command job
+
+round07 ended with "chest and farming did not pass", which is not actionable. This round turns it
+into a cause, and removes the guesswork from collecting the material that would fix recognition.
+
+- data/reports/round08/_budget_probe.py: sweeps the step budget (150/400/800) for the two tasks
+  in the synthetic environment. Result: chest improves 6/12 -> 10/12 going from 150 to 400 steps
+  and then stops (800 gives the same 10/12); farming gains the harvest condition and one more
+  kill (4 -> 5) and then stops as well. So neither task is merely under-budgeted - both hit an
+  exploration/logic ceiling, and the next fix is the exploration strategy, not more steps.
+- astralpilot/perception/capture_plan.py (new): computes per screen whether the screen graph has
+  real anchors, how many real frames exist and what is missing; generates a capture checklist in
+  the exact schema scripts/capture_real_checklist.py consumes; priorities are P0 (task chains),
+  P1 (screens used by the frozen evaluation set, e.g. the real title screen) and P2 (rest)
+- scripts/plan_real_capture.py (new): prints the gap summary and the two commands the user has
+  to run (read-only screenshots; the capture tool never operates the game)
+- astralpilot/gui/first_screen.py: new left-panel entry "capture plan (what real material is
+  missing)" that shows the same summary and commands
+- tests/test_capture_plan.py: contract tests - the generated checklist must load through the
+  existing capture tool's schema validation, so "one-command capture" is not just a promise
+
+Measured gap: 27 screens in the graph, 25 need real material (only 4 have real anchors;
+25 real templates vs 140 mock ones; 29 real frames captured so far).
+
+- safety: read-only, no game connection, no keyboard/mouse input sent, not pushed to GitHub

@@ -482,6 +482,11 @@ class FirstScreenWindow(QMainWindow):
         self.btn_observe.setToolTip("只读观察游戏窗口：显示最近一帧与识别证据，不发送任何输入。")
         self.btn_observe.clicked.connect(self.on_observe)
         layout.addWidget(self.btn_observe)
+        # 采集计划入口放在左栏：告诉用户"还缺哪些真实素材、该跑哪条命令"。
+        self.btn_plan = QPushButton("采集计划（缺哪些真实素材）", panel)
+        self.btn_plan.setToolTip("算出还缺哪些界面的真实模板/真实帧，并给出采集命令（只读分析）。")
+        self.btn_plan.clicked.connect(self.on_capture_plan)
+        layout.addWidget(self.btn_plan)
         # 导入截图入口放在左栏：底栏必须恰好是三个按钮。
         self.btn_import = QPushButton("导入截图（离线识别）", panel)
         self.btn_import.setToolTip("喂一张真实截图：给出识别结论、模板命中框与拒识原因。")
@@ -756,6 +761,46 @@ class FirstScreenWindow(QMainWindow):
             nn_top1=str(nn.get("top1") or ""),
             nn_ood_score=nn.get("ood_score"),
             real_input=False,
+        )
+
+    def on_capture_plan(self) -> None:
+        """算出真实素材缺口并给出采集命令（只读分析，不连游戏、不发输入）。
+
+        这是把"补语料"这件需要用户配合的事变成一条命令的关键：
+        不用用户自己去猜该采哪些界面。
+        """
+        from astralpilot.perception.capture_plan import build_plan, render_plan_text
+
+        try:
+            plan = build_plan()
+        except Exception as exc:  # noqa: BLE001
+            self._set_state(f"采集计划失败：{type(exc).__name__}: {exc}")
+            return
+        out_dir = Path("data/reports/round08")
+        out_dir.mkdir(parents=True, exist_ok=True)
+        plan_path = out_dir / "real_capture_plan.json"
+        checklist_path = out_dir / "real_capture_checklist.generated.json"
+        plan_path.write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")
+        checklist_path.write_text(json.dumps(plan["checklist"], ensure_ascii=False, indent=2),
+                                  encoding="utf-8")
+        summary = plan["summary"]
+        self._set_state(
+            f"缺真实素材的界面：{summary['screens_needing_capture']}/{summary['screens_total']}"
+            f"（真实模板 {summary['real_template_files_total']} 张，真实帧 "
+            f"{summary['captured_frames_total']} 帧）"
+        )
+        write_audit(self._audit_path, "capture_plan", **summary)
+        commands = (
+            f"python scripts/capture_real_checklist.py --checklist {checklist_path.as_posix()} "
+            f"--out-dir data/real_frames/round08_capture\n"
+            f"（采集完成后按界面逐个导入：python scripts/import_historical_real_frames.py "
+            f"--source-report <采集报告> --source-dir data/real_frames/round08_capture "
+            f"--out-dir data/real_frames/round08_capture --out-report "
+            f"data/reports/round08/import_report.json --label <界面> --session-label round08_capture）"
+        )
+        QMessageBox.information(
+            self, "真实素材采集计划",
+            render_plan_text(plan, limit=12) + "\n\n采集命令（只读截图，不操作游戏）：\n" + commands,
         )
 
     def on_authorize(self) -> None:

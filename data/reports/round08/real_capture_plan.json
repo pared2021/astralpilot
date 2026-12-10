@@ -1,0 +1,1167 @@
+{
+  "schema_version": 1,
+  "mode": "real_capture_plan",
+  "generated_at": "2026-12-10T12:27:20.326483+00:00",
+  "summary": {
+    "screens_total": 27,
+    "screens_needing_capture": 25,
+    "screens_with_real_anchor": 4,
+    "screens_with_real_frames": 7,
+    "real_template_files_total": 25,
+    "captured_frames_total": 29
+  },
+  "rows": [
+    {
+      "screen_id": "assign",
+      "cn_name": "派遣",
+      "source_file": "screens.yaml",
+      "anchors": [
+        "mock/assign/slot1",
+        "mock/assign/slot2",
+        "mock/assign/slot3",
+        "mock/assign/slot4",
+        "mock/assign/btn_claim_all",
+        "mock/assign/btn_dispatch_all"
+      ],
+      "mock_anchors": [
+        "mock/assign/slot1",
+        "mock/assign/slot2",
+        "mock/assign/slot3",
+        "mock/assign/slot4",
+        "mock/assign/btn_claim_all",
+        "mock/assign/btn_dispatch_all"
+      ],
+      "real_anchors": [],
+      "keywords": [
+        "派遣委托",
+        "派遣",
+        "一键领取",
+        "一键派遣",
+        "已领取",
+        "已派遣",
+        "派遣中"
+      ],
+      "real_template_files": [],
+      "real_template_count": 0,
+      "captured_frames": 0,
+      "captured_sessions": [],
+      "in_task_chain": true,
+      "priority": "P0-任务链",
+      "needs_capture": true,
+      "reason": "界面图里没有 real 锚点（只有 mock 合成锚点）；真实帧只有 0 帧（建议 5 帧）",
+      "suggested_anchor_slots": [
+        "assign/slot1",
+        "assign/slot2",
+        "assign/slot3",
+        "assign/slot4",
+        "assign/btn_claim_all",
+        "assign/btn_dispatch_all"
+      ]
+    },
+    {
+      "screen_id": "battle",
+      "cn_name": "战斗",
+      "source_file": "screens.yaml",
+      "anchors": [
+        "mock/battle/skill4",
+        "mock/battle/btn_auto",
+        "mock/battle/text_round",
+        "mock/battle/bar_enemy_hp"
+      ],
+      "mock_anchors": [
+        "mock/battle/skill4",
+        "mock/battle/btn_auto",
+        "mock/battle/text_round",
+        "mock/battle/bar_enemy_hp"
+      ],
+      "real_anchors": [],
+      "keywords": [
+        "回合",
+        "自动战斗"
+      ],
+      "real_template_files": [
+        "wave_counter_1795491401437905700.png"
+      ],
+      "real_template_count": 1,
+      "captured_frames": 0,
+      "captured_sessions": [],
+      "in_task_chain": true,
+      "priority": "P0-任务链",
+      "needs_capture": true,
+      "reason": "界面图里没有 real 锚点（只有 mock 合成锚点）；真实帧只有 0 帧（建议 5 帧）",
+      "suggested_anchor_slots": [
+        "battle/skill4",
+        "battle/btn_auto",
+        "battle/text_round",
+        "battle/bar_enemy_hp"
+      ]
+    },
+    {
+      "screen_id": "battle_victory",
+      "cn_name": "战斗胜利",
+      "source_file": "screens.yaml",
+      "anchors": [
+        "mock/battle_victory/title",
+        "mock/battle_victory/item1",
+        "mock/battle_victory/item2",
+        "mock/battle_victory/item3",
+        "mock/battle_victory/text_continue"
+      ],
+      "mock_anchors": [
+        "mock/battle_victory/title",
+        "mock/battle_victory/item1",
+        "mock/battle_victory/item2",
+        "mock/battle_victory/item3",
+        "mock/battle_victory/text_continue"
+      ],
+      "real_anchors": [],
+      "keywords": [
+        "战斗胜利",
+        "点击空白处继续"
+      ],
+      "real_template_files": [],
+      "real_template_count": 0,
+      "captured_frames": 0,
+      "captured_sessions": [],
+      "in_task_chain": true,
+      "priority": "P0-任务链",
+      "needs_capture": true,
+      "reason": "界面图里没有 real 锚点（只有 mock 合成锚点）；真实帧只有 0 帧（建议 5 帧）",
+      "suggested_anchor_slots": [
+        "battle_victory/title",
+        "battle_victory/item1",
+        "battle_victory/item2",
+        "battle_victory/item3",
+        "battle_victory/text_continue"
+      ]
+    },
+    {
+      "screen_id": "chest_reward",
+      "cn_name": "宝箱开启结算",
+      "source_file": "screens.yaml",
+      "anchors": [
+        "mock/chest_reward/icon_chest",
+        "mock/chest_reward/btn_close"
+      ],
+      "mock_anchors": [
+        "mock/chest_reward/icon_chest",
+        "mock/chest_reward/btn_close"
+      ],
+      "real_anchors": [],
+      "keywords": [
+        "宝箱",
+        "获得"
+      ],
+      "real_template_files": [],
+      "real_template_count": 0,
+      "captured_frames": 0,
+      "captured_sessions": [],
+      "in_task_chain": true,
+      "priority": "P0-任务链",
+      "needs_capture": true,
+      "reason": "界面图里没有 real 锚点（只有 mock 合成锚点）；真实帧只有 0 帧（建议 5 帧）",
+      "suggested_anchor_slots": [
+        "chest_reward/icon_chest",
+        "chest_reward/btn_close"
+      ]
+    },
+    {
+      "screen_id": "cutscene",
+      "cn_name": "过场动画",
+      "source_file": "screens.yaml",
+      "anchors": [
+        "mock/cutscene/btn_skip",
+        "mock/cutscene/bar_black_top",
+        "mock/cutscene/bar_black_bottom"
+      ],
+      "mock_anchors": [
+        "mock/cutscene/btn_skip",
+        "mock/cutscene/bar_black_top",
+        "mock/cutscene/bar_black_bottom"
+      ],
+      "real_anchors": [],
+      "keywords": [
+        "跳过"
+      ],
+      "real_template_files": [],
+      "real_template_count": 0,
+      "captured_frames": 0,
+      "captured_sessions": [],
+      "in_task_chain": true,
+      "priority": "P0-任务链",
+      "needs_capture": true,
+      "reason": "界面图里没有 real 锚点（只有 mock 合成锚点）；真实帧只有 0 帧（建议 5 帧）",
+      "suggested_anchor_slots": [
+        "cutscene/btn_skip",
+        "cutscene/bar_black_top",
+        "cutscene/bar_black_bottom"
+      ]
+    },
+    {
+      "screen_id": "daily_reward",
+      "cn_name": "实训奖励结算",
+      "source_file": "screens.yaml",
+      "anchors": [
+        "mock/daily_reward/title",
+        "mock/daily_reward/btn_confirm"
+      ],
+      "mock_anchors": [
+        "mock/daily_reward/title",
+        "mock/daily_reward/btn_confirm"
+      ],
+      "real_anchors": [],
+      "keywords": [
+        "获得",
+        "确认"
+      ],
+      "real_template_files": [],
+      "real_template_count": 0,
+      "captured_frames": 2,
+      "captured_sessions": [
+        "daily_reward_live_20261130"
+      ],
+      "in_task_chain": true,
+      "priority": "P0-任务链",
+      "needs_capture": true,
+      "reason": "界面图里没有 real 锚点（只有 mock 合成锚点）；真实帧只有 2 帧（建议 5 帧）",
+      "suggested_anchor_slots": [
+        "daily_reward/title",
+        "daily_reward/btn_confirm"
+      ]
+    },
+    {
+      "screen_id": "daily_training",
+      "cn_name": "每日实训",
+      "source_file": "screens.yaml",
+      "anchors": [
+        "mock/daily_training/bar_activity",
+        "mock/daily_training/text_points",
+        "mock/daily_training/text_task1",
+        "mock/daily_training/text_task2",
+        "mock/daily_training/text_task3",
+        "mock/daily_training/text_task4",
+        "mock/daily_training/text_task5",
+        "mock/daily_training/check_task1",
+        "mock/daily_training/check_task2",
+        "mock/daily_training/check_task3",
+        "mock/daily_training/check_task4",
+        "mock/daily_training/check_task5",
+        "mock/daily_training/btn_goto1",
+        "mock/daily_training/btn_goto2",
+        "mock/daily_training/btn_goto3",
+        "mock/daily_training/btn_goto4",
+        "mock/daily_training/btn_goto5",
+        "mock/daily_training/btn_claim"
+      ],
+      "mock_anchors": [
+        "mock/daily_training/bar_activity",
+        "mock/daily_training/text_points",
+        "mock/daily_training/text_task1",
+        "mock/daily_training/text_task2",
+        "mock/daily_training/text_task3",
+        "mock/daily_training/text_task4",
+        "mock/daily_training/text_task5",
+        "mock/daily_training/check_task1",
+        "mock/daily_training/check_task2",
+        "mock/daily_training/check_task3",
+        "mock/daily_training/check_task4",
+        "mock/daily_training/check_task5",
+        "mock/daily_training/btn_goto1",
+        "mock/daily_training/btn_goto2",
+        "mock/daily_training/btn_goto3",
+        "mock/daily_training/btn_goto4",
+        "mock/daily_training/btn_goto5",
+        "mock/daily_training/btn_claim"
+      ],
+      "real_anchors": [],
+      "keywords": [
+        "每日实训",
+        "活跃度",
+        "领取奖励"
+      ],
+      "real_template_files": [],
+      "real_template_count": 0,
+      "captured_frames": 3,
+      "captured_sessions": [
+        "daily_training_live_20261130"
+      ],
+      "in_task_chain": true,
+      "priority": "P0-任务链",
+      "needs_capture": true,
+      "reason": "界面图里没有 real 锚点（只有 mock 合成锚点）；真实帧只有 3 帧（建议 5 帧）",
+      "suggested_anchor_slots": [
+        "daily_training/bar_activity",
+        "daily_training/text_points",
+        "daily_training/text_task1",
+        "daily_training/text_task2",
+        "daily_training/text_task3",
+        "daily_training/text_task4"
+      ]
+    },
+    {
+      "screen_id": "dialog",
+      "cn_name": "对话",
+      "source_file": "screens.yaml",
+      "anchors": [
+        "mock/dialog/box_main",
+        "mock/dialog/text_speaker",
+        "mock/dialog/btn_option1",
+        "mock/dialog/btn_option2",
+        "mock/dialog/btn_auto",
+        "mock/dialog/btn_speed"
+      ],
+      "mock_anchors": [
+        "mock/dialog/box_main",
+        "mock/dialog/text_speaker",
+        "mock/dialog/btn_option1",
+        "mock/dialog/btn_option2",
+        "mock/dialog/btn_auto",
+        "mock/dialog/btn_speed"
+      ],
+      "real_anchors": [],
+      "keywords": [
+        "自动",
+        "加速"
+      ],
+      "real_template_files": [],
+      "real_template_count": 0,
+      "captured_frames": 0,
+      "captured_sessions": [],
+      "in_task_chain": true,
+      "priority": "P0-任务链",
+      "needs_capture": true,
+      "reason": "界面图里没有 real 锚点（只有 mock 合成锚点）；真实帧只有 0 帧（建议 5 帧）",
+      "suggested_anchor_slots": [
+        "dialog/box_main",
+        "dialog/text_speaker",
+        "dialog/btn_option1",
+        "dialog/btn_option2",
+        "dialog/btn_auto",
+        "dialog/btn_speed"
+      ]
+    },
+    {
+      "screen_id": "interact_prompt",
+      "cn_name": "交互提示",
+      "source_file": "screens.yaml",
+      "anchors": [
+        "mock/interact_prompt/btn_action",
+        "real/interact_prompt/btn_currency_wars"
+      ],
+      "mock_anchors": [
+        "mock/interact_prompt/btn_action"
+      ],
+      "real_anchors": [
+        "real/interact_prompt/btn_currency_wars"
+      ],
+      "keywords": [
+        "开启宝箱",
+        "继续任务",
+        "采集",
+        "对话"
+      ],
+      "real_template_files": [
+        "btn_currency_wars_1795586295993189000.png"
+      ],
+      "real_template_count": 1,
+      "captured_frames": 0,
+      "captured_sessions": [],
+      "in_task_chain": true,
+      "priority": "P0-任务链",
+      "needs_capture": true,
+      "reason": "真实帧只有 0 帧（建议 5 帧）",
+      "suggested_anchor_slots": [
+        "interact_prompt/btn_action"
+      ]
+    },
+    {
+      "screen_id": "loading",
+      "cn_name": "加载界面",
+      "source_file": "screens.yaml",
+      "anchors": [
+        "mock/loading/icon_spinner",
+        "mock/loading/bar_progress",
+        "mock/loading/text_tip"
+      ],
+      "mock_anchors": [
+        "mock/loading/icon_spinner",
+        "mock/loading/bar_progress",
+        "mock/loading/text_tip"
+      ],
+      "real_anchors": [],
+      "keywords": [
+        "加载中",
+        "载入"
+      ],
+      "real_template_files": [],
+      "real_template_count": 0,
+      "captured_frames": 0,
+      "captured_sessions": [],
+      "in_task_chain": true,
+      "priority": "P0-任务链",
+      "needs_capture": true,
+      "reason": "界面图里没有 real 锚点（只有 mock 合成锚点）；真实帧只有 0 帧（建议 5 帧）",
+      "suggested_anchor_slots": [
+        "loading/icon_spinner",
+        "loading/bar_progress",
+        "loading/text_tip"
+      ]
+    },
+    {
+      "screen_id": "mail",
+      "cn_name": "邮件",
+      "source_file": "screens.yaml",
+      "anchors": [
+        "mock/mail/list_item1",
+        "mock/mail/list_item2",
+        "mock/mail/list_item3",
+        "mock/mail/list_item4",
+        "mock/mail/list_item5",
+        "mock/mail/text_content",
+        "mock/mail/btn_claim_all"
+      ],
+      "mock_anchors": [
+        "mock/mail/list_item1",
+        "mock/mail/list_item2",
+        "mock/mail/list_item3",
+        "mock/mail/list_item4",
+        "mock/mail/list_item5",
+        "mock/mail/text_content",
+        "mock/mail/btn_claim_all"
+      ],
+      "real_anchors": [],
+      "keywords": [
+        "邮件",
+        "一键领取",
+        "未读"
+      ],
+      "real_template_files": [],
+      "real_template_count": 0,
+      "captured_frames": 2,
+      "captured_sessions": [
+        "mail_live_20261130"
+      ],
+      "in_task_chain": true,
+      "priority": "P0-任务链",
+      "needs_capture": true,
+      "reason": "界面图里没有 real 锚点（只有 mock 合成锚点）；真实帧只有 2 帧（建议 5 帧）",
+      "suggested_anchor_slots": [
+        "mail/list_item1",
+        "mail/list_item2",
+        "mail/list_item3",
+        "mail/list_item4",
+        "mail/list_item5",
+        "mail/text_content"
+      ]
+    },
+    {
+      "screen_id": "main_menu",
+      "cn_name": "主菜单",
+      "source_file": "screens.yaml",
+      "anchors": [
+        "mock/main_menu/icon_minimap",
+        "mock/main_menu/btn_phone",
+        "mock/main_menu/btn_map",
+        "mock/main_menu/btn_adventure",
+        "mock/main_menu/btn_farm",
+        "mock/main_menu/text_tracker",
+        "mock/main_menu/bar_hint"
+      ],
+      "mock_anchors": [
+        "mock/main_menu/icon_minimap",
+        "mock/main_menu/btn_phone",
+        "mock/main_menu/btn_map",
+        "mock/main_menu/btn_adventure",
+        "mock/main_menu/btn_farm",
+        "mock/main_menu/text_tracker",
+        "mock/main_menu/bar_hint"
+      ],
+      "real_anchors": [],
+      "keywords": [
+        "进行中",
+        "开始探索",
+        "W移动"
+      ],
+      "real_template_files": [],
+      "real_template_count": 0,
+      "captured_frames": 2,
+      "captured_sessions": [
+        "main_menu_live_20261130"
+      ],
+      "in_task_chain": true,
+      "priority": "P0-任务链",
+      "needs_capture": true,
+      "reason": "界面图里没有 real 锚点（只有 mock 合成锚点）；真实帧只有 2 帧（建议 5 帧）",
+      "suggested_anchor_slots": [
+        "main_menu/icon_minimap",
+        "main_menu/btn_phone",
+        "main_menu/btn_map",
+        "main_menu/btn_adventure",
+        "main_menu/btn_farm",
+        "main_menu/text_tracker"
+      ]
+    },
+    {
+      "screen_id": "map",
+      "cn_name": "大地图",
+      "source_file": "screens.yaml",
+      "anchors": [
+        "mock/map/title",
+        "mock/map/warp1",
+        "mock/map/warp2",
+        "mock/map/warp3",
+        "mock/map/warp4",
+        "mock/map/warp5",
+        "mock/map/warp6",
+        "mock/map/btn_teleport",
+        "real/map/title_real"
+      ],
+      "mock_anchors": [
+        "mock/map/title",
+        "mock/map/warp1",
+        "mock/map/warp2",
+        "mock/map/warp3",
+        "mock/map/warp4",
+        "mock/map/warp5",
+        "mock/map/warp6",
+        "mock/map/btn_teleport"
+      ],
+      "real_anchors": [
+        "real/map/title_real"
+      ],
+      "keywords": [
+        "星轨航图",
+        "传送",
+        "雅利洛"
+      ],
+      "real_template_files": [
+        "title_real_1795574612009998800.png"
+      ],
+      "real_template_count": 1,
+      "captured_frames": 4,
+      "captured_sessions": [
+        "map_live_20261130"
+      ],
+      "in_task_chain": true,
+      "priority": "P0-任务链",
+      "needs_capture": false,
+      "reason": "真实帧只有 4 帧（建议 5 帧）",
+      "suggested_anchor_slots": [
+        "map/title",
+        "map/warp1",
+        "map/warp2",
+        "map/warp3",
+        "map/warp4",
+        "map/warp5"
+      ]
+    },
+    {
+      "screen_id": "phone_menu",
+      "cn_name": "手机菜单",
+      "source_file": "screens.yaml",
+      "anchors": [
+        "mock/phone_menu/panel",
+        "mock/phone_menu/icon_mail",
+        "mock/phone_menu/icon_assign",
+        "mock/phone_menu/icon_shop"
+      ],
+      "mock_anchors": [
+        "mock/phone_menu/panel",
+        "mock/phone_menu/icon_mail",
+        "mock/phone_menu/icon_assign",
+        "mock/phone_menu/icon_shop"
+      ],
+      "real_anchors": [],
+      "keywords": [
+        "每日实训",
+        "邮件",
+        "派遣",
+        "签到",
+        "商城"
+      ],
+      "real_template_files": [
+        "btn_close_real_1795595369211264600.png",
+        "btn_tasks_real_1795603653476247800.png",
+        "btn_travel_stories_real_1795601576668890700.png"
+      ],
+      "real_template_count": 3,
+      "captured_frames": 0,
+      "captured_sessions": [],
+      "in_task_chain": true,
+      "priority": "P0-任务链",
+      "needs_capture": true,
+      "reason": "界面图里没有 real 锚点（只有 mock 合成锚点）；真实帧只有 0 帧（建议 5 帧）",
+      "suggested_anchor_slots": [
+        "phone_menu/panel",
+        "phone_menu/icon_mail",
+        "phone_menu/icon_assign",
+        "phone_menu/icon_shop"
+      ]
+    },
+    {
+      "screen_id": "popup",
+      "cn_name": "活动公告弹窗",
+      "source_file": "screens.yaml",
+      "anchors": [
+        "mock/popup/panel",
+        "mock/popup/title",
+        "mock/popup/btn_close"
+      ],
+      "mock_anchors": [
+        "mock/popup/panel",
+        "mock/popup/title",
+        "mock/popup/btn_close"
+      ],
+      "real_anchors": [],
+      "keywords": [
+        "公告",
+        "活动",
+        "知道了"
+      ],
+      "real_template_files": [],
+      "real_template_count": 0,
+      "captured_frames": 0,
+      "captured_sessions": [],
+      "in_task_chain": true,
+      "priority": "P0-任务链",
+      "needs_capture": true,
+      "reason": "界面图里没有 real 锚点（只有 mock 合成锚点）；真实帧只有 0 帧（建议 5 帧）",
+      "suggested_anchor_slots": [
+        "popup/panel",
+        "popup/title",
+        "popup/btn_close"
+      ]
+    },
+    {
+      "screen_id": "reward_popup",
+      "cn_name": "获得物品弹窗",
+      "source_file": "screens.yaml",
+      "anchors": [
+        "mock/reward_popup/title",
+        "mock/reward_popup/icon_item",
+        "mock/reward_popup/text_count",
+        "mock/reward_popup/btn_confirm"
+      ],
+      "mock_anchors": [
+        "mock/reward_popup/title",
+        "mock/reward_popup/icon_item",
+        "mock/reward_popup/text_count",
+        "mock/reward_popup/btn_confirm"
+      ],
+      "real_anchors": [],
+      "keywords": [
+        "获得",
+        "确认"
+      ],
+      "real_template_files": [],
+      "real_template_count": 0,
+      "captured_frames": 0,
+      "captured_sessions": [],
+      "in_task_chain": true,
+      "priority": "P0-任务链",
+      "needs_capture": true,
+      "reason": "界面图里没有 real 锚点（只有 mock 合成锚点）；真实帧只有 0 帧（建议 5 帧）",
+      "suggested_anchor_slots": [
+        "reward_popup/title",
+        "reward_popup/icon_item",
+        "reward_popup/text_count",
+        "reward_popup/btn_confirm"
+      ]
+    },
+    {
+      "screen_id": "sign_in",
+      "cn_name": "签到",
+      "source_file": "screens.yaml",
+      "anchors": [
+        "mock/sign_in/title",
+        "mock/sign_in/day1",
+        "mock/sign_in/day2",
+        "mock/sign_in/day3",
+        "mock/sign_in/day4",
+        "mock/sign_in/day5",
+        "mock/sign_in/day6",
+        "mock/sign_in/day7",
+        "mock/sign_in/btn_sign"
+      ],
+      "mock_anchors": [
+        "mock/sign_in/title",
+        "mock/sign_in/day1",
+        "mock/sign_in/day2",
+        "mock/sign_in/day3",
+        "mock/sign_in/day4",
+        "mock/sign_in/day5",
+        "mock/sign_in/day6",
+        "mock/sign_in/day7",
+        "mock/sign_in/btn_sign"
+      ],
+      "real_anchors": [],
+      "keywords": [
+        "签到",
+        "每日签到",
+        "已签到"
+      ],
+      "real_template_files": [],
+      "real_template_count": 0,
+      "captured_frames": 0,
+      "captured_sessions": [],
+      "in_task_chain": true,
+      "priority": "P0-任务链",
+      "needs_capture": true,
+      "reason": "界面图里没有 real 锚点（只有 mock 合成锚点）；真实帧只有 0 帧（建议 5 帧）",
+      "suggested_anchor_slots": [
+        "sign_in/title",
+        "sign_in/day1",
+        "sign_in/day2",
+        "sign_in/day3",
+        "sign_in/day4",
+        "sign_in/day5"
+      ]
+    },
+    {
+      "screen_id": "story_complete",
+      "cn_name": "章节完成",
+      "source_file": "screens.yaml",
+      "anchors": [
+        "mock/story_complete/title",
+        "mock/story_complete/item2",
+        "mock/story_complete/btn_continue"
+      ],
+      "mock_anchors": [
+        "mock/story_complete/title",
+        "mock/story_complete/item2",
+        "mock/story_complete/btn_continue"
+      ],
+      "real_anchors": [],
+      "keywords": [
+        "章节完成"
+      ],
+      "real_template_files": [],
+      "real_template_count": 0,
+      "captured_frames": 0,
+      "captured_sessions": [],
+      "in_task_chain": true,
+      "priority": "P0-任务链",
+      "needs_capture": true,
+      "reason": "界面图里没有 real 锚点（只有 mock 合成锚点）；真实帧只有 0 帧（建议 5 帧）",
+      "suggested_anchor_slots": [
+        "story_complete/title",
+        "story_complete/item2",
+        "story_complete/btn_continue"
+      ]
+    },
+    {
+      "screen_id": "task_menu",
+      "cn_name": "任务",
+      "source_file": "screens.yaml",
+      "anchors": [
+        "real/task_menu/title_real",
+        "real/task_menu/tab_01_selected_real",
+        "real/task_menu/tab_02_selected_real",
+        "real/task_menu/tab_03_selected_real",
+        "real/task_menu/tab_04_selected_real"
+      ],
+      "mock_anchors": [],
+      "real_anchors": [
+        "real/task_menu/title_real",
+        "real/task_menu/tab_01_selected_real",
+        "real/task_menu/tab_02_selected_real",
+        "real/task_menu/tab_03_selected_real",
+        "real/task_menu/tab_04_selected_real"
+      ],
+      "keywords": [
+        "任务",
+        "全部任务",
+        "开拓任务",
+        "开拓续闻",
+        "同行任务",
+        "冒险任务"
+      ],
+      "real_template_files": [
+        "item_main_story_real_1795612771660721000.png",
+        "tab_01_real_1795612543918791900.png",
+        "tab_01_selected_real_1795605563290679800.png",
+        "tab_02_real_1795605562408375300.png",
+        "tab_02_selected_real_1795607164210105800.png",
+        "tab_03_real_1795607163308642900.png",
+        "tab_03_selected_real_1795608834320167700.png",
+        "tab_04_real_1795608833506337200.png",
+        "tab_04_selected_real_1795610421989489700.png",
+        "tab_05_real_1795610421125030600.png",
+        "title_real_1795603807751463800.png"
+      ],
+      "real_template_count": 11,
+      "captured_frames": 0,
+      "captured_sessions": [],
+      "in_task_chain": true,
+      "priority": "P0-任务链",
+      "needs_capture": true,
+      "reason": "真实帧只有 0 帧（建议 5 帧）",
+      "suggested_anchor_slots": []
+    },
+    {
+      "screen_id": "world",
+      "cn_name": "大世界",
+      "source_file": "screens.yaml",
+      "anchors": [
+        "mock/world/btn_phone",
+        "mock/world/btn_map",
+        "mock/world/bar_hotkey",
+        "real/world/poi_currency_wars"
+      ],
+      "mock_anchors": [
+        "mock/world/btn_phone",
+        "mock/world/btn_map",
+        "mock/world/bar_hotkey"
+      ],
+      "real_anchors": [
+        "real/world/poi_currency_wars"
+      ],
+      "keywords": [
+        "交互",
+        "宝箱",
+        "采集"
+      ],
+      "real_template_files": [
+        "btn_map_real_1795590739447748000.png",
+        "btn_map_real_1795590960805346200.png",
+        "btn_minimap_real_1795591194621988500.png",
+        "btn_minimap_real_1795591381503054300.png",
+        "btn_phone_real_1795592342939385600.png",
+        "btn_phone_real_1795594741320247800.png",
+        "poi_currency_wars_1795583577494282500.png"
+      ],
+      "real_template_count": 7,
+      "captured_frames": 4,
+      "captured_sessions": [
+        "world_live_20261130"
+      ],
+      "in_task_chain": true,
+      "priority": "P0-任务链",
+      "needs_capture": false,
+      "reason": "真实帧只有 4 帧（建议 5 帧）",
+      "suggested_anchor_slots": [
+        "world/btn_phone",
+        "world/btn_map",
+        "world/bar_hotkey"
+      ]
+    },
+    {
+      "screen_id": "login",
+      "cn_name": "登录界面",
+      "source_file": "screens.yaml",
+      "anchors": [
+        "mock/login/title",
+        "mock/login/btn_start",
+        "mock/login/text_ver"
+      ],
+      "mock_anchors": [
+        "mock/login/title",
+        "mock/login/btn_start",
+        "mock/login/text_ver"
+      ],
+      "real_anchors": [],
+      "keywords": [
+        "星穹铁道",
+        "开始游戏"
+      ],
+      "real_template_files": [],
+      "real_template_count": 0,
+      "captured_frames": 12,
+      "captured_sessions": [
+        "login_live_20261129"
+      ],
+      "in_task_chain": false,
+      "priority": "P1-评测集",
+      "needs_capture": true,
+      "reason": "界面图里没有 real 锚点（只有 mock 合成锚点）",
+      "suggested_anchor_slots": [
+        "login/title",
+        "login/btn_start",
+        "login/text_ver"
+      ]
+    },
+    {
+      "screen_id": "esc_menu",
+      "cn_name": "ESC菜单",
+      "source_file": "screens.yaml",
+      "anchors": [
+        "mock/esc_menu/item_settings",
+        "mock/esc_menu/item_gallery",
+        "mock/esc_menu/item_exit",
+        "mock/esc_menu/panel_char",
+        "mock/esc_menu/text_char",
+        "mock/esc_menu/btn_back"
+      ],
+      "mock_anchors": [
+        "mock/esc_menu/item_settings",
+        "mock/esc_menu/item_gallery",
+        "mock/esc_menu/item_exit",
+        "mock/esc_menu/panel_char",
+        "mock/esc_menu/text_char",
+        "mock/esc_menu/btn_back"
+      ],
+      "real_anchors": [],
+      "keywords": [
+        "设置",
+        "图鉴",
+        "退出游戏"
+      ],
+      "real_template_files": [],
+      "real_template_count": 0,
+      "captured_frames": 0,
+      "captured_sessions": [],
+      "in_task_chain": false,
+      "priority": "P2-其它",
+      "needs_capture": true,
+      "reason": "界面图里没有 real 锚点（只有 mock 合成锚点）；真实帧只有 0 帧（建议 5 帧）",
+      "suggested_anchor_slots": [
+        "esc_menu/item_settings",
+        "esc_menu/item_gallery",
+        "esc_menu/item_exit",
+        "esc_menu/panel_char",
+        "esc_menu/text_char",
+        "esc_menu/btn_back"
+      ]
+    },
+    {
+      "screen_id": "guide_page",
+      "cn_name": "星际和平指南",
+      "source_file": "screens.yaml",
+      "anchors": [],
+      "mock_anchors": [],
+      "real_anchors": [],
+      "keywords": [
+        "星际和平指南",
+        "每日实训",
+        "活跃度",
+        "领取奖励"
+      ],
+      "real_template_files": [],
+      "real_template_count": 0,
+      "captured_frames": 0,
+      "captured_sessions": [],
+      "in_task_chain": false,
+      "priority": "P2-其它",
+      "needs_capture": true,
+      "reason": "界面图里没有 real 锚点（只有 mock 合成锚点）；真实帧只有 0 帧（建议 5 帧）",
+      "suggested_anchor_slots": []
+    },
+    {
+      "screen_id": "light_cone_detail",
+      "cn_name": "光锥详情",
+      "source_file": "real_light_cone_detail.yaml",
+      "anchors": [],
+      "mock_anchors": [],
+      "real_anchors": [],
+      "keywords": [
+        "光锥详情",
+        "叠影",
+        "消耗材料"
+      ],
+      "real_template_files": [],
+      "real_template_count": 0,
+      "captured_frames": 0,
+      "captured_sessions": [],
+      "in_task_chain": false,
+      "priority": "P2-其它",
+      "needs_capture": true,
+      "reason": "界面图里没有 real 锚点（只有 mock 合成锚点）；真实帧只有 0 帧（建议 5 帧）",
+      "suggested_anchor_slots": []
+    },
+    {
+      "screen_id": "network_error",
+      "cn_name": "网络异常",
+      "source_file": "screens.yaml",
+      "anchors": [
+        "mock/network_error/panel",
+        "mock/network_error/text_title",
+        "mock/network_error/btn_reconnect"
+      ],
+      "mock_anchors": [
+        "mock/network_error/panel",
+        "mock/network_error/text_title",
+        "mock/network_error/btn_reconnect"
+      ],
+      "real_anchors": [],
+      "keywords": [
+        "网络连接中断",
+        "重新连接"
+      ],
+      "real_template_files": [],
+      "real_template_count": 0,
+      "captured_frames": 0,
+      "captured_sessions": [],
+      "in_task_chain": false,
+      "priority": "P2-其它",
+      "needs_capture": true,
+      "reason": "界面图里没有 real 锚点（只有 mock 合成锚点）；真实帧只有 0 帧（建议 5 帧）",
+      "suggested_anchor_slots": [
+        "network_error/panel",
+        "network_error/text_title",
+        "network_error/btn_reconnect"
+      ]
+    },
+    {
+      "screen_id": "stamina_farm",
+      "cn_name": "体力刷本",
+      "source_file": "screens.yaml",
+      "anchors": [
+        "mock/stamina_farm/text_dungeon",
+        "mock/stamina_farm/text_stamina",
+        "mock/stamina_farm/text_count",
+        "mock/stamina_farm/icon_dungeon",
+        "mock/stamina_farm/btn_challenge"
+      ],
+      "mock_anchors": [
+        "mock/stamina_farm/text_dungeon",
+        "mock/stamina_farm/text_stamina",
+        "mock/stamina_farm/text_count",
+        "mock/stamina_farm/icon_dungeon",
+        "mock/stamina_farm/btn_challenge"
+      ],
+      "real_anchors": [],
+      "keywords": [
+        "挑战",
+        "开拓力"
+      ],
+      "real_template_files": [],
+      "real_template_count": 0,
+      "captured_frames": 0,
+      "captured_sessions": [],
+      "in_task_chain": false,
+      "priority": "P2-其它",
+      "needs_capture": true,
+      "reason": "界面图里没有 real 锚点（只有 mock 合成锚点）；真实帧只有 0 帧（建议 5 帧）",
+      "suggested_anchor_slots": [
+        "stamina_farm/text_dungeon",
+        "stamina_farm/text_stamina",
+        "stamina_farm/text_count",
+        "stamina_farm/icon_dungeon",
+        "stamina_farm/btn_challenge"
+      ]
+    },
+    {
+      "screen_id": "unknown",
+      "cn_name": "未知界面",
+      "source_file": "screens.yaml",
+      "anchors": [],
+      "mock_anchors": [],
+      "real_anchors": [],
+      "keywords": [],
+      "real_template_files": [],
+      "real_template_count": 0,
+      "captured_frames": 0,
+      "captured_sessions": [],
+      "in_task_chain": false,
+      "priority": "P2-其它",
+      "needs_capture": true,
+      "reason": "界面图里没有 real 锚点（只有 mock 合成锚点）；真实帧只有 0 帧（建议 5 帧）",
+      "suggested_anchor_slots": []
+    }
+  ],
+  "checklist": {
+    "schema_version": 1,
+    "screens": [
+      {
+        "label": "assign",
+        "note": "派遣｜需要真实锚点与帧（建议 5 帧）｜参考槽位：assign/slot1、assign/slot2、assign/slot3、assign/slot4、assign/btn_claim_all、assign/btn_dispatch_all"
+      },
+      {
+        "label": "battle",
+        "note": "战斗｜需要真实锚点与帧（建议 5 帧）｜参考槽位：battle/skill4、battle/btn_auto、battle/text_round、battle/bar_enemy_hp"
+      },
+      {
+        "label": "battle_victory",
+        "note": "战斗胜利｜需要真实锚点与帧（建议 5 帧）｜参考槽位：battle_victory/title、battle_victory/item1、battle_victory/item2、battle_victory/item3、battle_victory/text_continue"
+      },
+      {
+        "label": "chest_reward",
+        "note": "宝箱开启结算｜需要真实锚点与帧（建议 5 帧）｜参考槽位：chest_reward/icon_chest、chest_reward/btn_close"
+      },
+      {
+        "label": "cutscene",
+        "note": "过场动画｜需要真实锚点与帧（建议 5 帧）｜参考槽位：cutscene/btn_skip、cutscene/bar_black_top、cutscene/bar_black_bottom"
+      },
+      {
+        "label": "daily_reward",
+        "note": "实训奖励结算｜需要真实锚点与帧（建议 5 帧）｜参考槽位：daily_reward/title、daily_reward/btn_confirm"
+      },
+      {
+        "label": "daily_training",
+        "note": "每日实训｜需要真实锚点与帧（建议 5 帧）｜参考槽位：daily_training/bar_activity、daily_training/text_points、daily_training/text_task1、daily_training/text_task2、daily_training/text_task3、daily_training/text_task4"
+      },
+      {
+        "label": "dialog",
+        "note": "对话｜需要真实锚点与帧（建议 5 帧）｜参考槽位：dialog/box_main、dialog/text_speaker、dialog/btn_option1、dialog/btn_option2、dialog/btn_auto、dialog/btn_speed"
+      },
+      {
+        "label": "interact_prompt",
+        "note": "交互提示｜需要真实锚点与帧（建议 5 帧）｜参考槽位：interact_prompt/btn_action"
+      },
+      {
+        "label": "loading",
+        "note": "加载界面｜需要真实锚点与帧（建议 5 帧）｜参考槽位：loading/icon_spinner、loading/bar_progress、loading/text_tip"
+      },
+      {
+        "label": "mail",
+        "note": "邮件｜需要真实锚点与帧（建议 5 帧）｜参考槽位：mail/list_item1、mail/list_item2、mail/list_item3、mail/list_item4、mail/list_item5、mail/text_content"
+      },
+      {
+        "label": "main_menu",
+        "note": "主菜单｜需要真实锚点与帧（建议 5 帧）｜参考槽位：main_menu/icon_minimap、main_menu/btn_phone、main_menu/btn_map、main_menu/btn_adventure、main_menu/btn_farm、main_menu/text_tracker"
+      },
+      {
+        "label": "phone_menu",
+        "note": "手机菜单｜需要真实锚点与帧（建议 5 帧）｜参考槽位：phone_menu/panel、phone_menu/icon_mail、phone_menu/icon_assign、phone_menu/icon_shop"
+      },
+      {
+        "label": "popup",
+        "note": "活动公告弹窗｜需要真实锚点与帧（建议 5 帧）｜参考槽位：popup/panel、popup/title、popup/btn_close"
+      },
+      {
+        "label": "reward_popup",
+        "note": "获得物品弹窗｜需要真实锚点与帧（建议 5 帧）｜参考槽位：reward_popup/title、reward_popup/icon_item、reward_popup/text_count、reward_popup/btn_confirm"
+      },
+      {
+        "label": "sign_in",
+        "note": "签到｜需要真实锚点与帧（建议 5 帧）｜参考槽位：sign_in/title、sign_in/day1、sign_in/day2、sign_in/day3、sign_in/day4、sign_in/day5"
+      },
+      {
+        "label": "story_complete",
+        "note": "章节完成｜需要真实锚点与帧（建议 5 帧）｜参考槽位：story_complete/title、story_complete/item2、story_complete/btn_continue"
+      },
+      {
+        "label": "task_menu",
+        "note": "任务｜需要真实锚点与帧（建议 5 帧）｜参考槽位：无"
+      },
+      {
+        "label": "login",
+        "note": "登录界面｜需要真实锚点与帧（建议 5 帧）｜参考槽位：login/title、login/btn_start、login/text_ver"
+      },
+      {
+        "label": "esc_menu",
+        "note": "ESC菜单｜需要真实锚点与帧（建议 5 帧）｜参考槽位：esc_menu/item_settings、esc_menu/item_gallery、esc_menu/item_exit、esc_menu/panel_char、esc_menu/text_char、esc_menu/btn_back"
+      },
+      {
+        "label": "guide_page",
+        "note": "星际和平指南｜需要真实锚点与帧（建议 5 帧）｜参考槽位：无"
+      },
+      {
+        "label": "light_cone_detail",
+        "note": "光锥详情｜需要真实锚点与帧（建议 5 帧）｜参考槽位：无"
+      },
+      {
+        "label": "network_error",
+        "note": "网络异常｜需要真实锚点与帧（建议 5 帧）｜参考槽位：network_error/panel、network_error/text_title、network_error/btn_reconnect"
+      },
+      {
+        "label": "stamina_farm",
+        "note": "体力刷本｜需要真实锚点与帧（建议 5 帧）｜参考槽位：stamina_farm/text_dungeon、stamina_farm/text_stamina、stamina_farm/text_count、stamina_farm/icon_dungeon、stamina_farm/btn_challenge"
+      },
+      {
+        "label": "unknown",
+        "note": "未知界面｜需要真实锚点与帧（建议 5 帧）｜参考槽位：无"
+      }
+    ]
+  }
+}

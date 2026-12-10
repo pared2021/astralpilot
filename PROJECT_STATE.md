@@ -1,5 +1,14 @@
 # AstralPilot / Marvis 当前执行状态
 
+## 2026-12-10 round08 状态（最新）
+
+- 本轮：**步数预算归因（D2）+ 真实素材缺口一键化（F 前置）**。状态文件：`data/reports/round08/round08_state.json`；六节报告：`data/reports/round08/report.md`；方案：`data/reports/round08/plan.md`。
+- **D2 结论（合成环境）**：宝箱 150→400 步从 6/12 提升到 10/12，**400→800 无收益**（卡在 10/12）；锄大地 150→400 步救回采集条件、击杀 4→5，**400→800 无收益**（卡在 5/6）→ 两个任务都不是单纯预算不够，存在**探索/逻辑上限**，下一步该改探索策略而不是加步数。
+- **F 前置**：新增 `astralpilot/perception/capture_plan.py` + `scripts/plan_real_capture.py` + 第一屏左栏「采集计划（缺哪些真实素材）」按钮。实测：**27 个界面里 25 个缺真实素材**（只有 4 个界面在界面图里有 real 锚点；真实模板 25 张 vs 合成 140 张；已采集真实帧 29 帧）；优先级 P0-任务链 / P1-评测集 / P2-其它。生成的清单**能被既有采集脚本的 schema 校验读入**（契约测试）。
+- 用户现在只需跑两条命令（只读截图、不操作游戏）：`scripts/plan_real_capture.py` 会打印完整清单与命令。
+- 安全口径不变：只读，0 次真实键鼠输入，未连游戏，未推 GitHub。
+- 下一轮候选：**F 真实素材采集（需用户配合）** / **D3 探索逻辑定位** / **G2' 拒识原因入审计结构化字段**。
+
 ## 2026-12-10 round07 状态（最新）
 
 - 本轮：**四类任务接线**（第一屏「开始（dry-run）」跑任务链 + 逐条后置条件判定）。状态文件：`data/reports/round07/round07_state.json`；六节报告：`data/reports/round07/report.md`；方案：`data/reports/round07/plan.md`。
