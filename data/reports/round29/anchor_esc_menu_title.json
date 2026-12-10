@@ -1,0 +1,19 @@
+{
+  "template_id": "real/esc_menu/title_real",
+  "screen_id": "esc_menu",
+  "rect": [
+    100,
+    36,
+    46,
+    30
+  ],
+  "kind": "title",
+  "label": "设置",
+  "text": "",
+  "threshold": 0.9,
+  "search": 30,
+  "path": "D:\\xiix\\assets\\templates\\real\\esc_menu\\title_real_1796931519130975400.png",
+  "sha256": "ad09525d014d5bed2c9704b10869c9067ee02b54e41dca1b794afe5d4f45add3",
+  "source_image": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\cl_state.png",
+  "source_sha256": "6c992b98b78af18a462956d9fe5a5e5de48bc44b8bee4c263d90fd0641d081cf"
+}

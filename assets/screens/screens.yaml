@@ -1519,6 +1519,7 @@ screens:
   esc_menu:
     cn_name: ESC菜单
     anchors:
+      real/esc_menu/title_real: 1.0
       mock/esc_menu/item_settings: 0.95
       mock/esc_menu/item_gallery: 0.95
       mock/esc_menu/item_exit: 0.95

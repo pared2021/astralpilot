@@ -1,0 +1,93 @@
+{
+  "corpus_frames": 285,
+  "candidates": {
+    "dialog": {
+      "text": "Enter",
+      "rect": [
+        79,
+        961,
+        73,
+        34
+      ],
+      "source_frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_13_world_fg.png",
+      "positive_frames": 26,
+      "positive_min": 1.0,
+      "positive_max": 1.0,
+      "negative_max": 0.9995,
+      "negative_top": [
+        {
+          "score": 0.9995,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\wpnav_4.png",
+          "label": null
+        },
+        {
+          "score": 0.9995,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\wpnav_2.png",
+          "label": null
+        },
+        {
+          "score": 0.9995,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\tnav_1.png",
+          "label": null
+        },
+        {
+          "score": 0.9995,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\smart_23.png",
+          "label": null
+        },
+        {
+          "score": 0.9995,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\smart_22.png",
+          "label": null
+        }
+      ],
+      "window_ok": false,
+      "margin": 0.0005,
+      "usable": false
+    },
+    "esc_menu": {
+      "text": "设置",
+      "rect": [
+        100,
+        36,
+        46,
+        30
+      ],
+      "source_frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\cl_state.png",
+      "positive_frames": 15,
+      "positive_min": 0.9934,
+      "positive_max": 1.0,
+      "negative_max": 0.5457,
+      "negative_top": [
+        {
+          "score": 0.5457,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\so_01.png",
+          "label": "travel_stories"
+        },
+        {
+          "score": 0.5457,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\si_01.png",
+          "label": "travel_stories"
+        },
+        {
+          "score": 0.5457,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\se_01.png",
+          "label": "travel_stories"
+        },
+        {
+          "score": 0.5441,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\so_02.png",
+          "label": "travel_stories"
+        },
+        {
+          "score": 0.5436,
+          "frame": "data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\se_02.png",
+          "label": "travel_stories"
+        }
+      ],
+      "window_ok": true,
+      "margin": 0.4477,
+      "usable": true
+    }
+  }
+}
