@@ -11,18 +11,17 @@ import copy
 import random
 import threading
 import time
-import weakref
 from contextlib import contextmanager
 from typing import Any, Iterator
 
 from astralpilot.core.types import Action, ActionKind, ActionResult, Frame
 
-#: 只有持有该令牌的调用才能进入"授权执行态 / 安全释放态"。
-#: 令牌是模块级私有对象：Python 的导入机制决定了它可以被 import，
-#: 因此本轮把风险降到"可审计"而不是"不可达"——
+#: 内部令牌定义在**策略模块**（authorization）：门禁的判定权与状态必须同源，
+#: 控制器模块只负责查询、不能决定。令牌是模块级私有对象：Python 的导入机制
+#: 决定了它可以被 import，因此本轮把风险降到"可审计"而不是"不可达"——
 #: **任何经令牌进入门禁状态的动作都会写审计链**（gate_state 事件），
 #: 绕开 send() 也不例外。真正的防线仍然是：产品代码里没有任何授权入口。
-_GATE_TOKEN = object()
+from astralpilot.action.authorization import _GATE_TOKEN  # noqa: E402
 
 #: 显式登记的合成后端：只有登记过的类可以不受授权门禁约束。
 #: 登记必须显式调用 register_synthetic_backend()，不能靠继承或类体属性蒙混。
@@ -43,8 +42,13 @@ _GATE_RESERVED_NAMES = frozenset({
     "_exit_release",
     "_require_authorized_or_release",
     "_require_target_window_current",
+    "_authorize",
     "_authorize_direct",
     "_direct_scope",
+    "_audit_chain_intact",
+    "_record_delivery",
+    "_safe_record_delivery",
+    "_state_store",
 })
 
 
@@ -74,30 +78,33 @@ class _AuthState(threading.local):
 class _AuthStateView:
     """门禁状态的**只读**视图。
 
-    对外只暴露读属性：写 active/release/action_intent 会抛 AttributeError，
-    外部无法通过 controller._auth_state 打开门禁。
+    状态本体在策略模块（authorization）里，这里只做查询：
+    写 active/release/action_intent 会抛 AttributeError，
+    外部既改不了实例 __dict__，也拿不到权威状态。
     """
 
-    __slots__ = ("_state",)
+    __slots__ = ("_controller",)
 
-    def __init__(self, state: _AuthState) -> None:
-        object.__setattr__(self, "_state", state)
+    def __init__(self, controller: "Controller") -> None:
+        object.__setattr__(self, "_controller", controller)
 
     @property
     def active(self) -> bool:
-        return bool(self._state.active)
+        from astralpilot.action.authorization import has_authorized_execution
+
+        return has_authorized_execution(self._controller)
 
     @property
     def release(self) -> bool:
-        return bool(self._state.release)
+        from astralpilot.action.authorization import has_release
+
+        return has_release(self._controller)
 
     @property
     def action_intent(self) -> str:
-        return str(self._state.action_intent or "")
+        from astralpilot.action.authorization import active_execution_intent
 
-
-#: 模块私有的门禁状态存储：不在控制器实例上，外部无法改写。
-_STATE_STORE: "weakref.WeakKeyDictionary[Any, _AuthState]" = weakref.WeakKeyDictionary()
+        return active_execution_intent(self._controller)
 
 
 class _ControllerMeta(abc.ABCMeta):
@@ -130,23 +137,10 @@ class Controller(abc.ABC, metaclass=_ControllerMeta):
     # ------------------------------------------------------------------ #
     # 门禁状态（全部线程局部，且不可从外部伪造）
     # ------------------------------------------------------------------ #
-    def _state_store(self) -> _AuthState:
-        """本控制器的门禁状态（模块私有存储，外部改不到）。"""
-        store = _STATE_STORE
-        state = store.get(self)
-        if state is None:
-            state = _AuthState()
-            store[self] = state
-        return state
-
     @property
     def _auth_state(self) -> _AuthStateView:
-        """线程局部门禁状态的只读视图。
-
-        状态本体放在模块私有存储里，这里只给只读视图：
-        外部既改不了 __dict__，也写不了 active/release/action_intent。
-        """
-        return _AuthStateView(self._state_store())
+        """线程局部门禁状态的只读视图（状态本体在策略模块里）。"""
+        return _AuthStateView(self)
 
     @property
     def requires_authorization(self) -> bool:
@@ -156,38 +150,38 @@ class Controller(abc.ABC, metaclass=_ControllerMeta):
     @property
     def _in_authorized_execute(self) -> bool:
         """线程局部：仅在 send() 授权通过后、_execute 执行期间为 True。"""
-        return bool(self._state_store().active)
+        from astralpilot.action.authorization import has_authorized_execution
+
+        return has_authorized_execution(self)
 
     @property
     def _in_release(self) -> bool:
-        return bool(self._state_store().release)
+        from astralpilot.action.authorization import has_release
+
+        return has_release(self)
 
     @property
     def _current_action_intent(self) -> str:
         """当前已授权动作的 intent（供嵌套的底层调用继承）。"""
-        return str(self._state_store().action_intent or "")
+        from astralpilot.action.authorization import active_execution_intent
+
+        return active_execution_intent(self)
 
     def _enter_authorized_execution(self, intent: str = "", *, _token: object = None) -> None:
-        if _token is not _GATE_TOKEN:
-            from astralpilot.action.authorization import AuthorizationDeniedError
+        from astralpilot.action.authorization import enter_authorized_execution
 
-            raise AuthorizationDeniedError("authorized_execution_requires_internal_token")
-        state = self._state_store()
-        state.active = True
-        state.action_intent = str(intent or "")
+        enter_authorized_execution(self, intent, token=_token)
         self._audit_gate_state("authorized_execution", intent)
 
     def _exit_authorized_execution(self) -> None:
-        state = self._state_store()
-        state.active = False
-        state.action_intent = ""
+        from astralpilot.action.authorization import exit_authorized_execution
+
+        exit_authorized_execution(self)
 
     def _enter_release(self, *, _token: object = None) -> None:
-        if _token is not _GATE_TOKEN:
-            from astralpilot.action.authorization import AuthorizationDeniedError
+        from astralpilot.action.authorization import enter_release
 
-            raise AuthorizationDeniedError("release_requires_internal_token")
-        self._state_store().release = True
+        enter_release(self, token=_token)
         self._audit_gate_state("release", "")
 
     def _audit_gate_state(self, state_name: str, detail: str = "") -> None:
@@ -207,7 +201,9 @@ class Controller(abc.ABC, metaclass=_ControllerMeta):
             emergency_stop(reason="gate_state_audit_failed")
 
     def _exit_release(self) -> None:
-        self._state_store().release = False
+        from astralpilot.action.authorization import exit_release
+
+        exit_release(self)
 
     #: 当前帧，用于逻辑坐标 -> 真实坐标换算；由引擎每帧刷新
     scale: float = 1.0
@@ -219,8 +215,6 @@ class Controller(abc.ABC, metaclass=_ControllerMeta):
         self.humanize = humanize
         self.jitter_px = jitter_px
         self._stop_event = threading.Event()
-        # 门禁状态放模块私有存储（见 _state_store），实例上不留可改写的副本。
-        self._state_store()
 
     #: 当前正在执行的任务 id（由引擎在 run_task 时写入）。
     #: 授权必须绑定任务：门禁会比对 grant.task 与本值。
@@ -254,7 +248,7 @@ class Controller(abc.ABC, metaclass=_ControllerMeta):
 
     def _require_authorized_or_release(self, entry: str) -> None:
         """底层公开/半公开输入方法只能来自已授权 send()、已授权直连调用或安全释放路径。"""
-        state = self._state_store()
+        state = self._auth_state
         if state.release or state.active:
             return
         if state.action_intent:
@@ -290,13 +284,18 @@ class Controller(abc.ABC, metaclass=_ControllerMeta):
                       action: Action | None = None) -> Iterator[str]:
         """直连授权作用域：授权通过后把 intent 传给嵌套的底层调用。"""
         effective = self._authorize_direct(intent, entry, action)
-        state = self._state_store()
-        previous = state.action_intent
-        state.action_intent = effective
+        from astralpilot.action.authorization import (active_execution_intent,
+                                                      enter_authorized_execution,
+                                                      exit_authorized_execution)
+
+        previous = active_execution_intent(self)
+        enter_authorized_execution(self, effective, token=_GATE_TOKEN)
         try:
             yield effective
         finally:
-            state.action_intent = previous
+            exit_authorized_execution(self)
+            if previous:
+                enter_authorized_execution(self, previous, token=_GATE_TOKEN)
 
     def _require_target_window_current(self) -> None:
         """底层设备调用前再次核对窗口标题与句柄，堵住授权后前台切换竞态。"""

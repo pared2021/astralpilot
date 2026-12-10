@@ -370,6 +370,39 @@ def scenario_token_path_is_audited() -> None:
           f"events={events}", "gate_state" in events)
 
 
+def scenario_authorization_hook_cannot_be_overridden() -> None:
+    """授权判定/交付前审计复检等执行点不得被子类覆写（复审新发现）。"""
+    make_gate("hook")
+    errors = []
+    for name in ("_authorize", "_audit_chain_intact", "_record_delivery", "_safe_record_delivery"):
+        try:
+            exec(f"class Bad(Controller):\n    def {name}(self, *a, **k):\n        return None\n",
+                 {"Controller": Controller})  # noqa: S102
+        except TypeError as exc:
+            errors.append(str(exc))
+    check("authorization_hook_cannot_be_overridden", "授权判定与审计复检等执行点必须被保留名拦住",
+          f"{len(errors)}/4 被拒绝", len(errors) == 4)
+
+
+def scenario_controller_side_forgery_is_useless() -> None:
+    """控制器侧改写（__dict__ / 只读视图）都不能打开门禁。"""
+    make_gate("side_forgery")
+    controller = Recorder()
+    try:
+        controller.__dict__["_auth_state"] = threading.local()
+    except Exception:  # noqa: BLE001
+        pass
+    for attr in ("active", "action_intent", "release"):
+        try:
+            setattr(controller._auth_state, attr, True)
+        except AttributeError:
+            pass
+    result = controller.send(click())
+    check("controller_side_forgery_is_useless", "控制器侧改写不得让无授权输入通过",
+          f"ok={result.ok} 交付={len(controller.executed)} in_authorized={controller._in_authorized_execute}",
+          result.ok is False and not controller.executed)
+
+
 def main() -> int:
     for fn in (
         scenario_default_dry_run,
@@ -388,6 +421,8 @@ def main() -> int:
         scenario_external_state_mutation_blocked,
         scenario_audit_deleted_between_authorize_and_delivery,
         scenario_token_path_is_audited,
+        scenario_authorization_hook_cannot_be_overridden,
+        scenario_controller_side_forgery_is_useless,
     ):
         try:
             fn()

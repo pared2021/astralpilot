@@ -65,12 +65,14 @@ def analyze(split: str, filename: str, graph: dict[str, Any]) -> dict[str, Any]:
     n = len(frames)
 
     top1 = sum(1 for f in frames if str(f.get("screen_id")) == str(f.get("label")))
-    unknown_as_screen = sum(1 for f in frames if str(f.get("screen_id")) in {"", "unknown"})
     rejected = sum(1 for f in frames if str(f.get("screen_id")) in {"", "unknown"})
 
     # OCR 关键词召回：真实界面 OCR 文本里是否命中该界面的关键词
+    # 同时判定"标签是否与界面图定义自洽"：标签的关键词出现在该帧 OCR 文本里，
+    # 说明这张图确实属于图里描述的那个类别；否则标签与本体对不上（见目视复核）。
     keyword_hit = 0
     keyword_total = 0
+    self_consistent: list[dict[str, Any]] = []
     keyword_detail: dict[str, Any] = {}
     for frame in frames:
         label = str(frame.get("label") or "")
@@ -87,6 +89,12 @@ def analyze(split: str, filename: str, graph: dict[str, Any]) -> dict[str, Any]:
         detail = keyword_detail.setdefault(label, {"frames": 0, "hit": 0, "keywords": keywords})
         detail["frames"] += 1
         detail["hit"] += int(bool(hit))
+        self_consistent.append({
+            "label": label,
+            "screen_id": str(frame.get("screen_id")),
+            "label_self_consistent": bool(hit),
+            "matched_keywords": hit,
+        })
 
     # 真实锚点召回：该界面声明的 real/ 锚点是否被模板命中
     anchor_hit = 0
@@ -101,6 +109,11 @@ def analyze(split: str, filename: str, graph: dict[str, Any]) -> dict[str, Any]:
         hits = {str(t.get("template_id")): float(t.get("score") or 0.0) for t in (frame.get("templates") or [])}
         if any(hits.get(a, 0.0) >= 0.70 for a in anchors):
             anchor_hit += 1
+
+    consistent = [row for row in self_consistent if row["label_self_consistent"]]
+    inconsistent = [row for row in self_consistent if not row["label_self_consistent"]]
+    consistent_top1 = sum(1 for row in consistent if row["screen_id"] == row["label"])
+    inconsistent_top1 = sum(1 for row in inconsistent if row["screen_id"] == row["label"])
 
     walls = [float(f.get("wall_ms") or 0.0) for f in frames]
     ordered = sorted(walls)
@@ -128,6 +141,18 @@ def analyze(split: str, filename: str, graph: dict[str, Any]) -> dict[str, Any]:
         "ocr_keyword_detail": keyword_detail,
         "real_anchor_recall": round(anchor_hit / anchor_total_frames, 6) if anchor_total_frames else None,
         "real_anchor_frames": anchor_total_frames,
+        "label_self_consistent_subset": {
+            "frames": len(consistent),
+            "top1": consistent_top1,
+            "top1_rate": round(consistent_top1 / len(consistent), 6) if consistent else None,
+            "labels": sorted({row["label"] for row in consistent}),
+        },
+        "label_ontology_mismatch_subset": {
+            "frames": len(inconsistent),
+            "top1": inconsistent_top1,
+            "labels": sorted({row["label"] for row in inconsistent}),
+            "note": "标签的关键词没出现在该帧 OCR 文本里 → 标签与界面图定义对不上（目视复核：这些帧是真实标题屏，图里没有对应节点）",
+        },
         "nn_supported_samples": nn.get("supported_samples"),
         "nn_top1_accuracy": nn.get("supported_top1_accuracy"),
         "nn_open_set_rejection_rate": ood.get("open_set_rejection_rate"),

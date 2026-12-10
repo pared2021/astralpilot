@@ -661,6 +661,36 @@ def test_token_path_leaves_audit_trace(gate: auth.AuthorizationGate) -> None:
     controller._exit_authorized_execution()
 
 
+def test_subclass_cannot_override_authorization_hook() -> None:
+    """授权判定与交付前审计复检也必须纳入保留名（复审新发现）。"""
+    for name in ("_authorize", "_audit_chain_intact", "_record_delivery", "_safe_record_delivery"):
+        with pytest.raises(TypeError):
+            exec(f"class Bad(Controller):\n    def {name}(self, *a, **k):\n        return None\n",
+                 {"Controller": Controller})  # noqa: S102
+
+
+def test_controller_side_forgery_cannot_open_the_gate(gate: auth.AuthorizationGate) -> None:
+    """控制器侧的任何改写都不能打开门禁：权威状态在策略模块里。"""
+    controller = _RecordingController()
+    attempts = []
+    try:
+        controller.__dict__["_auth_state"] = threading.local()
+    except Exception as exc:  # noqa: BLE001
+        attempts.append(f"dict:{type(exc).__name__}")
+    try:
+        controller._auth_state.active = True  # type: ignore[misc]
+    except AttributeError:
+        attempts.append("view:active")
+    try:
+        controller._auth_state.action_intent = "navigate"  # type: ignore[misc]
+    except AttributeError:
+        attempts.append("view:intent")
+    assert controller._in_authorized_execute is False
+    result = controller.send(_click("navigate"))
+    assert result.ok is False
+    assert controller.executed == []
+
+
 def test_release_mode_rejects_key_down(gate: auth.AuthorizationGate, monkeypatch) -> None:
     """释放模式只允许 key-up：按下方向必须被拒绝。"""
     win32ctl = pytest.importorskip("astralpilot.action.win32ctl")

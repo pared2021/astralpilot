@@ -1,0 +1,13 @@
+round04(gate-authority): move the authorization gate's authoritative state into the policy module and block subclass overrides of every enforcement hook
+
+Independent review (verifier sub-agent, read-only) found three new issues against the round03-fixed tree:
+- H7: a subclass could override _authorize (the authorization hook) and get input delivered with no grant
+- C14b: a subclass could override _audit_chain_intact (the pre-delivery audit re-check added in round03)
+- H6c/H6d/S2: the gate state lived in the controller module's private store, and Python's module-private is only a convention - importing it and mutating it faked an authorized state
+
+Fixes (structural, not cosmetic):
+- astralpilot/action/authorization.py now owns the authoritative state (per-thread WeakKeyDictionary) plus the internal token; the controller can only query it
+- astralpilot/action/base.py: _authorize, _audit_chain_intact, _record_delivery, _safe_record_delivery and _state_store join the gate reserved-name list, so subclass creation is rejected outright
+- tests/test_authorization_gate.py: two new regressions (subclass hook override rejected; controller-side forgery cannot open the gate)
+- data/reports/round03/gate_control.py: two new scenarios (18/18 PASS)
+- residual risk recorded honestly: authorization._GATE_TOKEN / _EXECUTION_STORE are still module-level private, so such use is now always auditable (gate_state) rather than impossible

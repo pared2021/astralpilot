@@ -156,7 +156,8 @@
     "干净集只有 17 帧 / 3 个标签，且其中 12 帧的类别在界面图里不存在；样本量与本体一致性都不足以支撑任何泛化能力结论",
     "data/frames/unknown（586 帧）是系统自己判 unknown 后落盘的，用它测拒识是自我循环，本轮未用",
     "关键按钮召回需要按钮级标注 + 真实模板，现有语料两者皆无 → 该指标阻塞",
-    "首帧 1.2 s 是 NN 预热，不是稳态延迟"
+    "首帧 1.2 s 是 NN 预热，不是稳态延迟",
+    "复审发现的模块级私有可改写问题只做到『可审计』级别，未做到不可达（Python 进程内无法真正私有）"
   ],
   "safety": {
     "mode": "learning_first_read_only",
@@ -217,5 +218,35 @@
         "observed": "通用「获得物品」弹窗（星琼/里程/信用点 + 点击空白处关闭），与 chest_reward/reward_popup 语义重叠"
       }
     ]
+  },
+  "hardening_fixes": [
+    "复审二轮：门禁权威状态迁到策略模块 authorization（每线程 WeakKeyDictionary），控制器只能查询不能决定 → 控制器侧改写不再能打开门禁",
+    "复审二轮：_authorize / _audit_chain_intact / _record_delivery / _safe_record_delivery / _state_store 纳入门禁保留名"
+  ],
+  "independent_verification": {
+    "control_script": {
+      "path": "data/reports/round03/gate_control.py",
+      "total": 18,
+      "failed": 0,
+      "real_input_sent": false
+    },
+    "frozen_set_negative_control": {
+      "path": "tests/test_frozen_real_test_set.py",
+      "passed": 3,
+      "note": "精确副本=污染 / 轻微扰动副本=近重复污染 / 无关帧=干净"
+    },
+    "independent_agent_review": {
+      "agent": "verifier (子 Agent，只读)",
+      "reviewed_tree": "round03 修复后的树（round04 的脚本已并入）",
+      "verdict": "第一轮 FAIL（6 条发现，已修）；第二轮仍 FAIL（3 类新发现：_authorize 可覆写、_audit_chain_intinct 可覆写、模块级状态可改写，已修）",
+      "new_findings_fixed": [
+        "H7 子类覆写 _authorize 架空门禁 -> 纳入保留名",
+        "C14b 子类覆写 _audit_chain_intact 架空审计复检 -> 纳入保留名",
+        "H6c/H6d/S2 模块级状态可改写 -> 权威状态迁到策略模块，控制器只能查询"
+      ],
+      "residual_risk": "authorization._GATE_TOKEN / _EXECUTION_STORE 仍是模块级私有（同进程敌意代码不在防护目标内）；此类用法必然写 gate_state 审计",
+      "evidence": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\round04_review\\review.md, review.json",
+      "not_re_reviewed": "本轮修复后的状态尚未跑第三轮独立复审"
+    }
   }
 }

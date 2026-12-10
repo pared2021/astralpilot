@@ -18,6 +18,7 @@ import hashlib
 import json
 import os
 import threading
+import weakref
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
@@ -50,6 +51,69 @@ IRREVERSIBLE_INTENTS: frozenset[str] = frozenset(
 )
 
 GENESIS_HASH = "0" * 64
+
+#: 内部令牌：只有持它才能登记"进入授权执行态 / 安全释放态"。
+#: 放在策略模块而不是控制器模块：门禁的判定权与状态必须同源。
+_GATE_TOKEN = object()
+
+#: 门禁的**权威状态**放在本模块（策略层），不放化控制器实例上。
+#: 原因：Python 的"模块私有"只是约定，控制器实例上的字段可以被
+#: controller.__dict__[...] 或对象级改写直接伪造。把"是否处于授权执行态"
+#: 放在策略模块里，控制器只能查询、不能决定。
+#: 每个线程一份（threading.local），保证跨线程不互相借用。
+_EXECUTION_STORE = threading.local()
+_RELEASE_STORE = threading.local()
+
+
+def _thread_table(store: threading.local) -> "weakref.WeakKeyDictionary[Any, str]":
+    table = getattr(store, "table", None)
+    if table is None:
+        table = weakref.WeakKeyDictionary()
+        store.table = table
+    return table
+
+
+def enter_authorized_execution(controller: Any, intent: str, *, token: object) -> None:
+    """登记"进入授权执行态"。只有持内部令牌的调用方能进入。"""
+    if token is not _GATE_TOKEN:
+        raise AuthorizationDeniedError("authorized_execution_requires_internal_token")
+    _thread_table(_EXECUTION_STORE)[controller] = str(intent or "")
+
+
+def exit_authorized_execution(controller: Any) -> None:
+    table = getattr(_EXECUTION_STORE, "table", None)
+    if table is not None:
+        table.pop(controller, None)
+
+
+def active_execution_intent(controller: Any) -> str:
+    """当前线程里该控制器已授权动作的 intent（未授权则空串）。"""
+    table = getattr(_EXECUTION_STORE, "table", None) or {}
+    return str(table.get(controller, "") or "")
+
+
+def has_authorized_execution(controller: Any) -> bool:
+    """当前线程里该控制器是否处于已授权执行态（权威判定）。"""
+    table = getattr(_EXECUTION_STORE, "table", None) or {}
+    return controller in table
+
+
+def enter_release(controller: Any, *, token: object) -> None:
+    """登记"进入安全释放态"（只允许 key-up / mouse-up）。"""
+    if token is not _GATE_TOKEN:
+        raise AuthorizationDeniedError("release_requires_internal_token")
+    _thread_table(_RELEASE_STORE)[controller] = "1"
+
+
+def exit_release(controller: Any) -> None:
+    table = getattr(_RELEASE_STORE, "table", None)
+    if table is not None:
+        table.pop(controller, None)
+
+
+def has_release(controller: Any) -> bool:
+    table = getattr(_RELEASE_STORE, "table", None) or {}
+    return controller in table
 
 #: intent 与动作类型绑定；未知 intent 没有策略，一律拒绝。
 INTENT_ALLOWED_KINDS: dict[str, frozenset[ActionKind]] = {

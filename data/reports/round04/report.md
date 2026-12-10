@@ -121,6 +121,28 @@ login 0/12（11 帧 unknown、1 帧 world）。
    实际训练语料是 `data/jsonl_*/images` 与 `data/dataset/images`（图片名即 sha256），
    按真实语料重算后得到干净 17 / 污染 12。
 
+
+### 4.3 独立复审（第二轮，verifier 子 Agent）的新发现与处置
+
+复审在 **round03 修复后的树**上又抓到 3 类新问题（复审自建探针，全部终端调用替换为记录器、0 次真实输入）：
+
+| 复审发现 | 实测 | 处置 |
+|---|---|---|
+| H7：子类可覆写 `_authorize`（授权判定钩子） | `ok=True`、3 次 SendInput → 门禁被架空 | `_authorize` 纳入门禁保留名，子类创建期直接拒绝 |
+| C14b：子类可覆写 `_audit_chain_intinct`（我新加的交付前审计复检） | 同上，审计复检被架空 | `_audit_chain_intact` / `_record_delivery` / `_safe_record_delivery` / `_state_store` 一并纳入保留名 |
+| H6c/H6d/S2：门禁状态放在**控制器模块**的私有存储里，而 Python 的"模块私有"可被 import 后改写 | 改写状态后 `in_authorized=True`、输入照发 | **把门禁的权威状态迁到策略模块** `astralpilot/action/authorization.py`（每线程一份 WeakKeyDictionary）；控制器只能查询、不能决定 |
+
+第三条是本轮最重要的结构性修正：**判定权与状态必须同源**。迁移后，
+控制器侧的任何改写（实例 `__dict__`、只读视图属性）都不再能打开门禁——
+新增回归 `test_controller_side_forgery_cannot_open_the_gate` 与控制脚本场景
+`controller_side_forgery_is_useless`（控制脚本 18/18 PASS）。
+
+**残余风险（未修，是设计取舍，需要你知道）**：`authorization._GATE_TOKEN` 与
+`authorization._EXECUTION_STORE` 仍属模块级私有——拿到它们就能伪造授权态或直接进入授权执行态。
+Python 进程内无法真正做到私有。本轮的处理是把这类用法降级为"**必然留痕**"
+（进入门禁态必写 `gate_state` 审计），而真正的信任边界是"用户授权文件 + 审计哈希链 + 产品代码里没有任何授权入口"。
+同进程敌意代码不在本项目的防护目标内（它本来就能直接调 SendInput）。
+
 【本轮最终结果】
 
 - 状态：**baseline_measured_thresholds_not_frozen**（基线测出来了，阈值待用户确认冻结）。
@@ -130,7 +152,9 @@ login 0/12（11 帧 unknown、1 帧 world）。
      **样本量与本体一致性都不足以支撑任何"泛化能力"结论**，只能作为"当前做不到"的存在性证据；
   2. `data/frames/unknown`（586 帧）是被系统自己判 unknown 后落盘的，用它测拒识是**自我循环**，本轮没用；
   3. 关键按钮召回需要按钮级标注 + 真实模板，现有语料两者皆无 → **该指标阻塞**；
-  4. 首帧 1.2 s 是 NN 预热，不是稳态延迟；稳态 p50 20 ms。
+  4. 首帧 1.2 s 是 NN 预热，不是稳态延迟；稳态 p50 20 ms；
+  5. 第二轮独立复审跑在**本轮修复前**的树上；它的发现已修并由回归+控制脚本复验，
+     但**修复后的状态还没跑第三轮独立复审**。
 - 下一轮候选：
   - **F 真实模板与按钮级语料采集**（**需要用户开着游戏配合**）：仓库已有
     `scripts/capture_real_checklist.py` / `capture_real_target.py` / 第一屏的只读观察；
