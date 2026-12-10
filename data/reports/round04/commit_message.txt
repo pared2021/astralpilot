@@ -1,0 +1,8 @@
+round04(baseline-measurement): measure the four statistical thresholds on a frozen, leakage-checked real-frame test set; status: baseline_measured_thresholds_not_frozen
+
+- scripts/build_frozen_real_test_set.py: freeze the real test set by session + exact sha256 vs training corpora + perceptual near-duplicate (dHash <= 8); emits clean/full manifests consumable by scripts/evaluate_real_samples.py
+- data/reports/round04/: frozen test set (29 real frames / 7 sessions -> 17 clean, 12 contaminated), per-frame evaluations, baseline metrics, latency attribution, product-policy latency, freeze proposal, six-section report
+- measured on the clean split: screen top-1 17.6% (contaminated contrast 51.7% -> gap is memorization), key anchor recall not measurable (only 8 real anchors across 123), NN open-set rejection 0% with ECE 0.547, latency p50 19.97ms / p90 21.17ms under the product's own perception config (forced-OCR eval path p50 1622ms)
+- root causes: real templates nearly absent (76.9% of screen anchors are mock), OCR is the only usable evidence (keyword recall 29.4%, ~1.6s per frame), the NN only memorizes training frames, and the apparent rejection comes from missing evidence rather than OOD capability
+- conclusion: the target thresholds cannot be frozen yet; the measurement protocol, the frozen set and the measured baseline are frozen instead, with a three-tier transition proposal awaiting user confirmation
+- safety: offline read-only evaluation, no game connection, no keyboard/mouse input sent, not pushed to GitHub

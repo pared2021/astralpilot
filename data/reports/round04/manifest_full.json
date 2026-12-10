@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "mode": "frozen_real_test_set_manifest",
+  "generated_at": "2026-12-10T11:20:08.036310+00:00",
+  "frames": [
+    {
+      "label": "daily_reward",
+      "path": "D:\\xiix\\data\\real_frames\\daily_reward_live_20261130\\dr_popup_100.png",
+      "sha256": "34bfcad55df1fcf424966ffc57cd37e1e0aaf0b6b94356153d8ca208e0db2491",
+      "source_kind": "window_capture",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "label": "daily_reward",
+      "path": "D:\\xiix\\data\\real_frames\\daily_reward_live_20261130\\dp_04_popup.png",
+      "sha256": "c4c61b4d6a4b0115a27119fdcf3d7ea6130dcf060bde5bb232ddf8567238589a",
+      "source_kind": "window_capture",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "label": "daily_training",
+      "path": "D:\\xiix\\data\\real_frames\\daily_training_live_20261130\\dv_03_daily_a.png",
+      "sha256": "1237cff4266c9027a6c90d119544d6985d54892329c37bcca2ee77217da1709b",
+      "source_kind": "window_capture",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "label": "daily_training",
+      "path": "D:\\xiix\\data\\real_frames\\daily_training_live_20261130\\hs_03_base.png",
+      "sha256": "7a3a4e24225ba1675c461500b745d3bc8c89d12e740a92d4a4caa37540e0cef7",
+      "source_kind": "window_capture",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "label": "daily_training",
+      "path": "D:\\xiix\\data\\real_frames\\daily_training_live_20261130\\hs_04_scroll1.png",
+      "sha256": "32e69c182fc803d50fc4df55320151950df577770def3e8c0b88b2f5fa4c68d8",
+      "source_kind": "window_capture",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "label": "login",
+      "path": "D:\\xiix\\data\\real_frames\\login_live_20261129\\frame_00_initial.png",
+      "sha256": "d85b22c06f70cf20bb9c46904ee06154caa02041e58108b641e700e1fdc24680",
+      "source_kind": "window_capture",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "label": "login",
+      "path": "D:\\xiix\\data\\real_frames\\login_live_20261129\\frame_01_before_enter.png",
+      "sha256": "8c82ad989879df7a8a7f538bf70f5abdd683c33cc92dcf72a8951ea7a7873bc8",
+      "source_kind": "window_capture",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "label": "login",
+      "path": "D:\\xiix\\data\\real_frames\\login_live_20261129\\frame_02_after_enter.png",
+      "sha256": "975d79de4cd54b72872c3f6b794bf0dd1334d0958ad8e40a491c1dcddb63d785",
+      "source_kind": "window_capture",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "label": "login",
+      "path": "D:\\xiix\\data\\real_frames\\login_live_20261129\\frame_03_before_enter2.png",
+      "sha256": "c9ef06fbea03fe974ab127ed1f158c7b3f885960dd317c9ce141e1a990840a45",
+      "source_kind": "window_capture",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "label": "login",
+      "path": "D:\\xiix\\data\\real_frames\\login_live_20261129\\frame_04_after_enter2.png",
+      "sha256": "6e813a767166c75762f83ade821f3a1d9d2926d93d37be395bf8bf8555ba67bd",
+      "source_kind": "window_capture",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "label": "login",
+      "path": "D:\\xiix\\data\\real_frames\\login_live_20261129\\frame_05_before_enter3.png",
+      "sha256": "235ce1e650f5895c8afd968a4143ec362b7b65339afff3bed65a26b03c34fcb1",
+      "source_kind": "window_capture",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "label": "login",
+      "path": "D:\\xiix\\data\\real_frames\\login_live_20261129\\frame_06_after_enter3.png",
+      "sha256": "dfc6349c3b09f77d2a9518720f6ec20bee2e6a37db97cc9c212b1a9d1afd64fa",
+      "source_kind": "window_capture",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "label": "login",
+      "path": "D:\\xiix\\data\\real_frames\\login_live_20261129\\frame_07_before_direct.png",
+      "sha256": "093d8b2e70e8851a4be41407ecb7af40c10f413907dc3752e57b56b76cebcf1b",
+      "source_kind": "window_capture",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "label": "login",
+      "path": "D:\\xiix\\data\\real_frames\\login_live_20261129\\frame_08_after_direct.png",
+      "sha256": "5a7b97eb0b5100d35c5bddd3437a94db5f1679c3d5ed19b55c13def3a605bd8b",
+      "source_kind": "window_capture",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "label": "login",
+      "path": "D:\\xiix\\data\\real_frames\\login_live_20261129\\frame_09_after_center_enter.png",
+      "sha256": "9856e37adda119d5b937ec7ca6b00f46f02a680bea24e94f0583b13b55230cb5",
+      "source_kind": "window_capture",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "label": "login",
+      "path": "D:\\xiix\\data\\real_frames\\login_live_20261129\\frame_10_before_bg.png",
+      "sha256": "643846d349f1f45564a5412ab48725177b81f2e37b75bcf28720ee339f878265",
+      "source_kind": "window_capture",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "label": "login",
+      "path": "D:\\xiix\\data\\real_frames\\login_live_20261129\\frame_11_after_bg.png",
+      "sha256": "27de12e203742d6f0b70d4f2591d0aa9ec2f7f27ddcded66236c3937c5016780",
+      "source_kind": "window_capture",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "label": "mail",
+      "path": "D:\\xiix\\data\\real_frames\\mail_live_20261130\\m2_00_mail.png",
+      "sha256": "eccfecbdaafbca3593592ced4186698b1d0e9a754ed116f82c67c816e16488ce",
+      "source_kind": "window_capture",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "label": "mail",
+      "path": "D:\\xiix\\data\\real_frames\\mail_live_20261130\\m2_02_after_cancel.png",
+      "sha256": "780e8fc62ea775f403650cb0ca6199f9afcccedafe15905a6b992027b157105f",
+      "source_kind": "window_capture",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "label": "main_menu",
+      "path": "D:\\xiix\\data\\real_frames\\main_menu_live_20261130\\mm_02.png",
+      "sha256": "63c85b812b26e357dab6c3b8c533e6b16d419a7c44ea788130a5382961071014",
+      "source_kind": "window_capture",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "label": "main_menu",
+      "path": "D:\\xiix\\data\\real_frames\\main_menu_live_20261130\\mm_04.png",
+      "sha256": "704bc49fb3e2a9f03385a91b573c7b78708c2e6ca70e2af2e9b3226c2a03a5f1",
+      "source_kind": "window_capture",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "label": "map",
+      "path": "D:\\xiix\\data\\real_frames\\map_live_20261130\\mapscan_00.png",
+      "sha256": "04d93ae0463f275afeaac3ffab5f69fa158ae22c04f45e7baf42abac2ff90e7c",
+      "source_kind": "window_capture",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "label": "map",
+      "path": "D:\\xiix\\data\\real_frames\\map_live_20261130\\mapscan_01.png",
+      "sha256": "fe554adedad8d0bc48fb1c436009951cbec92f67f0dc1f6325692106117a01fd",
+      "source_kind": "window_capture",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "label": "map",
+      "path": "D:\\xiix\\data\\real_frames\\map_live_20261130\\mapscan_02.png",
+      "sha256": "15f2c8100209e5e18d14265ab432b4e5543131898b10059fe6af89e974b63bc8",
+      "source_kind": "window_capture",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "label": "map",
+      "path": "D:\\xiix\\data\\real_frames\\map_live_20261130\\mapscan_03.png",
+      "sha256": "d82d34d0f8444fe6fdee2c381c48740cf3d87d4081d39a5a8c10dc099e9ab43d",
+      "source_kind": "window_capture",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "label": "world",
+      "path": "D:\\xiix\\data\\real_frames\\world_live_20261130\\frame_42_world_clean2.png",
+      "sha256": "ba48144f21bf7523ee7c91bf2e357d62ac511add420b4493d22b699d3d96c1ba",
+      "source_kind": "window_capture",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "label": "world",
+      "path": "D:\\xiix\\data\\real_frames\\world_live_20261130\\smart_00.png",
+      "sha256": "c068034f4f2c6684a5fb91c9bcf26b97337090b56795a61e83050bacbf87c668",
+      "source_kind": "window_capture",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "label": "world",
+      "path": "D:\\xiix\\data\\real_frames\\world_live_20261130\\smart_04.png",
+      "sha256": "d34b9a0aea905af708f7bfaf58141457f858abe307be954680211e1f631ea828",
+      "source_kind": "window_capture",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "label": "world",
+      "path": "D:\\xiix\\data\\real_frames\\world_live_20261130\\smart_09.png",
+      "sha256": "0cff74897755570b30871ccff03eddd48a6c3939af45d3cb502fbf6974494739",
+      "source_kind": "window_capture",
+      "width": 1920,
+      "height": 1080
+    }
+  ]
+}

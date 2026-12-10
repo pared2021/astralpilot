@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "mode": "astralpilot_round_state",
+  "round_id": "round04",
+  "generated_at": "2026-12-10T19:55:00+08:00",
+  "root": "D:\\xiix",
+  "status": "baseline_measured_thresholds_not_frozen",
+  "phase": "awaiting_user_threshold_decision",
+  "plan_gate": {
+    "passed": true,
+    "auto_selected": false,
+    "user_confirmed": false,
+    "selected": "C 模板/OCR 基线实测（round03 收尾给出的候选，被标为对总目标最关键）",
+    "note": "本轮方向来自 round03 的既定候选，未重新征询；不涉及不可逆或对外可见动作（未推送 GitHub、未发真实输入）。",
+    "evidence": "data/reports/round04/plan.md"
+  },
+  "hypothesis": "真实帧标注语料与训练语料重叠，是此前识别看起来不错的根源；按「是否进过训练」切分后能拿到诚实基线与修复顺序。",
+  "minimal_function": "冻结测试集构建器（会话+精确 sha256+感知近重复）+ 干净/污染双分片评测 + 延迟归因 + 阈值冻结建议。",
+  "raw_materials": [
+    "data/real_frames/*/manifest.json（7 会话 29 帧真实标注帧）",
+    "data/real_jsonl/live_main_menu.jsonl, live_map_world.jsonl",
+    "data/jsonl_*/images, data/dataset/images（训练语料，文件名即 sha256）",
+    "assets/screens/screens.yaml（26 界面锚点/关键词）",
+    "scripts/evaluate_real_samples.py（既有离线评测器）",
+    "assets/models/uinet.onnx|uinet.pt|uinet_ood.npz"
+  ],
+  "success_criteria": [
+    "冻结集可复跑构建，逐帧标明是否进过训练（含感知近重复）",
+    "四个阈值各有实测数字（干净集为主，污染集作对照）",
+    "未达标项有可验证根因",
+    "给出阈值冻结建议供用户确认"
+  ],
+  "failure_criteria": [
+    "只用污染集数字",
+    "用 mock/fixture 冒充真实",
+    "用训练帧自证",
+    "延迟数字来自与产品不同的配置而不说明"
+  ],
+  "implementation_files": [
+    "scripts/build_frozen_real_test_set.py",
+    "data/reports/round04/_inventory_manifests.py",
+    "data/reports/round04/_summarize_eval.py",
+    "data/reports/round04/_latency_breakdown.py",
+    "data/reports/round04/_baseline_analysis.py",
+    "data/reports/round04/_product_policy_latency.py",
+    "data/reports/round04/_bootstrap_policy_latency.py"
+  ],
+  "frozen_test_set": {
+    "total": 29,
+    "clean": 17,
+    "contaminated": 12,
+    "sessions": 7,
+    "clean_by_label": {
+      "login": 12,
+      "daily_training": 3,
+      "daily_reward": 2
+    },
+    "contaminated_by_label": {
+      "map": 4,
+      "world": 4,
+      "mail": 2,
+      "main_menu": 2
+    },
+    "split_rule": "按会话 + 精确 sha256 与训练语料比对 + 感知近重复（dHash 汉明距离 <= 8）",
+    "manifest_clean": "data/reports/round04/manifest_clean.json",
+    "manifest_full": "data/reports/round04/manifest_full.json"
+  },
+  "measured_results": {
+    "screen_top1_clean": {
+      "value": 0.176471,
+      "samples": 3,
+      "total": 17,
+      "required": 0.95,
+      "pass": false
+    },
+    "screen_top1_contaminated_contrast": {
+      "value": 0.517241,
+      "note": "污染帧 12/12 全对 → 差距来自训练记忆而非泛化"
+    },
+    "key_anchor_recall": {
+      "value": null,
+      "note": "分母为 0：干净集涉及的三个界面都没有 real 锚点 → 该指标当前不可测"
+    },
+    "unknown_reject": {
+      "nn_open_set": 0,
+      "nn_false_accepts": 12,
+      "fusion_unknown_rate": 0.647059,
+      "required": 0.99,
+      "pass": false
+    },
+    "ocr_keyword_recall": {
+      "value": 0.294118,
+      "samples": 5,
+      "total": 17
+    },
+    "nn_top1_supported": {
+      "value": 0,
+      "samples": 0,
+      "total": 5
+    },
+    "nn_ece": 0.546758,
+    "latency_ms_product_policy": {
+      "p50": 19.97,
+      "p90": 21.17,
+      "max": 1222.77,
+      "first_frame_warmup": 1222.77,
+      "budget": 200,
+      "pass": true
+    },
+    "latency_ms_forced_ocr_eval": {
+      "p50": 1622.29,
+      "p90": 2038.24,
+      "max": 3168.58,
+      "note": "OCR 占 96% 耗时；评测脚本 need_ocr=True"
+    },
+    "screen_top1_product_policy_no_ocr": 0,
+    "screen_graph_anchors": {
+      "screens": 26,
+      "anchors": 123,
+      "real_anchors": 8,
+      "mock_only_screens": 20,
+      "mock_only_ratio": 0.7692
+    }
+  },
+  "root_causes": [
+    "R1 真实模板几乎为空：123 个锚点只有 8 个 real/（4 个界面），76.9% 的界面锚点是 mock 合成模板；真实匹配器只加载 real 命名空间 → 模板匹配对真实画面基本无效",
+    "R2 OCR 是当前唯一可用证据：关键词召回 29.4%，且每帧全屏 OCR 约 1.6 s（占总耗时 96%，是 200ms 预算的 8 倍）",
+    "R3 NN 只记住训练帧：干净集 top-1=0%、开集拒识=0%（12 帧未见界面全判 known）、ECE 0.547；标签集 21 个里没有 login",
+    "R4 拒识看起来对其实是证据缺失：融合层把 11/12 login 判 unknown，靠的是没证据可用而不是 OOD 能力"
+  ],
+  "freeze_proposal": {
+    "path": "data/reports/round04/freeze_proposal.json",
+    "status": "awaiting_user_confirmation",
+    "recommendation": "不建议现在冻结目标提示词的建议值；先冻结测量协议 + 冻结测试集 + 实测基线，过渡阈值分三档待确认"
+  },
+  "known_limitations": [
+    "干净集只有 17 帧 / 3 个标签，样本量不足以支撑泛化结论，只能作为「当前做不到」的存在性证据",
+    "data/frames/unknown（586 帧）是系统自己判 unknown 后落盘的，用它测拒识是自我循环，本轮未用",
+    "关键按钮召回需要按钮级标注 + 真实模板，现有语料两者皆无 → 该指标阻塞",
+    "首帧 1.2 s 是 NN 预热，不是稳态延迟"
+  ],
+  "safety": {
+    "mode": "learning_first_read_only",
+    "real_input_authorized": false,
+    "keyboard_mouse_input_sent": false,
+    "game_window_connected": false,
+    "note": "本轮全部为离线只读评测：读 PNG 跑感知，未连游戏、未发送任何键鼠输入。"
+  },
+  "github_sync": {
+    "status": "pending",
+    "pushed": false,
+    "branch": "main",
+    "last_successful_commit_sha": "97b4eee292156913ef0f3fa9b72f8382c4dc25f3",
+    "reason_not_pushed": "round03 起推送属外部可见动作，尚未取得用户确认；本地提交已就绪。"
+  },
+  "next_candidates": [
+    {
+      "id": "F",
+      "title": "真实模板与按钮级语料采集",
+      "note": "需要用户开着游戏配合（仓库已有 capture_real_checklist / capture_real_target / 第一屏只读观察）；目标是把 login、daily_reward、daily_training 的 real 锚点与按钮标注补齐，这是 top-1 与按钮召回的前提"
+    },
+    {
+      "id": "G",
+      "title": "OOD 拒识修复",
+      "note": "不依赖用户材料：NN 开集拒识 0%、ECE 0.547 → 校准 ood_threshold、修正未见界面也判 known"
+    },
+    {
+      "id": "D",
+      "title": "四类任务接线",
+      "note": "第一屏「开始」从只读观察升级为 dry-run 跑完整任务链并判定后置条件"
+    }
+  ],
+  "resume": {
+    "command": "/goal resume",
+    "first_action": "读 data/reports/round04/round04_state.json 与 freeze_proposal.json；先确认阈值口径（冻结三档过渡值 / 冻结建议值 / 暂不冻结），再选 F/G/D。"
+  }
+}

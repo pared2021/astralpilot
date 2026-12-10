@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "mode": "round04_baseline_metrics",
+  "proposed_thresholds": {
+    "screen_top1_min": 0.95,
+    "key_anchor_recall_min": 0.99,
+    "unknown_reject_min": 0.99,
+    "frame_latency_ms_max": 200.0
+  },
+  "threshold_note": "目标提示词 §1 的阈值为建议值，需本基线实测后由用户确认冻结；本轮不建议直接冻结建议值。",
+  "frozen_test_set": {
+    "total": 29,
+    "clean": 17,
+    "contaminated": 12,
+    "by_label": {
+      "daily_reward": 2,
+      "daily_training": 3,
+      "login": 12,
+      "mail": 2,
+      "main_menu": 2,
+      "map": 4,
+      "world": 4
+    },
+    "clean_by_label": {
+      "daily_reward": 2,
+      "daily_training": 3,
+      "login": 12
+    }
+  },
+  "screen_graph": {
+    "screens": 26,
+    "anchor_total": 123,
+    "real_anchor_total": 8,
+    "mock_only_screens": [
+      "assign",
+      "battle",
+      "battle_victory",
+      "chest_reward",
+      "cutscene",
+      "daily_reward",
+      "daily_training",
+      "dialog",
+      "esc_menu",
+      "loading",
+      "login",
+      "mail",
+      "main_menu",
+      "network_error",
+      "phone_menu",
+      "popup",
+      "reward_popup",
+      "sign_in",
+      "stamina_farm",
+      "story_complete"
+    ],
+    "real_backed_screens": [
+      "interact_prompt",
+      "map",
+      "task_menu",
+      "world"
+    ],
+    "mock_only_ratio": 0.7692
+  },
+  "splits": {
+    "clean": {
+      "samples": 17,
+      "screen_top1": 3,
+      "screen_top1_rate": 0.176471,
+      "rejected_as_unknown": 11,
+      "rejected_rate": 0.647059,
+      "ocr_keyword_recall": 0.294118,
+      "ocr_keyword_frames": 17,
+      "ocr_keyword_detail": {
+        "daily_reward": {
+          "frames": 2,
+          "hit": 2,
+          "keywords": [
+            "获得",
+            "确认"
+          ]
+        },
+        "daily_training": {
+          "frames": 3,
+          "hit": 3,
+          "keywords": [
+            "每日实训",
+            "活跃度",
+            "领取奖励"
+          ]
+        },
+        "login": {
+          "frames": 12,
+          "hit": 0,
+          "keywords": [
+            "星穹铁道",
+            "开始游戏"
+          ]
+        }
+      },
+      "real_anchor_recall": null,
+      "real_anchor_frames": 0,
+      "nn_supported_samples": 5,
+      "nn_top1_accuracy": 0.0,
+      "nn_open_set_rejection_rate": 0.0,
+      "nn_open_set_false_accepts": 12,
+      "nn_ece": 0.546758,
+      "latency_forced_ocr_ms": {
+        "mean": 1646.18,
+        "p50": 1622.29,
+        "p90": 2038.24,
+        "max": 3168.58
+      },
+      "per_label": {
+        "daily_reward": {
+          "samples": 2,
+          "top1": 0,
+          "predictions": {
+            "chest_reward": 2
+          }
+        },
+        "daily_training": {
+          "samples": 3,
+          "top1": 3,
+          "predictions": {
+            "daily_training": 3
+          }
+        },
+        "login": {
+          "samples": 12,
+          "top1": 0,
+          "predictions": {
+            "unknown": 11,
+            "world": 1
+          }
+        }
+      },
+      "error_count": 0
+    },
+    "full": {
+      "samples": 29,
+      "screen_top1": 15,
+      "screen_top1_rate": 0.517241,
+      "rejected_as_unknown": 11,
+      "rejected_rate": 0.37931,
+      "ocr_keyword_recall": 0.37931,
+      "ocr_keyword_frames": 29,
+      "ocr_keyword_detail": {
+        "daily_reward": {
+          "frames": 2,
+          "hit": 2,
+          "keywords": [
+            "获得",
+            "确认"
+          ]
+        },
+        "daily_training": {
+          "frames": 3,
+          "hit": 3,
+          "keywords": [
+            "每日实训",
+            "活跃度",
+            "领取奖励"
+          ]
+        },
+        "login": {
+          "frames": 12,
+          "hit": 0,
+          "keywords": [
+            "星穹铁道",
+            "开始游戏"
+          ]
+        },
+        "mail": {
+          "frames": 2,
+          "hit": 2,
+          "keywords": [
+            "邮件",
+            "一键领取",
+            "未读"
+          ]
+        },
+        "main_menu": {
+          "frames": 2,
+          "hit": 0,
+          "keywords": [
+            "进行中",
+            "开始探索",
+            "W移动"
+          ]
+        },
+        "map": {
+          "frames": 4,
+          "hit": 4,
+          "keywords": [
+            "星轨航图",
+            "传送",
+            "雅利洛"
+          ]
+        },
+        "world": {
+          "frames": 4,
+          "hit": 0,
+          "keywords": [
+            "交互",
+            "宝箱",
+            "采集"
+          ]
+        }
+      },
+      "real_anchor_recall": 0.0,
+      "real_anchor_frames": 8,
+      "nn_supported_samples": 17,
+      "nn_top1_accuracy": 0.352941,
+      "nn_open_set_rejection_rate": 0.0,
+      "nn_open_set_false_accepts": 12,
+      "nn_ece": 0.425703,
+      "latency_forced_ocr_ms": {
+        "mean": 1661.66,
+        "p50": 1607.62,
+        "p90": 2092.72,
+        "max": 3046.76
+      },
+      "per_label": {
+        "daily_reward": {
+          "samples": 2,
+          "top1": 0,
+          "predictions": {
+            "chest_reward": 2
+          }
+        },
+        "daily_training": {
+          "samples": 3,
+          "top1": 3,
+          "predictions": {
+            "daily_training": 3
+          }
+        },
+        "login": {
+          "samples": 12,
+          "top1": 0,
+          "predictions": {
+            "unknown": 11,
+            "world": 1
+          }
+        },
+        "mail": {
+          "samples": 2,
+          "top1": 2,
+          "predictions": {
+            "mail": 2
+          }
+        },
+        "main_menu": {
+          "samples": 2,
+          "top1": 2,
+          "predictions": {
+            "main_menu": 2
+          }
+        },
+        "map": {
+          "samples": 4,
+          "top1": 4,
+          "predictions": {
+            "map": 4
+          }
+        },
+        "world": {
+          "samples": 4,
+          "top1": 4,
+          "predictions": {
+            "world": 4
+          }
+        }
+      },
+      "error_count": 0
+    }
+  },
+  "threshold_verdict": {
+    "screen_top1_clean": {
+      "measured": 0.176471,
+      "required": 0.95,
+      "pass": false
+    },
+    "screen_top1_full_contaminated": {
+      "measured": 0.517241,
+      "note": "污染集（进过训练）明显更高，说明差距来自训练记忆而非泛化能力"
+    },
+    "key_anchor_recall_clean": {
+      "measured": null,
+      "required": 0.99,
+      "pass": false,
+      "note": "真实命名空间的锚点几乎没有，所以这个指标目前不可用（分母接近 0）"
+    },
+    "unknown_reject_clean": {
+      "measured_nn": 0.0,
+      "measured_fusion": 0.647059,
+      "required": 0.99,
+      "pass": false,
+      "note": "NN 层开集拒识为 0（把未见过界面判成 known）；融合层靠 OCR/关键词兜住了部分"
+    },
+    "frame_latency_ms_clean": {
+      "measured_p50": 1622.29,
+      "required_max": 200.0,
+      "pass": false,
+      "note": "评测模式每帧强制 need_ocr=True；OCR 占 96% 耗时"
+    }
+  }
+}

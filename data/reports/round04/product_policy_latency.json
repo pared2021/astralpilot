@@ -1,0 +1,308 @@
+{
+  "mode": "product_policy_perception_latency",
+  "policy": "PerceptionEngine 默认预算（OCR 仅在需要时触发），与评测脚本 need_ocr=True 对照",
+  "samples": 17,
+  "screen_top1": 3,
+  "screen_top1_rate": 0.176471,
+  "ocr_ran_frames": 17,
+  "latency_ms": {
+    "mean": 1674.11,
+    "p50": 1582.36,
+    "p90": 2011.47,
+    "max": 3076.78,
+    "budget_ms": 200.0,
+    "p50_within_budget": false,
+    "p90_within_budget": false
+  },
+  "per_label": {
+    "daily_reward": {
+      "samples": 2,
+      "top1": 0,
+      "mean_wall_ms": 2217.92
+    },
+    "daily_training": {
+      "samples": 3,
+      "top1": 3,
+      "mean_wall_ms": 1869.78
+    },
+    "login": {
+      "samples": 12,
+      "top1": 0,
+      "mean_wall_ms": 1534.56
+    }
+  },
+  "frames": [
+    {
+      "seq": 1,
+      "label": "daily_reward",
+      "screen_id": "chest_reward",
+      "known": false,
+      "confidence": 0.5529,
+      "wall_ms": 3076.78,
+      "elapsed_ms": {
+        "nn": 564.67,
+        "template": 27.77,
+        "ocr": 2483.75,
+        "ocr_full": 1.0,
+        "total": 3076.21
+      },
+      "ocr_ran": true
+    },
+    {
+      "seq": 2,
+      "label": "daily_reward",
+      "screen_id": "chest_reward",
+      "known": false,
+      "confidence": 0.3872,
+      "wall_ms": 1359.06,
+      "elapsed_ms": {
+        "nn": 27.3,
+        "template": 12.89,
+        "ocr": 1318.09,
+        "ocr_full": 1.0,
+        "total": 1358.3
+      },
+      "ocr_ran": true
+    },
+    {
+      "seq": 3,
+      "label": "daily_training",
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 0.612,
+      "wall_ms": 2121.75,
+      "elapsed_ms": {
+        "nn": 107.73,
+        "template": 48.38,
+        "ocr": 1964.82,
+        "ocr_full": 1.0,
+        "total": 2120.94
+      },
+      "ocr_ran": true
+    },
+    {
+      "seq": 4,
+      "label": "daily_training",
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 0.612,
+      "wall_ms": 1786.24,
+      "elapsed_ms": {
+        "nn": 25.6,
+        "template": 12.76,
+        "ocr": 1746.71,
+        "ocr_full": 1.0,
+        "total": 1785.1
+      },
+      "ocr_ran": true
+    },
+    {
+      "seq": 5,
+      "label": "daily_training",
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 0.612,
+      "wall_ms": 1701.34,
+      "elapsed_ms": {
+        "nn": 29.12,
+        "template": 14.7,
+        "ocr": 1656.21,
+        "ocr_full": 1.0,
+        "total": 1700.05
+      },
+      "ocr_ran": true
+    },
+    {
+      "seq": 6,
+      "label": "login",
+      "screen_id": "unknown",
+      "known": false,
+      "confidence": 0.8838,
+      "wall_ms": 1406.62,
+      "elapsed_ms": {
+        "nn": 29.92,
+        "template": 15.92,
+        "ocr": 1360.08,
+        "ocr_full": 1.0,
+        "total": 1405.94
+      },
+      "ocr_ran": true
+    },
+    {
+      "seq": 7,
+      "label": "login",
+      "screen_id": "unknown",
+      "known": false,
+      "confidence": 0.8955,
+      "wall_ms": 1706.52,
+      "elapsed_ms": {
+        "nn": 40.73,
+        "template": 32.06,
+        "ocr": 1633.15,
+        "ocr_full": 1.0,
+        "total": 1705.95
+      },
+      "ocr_ran": true
+    },
+    {
+      "seq": 8,
+      "label": "login",
+      "screen_id": "unknown",
+      "known": false,
+      "confidence": 0.9222,
+      "wall_ms": 2011.47,
+      "elapsed_ms": {
+        "nn": 25.28,
+        "template": 13.83,
+        "ocr": 1971.8,
+        "ocr_full": 1.0,
+        "total": 2010.92
+      },
+      "ocr_ran": true
+    },
+    {
+      "seq": 9,
+      "label": "login",
+      "screen_id": "unknown",
+      "known": false,
+      "confidence": 0.849,
+      "wall_ms": 1650.66,
+      "elapsed_ms": {
+        "nn": 27.37,
+        "template": 14.81,
+        "ocr": 1607.9,
+        "ocr_full": 1.0,
+        "total": 1650.09
+      },
+      "ocr_ran": true
+    },
+    {
+      "seq": 10,
+      "label": "login",
+      "screen_id": "unknown",
+      "known": false,
+      "confidence": 0.8902,
+      "wall_ms": 1862.3,
+      "elapsed_ms": {
+        "nn": 24.61,
+        "template": 13.12,
+        "ocr": 1823.89,
+        "ocr_full": 1.0,
+        "total": 1861.64
+      },
+      "ocr_ran": true
+    },
+    {
+      "seq": 11,
+      "label": "login",
+      "screen_id": "unknown",
+      "known": false,
+      "confidence": 0.8962,
+      "wall_ms": 1582.36,
+      "elapsed_ms": {
+        "nn": 24.88,
+        "template": 11.9,
+        "ocr": 1544.76,
+        "ocr_full": 1.0,
+        "total": 1581.57
+      },
+      "ocr_ran": true
+    },
+    {
+      "seq": 12,
+      "label": "login",
+      "screen_id": "unknown",
+      "known": false,
+      "confidence": 0.898,
+      "wall_ms": 1017.23,
+      "elapsed_ms": {
+        "nn": 25.03,
+        "template": 15.85,
+        "ocr": 975.67,
+        "ocr_full": 1.0,
+        "total": 1016.57
+      },
+      "ocr_ran": true
+    },
+    {
+      "seq": 13,
+      "label": "login",
+      "screen_id": "unknown",
+      "known": false,
+      "confidence": 0.9121,
+      "wall_ms": 1455.18,
+      "elapsed_ms": {
+        "nn": 25.93,
+        "template": 50.15,
+        "ocr": 1378.28,
+        "ocr_full": 1.0,
+        "total": 1454.38
+      },
+      "ocr_ran": true
+    },
+    {
+      "seq": 14,
+      "label": "login",
+      "screen_id": "unknown",
+      "known": false,
+      "confidence": 0.8708,
+      "wall_ms": 1433.01,
+      "elapsed_ms": {
+        "nn": 54.25,
+        "template": 22.27,
+        "ocr": 1355.72,
+        "ocr_full": 1.0,
+        "total": 1432.26
+      },
+      "ocr_ran": true
+    },
+    {
+      "seq": 15,
+      "label": "login",
+      "screen_id": "unknown",
+      "known": false,
+      "confidence": 0.9159,
+      "wall_ms": 1465.14,
+      "elapsed_ms": {
+        "nn": 24.17,
+        "template": 14.53,
+        "ocr": 1425.75,
+        "ocr_full": 1.0,
+        "total": 1464.48
+      },
+      "ocr_ran": true
+    },
+    {
+      "seq": 16,
+      "label": "login",
+      "screen_id": "unknown",
+      "known": false,
+      "confidence": 0.9258,
+      "wall_ms": 1443.48,
+      "elapsed_ms": {
+        "nn": 26.38,
+        "template": 12.9,
+        "ocr": 1403.53,
+        "ocr_full": 1.0,
+        "total": 1442.83
+      },
+      "ocr_ran": true
+    },
+    {
+      "seq": 17,
+      "label": "login",
+      "screen_id": "world",
+      "known": true,
+      "confidence": 0.6245,
+      "wall_ms": 1380.75,
+      "elapsed_ms": {
+        "nn": 28.16,
+        "template": 12.05,
+        "ocr": 1339.81,
+        "ocr_full": 1.0,
+        "total": 1380.05
+      },
+      "ocr_ran": true
+    }
+  ]
+}

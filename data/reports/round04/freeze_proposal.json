@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "mode": "threshold_freeze_proposal",
+  "generated_at": "2026-12-10T19:50:00+08:00",
+  "status": "awaiting_user_confirmation",
+  "note": "目标提示词 §1：统计阈值是第一轮基线实测后由用户确认冻结。本轮给出了实测基线，判定为『不建议现在冻结建议值』，下面是建议的过渡方案。",
+  "measurement_protocol": {
+    "frozen_test_set": "data/reports/round04/frozen_test_set.json",
+    "clean_manifest": "data/reports/round04/manifest_clean.json",
+    "full_manifest": "data/reports/round04/manifest_full.json",
+    "command": "python scripts/evaluate_real_samples.py --manifest data/reports/round04/manifest_clean.json --out data/reports/round04/eval_clean.json",
+    "rule": "干净集=从未进过训练语料且与真实训练图无感知近重复（汉明距离<=8）；污染集仅作对照，不用于判定",
+    "latency_rule": "产品真实配置（bootstrap.build_perception）+ 不强制 OCR；评测模式的强制 OCR 数字单列"
+  },
+  "measured_baseline_clean": {
+    "screen_top1": 0.176471,
+    "screen_top1_contaminated_for_contrast": 0.517241,
+    "ocr_keyword_recall": 0.294118,
+    "real_anchor_recall": null,
+    "real_anchor_recall_note": "分母为 0：26 个界面里只有 8 个 real 锚点，干净集涉及的界面一个都没有 → 该指标目前不可测",
+    "nn_top1_supported": 0,
+    "nn_open_set_rejection": 0,
+    "nn_ece": 0.546758,
+    "latency_ms_product_policy": {
+      "p50": 19.97,
+      "p90": 21.17,
+      "first_frame_warmup": 1222.77
+    },
+    "latency_ms_forced_ocr_eval": {
+      "p50": 1622.29,
+      "p90": 2038.24
+    },
+    "screen_top1_product_policy_no_ocr": 0
+  },
+  "proposed_thresholds": {
+    "note": "分三档：当前实测基线（守护回归）/ 过渡目标（一轮可达）/ 目标值（目标提示词建议值）",
+    "screen_top1": {
+      "baseline": 0.176,
+      "transition": 0.6,
+      "target": 0.95,
+      "gate": "过渡目标；达到 0.95 需要真实模板与按钮级语料补齐"
+    },
+    "key_anchor_recall": {
+      "baseline": null,
+      "transition": null,
+      "target": 0.99,
+      "gate": "阻塞：必须先有真实锚点与按钮级标注，否则无法测量；建议在补齐语料后一次性定档"
+    },
+    "unknown_reject": {
+      "baseline": 0,
+      "transition": 0.9,
+      "target": 0.99,
+      "gate": "NN 层开集拒识必须先修（校准 ood_threshold / 重新标定），否则拒识 99% 无法成立"
+    },
+    "frame_latency_ms": {
+      "baseline": 20,
+      "transition": 100,
+      "target": 200,
+      "gate": "产品配置已达标；必须把『不强制 OCR』写进验收口径，否则评测模式会把预算打穿 8 倍"
+    }
+  },
+  "blocking_inputs_needing_user": [
+    "真实模板/按钮级标注：需要开着《崩坏：星穹铁道》按 capture_real_checklist 采集（干净集涉及的 login、daily_reward、daily_training 三个界面都没有 real 锚点）",
+    "阈值冻结确认：本建议是否采纳、过渡目标定在哪一档"
+  ]
+}

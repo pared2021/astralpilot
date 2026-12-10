@@ -1,0 +1,226 @@
+{
+  "proposed_thresholds": {
+    "screen_top1_min": 0.95,
+    "key_button_recall_min": 0.99,
+    "unknown_reject_min": 0.99,
+    "frame_latency_ms_max": 200.0
+  },
+  "splits": {
+    "clean": {
+      "manifest": "eval_clean.json",
+      "samples": 17,
+      "screen_match": 3,
+      "screen_match_rate": 0.176471,
+      "known_match_rate": 0.176471,
+      "mean_confidence": 0.780006,
+      "latency": {
+        "count": 17,
+        "mean_ms": 1646.18,
+        "p50_ms": 1622.29,
+        "p90_ms": 2038.24,
+        "max_ms": 3168.58
+      },
+      "per_label": {
+        "daily_reward": {
+          "samples": 2,
+          "screen_match_rate": 0.0,
+          "known_match_rate": 0.0,
+          "mean_confidence": 0.47005,
+          "mean_wall_ms": 2238.51,
+          "predictions": {
+            "chest_reward": 2
+          }
+        },
+        "daily_training": {
+          "samples": 3,
+          "screen_match_rate": 1.0,
+          "known_match_rate": 1.0,
+          "mean_confidence": 0.612,
+          "mean_wall_ms": 1824.43,
+          "predictions": {
+            "daily_training": 3
+          }
+        },
+        "login": {
+          "samples": 12,
+          "screen_match_rate": 0.0,
+          "known_match_rate": 0.0,
+          "mean_confidence": 0.873667,
+          "mean_wall_ms": 1502.9,
+          "predictions": {
+            "unknown": 11,
+            "world": 1
+          }
+        }
+      },
+      "nn": {
+        "model_labels": [
+          "assign",
+          "battle",
+          "battle_victory",
+          "chest_reward",
+          "cutscene",
+          "daily_reward",
+          "daily_training",
+          "dialog",
+          "esc_menu",
+          "interact_prompt",
+          "mail",
+          "main_menu",
+          "map",
+          "network_error",
+          "phone_menu",
+          "popup",
+          "reward_popup",
+          "sign_in",
+          "stamina_farm",
+          "unknown",
+          "world"
+        ],
+        "supported_samples": 5,
+        "unsupported_samples": 12,
+        "supported_top1_accuracy": 0.0,
+        "supported_known_match_rate": 0.0,
+        "open_set_rejection_rate": 0.0,
+        "open_set_false_accepts": 12,
+        "ece": 0.546758
+      },
+      "fusion_rejected_as_unknown": {
+        "count": 11,
+        "rate": 0.647059,
+        "labels": [
+          "login"
+        ]
+      },
+      "error_count": 0
+    },
+    "full": {
+      "manifest": "eval_full.json",
+      "samples": 29,
+      "screen_match": 15,
+      "screen_match_rate": 0.517241,
+      "known_match_rate": 0.517241,
+      "mean_confidence": 0.824972,
+      "latency": {
+        "count": 29,
+        "mean_ms": 1661.66,
+        "p50_ms": 1607.62,
+        "p90_ms": 2092.72,
+        "max_ms": 3046.76
+      },
+      "per_label": {
+        "daily_reward": {
+          "samples": 2,
+          "screen_match_rate": 0.0,
+          "known_match_rate": 0.0,
+          "mean_confidence": 0.47005,
+          "mean_wall_ms": 2107.41,
+          "predictions": {
+            "chest_reward": 2
+          }
+        },
+        "daily_training": {
+          "samples": 3,
+          "screen_match_rate": 1.0,
+          "known_match_rate": 1.0,
+          "mean_confidence": 0.612,
+          "mean_wall_ms": 1829.87,
+          "predictions": {
+            "daily_training": 3
+          }
+        },
+        "login": {
+          "samples": 12,
+          "screen_match_rate": 0.0,
+          "known_match_rate": 0.0,
+          "mean_confidence": 0.873667,
+          "mean_wall_ms": 1475.74,
+          "predictions": {
+            "unknown": 11,
+            "world": 1
+          }
+        },
+        "mail": {
+          "samples": 2,
+          "screen_match_rate": 1.0,
+          "known_match_rate": 1.0,
+          "mean_confidence": 0.892,
+          "mean_wall_ms": 2015.7,
+          "predictions": {
+            "mail": 2
+          }
+        },
+        "main_menu": {
+          "samples": 2,
+          "screen_match_rate": 1.0,
+          "known_match_rate": 1.0,
+          "mean_confidence": 0.88265,
+          "mean_wall_ms": 1904.86,
+          "predictions": {
+            "main_menu": 2
+          }
+        },
+        "map": {
+          "samples": 4,
+          "screen_match_rate": 1.0,
+          "known_match_rate": 1.0,
+          "mean_confidence": 0.892,
+          "mean_wall_ms": 1695.11,
+          "predictions": {
+            "map": 4
+          }
+        },
+        "world": {
+          "samples": 4,
+          "screen_match_rate": 1.0,
+          "known_match_rate": 1.0,
+          "mean_confidence": 0.8867,
+          "mean_wall_ms": 1538.3,
+          "predictions": {
+            "world": 4
+          }
+        }
+      },
+      "nn": {
+        "model_labels": [
+          "assign",
+          "battle",
+          "battle_victory",
+          "chest_reward",
+          "cutscene",
+          "daily_reward",
+          "daily_training",
+          "dialog",
+          "esc_menu",
+          "interact_prompt",
+          "mail",
+          "main_menu",
+          "map",
+          "network_error",
+          "phone_menu",
+          "popup",
+          "reward_popup",
+          "sign_in",
+          "stamina_farm",
+          "unknown",
+          "world"
+        ],
+        "supported_samples": 17,
+        "unsupported_samples": 12,
+        "supported_top1_accuracy": 0.352941,
+        "supported_known_match_rate": 0.352941,
+        "open_set_rejection_rate": 0.0,
+        "open_set_false_accepts": 12,
+        "ece": 0.425703
+      },
+      "fusion_rejected_as_unknown": {
+        "count": 11,
+        "rate": 0.37931,
+        "labels": [
+          "login"
+        ]
+      },
+      "error_count": 0
+    }
+  }
+}

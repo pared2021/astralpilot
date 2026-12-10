@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-12-10T19:56:00+08:00",
+  "algorithm": "SHA-256",
+  "files": {
+    "scripts/build_frozen_real_test_set.py": "54c9650e6883298fecab046a7dafb0a9768b67a77763a55b0f8bbf3776fe2bae",
+    "data/reports/round04/frozen_test_set.json": "cc66a7a1fa80fd3717bdcdfa280fbfe1e279bb11a2058f625fa083609ba8adb5",
+    "data/reports/round04/manifest_clean.json": "c83a0bbafb3a81711fb5921c96584021f54e5aae7f72507018e58d6ce3a07808",
+    "data/reports/round04/manifest_full.json": "932c484b07216c2187c6c9a432c658aa540f927ad890f479197267a5c4757e02",
+    "data/reports/round04/eval_clean.json": "dc5777abb3d81541b6ba81c80874b3e9517b9d6ecccf5840db2dfbf077923096",
+    "data/reports/round04/eval_full.json": "c0f6c3482a5312f8463156389f8b929bc9334fd92585626304dc753c9c612a75",
+    "data/reports/round04/baseline_metrics.json": "b230ba3d830cd8fc5cf71e7731b5db817fd877d035068a9925a243d587613b50",
+    "data/reports/round04/bootstrap_policy_latency.json": "e5b014eb44cb1553c1cbc06aa4ca439f55f0bc54b2113c3c29880c2982a3ff27",
+    "data/reports/round04/freeze_proposal.json": "aaea037b0a8b952a58bc9a60dc3f0f67847c27e8d788862ff31089b58d212663",
+    "data/reports/round04/plan.md": "89427b154699425744ecebc49f595abc404a587ab6de4eab5d0620d161af8fd0",
+    "data/reports/round04/report.md": "6bf9fd25049699b8add3f38ba84a3b1b3843a17fb13e65451f9f341689e60809",
+    "data/reports/round04/round04_state.json": "48901b3659c8bd1c2ba258b2fe1798345401bbfd947f3fa77e4e9ce001e7a7e8"
+  }
+}
