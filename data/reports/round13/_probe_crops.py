@@ -54,7 +54,8 @@ def main() -> int:
     other_paths = [f for f in frames if f["label"] != "login"]
     wrong: list[str] = []
     if WRONG_DIR.exists():
-        for p in sorted(WRONG_DIR.glob("*/*.png"))[:6]:
+        # 抓错窗的帧在 <会话>/<attempt>/frame.png（round14 修：原来写 "*/*.png" 匹配 0，空跑）
+        for p in sorted(WRONG_DIR.glob("*/*/frame.png")):
             wrong.append(str(p))
 
     out: dict[str, dict] = {}

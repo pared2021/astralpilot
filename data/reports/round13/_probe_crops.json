@@ -36,7 +36,7 @@
         0.3845
       ]
     ],
-    "wrong_max": null
+    "wrong_max": 0.3432
   },
   "icon_update": {
     "rect": [
@@ -75,7 +75,7 @@
         0.285
       ]
     ],
-    "wrong_max": null
+    "wrong_max": 0.161
   },
   "icon_settings": {
     "rect": [
@@ -114,7 +114,7 @@
         0.3169
       ]
     ],
-    "wrong_max": null
+    "wrong_max": 0.2524
   },
   "icon_logout": {
     "rect": [
@@ -153,7 +153,7 @@
         0.3577
       ]
     ],
-    "wrong_max": null
+    "wrong_max": 0.2463
   },
   "icon_power": {
     "rect": [
@@ -192,7 +192,7 @@
         0.4991
       ]
     ],
-    "wrong_max": null
+    "wrong_max": 0.2751
   },
   "text_click_enter": {
     "rect": [
@@ -231,6 +231,6 @@
         0.2877
       ]
     ],
-    "wrong_max": null
+    "wrong_max": 0.1932
   }
 }
