@@ -62,19 +62,6 @@ class ControllerCancelledError(RuntimeError):
     pass
 
 
-class _AuthState(threading.local):
-    """线程局部的门禁状态。
-
-    - active: send() 授权通过后、_execute 执行期间为 True；
-    - release: 安全释放模式（只允许 key-up / mouse-up）；
-    - action_intent: 当前已授权动作的 intent，供嵌套的底层调用继承。
-    """
-
-    active: bool = False
-    release: bool = False
-    action_intent: str = ""
-
-
 class _AuthStateView:
     """门禁状态的**只读**视图。
 

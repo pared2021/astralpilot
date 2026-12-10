@@ -1,0 +1,4 @@
+round04(final-evidence): record the final full regression (1947 tests, 0 failures) and refresh the round state file
+
+- data/reports/round04/full_regression.log + full_regression.junit.xml: final-tree regression, tests=1947 failures=0 errors=0 skipped=8 (1939 passed), 345.0s, exit code 0
+- data/reports/round04/round04_state.json: measured numbers refreshed

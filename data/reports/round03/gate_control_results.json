@@ -95,6 +95,18 @@
       "expected": "经令牌进入授权执行态必须写 gate_state 审计",
       "observed": "events=['gate_state']",
       "passed": true
+    },
+    {
+      "id": "authorization_hook_cannot_be_overridden",
+      "expected": "授权判定与审计复检等执行点必须被保留名拦住",
+      "observed": "4/4 被拒绝",
+      "passed": true
+    },
+    {
+      "id": "controller_side_forgery_is_useless",
+      "expected": "控制器侧改写不得让无授权输入通过",
+      "observed": "ok=False 交付=0 in_authorized=False",
+      "passed": true
     }
   ]
 }

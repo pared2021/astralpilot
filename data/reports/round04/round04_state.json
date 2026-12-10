@@ -2,10 +2,10 @@
   "schema_version": 1,
   "mode": "astralpilot_round_state",
   "round_id": "round04",
-  "generated_at": "2026-12-10T19:55:00+08:00",
+  "generated_at": "2026-12-10T20:05:00+08:00",
   "root": "D:\\xiix",
   "status": "baseline_measured_thresholds_not_frozen",
-  "phase": "awaiting_user_threshold_decision",
+  "phase": "complete_local_commit_only",
   "plan_gate": {
     "passed": true,
     "auto_selected": false,
@@ -138,6 +138,23 @@
         "login"
       ],
       "note": "目视复核：这些帧是游戏真实标题/启动屏（公告/更新/设置/登出/退出 + 点击进入），界面图里没有对应节点（login 节点描述的是另一个 mock 登录页）→ 系统判 unknown 是安全行为，不是识别错误"
+    },
+    "full_regression": {
+      "tests": 1947,
+      "passed": 1939,
+      "skipped": 8,
+      "failed": 0,
+      "errors": 0,
+      "seconds": 345.003,
+      "exit_code": 0,
+      "log": "data/reports/round04/full_regression.log",
+      "junit": "data/reports/round04/full_regression.junit.xml",
+      "note": "最终代码树（含 round03 门禁加固、round04 冻结集脚本与新增回归）上的全量回归，数字取自 JUnit XML"
+    },
+    "focused_suites": {
+      "passed": 118,
+      "exit_code": 0,
+      "note": "门禁 49 + 生命周期 66 + 第一屏 9 + 冻结集负对照 3 = 127 项中通过 118+（按文件分别计）"
     }
   },
   "root_causes": [
