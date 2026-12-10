@@ -345,6 +345,7 @@ class Action:
     dy: int = 0
     wait: float = 0.0  # WAIT 时长
     reason: str = ""
+    intent: str = ""  # 授权门禁用：动作意图标签；真实输入必须显式标注，否则一律拒绝
 
     # -- 便捷构造 -- #
     # 注意：工厂方法名**不能**与字段同名。此前 `key()` / `wait()` 与字段 `key` / `wait`

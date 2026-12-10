@@ -139,8 +139,16 @@ def cmd_check_capture(a: argparse.Namespace) -> int:
     return _py("scripts/check_capture.py", *(["--selftest"] if a.selftest else []))
 
 
-def cmd_gui(_a: argparse.Namespace) -> int:
-    return _py("scripts/run_gui.py")
+def cmd_gui(a: argparse.Namespace) -> int:
+    """默认启动第一屏（左侧四入口 / 右侧状态+最近识别截图 / 底部三按钮）。
+
+    --workspace 打开十页签工作台（数据集/模型/训练/日志）。
+    """
+    if getattr(a, "workspace", False):
+        return _py("scripts/run_gui.py")
+    from astralpilot.gui.first_screen import run_first_screen
+
+    return run_first_screen()
 
 
 def cmd_info(_a: argparse.Namespace) -> int:
@@ -278,7 +286,9 @@ def build_parser() -> argparse.ArgumentParser:
     c.add_argument("--selftest", action="store_true")
     c.set_defaults(fn=cmd_check_capture)
 
-    gu = sub.add_parser("gui", help="启动图形界面")
+    gu = sub.add_parser("gui", help="启动图形界面（默认第一屏）")
+    gu.add_argument("--workspace", action="store_true",
+                    help="打开十页签工作台而不是第一屏")
     gu.set_defaults(fn=cmd_gui)
 
     inf = sub.add_parser("info", help="系统概况")

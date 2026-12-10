@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "mode": "astralpilot_round_state",
+  "round_id": "round03",
+  "generated_at": "2026-12-10T19:24:00+08:00",
+  "root": "D:\\xiix",
+  "status": "first_screen_delivered_gate_hardened_review_findings_fixed",
+  "phase": "complete_local_commit_only",
+  "plan_gate": {
+    "passed": true,
+    "auto_selected": true,
+    "user_confirmed": false,
+    "selected": [
+      "B 第一屏外壳 + 补 round02 门禁残留",
+      "跑一次独立复审"
+    ],
+    "note": "2026-12-10 18:38 ask_user 征询，60 秒无答复，系统按超时自动选择机制选中推荐项。这不是用户确认；用户可随时改选。未据此做任何不可逆/对外可见动作（未推送 GitHub、未发真实键鼠输入）。",
+    "evidence": "data/reports/round03/plan.md"
+  },
+  "hypothesis": "把成品定义里点名的第一屏真正做出来并接到启动链上，同时让「没有授权就不发真实输入」变成结构性约束，总目标就能从「有骨架」推进到「人能亲手打开、看见、点」。",
+  "minimal_function": "第一屏 GUI（四入口 / 状态+最近识别截图 / 三按钮，dry-run 只读观察）+ round02 复审残留的门禁加固（令牌化、禁止影子化、审计链运行时自检、交付前窗口重验、释放不卡键、任务绑定、可执行停止条件）。",
+  "raw_materials": [
+    "astralpilot/action/{base,win32ctl,mock,authorization}.py",
+    "astralpilot/gui/{app,context,utils}.py",
+    "astralpilot/cli.py",
+    "astralpilot/capture/window.py",
+    "astralpilot/runtime/{bootstrap,engine}.py",
+    "data/reports/round02/independent_review_final.json"
+  ],
+  "success_criteria": [
+    "start_astralpilot.bat 起可见窗口且第一眼即四入口/状态+截图/三按钮",
+    "三个按钮各有响应；急停实测 < 1000 ms",
+    "未授权时授权执行只提示不授权；dry-run 全程 0 次真实键鼠输入",
+    "游戏窗口不存在/最小化时状态显示失败而非假装成功",
+    "round02 复审失败场景在当前树逐条重测",
+    "全量回归退出码 0；独立复审给出结论"
+  ],
+  "failure_criteria": [
+    "任一按钮无响应或急停 >= 1 秒",
+    "出现「已授权」假象",
+    "控制脚本仍存在产品可达绕过",
+    "全量回归非 0",
+    "独立复审发现产品可达绕过"
+  ],
+  "independent_verification": {
+    "control_script": {
+      "path": "data/reports/round03/gate_control.py",
+      "results": "data/reports/round03/gate_control_results.json",
+      "total": 16,
+      "failed": 0,
+      "real_input_sent": false
+    },
+    "gui_behaviour_tests": {
+      "path": "tests/test_first_screen.py",
+      "passed": 9
+    },
+    "independent_agent_review": {
+      "status": "FAIL_on_pre_fix_tree_all_findings_fixed",
+      "agent": "verifier (子 Agent，只读，未参与实现)",
+      "reviewed_at": "2026-12-10T19:10:27+08:00",
+      "scope": "39 项检查 / 10 条问题 / 0 次真实输入（SendInput、SetCursorPos、PostMessageW、pydirectinput 全部替换为记录器）",
+      "verdict": "approved = false（FAIL）：门禁主干 fail-closed 成立，但有 4 条产品可达问题 + 2 条防线缺口",
+      "findings_fixed": [
+        "GU4 底部 4 个按钮 -> 工作台入口移到左栏，底栏恰好三按钮",
+        "GU8 无观察线程时急停不回报耗时 -> 立即如实回报",
+        "C14 判定后交付前审计被删仍下发 -> 交付前复核审计链，断了就拒绝",
+        "F-04 _GATE_TOKEN 进授权态零审计、与注释矛盾 -> 令牌路径必定写 gate_state 审计，注释改为与实现一致",
+        "F-01 覆写 _require_authorized_or_release 可零授权下发 -> 执行点方法纳入门禁保留名",
+        "F-02 _auth_state.active/action_intent 可被外部改写 -> 状态移入模块私有存储，对外只给只读视图"
+      ],
+      "residual_risk": "C28 _GATE_TOKEN 可被 import（Python 导入模型固有限制）：本轮把风险降为『必然留痕』，真正防线仍是产品代码没有任何授权入口",
+      "evidence": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\round03_review\\review.md, review.json",
+      "not_re_reviewed": "修复后的状态尚未跑第二轮独立复审"
+    }
+  },
+  "implementation_files": [
+    "astralpilot/gui/first_screen.py",
+    "astralpilot/gui/app.py",
+    "astralpilot/cli.py",
+    "astralpilot/action/base.py",
+    "astralpilot/action/authorization.py",
+    "astralpilot/action/win32ctl.py",
+    "astralpilot/action/mock.py",
+    "astralpilot/runtime/engine.py",
+    "tests/test_first_screen.py",
+    "tests/test_authorization_gate.py",
+    "tests/test_runtime_lifecycle.py",
+    "scripts/capture_first_screen.py",
+    "data/reports/round03/gate_control.py"
+  ],
+  "measured_results": {
+    "first_screen_tests": {
+      "passed": 7,
+      "exit_code": 0
+    },
+    "focused_gate_tests": {
+      "passed": 113,
+      "exit_code": 0,
+      "note": "门禁 46 + 生命周期 66 + 第一屏 9"
+    },
+    "gate_control_script": {
+      "total": 12,
+      "failed": 0,
+      "exit_code": 0
+    },
+    "ruff_changed_files": {
+      "exit_code": 0,
+      "note": "All checks passed!"
+    },
+    "launcher_check": {
+      "exit_code": 0,
+      "note": "AstralPilot launcher check: PASS"
+    },
+    "first_screen_launch_smoke": {
+      "exit_code": 0,
+      "note": "窗口创建并进入事件循环，标题「星穹领航 AstralPilot · 第一屏」"
+    },
+    "full_regression": {
+      "tests": 1942,
+      "passed": 1934,
+      "skipped": 8,
+      "failed": 0,
+      "errors": 0,
+      "seconds": 306.877,
+      "exit_code": 0,
+      "log": "data/reports/round03/full_regression.log",
+      "junit": "data/reports/round03/full_regression.junit.xml",
+      "note": "数字取自 JUnit XML 的 testsuite 属性（observed，修复后的最终树）"
+    }
+  },
+  "visual_evidence": [
+    "data/reports/round03/first_screen_demo.png",
+    "data/reports/round03/first_screen_no_window.png"
+  ],
+  "hardening_fixes": [
+    "复审写盘(02:37)后门禁文件(02:38)被改写导致 Controller.__init__ 抛 AttributeError，所有控制器不可实例化（20 条既有测试红）——本轮首要修复",
+    "门禁状态令牌化：进入授权执行态/释放态需要模块私有 _GATE_TOKEN",
+    "_auth_state 改只读 property + 私有后备字段（改 __dict__ 无效），状态用 threading.local 子类",
+    "__init_subclass__ 在类创建期拒绝影子化门禁保留名；合成后端改为显式登记",
+    "交付前同时重验窗口标题与句柄；SetCursorPos 路径单独重验",
+    "审计链运行时逐次校验（verify_audit 含哈希链），删/改/截断一律 fail-closed",
+    "close() 先物理释放后写审计，审计失败不再把按键卡住",
+    "释放模式校验每个 INPUT 的方向位，只允许 key-up / mouse-up",
+    "授权绑定任务（grant.task vs controller.task_id，引擎在 run_task 写入）",
+    "停止条件必须至少一条可执行（emergency_stop/controller_stop/deadline/task_bound）",
+    "已授权直连入口不再被嵌套空 intent 二次拒绝（_direct_scope）",
+    "GUI：失败状态不再被线程结束信号覆盖成「待机」；QLabel 先图后字",
+    "独立复审后追加：执行点方法（_require_authorized_or_release/_require_target_window_current/_authorize_direct/_direct_scope）纳入门禁保留名",
+    "独立复审后追加：门禁状态移入模块私有 WeakKeyDictionary，对外只给只读视图（外部写 active/release/action_intent 直接抛 AttributeError）",
+    "独立复审后追加：交付前再次复核审计链（判定后、交付前审计被删也拒绝下发）",
+    "独立复审后追加：底栏恰好三按钮（工作台入口移到左栏）；无观察线程时急停立即回报耗时",
+    "独立复审后追加：经令牌进入授权执行态/释放态必定写 gate_state 审计（绕开 send() 也留痕）"
+  ],
+  "known_limitations": [
+    "第一屏「开始(dry-run)」只做只读观察+识别展示，尚未执行任务、未判定后置条件",
+    "识别指标（top-1/召回/拒识/延迟）本轮未在真实帧上实测，阈值未冻结",
+    "审计链运行时自检每次判定读一遍审计文件（O(n)），大文件需换外部锚点",
+    "_GATE_TOKEN 是模块私有对象，拿到即可进入授权执行态（防误用级，非防攻击级）",
+    "真实 SendInput/UIPI/游戏送达、pydirectinput 分支、真实游戏窗口识别均未验证",
+    "scripts/verify_real_mode.py 与 scripts/capture_real_mail_batch.py 的真实输入路径需要补 task_id 上下文，否则会被新契约 fail-closed 拒绝",
+    "第一屏急停会置门禁急停态，需显式解除（安全规则要求），无授权时无副作用"
+  ],
+  "safety": {
+    "mode": "learning_first_read_only",
+    "real_input_authorized": false,
+    "keyboard_mouse_input_sent": false,
+    "note": "本轮所有验证均使用记录器/猴子补丁，未发送任何真实键鼠输入；第一屏 dry-run 不触碰输入控制器。"
+  },
+  "github_sync": {
+    "status": "pending",
+    "pushed": false,
+    "branch": "main",
+    "remote": "origin",
+    "last_successful_commit_sha": "97b4eee292156913ef0f3fa9b72f8382c4dc25f3",
+    "reason_not_pushed": "本轮方向来自 ask_user 超时自动选择（非用户确认），推送属外部可见动作，按安全原则留待用户确认后再推。",
+    "intended_files": [
+      "AGENTS.md",
+      "PROJECT_STATE.md",
+      "astralpilot/action/authorization.py",
+      "astralpilot/action/base.py",
+      "astralpilot/action/mock.py",
+      "astralpilot/action/win32ctl.py",
+      "astralpilot/gui/app.py",
+      "astralpilot/gui/first_screen.py",
+      "astralpilot/cli.py",
+      "astralpilot/runtime/engine.py",
+      "tests/test_authorization_gate.py",
+      "tests/test_first_screen.py",
+      "tests/test_runtime_lifecycle.py",
+      "scripts/capture_first_screen.py",
+      "data/reports/round01/",
+      "data/reports/round02/",
+      "data/reports/round03/"
+    ]
+  },
+  "inherited_dirty_files_policy": "上一目标留下的 HANDOFF.md、handoff.json、data/reports/handoff/validation.json、data/reports/objective_completion_audit/{report.json,run.json,pytest.log,cli.log} 保持原样，不覆盖、不删除、不顺手提交。",
+  "next_candidates": [
+    {
+      "id": "C",
+      "title": "模板/OCR 基线实测",
+      "note": "用 data/real_frames、data/user_provided_real 等真实帧冻结测试集，实测 top-1/召回/拒识/延迟，供用户冻结阈值（对总目标最关键）"
+    },
+    {
+      "id": "D",
+      "title": "四类任务接线",
+      "note": "第一屏「开始」从只读观察升级为 dry-run 跑完整任务链并判定后置条件（仍不发真实输入）"
+    },
+    {
+      "id": "E",
+      "title": "授权执行端到端",
+      "note": "需用户当轮显式授权（任务/窗口/时段/输入范围/停止条件），才能让「授权执行」按钮成为真执行"
+    }
+  ],
+  "resume": {
+    "command": "/goal resume",
+    "first_action": "读 data/reports/round03/round03_state.json 与 data/reports/round03/report.md；先决定 C/D/E；不要把第一屏的交付当成总目标完成。"
+  }
+}

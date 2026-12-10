@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "mode": "round02_user_decision",
+  "decided_at": "2026-12-09T18:25:32Z",
+  "question": "round02 第三次复审发现的问题已修复，但最终状态尚未独立批准。下一步选哪一个？",
+  "options_offered": ["A3 最终独立复审（推荐）", "B 第一屏外壳", "C 模板/OCR 基线实测"],
+  "selected": "A3",
+  "selected_title": "最终独立复审",
+  "source": "AskUserQuestion（用户当轮回答）",
+  "credit_confirmation": "用户在选项说明可能继续消耗 credits 后选择 A3，视为同意本次最终独立复审可能消耗 credits。",
+  "effect": "对第三次复审修复后的最终状态执行一次独立 Agent 复审；通过后再推送 main，未通过则只留本地并记录原因。"
+}

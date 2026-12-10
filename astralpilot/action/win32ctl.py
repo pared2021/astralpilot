@@ -17,7 +17,7 @@ import math
 import random
 from typing import Sequence
 
-from astralpilot.action.base import Controller
+from astralpilot.action.base import Controller, _GATE_TOKEN
 from astralpilot.core.exceptions import ControllerUnavailableError
 from astralpilot.core.logger import get_logger
 from astralpilot.core.types import Action, ActionKind
@@ -118,32 +118,100 @@ class Win32Controller(Controller):
         self._opened = False
         self.stats = {"sent": 0, "errors": 0, "keys": 0, "clicks": 0}
 
+    def _current_window_title(self) -> str | None:
+        """授权门禁用：返回当前前台窗口标题；取不到时返回 None（门禁将拒绝）。"""
+        if user32 is None:
+            return None
+        try:
+            hwnd = user32.GetForegroundWindow()
+            if not hwnd:
+                return None
+            length = int(user32.GetWindowTextLengthW(hwnd))
+            if length <= 0:
+                return None
+            buffer = ctypes.create_unicode_buffer(length + 1)
+            user32.GetWindowTextW(hwnd, buffer, length + 1)
+            return buffer.value or None
+        except Exception:  # noqa: BLE001
+            return None
+
+    def _current_window_hwnd(self) -> int | None:
+        if user32 is None:
+            return None
+        try:
+            hwnd = user32.GetForegroundWindow()
+            return int(hwnd) if hwnd else None
+        except Exception:  # noqa: BLE001
+            return None
+
     def open(self) -> None:
         self._opened = True
 
+    def _audit_release(self, detail: str) -> None:
+        """释放按键/鼠标属于安全动作：不受门禁拦截，但必须写入审计。"""
+        from astralpilot.action.authorization import emergency_stop, record_release
+
+        try:
+            record_release(controller_name=self.name, detail=detail)
+        except Exception:  # noqa: BLE001
+            emergency_stop(reason="audit_write_failed")
+
     def close(self) -> None:
-        # 保险：释放所有仍按住的键，避免游戏里角色一直跑
-        for k in list(self._held):
-            try:
-                self._key_event(k, up=True)
-            except Exception:  # noqa: BLE001
-                pass
-        self._held.clear()
-        mouse_up = {
-            MOUSEEVENTF_LEFTDOWN: MOUSEEVENTF_LEFTUP,
-            MOUSEEVENTF_RIGHTDOWN: MOUSEEVENTF_RIGHTUP,
-            MOUSEEVENTF_MIDDLEDOWN: MOUSEEVENTF_MIDDLEUP,
-        }
-        for flags in list(self._mouse_held):
-            try:
-                self._send(self._mouse_input(0, 0, mouse_up[flags]))
-            except Exception:  # noqa: BLE001
-                pass
-        self._mouse_held.clear()
-        self._opened = False
+        """关闭控制器：先物理释放，再写审计。
+
+        顺序不能反：审计写失败若先抛异常，按键会一直按着（角色在游戏里一直跑）。
+        """
+        self._enter_release(_token=_GATE_TOKEN)
+        released = 0
+        try:
+            # 保险：释放所有仍按住的键，避免游戏里角色一直跑
+            for k in list(self._held):
+                try:
+                    self._key_event(k, up=True)
+                    released += 1
+                except Exception:  # noqa: BLE001
+                    pass
+            self._held.clear()
+            mouse_up = {
+                MOUSEEVENTF_LEFTDOWN: MOUSEEVENTF_LEFTUP,
+                MOUSEEVENTF_RIGHTDOWN: MOUSEEVENTF_RIGHTUP,
+                MOUSEEVENTF_MIDDLEDOWN: MOUSEEVENTF_MIDDLEUP,
+            }
+            for flags in list(self._mouse_held):
+                try:
+                    self._send(self._mouse_input(0, 0, mouse_up[flags]))
+                    released += 1
+                except Exception:  # noqa: BLE001
+                    pass
+            self._mouse_held.clear()
+        finally:
+            self._exit_release()
+            self._opened = False
+        # 审计放在物理释放之后：写失败只触发急停，不会把按键卡住。
+        self._audit_release(f"释放 {released} 个按下状态")
 
     # ------------------------------------------------------------------ #
+    def _assert_release_only(self, inputs) -> None:
+        """释放模式只允许 key-up / mouse-up，绝不允许 key-down / mouse-down。"""
+        from astralpilot.action.authorization import AuthorizationDeniedError
+
+        for inp in inputs:
+            if inp.type == INPUT_MOUSE:
+                flags = int(inp.union.mi.dwFlags)
+                down = MOUSEEVENTF_LEFTDOWN | MOUSEEVENTF_RIGHTDOWN | MOUSEEVENTF_MIDDLEDOWN
+                up = MOUSEEVENTF_LEFTUP | MOUSEEVENTF_RIGHTUP | MOUSEEVENTF_MIDDLEUP
+                if flags & down or not flags & up:
+                    raise AuthorizationDeniedError("release_mode_only_button_up")
+            elif inp.type == INPUT_KEYBOARD:
+                if not int(inp.union.ki.dwFlags) & KEYEVENTF_KEYUP:
+                    raise AuthorizationDeniedError("release_mode_only_key_up")
+
     def _send(self, *inputs) -> None:
+        self._require_authorized_or_release("_send")
+        if self._in_release:
+            self._assert_release_only(inputs)
+        else:
+            self._require_target_window_current()
         arr = (INPUT_STRUCT * len(inputs))(*inputs)
         n = user32.SendInput(len(arr), ctypes.byref(arr), ctypes.sizeof(INPUT_STRUCT))
         if n != len(arr):
@@ -192,10 +260,26 @@ class Win32Controller(Controller):
             pts.append((int(round(x)), int(round(y))))
         return pts
 
-    def move_to(self, x: int, y: int, *, precise: bool = False) -> None:
-        self._raise_if_cancelled()
-        if precise and user32.SetCursorPos(int(x), int(y)):
+    def move_to(self, x: int, y: int, *, precise: bool = False, intent: str = "") -> None:
+        """移动鼠标。直连调用必须带 intent（或继承当前已授权动作的 intent）。"""
+        if not (self._in_authorized_execute or self._in_release):
+            effective = str(intent or "") or self._current_action_intent
+            with self._direct_scope(
+                effective,
+                "move_to",
+                Action(ActionKind.MOVE, x=int(x), y=int(y), intent=effective),
+            ):
+                self._move_to_impl(x, y, precise=precise)
             return
+        self._move_to_impl(x, y, precise=precise)
+
+    def _move_to_impl(self, x: int, y: int, *, precise: bool = False) -> None:
+        self._raise_if_cancelled()
+        if precise:
+            # SetCursorPos 绕过 _send，窗口重验必须在这里单独做一次。
+            self._require_target_window_current()
+            if user32.SetCursorPos(int(x), int(y)):
+                return
         if self.humanize:
             cur = ctypes.wintypes.POINT() if hasattr(ctypes, "wintypes") else None
             try:
@@ -232,6 +316,13 @@ class Win32Controller(Controller):
         self.stats["clicks"] += clicks
 
     def _key_event(self, key: str, up: bool = False) -> None:
+        self._require_authorized_or_release("_key_event")
+        if self._in_release and not up:
+            from astralpilot.action.authorization import AuthorizationDeniedError
+
+            raise AuthorizationDeniedError("release_mode_only_key_up")
+        if not self._in_release:
+            self._require_target_window_current()
         k = key.lower().strip()
         scan = SCANCODES.get(k)
         if scan is None:
@@ -249,6 +340,7 @@ class Win32Controller(Controller):
         self.stats["keys"] += 1
 
     def _type_text(self, text: str) -> None:
+        self._require_authorized_or_release("_type_text")
         for ch in text:
             self._raise_if_cancelled()
             ki = _SUB[1](wVk=0, wScan=ord(ch), dwFlags=KEYEVENTF_UNICODE, time=0, dwExtraInfo=None)
@@ -265,6 +357,16 @@ class Win32Controller(Controller):
 
     # ------------------------------------------------------------------ #
     def _execute(self, action: Action) -> None:  # noqa: C901
+        """真实输入的统一执行入口：先过门禁，再把 intent 传给嵌套调用。"""
+        intent = str(getattr(action, "intent", "") or "")
+        if self._in_authorized_execute or self._in_release:
+            self._execute_body(action)
+            return
+        effective = intent or self._current_action_intent
+        with self._direct_scope(effective, "_execute", action):
+            self._execute_body(action)
+
+    def _execute_body(self, action: Action) -> None:
         if self.require_foreground:
             fg = user32.GetForegroundWindow()
             if getattr(self, "target_hwnd", None) and int(fg) != int(self.target_hwnd):
@@ -374,6 +476,13 @@ class DirectInputController(Win32Controller):
             raise ControllerUnavailableError(f"pydirectinput 不可用: {e}") from e
 
     def _key_event(self, key: str, up: bool = False) -> None:
+        self._require_authorized_or_release("_key_event")
+        if self._in_release and not up:
+            from astralpilot.action.authorization import AuthorizationDeniedError
+
+            raise AuthorizationDeniedError("release_mode_only_key_up")
+        if not self._in_release:
+            self._require_target_window_current()
         k = key.lower().strip()
         try:
             if up:
@@ -410,6 +519,23 @@ class BackgroundController(Controller):
         self._opened = False
         self.stats = {"sent": 0, "errors": 0}
 
+    def _current_window_title(self) -> str | None:
+        """授权门禁用：返回目标窗口标题；取不到时返回 None（门禁将拒绝）。"""
+        if user32 is None:
+            return None
+        try:
+            length = int(user32.GetWindowTextLengthW(self.hwnd))
+            if length <= 0:
+                return None
+            buffer = ctypes.create_unicode_buffer(length + 1)
+            user32.GetWindowTextW(self.hwnd, buffer, length + 1)
+            return buffer.value or None
+        except Exception:  # noqa: BLE001
+            return None
+
+    def _current_window_hwnd(self) -> int | None:
+        return self.hwnd
+
     def open(self) -> None:
         if not user32.IsWindow(self.hwnd):
             raise ControllerUnavailableError(f"窗口句柄无效: {self.hwnd}")
@@ -420,10 +546,22 @@ class BackgroundController(Controller):
         return (int(y) << 16) | (int(x) & 0xFFFF)
 
     def _post(self, msg: int, wparam: int, lparam: int) -> None:
+        self._require_authorized_or_release("_post")
+        self._require_target_window_current()
         user32.PostMessageW(self.hwnd, msg, wparam, lparam)
         self.stats["sent"] += 1
 
     def _execute(self, action: Action) -> None:
+        """后台输入的统一执行入口：先过门禁，再把 intent 传给嵌套调用。"""
+        intent = str(getattr(action, "intent", "") or "")
+        if self._in_authorized_execute or self._in_release:
+            self._execute_body(action)
+            return
+        effective = intent or self._current_action_intent
+        with self._direct_scope(effective, "_execute", action):
+            self._execute_body(action)
+
+    def _execute_body(self, action: Action) -> None:
         k = action.kind
         if k in (ActionKind.CLICK, ActionKind.RIGHT_CLICK, ActionKind.DOUBLE_CLICK):
             x, y = int(action.x * self.scale), int(action.y * self.scale_y)

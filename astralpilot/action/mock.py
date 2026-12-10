@@ -10,7 +10,7 @@ from __future__ import annotations
 import time
 from typing import Any
 
-from astralpilot.action.base import Controller
+from astralpilot.action.base import Controller, register_synthetic_backend
 from astralpilot.core.types import Action, ActionResult
 
 
@@ -72,3 +72,7 @@ class MockController(Controller):
         self._pending.clear()
         self.last_feedback = merged
         return merged
+
+
+#: 合成后端显式登记：只有登记过的类才允许不受授权门禁约束。
+register_synthetic_backend(MockController)

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "mode": "round_contract",
+  "round_id": "round02",
+  "title": "授权执行门禁（真实键鼠输入默认拒绝 + 显式授权 + 审计 + 急停）",
+  "registered_at": "2026-12-09T17:05:00Z",
+  "plan_gate": {
+    "passed": true,
+    "user_decision": "A 授权执行门禁",
+    "evidence": "data/reports/round01/user_decision.json",
+    "note": "round01 方案已给出界面草图、模块清单、依赖清单与验收清单；用户在 round01 结束时选定 A。"
+  },
+  "hypothesis": "在控制器基类层面 fail-closed 地拦截真实输入，可以使“没有显式授权就发送真实键鼠输入”从约定变成可验证的系统行为，并为不可逆操作误触发 = 0 提供前置条件。",
+  "minimal_function": "astralpilot/action/authorization.py 授权门禁 + 控制器基类 send()/request_stop() 集成 + 真实后端窗口标题上报与 move_to 直连门禁 + Action.intent 字段 + 回归测试与裸跑脚本。",
+  "raw_materials": [
+    "astralpilot/action/base.py（Controller.send 统一入口）",
+    "astralpilot/action/win32ctl.py（Win32Controller / DirectInputController / BackgroundController）",
+    "astralpilot/action/mock.py（MockController 合成后端）",
+    "astralpilot/core/types.py（Action 数据类）",
+    "scripts/capture_real_mail_batch.py:828 与 scripts/verify_real_mode.py:358（直接调用 move_to 的既有绕过点）"
+  ],
+  "success_criteria": [
+    "无授权时真实后端 send() 与 move_to() 一律拒绝，且底层 _execute/_send 未被调用",
+    "授权缺字段（任务/窗口/时段/输入范围/停止条件/授权人/理由）时构造失败",
+    "不可逆 intent 在 allow_irreversible=false 时被拒绝；未知 intent 按不可逆处理；未标注 intent 被拒绝",
+    "窗口不匹配、窗口未知、时段外、已撤销、急停中一律拒绝",
+    "审计日志为哈希链，篡改可被 verify_audit() 检出",
+    "急停在 1 秒内中止在途等待并使后续输入被拒绝",
+    "合成后端 MockController 不受影响",
+    "全量回归退出码 0，ruff 对改动文件无告警"
+  ],
+  "failure_criteria": [
+    "存在可在产品运行路径中绕过门禁发送真实输入的路径",
+    "门禁拒绝时底层输入方法仍被调用",
+    "审计可被篡改而不被发现",
+    "急停超过 1 秒或无法阻止后续输入",
+    "全量回归失败或改动文件存在 lint 告警"
+  ],
+  "independent_verification": "由未参与实现的独立 Agent 审查代码、搜索绕过路径、复跑聚焦测试并自写控制脚本（禁止发送真实输入）。",
+  "baseline": "修复前：真实后端没有任何授权检查，脚本可直接构造控制器并调用 move_to/send 发送输入（round01 账本已记录授权门禁缺失）。",
+  "known_limitations": [
+    "任务层尚未给动作标注 intent，因此即使有授权，现有任务代码的真实输入也会被拒绝（fail-closed，属预期）。",
+    "GUI 尚无“授权执行/急停”按钮，门禁只能通过 API 授权；按钮接线属下一轮。",
+    "回滚方式目前是 revoke() + 审计日志，尚未提供一键回滚 UI。"
+  ]
+}

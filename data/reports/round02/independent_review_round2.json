@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "mode": "independent_review_round2",
+  "reviewed_at": "2026-12-09T17:59:34Z",
+  "reviewer": "independent_agent",
+  "implementer": "main_agent",
+  "previous_review": "data/reports/round02/independent_review.json",
+  "checks": [
+    {
+      "id": "B1_release_audited",
+      "expected": "release_all/close may perform safety releases without a grant, but only key-up/mouse-up and must write a release audit entry; audit failure must trigger emergency stop.",
+      "observed": "Closed for the reported bypass. With no grant, release_all() produced one _key_event('w', up=True), one mouse-up _send, cleared held state, and wrote exactly one event=release. _audit_release catches record_release failures and calls emergency_stop(reason='audit_write_failed') at win32ctl.py:141-148. Allowing audited releases is consistent with the project's authorization-gate hardening rule.",
+      "passed": true
+    },
+    {
+      "id": "B2_win32_direct_execute_gated",
+      "expected": "Direct Win32Controller._execute without a grant must raise AuthorizationDeniedError and emit no input; with a valid grant it may execute and audit the direct attempt.",
+      "observed": "Closed for _execute itself. No grant: AuthorizationDeniedError: no_authorization_grant, 0 terminal calls. Valid navigate grant: 4 terminal calls for TEXT 'AB' and a direct_call_attempt audit event. Separate ungated terminals (_send/_key_event/_type_text) remain and are listed in bypasses.",
+      "passed": true
+    },
+    {
+      "id": "B3_background_direct_execute_gated",
+      "expected": "Direct BackgroundController._execute without a grant must raise AuthorizationDeniedError and emit no PostMessage; with a valid grant it may execute and audit.",
+      "observed": "Closed for _execute itself. No grant: AuthorizationDeniedError: no_authorization_grant, 0 _post calls. Valid navigate grant: KEY produced 2 _post calls and a direct_call_attempt audit event. Direct _post remains ungated and is listed as a new bypass.",
+      "passed": true
+    },
+    {
+      "id": "B4_thread_local_flag",
+      "expected": "A concurrent direct call from another thread must not borrow an authorized send() thread's _in_authorized_execute flag.",
+      "observed": "Closed for cross-thread borrowing. While another thread was blocked inside an authorized send(), direct move_to(intent='claim_reward') raised AuthorizationDeniedError: intent_not_authorized and made 0 terminal calls. Same-thread deliberate forgery via the property setter remains possible and is listed separately.",
+      "passed": true
+    },
+    {
+      "id": "B5_requires_authorization_immutable",
+      "expected": "A real controller must not be able to disable authorization through requires_authorization=False or an equivalent mutable switch.",
+      "observed": "Not closed. Assigning controller.requires_authorization = False raised AttributeError and left the value True, but assigning controller._synthetic = True succeeded, made requires_authorization False, and send(TEXT 'AB', intent='navigate') with NO grant returned ok=true, made 4 terminal calls, and wrote no audit event.",
+      "passed": false
+    },
+    {
+      "id": "audit_min_entries_detects_truncation_and_deletion",
+      "expected": "verify_audit(min_entries=N) with N greater than zero must fail after tail truncation or whole-file deletion.",
+      "observed": "Passed. Intact 2-entry file: (True, '2 条记录'). Truncated to 1 entry with min_entries=2: (False, '审计条目不足：1 < 2'). Deleted file with min_entries=1: (False, '审计文件缺失'). With min_entries=0 a missing file still returns (True, 'empty'), so the caller must supply an externally known positive expected count.",
+      "passed": true
+    },
+    {
+      "id": "focused_pytest",
+      "expected": "Focused authorization-gate tests pass.",
+      "observed": "PYTHONIOENCODING=utf-8 PYTHONDONTWRITEBYTECODE=1 PYTEST_ADDOPTS='-p no:cacheprovider' python -m pytest tests/test_authorization_gate.py --basetemp=C:/Users/Administrator/AppData/Local/Temp/independent02c_basetemp -> exit 0, 24 passed in 0.23s.",
+      "passed": true
+    },
+    {
+      "id": "control_script_no_real_input",
+      "expected": "The independent control script must not send real keyboard/mouse input.",
+      "observed": "All terminal paths were recorder-patched, including user32.SendInput/PostMessageW/SetCursorPos and fake pydirectinput. Backstop counters were SendInput=0, PostMessageW=0, SetCursorPos=0. Control script exit code 0.",
+      "passed": true
+    },
+    {
+      "id": "all_low_level_real_input_methods_gated",
+      "expected": "Every callable method that can reach a real input API must enforce authorization or be an explicitly audited safety release.",
+      "observed": "Failed. Direct _send, _key_event, _type_text, BackgroundController._post, and DirectInputController._key_event all reached recorders with no grant and no audit. _click_at was denied only incidentally because it calls move_to() with an empty intent. _mouse_input and _abs_coords only build/convert data and do not send input.",
+      "passed": false
+    },
+    {
+      "id": "authorized_execute_flag_unforgeable",
+      "expected": "Code in the same thread must not be able to set the internal authorized-execute flag and bypass direct-call authorization.",
+      "observed": "Failed. controller._in_authorized_execute = True followed by direct _execute(TEXT 'AB', intent='navigate') with no grant made 4 terminal calls and wrote no audit. No shipped product code currently sets this property outside Controller.send.",
+      "passed": false
+    },
+    {
+      "id": "intent_bound_to_actual_input",
+      "expected": "allowed_intents must bound the actual ActionKind/key/mouse/text payload, not merely a caller-supplied label.",
+      "observed": "Failed. A grant allowing only reversible intent 'navigate' allowed send(ActionKind.TEXT, text='AB', intent='navigate'); the audit recorded kind=TEXT, allowed=true, reason=authorized, and 4 terminal calls were made. No shipped product code currently assigns Action.intent, so this is latent today but the gate's input-range bound is not implemented.",
+      "passed": false
+    },
+    {
+      "id": "grant_and_clear_stop_fail_closed_on_audit_error",
+      "expected": "If grant or clear_stop audit persistence fails, authorization must not become active and emergency stop must not be cleared.",
+      "observed": "Failed. A one-shot _append failure during grant() raised OSError but left current_grant present and a subsequent navigate decision allowed. A one-shot _append failure during clear_stop() raised OSError but left stopped=False and a subsequent navigate decision allowed.",
+      "passed": false
+    },
+    {
+      "id": "task_and_stop_conditions_enforced",
+      "expected": "grant.task and grant.stop_conditions must bound which task may act and when automatic stop must occur.",
+      "observed": "Failed, carried forward from the previous review. AuthorizationGate.evaluate() at authorization.py:231-261 never reads grant.task or grant.stop_conditions; they are validated and audited only.",
+      "passed": false
+    },
+    {
+      "id": "window_handle_bound",
+      "expected": "Authorization must bind to the approved window title and handle, and revalidate before real delivery.",
+      "observed": "Failed. AuthorizationGrant has window_title only (authorization.py:77-90); evaluate() compares only the title string (authorization.py:251-254). Win32Controller checks target_hwnd only when require_foreground is true (win32ctl.py:313-316), which is configurable, and does not recheck during multi-event moves/text/drag. A same-title window or a focus change can therefore receive input under a title-only grant.",
+      "passed": false
+    },
+    {
+      "id": "product_authorization_wiring",
+      "expected": "The shipped product must expose a user authorization path and tag real actions with authorized intents.",
+      "observed": "Failed, carried forward and fail-closed. Repo-wide search found no get_gate/set_gate/grant/load_grant_file calls in astralpilot/ or scripts/, and no Action.intent assignments in astralpilot/. The only product send call is runtime/engine.py:330, so current real actions are untagged and denied. This prevents unauthorized input but means authorized execution is not usable end-to-end.",
+      "passed": false
+    }
+  ],
+  "bypasses": [
+    {
+      "path": "astralpilot/action/base.py",
+      "line": 30,
+      "reachable_in_product": false,
+      "severity": "medium",
+      "detail": "B5 residual: _synthetic is a mutable class/instance attribute. Setting real_controller._synthetic = True makes the read-only requires_authorization property return False, so Controller.send() skips authorization and audit. Observed: no grant, send(TEXT 'AB') -> ok=true, 4 recorder calls, 0 audit events. No shipped product code currently performs this assignment."
+    },
+    {
+      "path": "astralpilot/action/win32ctl.py",
+      "line": 173,
+      "reachable_in_product": false,
+      "severity": "medium",
+      "detail": "Win32Controller._send directly calls user32.SendInput with no authorization or audit. Observed with no grant and with a grant: 1 recorder call and 0 audit delta each time. Shipped product calls _send only from inside gated _execute or audited release paths, but any direct caller bypasses the gate."
+    },
+    {
+      "path": "astralpilot/action/win32ctl.py",
+      "line": 270,
+      "reachable_in_product": false,
+      "severity": "medium",
+      "detail": "Win32Controller._key_event directly reaches _send for key-down/key-up/unicode with no authorization or audit. Observed with no grant: _key_event('w') -> 1 terminal call, no audit event. Shipped product calls it from gated _execute or audited close(), but direct invocation bypasses the gate."
+    },
+    {
+      "path": "astralpilot/action/win32ctl.py",
+      "line": 287,
+      "reachable_in_product": false,
+      "severity": "medium",
+      "detail": "Win32Controller._type_text sends each character down/up through _send with no authorization or audit. Observed with no grant: _type_text('AB') -> 4 terminal calls, no audit event. Only _execute currently calls it in product code."
+    },
+    {
+      "path": "astralpilot/action/win32ctl.py",
+      "line": 421,
+      "reachable_in_product": false,
+      "severity": "medium",
+      "detail": "DirectInputController._key_event calls pydirectinput.keyDown/keyUp with no authorization or audit. Observed with a fake pydirectinput module and no grant: keyDown=1, keyUp=0 for a direct down call, no audit event. The real pydirectinput backend was not exercised."
+    },
+    {
+      "path": "astralpilot/action/win32ctl.py",
+      "line": 481,
+      "reachable_in_product": false,
+      "severity": "medium",
+      "detail": "BackgroundController._post directly calls user32.PostMessageW with no authorization or audit. Observed with no grant: 1 recorder call and 0 audit delta. _execute is now gated, but a direct _post(WM_KEYDOWN/WM_CHAR/etc.) bypass remains."
+    },
+    {
+      "path": "astralpilot/action/base.py",
+      "line": 42,
+      "reachable_in_product": false,
+      "severity": "medium",
+      "detail": "The _in_authorized_execute property has a public setter. Same-thread code can set it True and call real _execute/move_to without a grant. Observed: no grant, flag=True, direct _execute(TEXT 'AB') -> 4 terminal calls and no audit. Cross-thread borrowing is fixed; deliberate same-thread forgery is not. No shipped product code currently sets it outside Controller.send."
+    },
+    {
+      "path": "astralpilot/action/authorization.py",
+      "line": 343,
+      "reachable_in_product": false,
+      "severity": "high",
+      "detail": "Authorization is based only on Action.intent, not on ActionKind or the actual key/mouse/text payload. A grant for reversible 'navigate' authorized ActionKind.TEXT 'AB' and reached 4 terminal calls. This defeats the required input-range bound once product code starts tagging intents; current product code does not tag intents, so the bypass is latent today."
+    },
+    {
+      "path": "astralpilot/action/authorization.py",
+      "line": 209,
+      "reachable_in_product": false,
+      "severity": "high",
+      "detail": "load_grant_file uses bool(payload.get('allow_irreversible', False)); JSON string \"false\" becomes True. Observed: a grant file with \"allow_irreversible\": \"false\" loaded with allow_irreversible=True and allowed claim_reward. No shipped product code currently calls load_grant_file."
+    },
+    {
+      "path": "astralpilot/action/authorization.py",
+      "line": 191,
+      "reachable_in_product": false,
+      "severity": "high",
+      "detail": "grant() sets self._grant before appending the grant audit event. A one-shot audit failure raised OSError but left the grant active; the next evaluate('navigate') returned allowed. This is fail-open on transient audit failure. No shipped product code currently grants authorization."
+    },
+    {
+      "path": "astralpilot/action/authorization.py",
+      "line": 227,
+      "reachable_in_product": false,
+      "severity": "high",
+      "detail": "clear_stop() sets self._stopped=False before appending the clear_stop audit event. A one-shot audit failure raised OSError but left emergency stop cleared; the next evaluate('navigate') returned allowed. No shipped product code currently calls clear_stop."
+    },
+    {
+      "path": "astralpilot/action/base.py",
+      "line": 146,
+      "reachable_in_product": false,
+      "severity": "high",
+      "detail": "Once send() authorizes and sets the thread-local flag, _execute skips authorize_direct_call and does not recheck grant revocation, expiry, window, or gate stop during multi-event actions. Observed: authorized TEXT 'ABCDE' continued all 10 terminal down/up calls after concurrent gate.revoke() and after concurrent gate.request_stop(). The current engine stop path calls controller.request_stop(), which sets _stop_event and aborts; direct gate revoke/stop does not."
+    },
+    {
+      "path": "astralpilot/action/authorization.py",
+      "line": 253,
+      "reachable_in_product": true,
+      "severity": "medium",
+      "detail": "Window authorization compares only the foreground title string; AuthorizationGrant contains no HWND. Win32Controller checks target_hwnd only if require_foreground is enabled, and that setting is user-configurable. With safety.require_foreground=false, or after a focus change during a multi-event action, a same-title/different window can receive input. This violates the required title+handle window bound."
+    },
+    {
+      "path": "astralpilot/action/authorization.py",
+      "line": 231,
+      "reachable_in_product": false,
+      "severity": "medium",
+      "detail": "grant.task and grant.stop_conditions are never enforced by evaluate() or any runtime code. A grant for one task can authorize another task's whitelisted intent, and declared automatic stop criteria have no effect. Carried forward from the previous review; current product code has no grant wiring, so this is latent today."
+    }
+  ],
+  "commands": [
+    {
+      "command": "PYTHONIOENCODING=utf-8 PYTHONDONTWRITEBYTECODE=1 PYTEST_ADDOPTS=\"-p no:cacheprovider\" python -m pytest tests/test_authorization_gate.py --basetemp=C:/Users/Administrator/AppData/Local/Temp/independent02c_basetemp",
+      "cwd": "D:\\xiix",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONIOENCODING=utf-8 PYTHONDONTWRITEBYTECODE=1 python control.py > control_stdout.json",
+      "cwd": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\independent02c_control",
+      "exit_code": 0
+    },
+    {
+      "command": "git status --short",
+      "cwd": "D:\\xiix",
+      "exit_code": 0
+    },
+    {
+      "command": "sha256sum D:/xiix/astralpilot/action/authorization.py D:/xiix/astralpilot/action/base.py D:/xiix/astralpilot/action/win32ctl.py D:/xiix/astralpilot/action/mock.py D:/xiix/astralpilot/core/types.py D:/xiix/tests/test_authorization_gate.py C:/Users/Administrator/AppData/Local/Temp/independent02c_control/control.py C:/Users/Administrator/AppData/Local/Temp/independent02c_control/control_results.json",
+      "cwd": "D:\\xiix",
+      "exit_code": 0
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "medium",
+      "title": "B5 is not closed: _synthetic remains mutable",
+      "detail": "The read-only requires_authorization property can still be defeated by setting _synthetic=True on a real controller instance or class. This disables the main send() gate and audit. No current product call site does this, but the claimed invariant is false."
+    },
+    {
+      "id": "F2",
+      "severity": "medium",
+      "title": "Low-level real-input terminals remain ungated",
+      "detail": "Win32Controller._send/_key_event/_type_text, DirectInputController._key_event, and BackgroundController._post can all reach real input APIs without grant checks or audit. They are not called directly by the current shipped runtime, but they are live one-call bypasses for scripts, plugins, or future code."
+    },
+    {
+      "id": "F3",
+      "severity": "medium",
+      "title": "Thread-local flag is forgeable in the same thread",
+      "detail": "The _in_authorized_execute setter allows same-thread code to mark itself authorized and skip direct-call checks. Cross-thread borrowing is fixed, but the flag is not a capability."
+    },
+    {
+      "id": "F4",
+      "severity": "high",
+      "title": "Intent label is not bound to actual input",
+      "detail": "A reversible navigate grant authorizes arbitrary TEXT input because the gate never validates ActionKind, key, coordinates, text, or target. The required input-range whitelist is therefore not enforced."
+    },
+    {
+      "id": "F5",
+      "severity": "high",
+      "title": "String false enables irreversible authorization",
+      "detail": "load_grant_file coerces allow_irreversible with bool(), so the JSON string \"false\" becomes True and permits claim_reward. Strict boolean validation is required."
+    },
+    {
+      "id": "F6",
+      "severity": "high",
+      "title": "Grant and clear_stop fail open on audit errors",
+      "detail": "grant() activates the grant before its audit append; clear_stop() clears the stop before its audit append. A transient append failure leaves authorization active or emergency stop cleared even though the caller receives an exception."
+    },
+    {
+      "id": "F7",
+      "severity": "high",
+      "title": "In-flight actions do not revalidate revocation or gate stop",
+      "detail": "An authorized TEXT action continued all 10 terminal events after concurrent revoke() and after concurrent gate.request_stop(). Controller.request_stop() mitigates this by setting _stop_event, but the authorization gate's own stop/revoke APIs do not abort in-flight real input."
+    },
+    {
+      "id": "F8",
+      "severity": "medium",
+      "title": "Window authorization is title-only",
+      "detail": "The grant has no HWND and evaluate() compares only a title string. Supported configuration can disable the foreground handle check, and multi-event actions do not revalidate focus, so input can reach a same-title or newly focused window."
+    },
+    {
+      "id": "F9",
+      "severity": "medium",
+      "title": "Task and stop conditions remain unenforced",
+      "detail": "Carried forward: grant.task and grant.stop_conditions are stored/audited but never read by evaluate() or runtime code, so the authorization is not bounded by task or automatic stop criteria."
+    },
+    {
+      "id": "F10",
+      "severity": "low",
+      "title": "Release audit failure can prevent physical release",
+      "detail": "If record_release fails, _audit_release calls emergency_stop. If that audit append also fails, the exception propagates from close() before the loops that release held keys/mouse buttons. The gate is marked stopped first, but stuck-key avoidance may be lost. This is a safety-availability issue, not an authorization bypass."
+    },
+    {
+      "id": "F11",
+      "severity": "informational",
+      "title": "No product authorization or intent wiring",
+      "detail": "Carried forward: no product code grants/loads authorization and no product Action sets intent. Current real send() calls are therefore denied fail-closed. Authorized execution is not usable end-to-end, and several latent bypasses would become reachable when wiring is added without fixing them first."
+    },
+    {
+      "id": "F12",
+      "severity": "low",
+      "title": "Audit still lacks an external anchor and pre-delivery durability",
+      "detail": "verify_audit(min_entries=N) detects truncation/deletion only when the caller supplies the correct positive N; min_entries=0 still accepts a missing file. input_result is written after delivery and _append has no fsync, so a crash can lose the delivery record. Carried forward from the previous review."
+    }
+  ],
+  "blocking_findings": [
+    "B5 is not closed: _synthetic=True disables the main send() gate and audit on a real controller.",
+    "Low-level terminals (_send, _key_event, _type_text, _post, DirectInputController._key_event) remain ungated.",
+    "The intent label is not bound to the actual ActionKind/input payload, so the input-range bound is not enforced.",
+    "load_grant_file treats the string \"false\" as allow_irreversible=True.",
+    "grant() and clear_stop() fail open on transient audit-write failures.",
+    "In-flight real input does not revalidate grant revocation, expiry, window, or gate stop.",
+    "Window authorization is title-only and does not bind the required HWND.",
+    "grant.task and grant.stop_conditions remain unenforced, so the claimed authorization is not fully bounded."
+  ],
+  "approved": false,
+  "notes": "Verdict: not approved. B1-B4 are closed for the specific bypasses reported; B5 is not closed because _synthetic remains mutable. The focused suite passes 24/24, and the control script sent no real input (all user32 backstops remained at zero). The current shipped engine path (runtime/engine.py:330 -> Controller.send) remains fail-closed because no product code grants authorization or tags Action.intent, but that is not evidence that the gate is closed: multiple one-call bypasses and claim-level bounding failures remain. Release-with-audit is acceptable for key/mouse-up safety actions under the project's own hardening rule. Unverified: real SendInput/UIPI/game delivery, real pydirectinput behavior (a fake module was used), visible GUI authorization/emergency-stop behavior, full test suite (not run per instruction), and actual same-title/focus-race behavior on a live Windows desktop. No files inside D:/xiix were modified except the two requested independent_review_round2 artifacts."
+}

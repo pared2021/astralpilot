@@ -177,13 +177,23 @@ def _apply_dark_palette(app: QApplication) -> None:
     app.setPalette(pal)
 
 
-def create_app(ctx: GuiContext | None = None) -> tuple[QApplication, AstralWindow]:
-    """创建 QApplication 与主窗口。中文渲染统一用微软雅黑。"""
+def prepare_qapplication() -> QApplication:
+    """创建/复用 QApplication：统一中文字体与暗色调色板。
+
+    第一屏（astralpilot.gui.first_screen）与工作台共用同一套准备逻辑，
+    避免两个窗口风格不一致，也保证 offscreen 冒烟下中文不渲染成方框。
+    """
     app = QApplication.instance() or QApplication([])
     _register_cjk_fonts()
     app.setFont(QFont("Microsoft YaHei", 10))
     setTheme(Theme.DARK)
     _apply_dark_palette(app)
+    return app
+
+
+def create_app(ctx: GuiContext | None = None) -> tuple[QApplication, AstralWindow]:
+    """创建 QApplication 与主窗口。中文渲染统一用微软雅黑。"""
+    app = prepare_qapplication()
     ctx = ctx or GuiContext()
     setup_logger("astralpilot")
     level = str(ctx.cfg.get("app.log_level", "INFO")).upper()

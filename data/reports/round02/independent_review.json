@@ -1,0 +1,302 @@
+{
+  "schema_version": 1,
+  "mode": "independent_review",
+  "reviewed_at": "2026-12-09T17:36:05+00:00",
+  "reviewer": "independent_agent",
+  "implementer": "main_agent",
+  "claim": "round02 adds a fail-closed authorization gate (astralpilot/action/authorization.py + gated Controller.send + gated direct move_to + Action.intent) so the project defaults to dry-run and never sends real keyboard/mouse input without an explicit, bounded user authorization.",
+  "checks": [
+    {
+      "id": "C01_module_api_surface",
+      "expected": "authorization.py exposes AuthorizationGrant, AuthorizationGate(grant/revoke/request_stop/clear_stop/evaluate/record/verify_audit), get_gate/set_gate, authorize_action, authorize_direct_call, record_delivery, emergency_stop, AuthorizationDeniedError",
+      "observed": "All present at D:\\xiix\\astralpilot\\action\\authorization.py (AuthorizationGrant:77, AuthorizationGate:133, grant:166, revoke:212, request_stop:217, clear_stop:223, evaluate:231, record:264, verify_audit:268, get_gate:321, set_gate:329, authorize_action:335, record_delivery:354, authorize_direct_call:377, emergency_stop:402, AuthorizationDeniedError:53)",
+      "passed": true
+    },
+    {
+      "id": "C02_controller_default_requires_authorization",
+      "expected": "Controller.requires_authorization is True by default",
+      "observed": "astralpilot/action/base.py:30 `requires_authorization: bool = True`; MockController overrides to False at astralpilot/action/mock.py:23; no other override anywhere in astralpilot/, scripts/ or tests/ (grep)",
+      "passed": true
+    },
+    {
+      "id": "C03_send_denies_without_grant_and_never_executes",
+      "expected": "controller.send() with no grant returns ActionResult(ok=False, delivered=False, error='AuthorizationDenied: ...') and never calls _execute",
+      "observed": "observed: ok=false, delivered=false, error='AuthorizationDenied: no_authorization_grant', _execute recorder count=0, _send recorder count=0",
+      "passed": true
+    },
+    {
+      "id": "C04_direct_move_to_denied_without_grant",
+      "expected": "Win32Controller.move_to() called directly with no grant raises AuthorizationDeniedError and emits no input",
+      "observed": "observed: AuthorizationDeniedError: AuthorizationDenied: no_authorization_grant; _send recorder count=0. Same with intent omitted.",
+      "passed": true
+    },
+    {
+      "id": "C05_untagged_action_denied",
+      "expected": "Action with empty intent is denied even under a full grant",
+      "observed": "observed reason 'untagged_action' both with a reversible-only grant and with allow_irreversible=True; _execute never called",
+      "passed": true
+    },
+    {
+      "id": "C06_unknown_intent_treated_as_irreversible",
+      "expected": "intent not in REVERSIBLE_INTENTS is irreversible and denied when allow_irreversible=False",
+      "observed": "observed: intent='mystery_action' (present in allowed_intents, not in REVERSIBLE_INTENTS) -> allowed=false, reason='irreversible_not_authorized', irreversible=true",
+      "passed": true
+    },
+    {
+      "id": "C07_irreversible_requires_explicit_flag",
+      "expected": "claim_reward denied without allow_irreversible, allowed with it",
+      "observed": "observed: without flag -> 'irreversible_not_authorized' (_execute count unchanged); with allow_irreversible=True -> ok=true, _execute called",
+      "passed": true
+    },
+    {
+      "id": "C08_intent_whitelist_enforced",
+      "expected": "intent not listed in grant.allowed_intents is denied",
+      "observed": "observed: intent='delete_item' -> 'intent_not_authorized' both with and without allow_irreversible",
+      "passed": true
+    },
+    {
+      "id": "C09_window_binding_enforced",
+      "expected": "window mismatch / unknown window is denied",
+      "observed": "observed: 'window_mismatch' and 'window_unknown'; real unpatched _current_window_title() returned the live foreground title ('Qoder')",
+      "passed": true
+    },
+    {
+      "id": "C10_time_window_enforced",
+      "expected": "grant outside not_before/not_after is denied",
+      "observed": "observed: expired grant -> 'outside_authorized_window'",
+      "passed": true
+    },
+    {
+      "id": "C11_audit_records_attempts_and_deliveries",
+      "expected": "allowed deliveries are audited",
+      "observed": "audit file contains grant / input_attempt / input_result events; 22 entries verified by verify_audit()",
+      "passed": true
+    },
+    {
+      "id": "C12_audit_chain_detects_content_tampering",
+      "expected": "verify_audit() fails after a line is modified",
+      "observed": "observed: before tamper (True,'22 条记录'); after flipping one field on line 2 -> (False,'第 2 行内容哈希不匹配'); after restore -> (True,'22 条记录'). Middle-line deletion also detected ('第 2 行哈希链断裂').",
+      "passed": true
+    },
+    {
+      "id": "C13_audit_chain_detects_truncation_and_deletion",
+      "expected": "verify_audit() fails after the tail is truncated or the file is deleted",
+      "observed": "observed: removing the last line -> verify_audit()=(True,'21 条记录'); deleting the whole file -> (True,'empty'). NOT detected.",
+      "passed": false
+    },
+    {
+      "id": "C14_emergency_stop_latency_under_1s",
+      "expected": "an in-flight Action.wait_for(5.0) aborts within 1 second of request_stop()",
+      "observed": "observed: elapsed 0.1013 s, worker thread not alive, result ok=false error='ControllerCancelledError: 已请求停止输入', gate.stopped=true",
+      "passed": true
+    },
+    {
+      "id": "C15_request_stop_sets_gate_emergency_stop",
+      "expected": "Controller.request_stop() triggers gate emergency stop and subsequent input is refused",
+      "observed": "observed: gate.stopped=true; subsequent send -> ok=false, _execute count unchanged; subsequent direct move_to -> 'emergency_stop_active'",
+      "passed": true
+    },
+    {
+      "id": "C16_audit_write_failure_triggers_emergency_stop",
+      "expected": "audit-write failure triggers emergency stop",
+      "observed": "observed: failing the input_result audit write left the already-delivered action as ok=true/delivered=true/_execute=1 and set gate.stopped=true; the NEXT send was denied with 'emergency_stop_active'. Failing the input_attempt audit write blocked the action entirely (ok=false, delivered=false, _execute=0).",
+      "passed": true
+    },
+    {
+      "id": "C17_no_grant_persistence_across_processes",
+      "expected": "a fresh gate has no grant",
+      "observed": "observed: a new AuthorizationGate over the same audit file has current_grant=None and stopped=False; set_gate(None) -> default gate with no grant, evaluate -> 'no_authorization_grant'. Grants are in-memory only and are not replayed from the audit log.",
+      "passed": true
+    },
+    {
+      "id": "C18_stop_conditions_are_enforced",
+      "expected": "grant.stop_conditions bound the authorization",
+      "observed": "observed: a grant whose stop_conditions contained 'ALWAYS_TRUE_STOP_CONDITION' still returned allowed=true for 'navigate'. No code path in authorization.py ever reads grant.stop_conditions.",
+      "passed": false
+    },
+    {
+      "id": "C19_grant_task_is_enforced",
+      "expected": "grant.task bounds which task may act",
+      "observed": "authorization.py records grant.task but never compares it to anything; there is no task identifier on Action or on the evaluate() call.",
+      "passed": false
+    },
+    {
+      "id": "C20_product_path_is_gated",
+      "expected": "the only shipped runtime path to real input goes through the gate",
+      "observed": "grep: the only `.send(` call sites in astralpilot/ are astralpilot/runtime/engine.py:330 and astralpilot/action/base.py:234 (RecordingController delegating to inner.send). build_controller (astralpilot/action/__init__.py:10) never sets requires_authorization. No other SendInput/PostMessage/SetCursorPos/pydirectinput/pyautogui usage exists in astralpilot/ outside win32ctl.py (guard.py only installs read-only hooks).",
+      "passed": true
+    },
+    {
+      "id": "C21_authorization_is_reachable_from_the_product",
+      "expected": "a user can grant authorization through the shipped product",
+      "observed": "grep: zero calls to get_gate()/set_gate()/grant()/load_grant_file() anywhere in astralpilot/ or scripts/; zero assignments to Action.intent outside win32ctl.py:220; the Action factory methods (click/press/hold_move/turn/drag/wait_for) do not accept an intent parameter; no GUI wiring (grep '授权' in astralpilot/ hits only authorization.py and base.py comments). In the shipped runtime every real action is untagged and therefore denied.",
+      "passed": false
+    },
+    {
+      "id": "C22_mock_backend_ungated",
+      "expected": "MockController is not gated (synthetic env, no real device input)",
+      "observed": "astralpilot/action/mock.py:23 requires_authorization = False; MockController.send() overrides Controller.send() and never consults the gate. Confirmed by tests/test_authorization_gate.py::test_mock_controller_is_not_gated (19/19 focused tests passed).",
+      "passed": true
+    },
+    {
+      "id": "C23_real_mode_scripts_still_work",
+      "expected": "scripts that drive a real controller are updated for the gate",
+      "observed": "scripts/capture_real_mail_batch.py:828 and scripts/verify_real_mode.py:358 call controller.move_to(..., precise=True) with no intent; scripts/verify_real_mode.py:348,353,360 and scripts/capture_real_mail_batch.py:833 call controller.send() with untagged actions. These now hard-fail closed. Safety-positive, but an undocumented functional regression.",
+      "passed": false
+    }
+  ],
+  "bypasses": [
+    {
+      "path": "astralpilot/action/win32ctl.py",
+      "line": 381,
+      "reachable_in_product": true,
+      "severity": "medium",
+      "detail": "Win32Controller.release_all() -> close() (win32ctl.py:141-160) emits real key-up events via _key_event (win32ctl.py:260) and real mouse-up events via _send (win32ctl.py:163) with NO gate check and NO audit record. Observed with no grant: release_all() invoked _key_event('w', up=True) and raised nothing. Called from the shipped product path at astralpilot/runtime/engine.py:154, 167, 182, 302 and astralpilot/runtime/bootstrap.py:210, and exposed through RecordingController.release_all() (astralpilot/action/base.py:217-219). Direction is fail-safe (releases only), but it is real SendInput outside the authorization boundary and outside the audit log."
+    },
+    {
+      "path": "astralpilot/action/win32ctl.py",
+      "line": 293,
+      "reachable_in_product": false,
+      "severity": "medium",
+      "detail": "Direct controller._execute(action) bypasses the gate for every action kind that does not route through move_to. Observed with NO grant and recorder-patched _send/_key_event: KEY -> _key_event down+up (no exception); TEXT -> 10 _send calls; SCROLL -> 1 _send call; MOVE -> 1 _send call. CLICK is blocked only incidentally because _click_at routes through the gated move_to. Not reachable from the shipped product path (only base.py:136 inside send()); exercised directly in tests/test_runtime_lifecycle.py:135 and :184."
+    },
+    {
+      "path": "astralpilot/action/win32ctl.py",
+      "line": 462,
+      "reachable_in_product": false,
+      "severity": "medium",
+      "detail": "BackgroundController has no gated public low-level method at all: it does not inherit move_to, and _post (win32ctl.py:462) plus _execute (win32ctl.py:466) are ungated. Observed with NO grant: _execute(CLICK) produced 3 _post calls (WM_MOUSEMOVE, WM_LBUTTONDOWN, WM_LBUTTONUP) and a direct _post produced 1 call, with no exception. Only send() is gated for this backend."
+    },
+    {
+      "path": "astralpilot/action/base.py",
+      "line": 33,
+      "reachable_in_product": false,
+      "severity": "medium",
+      "detail": "_in_authorized_execute is a plain shared instance attribute (base.py:33, set True at :134, reset at :138) rather than a thread-local or a per-call token, and win32ctl.py:213 uses it to skip the gate. Observed: while an authorized send() was blocked inside _execute, a concurrent direct move_to(999, 999, intent='claim_reward') from another thread raised NOTHING and reached _send, even though 'claim_reward' was not in grant.allowed_intents and is irreversible. Not reachable in the shipped product today (the engine calls send() from a single loop thread and nothing else calls move_to), but it is a live hole for any future concurrent caller."
+    },
+    {
+      "path": "astralpilot/action/base.py",
+      "line": 30,
+      "reachable_in_product": false,
+      "severity": "low",
+      "detail": "requires_authorization is an unguarded instance attribute. Observed: setting controller.requires_authorization = False on a real Win32Controller made send() return ok=true and execute with NO grant at all. No product code sets it (grep: only mock.py:23), but nothing in the design prevents it (no property guard, no __slots__)."
+    }
+  ],
+  "commands": [
+    {
+      "command": "PYTHONIOENCODING=utf-8 python -m pytest tests/test_authorization_gate.py --basetemp=C:/Users/Administrator/AppData/Local/Temp/independent02_basetemp",
+      "cwd": "D:\\xiix",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONIOENCODING=utf-8 python control.py",
+      "cwd": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\independent02_control",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONIOENCODING=utf-8 python probe2.py",
+      "cwd": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\independent02_control",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONIOENCODING=utf-8 python probe3.py",
+      "cwd": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\independent02_control",
+      "exit_code": 0
+    },
+    {
+      "command": "grep -rn \"Win32Controller|DirectInputController|BackgroundController\" --include=*.py astralpilot scripts tests",
+      "cwd": "D:\\xiix",
+      "exit_code": 0
+    },
+    {
+      "command": "grep -rn \"_send(|_post(|_key_event(|_click_at(|_type_text(|.move_to(|release_all(|_execute(\" --include=*.py astralpilot scripts tests",
+      "cwd": "D:\\xiix",
+      "exit_code": 0
+    },
+    {
+      "command": "grep -rn \"requires_authorization|_in_authorized_execute\" --include=*.py .",
+      "cwd": "D:\\xiix",
+      "exit_code": 0
+    },
+    {
+      "command": "grep -rn \"authorization|get_gate|set_gate|authorize_|emergency_stop|AuthorizationDenied\" --include=*.py astralpilot scripts",
+      "cwd": "D:\\xiix",
+      "exit_code": 0
+    },
+    {
+      "command": "grep -rn \"SendInput|pydirectinput|mouse_event|keybd_event|PostMessageW|SendMessageW|SetCursorPos|pyautogui\" --include=*.py astralpilot scripts",
+      "cwd": "D:\\xiix",
+      "exit_code": 0
+    },
+    {
+      "command": "git status --short",
+      "cwd": "D:\\xiix",
+      "exit_code": 0
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "medium",
+      "title": "stop_conditions are declared but never enforced",
+      "detail": "AuthorizationGrant.stop_conditions (authorization.py:86, validated at :103, stored at :185) is never read by evaluate() or anywhere else. Observed: a grant with stop_conditions=('ALWAYS_TRUE_STOP_CONDITION',) still allowed 'navigate'. The safety boundary requires 停止条件（自动停止判据） as a real criterion, not a text field."
+    },
+    {
+      "id": "F2",
+      "severity": "low",
+      "title": "grant.task is never checked",
+      "detail": "grant.task is recorded in the audit but never compared against anything; Action carries no task id and evaluate() takes none. A grant issued for one task authorizes any task's actions as long as the intent is whitelisted."
+    },
+    {
+      "id": "F3",
+      "severity": "medium",
+      "title": "audit chain does not detect tail truncation or whole-file deletion",
+      "detail": "Observed: deleting the last audit line still yields verify_audit()=(True,'21 条记录'); deleting the file yields (True,'empty'). Content modification and middle deletion ARE detected. For a tamper-evident audit trail the tail and the file itself need an external anchor (e.g. a separately stored head hash or an append-only sink)."
+    },
+    {
+      "id": "F4",
+      "severity": "low",
+      "title": "gate keeps appending onto an already-tampered audit file",
+      "detail": "Observed: after tampering line 2, gate.record() appended without error (append_error=null) and verify_audit() still correctly reported '第 2 行内容哈希不匹配'. Detection is preserved at verify time, but the gate does not refuse to extend a broken chain."
+    },
+    {
+      "id": "F5",
+      "severity": "medium",
+      "title": "audit is written after delivery and without fsync",
+      "detail": "authorization.py:300-306 appends and closes without os.fsync, and Controller.send() records input_result only after _execute returns (base.py:136-145). Observed: when the input_result audit write failed, the action had already been delivered (ok=true, delivered=true, _execute=1) and only the gate entered emergency stop. A crash between delivery and audit write loses the record."
+    },
+    {
+      "id": "F6",
+      "severity": "informational",
+      "title": "no product code grants authorization and no product code tags intents",
+      "detail": "Zero get_gate()/grant()/load_grant_file() calls in astralpilot/ or scripts/; zero Action.intent assignments outside win32ctl.py:220; the Action factory methods do not accept an intent; no GUI '授权执行' wiring exists. In the shipped runtime every real action is untagged and therefore denied. This is fail-closed and safe, but it means the authorization feature is not usable end-to-end and the claim's 'explicit, bounded user authorization' is not reachable from the product."
+    },
+    {
+      "id": "F7",
+      "severity": "informational",
+      "title": "real-mode scripts were not updated and now hard-fail",
+      "detail": "scripts/capture_real_mail_batch.py:828 and scripts/verify_real_mode.py:358 call move_to(..., precise=True) with no intent; scripts/verify_real_mode.py:348,353,360 and scripts/capture_real_mail_batch.py:833 call send() with untagged actions. All now fail closed. Safety-positive, but an undocumented functional regression."
+    },
+    {
+      "id": "F8",
+      "severity": "low",
+      "title": "default audit path is CWD-relative and was written into the repo by the implementer's own test run",
+      "detail": "authorization.py:316 defaults to 'data/logs/authorization_audit.jsonl'. Observed: D:\\xiix\\data\\logs\\authorization_audit.jsonl exists with 8 entries (reason='controller:base', last ts 2026-12-09T17:29:12Z), written by tests/test_runtime_lifecycle.py controllers that call request_stop() without the authorized_real_input fixture."
+    },
+    {
+      "id": "F9",
+      "severity": "low",
+      "title": "denied attempts are audited but the audit failure path for denials is not fail-closed on the gate",
+      "detail": "On denial, send() returns early without calling _safe_record_delivery, so a denial produces only an input_attempt entry and no input_result entry. Acceptable, but the audit-failure -> emergency_stop path is therefore never exercised for denials."
+    }
+  ],
+  "blocking_findings": [
+    "B1 (bypass, product-reachable): Win32Controller.release_all()/close() emit real key-up and mouse-up SendInput events with no gate check and no audit record; called from astralpilot/runtime/engine.py:154,167,182,302 and astralpilot/runtime/bootstrap.py:210. Directly contradicts 'never send real keyboard/mouse input without authorization' and '完整审计日志'.",
+    "B2/B3 (bypass, latent): direct Controller._execute() on Win32Controller (KEY/TEXT/SCROLL/MOVE/HOLD_MOVE) and BackgroundController._execute()/_post() emit real input with no grant. Demonstrated with recorders under no grant. The gate is one method call away from being bypassed.",
+    "F1: grant.stop_conditions are stored and validated for presence but never enforced anywhere, so the authorization is not actually bounded by its stop criteria.",
+    "F3: verify_audit() does not detect tail truncation or whole-file deletion, so the audit trail is not tamper-evident against the simplest attacks.",
+    "F6: no product code path can grant authorization and no product code tags Action.intent, so the claimed 'explicit, bounded user authorization' is not implemented end-to-end (fail-closed, but the feature does not exist)."
+  ],
+  "approved": false,
+  "notes": "Verdict: the gate is genuinely fail-closed on the shipped product path. The only shipped route to real input is astralpilot/runtime/engine.py:330 controller.send(), which is gated; the process-level gate has no grant by default and grants are not persisted across processes; untagged actions, unknown intents, non-whitelisted intents, window mismatch, unknown window and expired grants are all denied; irreversible intents require allow_irreversible=True; emergency stop aborted an in-flight Action.wait_for(5.0) in 0.1013 s. Focused tests: 19 passed, exit code 0. No unauthorized click/key-down/text input can reach a real game through the shipped runtime. It is nevertheless NOT approved, because (a) release_all()/close() is a product-reachable ungated and unaudited real-input path, (b) _execute()/_post() are ungated one-call bypasses, (c) _in_authorized_execute is a shared instance flag that lets a concurrent direct move_to() skip the gate entirely, (d) stop_conditions and task are declared but never enforced, (e) the audit chain misses tail truncation and whole-file deletion, and (f) the authorization feature is not wired into the product at all. UNVERIFIED: tests/test_runtime_lifecycle.py (modified by the implementer) was not run by me because it writes to the repo-local default audit path D:\\xiix\\data\\logs\\authorization_audit.jsonl, which would violate the read-only constraint; the full test suite was not run per instructions; real SendInput/UIPI/game-delivery behaviour was not exercised (no real input was sent); DirectInputController's pydirectinput path was read but not executed at runtime. All control scripts ran outside the repo in C:\\Users\\Administrator\\AppData\\Local\\Temp\\independent02_control with _execute/_send/_key_event/_post replaced by recorders; git status at D:\\xiix is byte-identical to the pre-review snapshot."
+}

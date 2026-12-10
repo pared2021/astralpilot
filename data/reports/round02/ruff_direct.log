@@ -1,0 +1,15 @@
+F401 [*] `astralpilot.core.types.ActionKind` imported but unused
+  --> tests\test_authorization_gate.py:23:44
+   |
+21 | from astralpilot.action.base import Controller
+22 | from astralpilot.action.mock import MockController
+23 | from astralpilot.core.types import Action, ActionKind
+   |                                            ^^^^^^^^^^
+24 |
+25 | WINDOW = "崩坏：星穹铁道"
+   |
+help: Remove unused import: `astralpilot.core.types.ActionKind`
+
+Found 1 error.
+[*] 1 fixable with the `--fix` option.
+ruff_exit=1

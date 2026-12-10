@@ -1,0 +1,12 @@
+round03(first-screen+authorization-gate-hardening): deliver the first-screen GUI (4 task entries / status + last recognition screenshot / exactly 3 bottom buttons) wired into start_astralpilot.bat, and harden the authorization gate; status: first_screen_delivered_total_goal_not_complete
+
+- astralpilot/gui/first_screen.py: new first screen (read-only dry-run observation, honest failure states, emergency stop with measured latency, JSONL audit trail)
+- astralpilot/cli.py: "gui" now starts the first screen by default (--workspace keeps the 10-tab workbench)
+- astralpilot/action/base.py: gate state tokenized and moved into a module-private store with a read-only view; subclass creation rejects shadowing of gate attributes AND enforcement methods; delivery re-checks the audit chain
+- astralpilot/action/authorization.py: grants are bound to a task; stop conditions must contain an enforceable one; audit chain verified on every decision
+- astralpilot/action/win32ctl.py: window title+handle re-verified before delivery (incl. SetCursorPos); release mode only allows key-up/mouse-up; close() releases physically before auditing
+- astralpilot/action/mock.py: synthetic backend registered explicitly instead of shadowing requires_authorization
+- astralpilot/runtime/engine.py: passes the running task id to the controller so grants can be task-bound
+- repair: the gate rewrite made after the round02 review (02:38) broke every controller instantiation; fixed first
+- evidence: data/reports/round03/{report.md,plan.md,round03_state.json,gate_control_results.json,evidence_hashes.json,first_screen_demo.png,first_screen_no_window.png}
+- safety: mode=learning_first_read_only, real_input_authorized=false, no real keyboard/mouse input sent

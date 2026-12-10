@@ -1,0 +1,19 @@
+....F.......................F..                                          [100%]
+================================== FAILURES ===================================
+_______________ test_unknown_intent_is_treated_as_irreversible ________________
+tests\test_authorization_gate.py:142: in test_unknown_intent_is_treated_as_irreversible
+    assert decision.reason == "irreversible_not_authorized"
+E   AssertionError: assert 'intent_policy_missing' == 'irreversible_not_authorized'
+E     
+E     - irreversible_not_authorized
+E     + intent_policy_missing
+__________________ test_allow_irreversible_uses_strict_bool ___________________
+tests\test_authorization_gate.py:484: in test_allow_irreversible_uses_strict_bool
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+=========================== short test summary info ===========================
+FAILED tests/test_authorization_gate.py::test_unknown_intent_is_treated_as_irreversible
+FAILED tests/test_authorization_gate.py::test_allow_irreversible_uses_strict_bool
+2 failed, 29 passed in 1.04s
+pytest_exit=1

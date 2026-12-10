@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "mode": "astralpilot_round_state",
+  "round_id": "round02",
+  "generated_at": "2026-12-09T17:54:30Z",
+  "root": "D:\\xiix",
+  "status": "implemented_not_independently_verified",
+  "phase": "final_independent_review_running",
+  "plan_gate": {
+    "passed": true,
+    "user_decision": "A 授权执行门禁",
+    "evidence": "data/reports/round01/user_decision.json"
+  },
+  "hypothesis": "在控制器基类与真实后端底层入口 fail-closed 地拦截，可使未授权真实输入从约定变成可验证的系统行为。",
+  "minimal_function": "授权门禁 + 审计哈希链 + 急停 + 线程局部授权标志 + 直接入口防绕过 + 回归测试与裸跑。",
+  "raw_materials": [
+    "astralpilot/action/base.py",
+    "astralpilot/action/win32ctl.py",
+    "astralpilot/action/mock.py",
+    "astralpilot/core/types.py",
+    "scripts/capture_real_mail_batch.py:828",
+    "scripts/verify_real_mode.py:358"
+  ],
+  "success_criteria": [
+    "无授权时所有真实输入入口拒绝",
+    "不可逆/未知 intent fail-closed",
+    "审计可检测篡改、截断、删除",
+    "急停小于 1 秒",
+    "全量回归退出码 0",
+    "独立验证无产品可达绕过"
+  ],
+  "failure_criteria": [
+    "存在产品路径绕过",
+    "审计缺口",
+    "急停超时",
+    "回归失败",
+    "独立验证未通过"
+  ],
+  "independent_verification": {
+    "first_review": {
+      "status": "completed",
+      "approved": false,
+      "path": "data/reports/round02/independent_review.json",
+      "summary": "找到 B1-B5 五条绕过，其中 B1 产品可达；已逐条修复。"
+    },
+    "second_review": {
+      "status": "failed_403",
+      "approved": null,
+      "reason": "inference.remoteChat.stream failed (403): Daily allowance exhausted",
+      "path": null,
+      "note": "第一次重试因 403 Daily allowance exhausted 失败；用户确认 credits 后启动的第三次复审已完成并发现问题。"
+    },
+    "third_review": {
+      "status": "completed",
+      "approved": false,
+      "path": "data/reports/round02/independent_review_round2.json",
+      "summary": "B1-B4 closed; B5 and new latent bypasses found; all actionable findings fixed in code, but no independent re-review after fixes."
+    },
+    "final_review": {
+      "status": "running",
+      "approved": null,
+      "path": null,
+      "note": "全新独立 Agent independent-02d-final 正在复审第三次复审修复后的最终状态。"
+    }
+  },
+  "implementation_files": [
+    "astralpilot/action/authorization.py",
+    "astralpilot/action/base.py",
+    "astralpilot/action/win32ctl.py",
+    "astralpilot/action/mock.py",
+    "astralpilot/core/types.py",
+    "tests/test_authorization_gate.py",
+    "tests/test_runtime_lifecycle.py"
+  ],
+  "measured_results": {
+    "focused_pytest": {
+      "passed": 31,
+      "exit_code": 0,
+      "log": "data/reports/round02/focused_pytest_round3_fix.log"
+    },
+    "lifecycle_and_gate_pytest": {
+      "passed": 90,
+      "exit_code": 0,
+      "log": "data/reports/round02/targeted_fix3.log"
+    },
+    "full_regression": {
+      "passed": 1911,
+      "skipped": 8,
+      "exit_code": 0,
+      "log": "data/reports/round02/full_regression_final.log"
+    },
+    "ruff_changed_files": {
+      "exit_code": 0,
+      "log": "data/reports/round02/ruff_final.log"
+    },
+    "bare_run": {
+      "exit_code": 0,
+      "no_grant_executed_count": 0,
+      "irreversible_error": "AuthorizationDenied: irreversible_not_authorized",
+      "direct_move_to_error": "AuthorizationDenied: no_authorization_grant",
+      "emergency_stop_seconds": 0.1029,
+      "audit_entries": 16,
+      "audit_chain_ok": true,
+      "tamper_detected": true,
+      "summary": "data/reports/round02/bare_run_summary.json"
+    },
+    "skill_hard_check": {
+      "passed": true,
+      "checks": 14,
+      "report": "data/reports/round02/authorization_gate_check.json"
+    }
+  },
+  "hardening_fixes": [
+    "B1: release_all/close 保留安全释放但写入 release 审计；审计失败触发急停",
+    "B2/B3: Win32Controller 与 BackgroundController 的 _execute 直连入口增加门禁",
+    "B4: _in_authorized_execute 改为 threading.local 线程局部",
+    "B5: requires_authorization 改为只读 property，真实后端不可关闭",
+    "审计: verify_audit(min_entries=N) 检测截断与删除",
+    "B5: _synthetic 改为 class keyword synthetic=True + 只读 property + metaclass 禁改",
+    "底层方法: _send/_key_event/_type_text/_post 增加直连门禁",
+    "线程标志: 删除公开 setter，仅 send() 内部 enter/exit",
+    "intent 绑定: INTENT_ALLOWED_KINDS 策略，未知 intent 直接拒绝",
+    "严格布尔: _coerce_bool 防止字符串 false 放行不可逆",
+    "审计失败: fsync + _audit_failed fail-closed；grant/clear_stop 先审计后迁移",
+    "窗口绑定: 标题 + 句柄双重匹配",
+    "审计截断/删除: verify_audit(min_entries=N)"
+  ],
+  "skill": {
+    "path": ".qoder/skills/authorization-gate-hardening/SKILL.md",
+    "check_script": ".qoder/skills/authorization-gate-hardening/scripts/check_authorization_gate.py",
+    "check_command": "python .qoder/skills/authorization-gate-hardening/scripts/check_authorization_gate.py --root D:/xiix --out D:/xiix/data/reports/round02/authorization_gate_check.json",
+    "check_passed": true,
+    "report": "data/reports/round02/authorization_gate_check.json"
+  },
+  "known_limitations": [
+    "task 与 stop_conditions 已记录但尚未在动作级强制执行",
+    "在途动作不会因 revoke/门禁急停立即中断；controller.request_stop 路径可缓解",
+    "审计已 fsync，但仍缺少外部锚点，整文件删除需调用方提供 min_entries",
+    "产品代码尚无授权入口，任务动作尚未标注 intent，因此真实输入目前 100% 被拒绝",
+    "scripts/capture_real_mail_batch.py 与 scripts/verify_real_mode.py 的真实输入路径现在会 fail-closed",
+    "真实 SendInput/UIPI/游戏送达未验证",
+    "DirectInput pydirectinput 分支未验证",
+    "最终加固状态尚未独立复审批准"
+  ],
+  "safety": {
+    "mode": "learning_first_read_only",
+    "real_input_authorized": false,
+    "keyboard_mouse_input_sent": false,
+    "note": "所有验证均使用记录器/猴子补丁，未发送真实键鼠输入。"
+  },
+  "github_sync": {
+    "status": "pending",
+    "pushed": false,
+    "branch": "main",
+    "remote": "origin",
+    "last_successful_commit_sha": "97b4eee292156913ef0f3fa9b72f8382c4dc25f3",
+    "reason_not_pushed": "round02 独立复证因模型额度耗尽未完成，验收未通过；按第 10 节只留本地。",
+    "intended_files": [
+      "AGENTS.md",
+      "PROJECT_STATE.md",
+      "data/reports/round01/",
+      "data/reports/round02/",
+      "astralpilot/action/authorization.py",
+      "astralpilot/action/base.py",
+      "astralpilot/action/win32ctl.py",
+      "astralpilot/action/mock.py",
+      "astralpilot/core/types.py",
+      "tests/test_authorization_gate.py",
+      "tests/test_runtime_lifecycle.py"
+    ]
+  },
+  "inherited_dirty_files_policy": "上一目标留下的 HANDOFF.md、handoff.json、data/reports/handoff/validation.json、data/reports/objective_completion_audit/{report.json,run.json,pytest.log,cli.log} 保持原样，不覆盖、不删除、不顺手提交。",
+  "next_candidates": [
+    {
+      "id": "A3",
+      "title": "再跑一次独立复审",
+      "note": "可能继续消耗 credits，需用户当轮确认；通过后再推送 main。"
+    },
+    {
+      "id": "B",
+      "title": "第一屏外壳",
+      "note": "四入口 + 状态/截图 + 三按钮；急停接 request_stop；授权执行先禁用。round02 保持未独立验证。"
+    },
+    {
+      "id": "C",
+      "title": "模板/OCR 基线实测",
+      "note": "冻结真实帧测 top-1/召回/拒识/延迟，供用户冻结阈值。"
+    }
+  ],
+  "resume": {
+    "command": "/goal resume",
+    "first_action": "读 data/reports/round02/round02_state.json；先决定 A3/B/C，不得直接宣称 round02 独立通过。"
+  },
+  "user_decision": {
+    "selected": "A2",
+    "title": "重跑独立复审",
+    "evidence": "data/reports/round02/user_decision.json",
+    "credit_confirmation": "用户在选项说明可能按 0.8 倍价格消耗 credits 后选择 A2。"
+  },
+  "user_decision_a3": {
+    "selected": "A3",
+    "title": "最终独立复审",
+    "evidence": "data/reports/round02/user_decision_a3.json",
+    "credit_confirmation": "用户在选项说明可能继续消耗 credits 后选择 A3。"
+  }
+}

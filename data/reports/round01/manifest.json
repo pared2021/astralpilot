@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "mode": "round01_manifest",
+  "files": [
+    {
+      "path": "data/reports/round01/launcher_check.log",
+      "sha256": "7c127bee22187bb8085e99e2d5f8c2ad7409766b2cfc569e060e169c2f1dc565",
+      "bytes": 79
+    },
+    {
+      "path": "data/reports/round01/plan.md",
+      "sha256": "fbf08770e83fc9b9633850c298fc2d306ad2b08196a62a25839239330c34d5f8",
+      "bytes": 9140
+    },
+    {
+      "path": "data/reports/round01/probe_first_screen.json",
+      "sha256": "08ec7f307e6cf57a9453ce13be184c69106466c2c2012c4512886807bdfae9fc",
+      "bytes": 3156
+    },
+    {
+      "path": "data/reports/round01/probe_first_screen.log",
+      "sha256": "7bbd69387455bbfe59a6910fe8360ce92508e8e64f7d629b55d4a4980484714f",
+      "bytes": 3774
+    },
+    {
+      "path": "data/reports/round01/probe_first_screen.py",
+      "sha256": "8066b6cd15c6356e805111bf3d6febd51171b1a6a5ec82548e4bf472c877b003",
+      "bytes": 3114
+    },
+    {
+      "path": "data/reports/round01/report.md",
+      "sha256": "4248a7286b6d4f34c39e203a8e72fe4105037a32ed850a3c3afefa100c4e282a",
+      "bytes": 8273
+    },
+    {
+      "path": "data/reports/round01/round01_state.json",
+      "sha256": "18012333981dd72395f0ef80d02ddb25dbc57d31cac03ed4f6e2e3b2d7d4fb18",
+      "bytes": 6438
+    },
+    {
+      "path": "data/reports/round01/status_ledger.md",
+      "sha256": "3d1a14fe9f6313801c82b29e7fabd6b648ee6bd28aaad82eca09c2455e4de7a1",
+      "bytes": 5503
+    },
+    {
+      "path": "data/reports/round01/user_decision.json",
+      "sha256": "051b881e68731add3d052fa3558dcf0f384c597a4d22331762267bb1370ceb87",
+      "bytes": 642
+    }
+  ]
+}

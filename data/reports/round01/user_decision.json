@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "mode": "round01_user_decision",
+  "decided_at": "2026-12-09T17:04:34.449482+00:00",
+  "question": "下一轮先落地哪一个最小功能？",
+  "options_offered": [
+    "A 授权执行门禁（推荐）",
+    "B 第一屏外壳",
+    "C 模板/OCR 基线实测"
+  ],
+  "selected": "A",
+  "selected_title": "授权执行门禁",
+  "source": "AskUserQuestion（用户当轮回答）",
+  "effect": "Plan 闸门通过：round02 只落地授权执行门禁这一个最小功能。",
+  "note": "本轮（round01）仍停在方案阶段：未写业务代码、未跑测试、未提交、未推送。"
+}

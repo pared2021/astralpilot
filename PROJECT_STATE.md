@@ -1,5 +1,38 @@
 # AstralPilot / Marvis 当前执行状态
 
+## 2026-12-10 round03 状态（最新）
+
+- 本轮：**第一屏 GUI + round02 门禁残留加固**。方向来自 2026-12-10 18:38 的 ask_user **超时自动选择**（非用户确认，用户可随时改选）；未据此做任何不可逆或对外可见动作（**未推送 GitHub**）。
+- 状态文件：`data/reports/round03/round03_state.json`；六节报告：`data/reports/round03/report.md`；方案：`data/reports/round03/plan.md`。
+- **交付了第一屏**（成品定义的第一眼画面）：新文件 `astralpilot/gui/first_screen.py`——单窗口，左侧四类任务入口（每日/主线/宝箱/锄大地），右侧「当前状态 + 最近一次识别截图」，底部**恰好三个**按钮（开始（dry-run）/ 授权执行 / 急停）。接线：`astralpilot/cli.py` 的 `gui` 默认起第一屏（`--workspace` 起原十页签工作台），`start_astralpilot.bat` → `python -m astralpilot.launcher` → `cli gui` → 第一屏。可视证据：`data/reports/round03/first_screen_demo.png` 与 `first_screen_no_window.png`。
+- **发现并修掉一个更严重的问题**：round02 复审写盘（02:37）之后，门禁四个文件在 02:38 又被改过，导致 `Controller.__init__` 直接抛 AttributeError——**所有控制器都无法实例化**（20 条既有测试红）。本轮先修这个，再谈其它。
+- 门禁加固（对 round02 复审的失败项逐条复测，不照抄复审结论——复审记录的 SHA-256 与当前树已不一致）：门禁状态令牌化 + 移入模块私有存储（外部只能读不能写）、子类创建期拒绝影子化门禁属性**与执行点方法**、交付前重验窗口标题+句柄、审计链运行时逐次校验（含判定后交付前的复检）、释放模式只允许 key-up/mouse-up、close() 先物理释放后写审计、授权绑定任务、停止条件必须至少一条可执行、已授权直连入口可用。
+- 独立复审（verifier 子 Agent，只读）抓到并已修复 5 条真问题：子类可覆写执行点绕过门禁 / 外部可改写门禁状态 / 判定后审计被删仍会交付 / 底栏是 4 个按钮 / 无线程时急停不回报耗时。修复后由自写控制脚本（`data/reports/round03/gate_control.py`，15 场景全 PASS）与回归测试复验。
+- 证据：`tests/test_first_screen.py` 9 条通过；门禁+生命周期+第一屏聚焦回归 113 条通过；全量回归 1942 项 / 0 失败 / 8 跳过 / 306.9s / 退出码 0；改动文件 ruff 全过。
+- 安全口径未变：`mode=learning_first_read_only`，`real_input_authorized=false`，本轮未发送任何真实键鼠输入。
+- 下一轮候选：**C 模板/OCR 基线实测**（真实帧冻结测试集，实测 top-1/召回/拒识/延迟，供你冻结阈值）/ **D 四类任务接线**（第一屏从只读观察升级为 dry-run 跑完整任务链并判定后置条件）/ **E 授权执行端到端**（需你当轮显式授权）。等待用户选择。
+
+## 2026-12-09 round02 状态（最新）
+
+- 本轮：授权执行门禁（用户在 round01 选定 A）。状态文件：`data/reports/round02/round02_state.json`；六节报告：`data/reports/round02/report.md`。
+- 结论：**实现已运行，结果未独立验证**。默认拒绝、不可逆 intent 门禁、审计哈希链、急停（实测 0.1029s）、窗口标题+句柄绑定、intent→动作类型绑定、底层方法直连门禁均已落地；31 条门禁测试通过，全量回归 1911 passed / 8 skipped / 退出码 0，改动文件 ruff 通过。
+- 独立复审：第一次发现 B1–B5；第二次因 403 额度耗尽失败；第三次确认 B1–B4 关闭但发现 B5 与新风险，已逐条修复。**修复后的最终状态尚未独立复审批准**。
+- 已封 Skill：`.qoder/skills/authorization-gate-hardening/`，硬检查脚本实测 `passed=true`（14 项，`.qoder/` 仅本地生效）。
+- GitHub：**未推送**（最终独立复证未完成，按第 10 节只留本地）；待同步状态记录在 `round02_state.json`。
+- 下一轮候选：A3 再跑一次独立复审（可能消耗 credits，需用户确认）/ B 第一屏外壳 / C 模板+OCR 基线实测。等待用户选择。
+
+## 2026-12-09 新目标接管（round01）
+
+- 权威指令已变更为 2026-12-09 的目标提示词（产品导向：GUI 第一屏四入口 + 三按钮、四类任务、模板/OCR 基线先行）。与本文件下方 2026-12-03 快照冲突时，以新提示词与 `AGENTS.md` 为准。
+- 本轮状态：`data/reports/round01/round01_state.json`；方案：`data/reports/round01/plan.md`；账本：`data/reports/round01/status_ledger.md`；六节报告：`data/reports/round01/report.md`。
+- 常驻规则：`AGENTS.md`、`.qoder/rules/safety-boundary.md`、`.qoder/rules/github-sync.md`（本轮补建；`.qoder/` 被 `.gitignore` 忽略，只在本地生效）。
+- round01 结论：**未完成，停在 Plan 闸门**（未写业务代码、未跑测试、未提交、未推送）。
+- 关键缺口（observed）：第一屏不是四入口布局；无“授权执行”按钮；无“急停”按钮（仅 F12 热键）；授权门禁实现缺失；真实键鼠闭环未授权（`real_input_authorized=false`）。
+- 下一轮候选：A 授权执行门禁（推荐）/ B 第一屏外壳 / C 模板+OCR 基线实测。等待用户选择。
+- 继承的未提交状态文件不得覆盖、不得删除、不得顺手提交（清单见 `data/reports/round01/status_ledger.md` 第 4 节）。
+
+---
+
 - 更新时间：2026-12-03T17:22:46Z
 - 执行软件：Marvis
 - 项目：AstralPilot（星穹领航）

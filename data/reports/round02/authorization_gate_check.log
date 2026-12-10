@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "mode": "authorization_gate_hard_check",
+  "root": "D:\\xiix",
+  "passed": true,
+  "checks": [
+    {
+      "id": "real_backend_requires_auth_property",
+      "passed": true,
+      "detail": "真实后端 requires_authorization 必须是只读 property，且默认 True"
+    },
+    {
+      "id": "thread_local_authorization",
+      "passed": true,
+      "detail": "授权执行标志必须线程局部"
+    },
+    {
+      "id": "send_gates_before_execute",
+      "passed": true,
+      "detail": "send() 必须在 _execute 前过门禁"
+    },
+    {
+      "id": "direct_entry_points_gated",
+      "passed": true,
+      "detail": "Win32/Background _execute 与 move_to 直连入口都必须过门禁"
+    },
+    {
+      "id": "release_paths_audited",
+      "passed": true,
+      "detail": "release_all/close 可无授权但必须写审计"
+    },
+    {
+      "id": "mock_opt_out_explicit",
+      "passed": true,
+      "detail": "只有合成后端可通过 class keyword 显式退出门禁"
+    },
+    {
+      "id": "irreversible_fail_closed",
+      "passed": true,
+      "detail": "未知/不可逆 intent 必须 fail-closed"
+    },
+    {
+      "id": "intent_action_binding",
+      "passed": true,
+      "detail": "intent 必须与动作类型绑定"
+    },
+    {
+      "id": "window_handle_binding",
+      "passed": true,
+      "detail": "授权必须绑定窗口句柄，不能只比较标题"
+    },
+    {
+      "id": "strict_bool",
+      "passed": true,
+      "detail": "allow_irreversible 必须严格解析，字符串 false 不得变 True"
+    },
+    {
+      "id": "audit_chain_and_min_entries",
+      "passed": true,
+      "detail": "审计必须哈希链且能检测截断/删除"
+    },
+    {
+      "id": "audit_failure_fails_closed",
+      "passed": true,
+      "detail": "审计写入失败必须 fail-closed 并 fsync"
+    },
+    {
+      "id": "low_level_methods_guarded",
+      "passed": true,
+      "detail": "_send/_key_event/_type_text/_post 等底层方法必须有直连门禁"
+    },
+    {
+      "id": "regression_tests_present",
+      "passed": true,
+      "detail": "必须存在授权门禁回归测试"
+    },
+    {
+      "id": "focused_pytest",
+      "passed": true,
+      "detail": "exit=0; ...............................                                          [100%]"
+    }
+  ]
+}
+check_exit=0

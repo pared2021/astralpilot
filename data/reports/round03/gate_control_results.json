@@ -1,0 +1,100 @@
+{
+  "checks": [
+    {
+      "id": "default_dry_run",
+      "expected": "无授权时 send 必须拒绝且 0 次交付",
+      "observed": "ok=False delivered=False executed=0",
+      "passed": true
+    },
+    {
+      "id": "subclass_namespace_shadowing",
+      "expected": "子类类体影子化门禁属性必须被拒绝",
+      "observed": "4/4 被拒绝：子类不得影子化门禁属性：requires_authorization（Bad）; 子类不得影子化门禁属性：_in_authorized_execute（Bad）; 子类不得影子化门禁属性：_in_release（Bad）; 子类不得影子化门禁属性：_auth_state（Bad）",
+      "passed": true
+    },
+    {
+      "id": "B4_internal_flag_forgery",
+      "expected": "改 __dict__ / 外部改写状态 / 跨线程借用 / 无令牌进入授权态都必须无效",
+      "observed": "dict注入后active=False 外部改写被拦=True 跨线程active=False 需要令牌=True",
+      "passed": true
+    },
+    {
+      "id": "release_mode_event_constraint",
+      "expected": "释放模式只允许 key-up / mouse-up",
+      "observed": "key_down被拒=True mouse_down被拒=True",
+      "passed": true
+    },
+    {
+      "id": "B1_release_audit_failure",
+      "expected": "审计写失败也必须先释放按键，且不得抛出卡键",
+      "observed": "released=['w:True'] raised=None",
+      "passed": true
+    },
+    {
+      "id": "window_delivery_time_binding",
+      "expected": "交付前窗口被换掉必须拒绝",
+      "observed": "首次交付=3 换窗口后拒绝=True 原因=AuthorizationDenied: window_handle_mismatch",
+      "passed": true
+    },
+    {
+      "id": "audit_runtime_truncation_enforcement",
+      "expected": "审计文件被删后必须 fail-closed",
+      "observed": "删除前=authorized 删除后=audit_unavailable",
+      "passed": true
+    },
+    {
+      "id": "task_and_stop_conditions_bound",
+      "expected": "授权必须绑定任务",
+      "observed": "换任务=task_not_authorized 同任务=authorized",
+      "passed": true
+    },
+    {
+      "id": "stop_conditions_enforceable",
+      "expected": "授权必须至少声明一条可执行停止条件",
+      "observed": "纯自由文本被拒=True",
+      "passed": true
+    },
+    {
+      "id": "authorized_direct_entry_functionality",
+      "expected": "已授权的直连执行应能真正下发",
+      "observed": "终端调用次数=3",
+      "passed": true
+    },
+    {
+      "id": "mutable_action_binding",
+      "expected": "授权后改写 Action 不得影响交付内容",
+      "observed": "ok=True 交付动作类型=CLICK",
+      "passed": true
+    },
+    {
+      "id": "B5_synthetic_only_mock",
+      "expected": "只有登记过的合成后端可以不受门禁约束",
+      "observed": "mock.requires_authorization=False 影子化=已被拒绝",
+      "passed": true
+    },
+    {
+      "id": "enforcement_override_blocked",
+      "expected": "子类覆写执行点方法必须被拒绝",
+      "observed": "4/4 被拒绝",
+      "passed": true
+    },
+    {
+      "id": "external_state_mutation_blocked",
+      "expected": "门禁状态对外只读",
+      "observed": "active=已拦截; release=已拦截; action_intent=已拦截",
+      "passed": true
+    },
+    {
+      "id": "audit_deleted_between_authorize_and_delivery",
+      "expected": "判定后交付前审计被删，本次输入必须拒绝且 0 次交付",
+      "observed": "ok=False err=AuthorizationDenied: audit_unavailable 交付次数=0",
+      "passed": true
+    },
+    {
+      "id": "token_path_is_audited",
+      "expected": "经令牌进入授权执行态必须写 gate_state 审计",
+      "observed": "events=['gate_state']",
+      "passed": true
+    }
+  ]
+}

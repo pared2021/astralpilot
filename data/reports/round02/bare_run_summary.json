@@ -1,0 +1,51 @@
+{
+  "mode": "round02_bare_run",
+  "real_input_sent": false,
+  "no_grant": {
+    "ok": false,
+    "delivered": false,
+    "error": "AuthorizationDenied: no_authorization_grant",
+    "executed_count": 0
+  },
+  "grant_without_irreversible": {
+    "navigate_ok": true,
+    "navigate_executed": 1,
+    "claim_reward_ok": false,
+    "claim_reward_error": "AuthorizationDenied: irreversible_not_authorized",
+    "executed_count": 1
+  },
+  "grant_with_irreversible": {
+    "claim_reward_ok": true,
+    "executed_count": 2
+  },
+  "after_emergency_stop": {
+    "ok": false,
+    "error": "AuthorizationDenied: emergency_stop_active",
+    "executed_count": 2
+  },
+  "emergency_stop_latency": {
+    "seconds": 0.1029,
+    "within_one_second": true,
+    "result_ok": false,
+    "result_error": "ControllerCancelledError: 已请求停止输入"
+  },
+  "direct_call_without_grant": {
+    "move_to_denied": true,
+    "error": "AuthorizationDenied: no_authorization_grant"
+  },
+  "audit": {
+    "path": "D:\\xiix\\data\\reports\\round02\\bare_run_audit.jsonl",
+    "entries": 16,
+    "chain_ok": true,
+    "chain_message": "16 条记录",
+    "tampered_detected": true,
+    "tamper_message": "第 2 行内容哈希不匹配"
+  },
+  "gate_state": {
+    "authorized": false,
+    "stopped": false,
+    "audit_failed": false,
+    "grant": null,
+    "audit_path": "D:\\xiix\\data\\reports\\round02\\bare_run_audit.jsonl"
+  }
+}

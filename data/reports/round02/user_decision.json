@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "mode": "round02_user_decision",
+  "decided_at": "2026-12-09T17:55:05Z",
+  "question": "round02 已实现并全量回归通过，但第二次独立复审因额度耗尽未完成。下一步选哪一个？",
+  "options_offered": ["A2 重跑独立复审（推荐）", "B 第一屏外壳", "C 模板/OCR 基线实测"],
+  "selected": "A2",
+  "selected_title": "重跑独立复审",
+  "source": "AskUserQuestion（用户当轮回答）",
+  "credit_confirmation": "用户在选项说明“可能按 0.8 倍价格消耗 credits，需要确认”后选择 A2，视为同意本次重试可能消耗 credits。",
+  "effect": "重试 round02 加固后的独立复审；通过后再推送 main，未通过则只留本地并记录原因。"
+}

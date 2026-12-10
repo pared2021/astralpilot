@@ -526,6 +526,9 @@ class Engine:
         """持有运行锁时执行任务。"""
         if hasattr(self.controller, "reset_stop"):
             self.controller.reset_stop()
+        # 授权必须绑定任务：把当前任务 id 交给控制器，门禁会比对 grant.task。
+        if hasattr(self.controller, "task_id"):
+            self.controller.task_id = task.id
         task.begin()
         self.experience.start_run(task.id)
         ctx = TaskContext(task_id=task.id, task=task, options=dict(task.options),

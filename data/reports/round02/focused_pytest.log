@@ -1,0 +1,10 @@
+........F........                                                        [100%]
+================================== FAILURES ===================================
+______________________ test_load_grant_file_fails_closed ______________________
+tests\test_authorization_gate.py:175: in test_load_grant_file_fails_closed
+    assert gate.grant is None
+E   assert grant is None
+E    +  where grant = <astralpilot.action.authorization.AuthorizationGate object at 0x000000001D75F680>.grant
+=========================== short test summary info ===========================
+FAILED tests/test_authorization_gate.py::test_load_grant_file_fails_closed - ...
+pytest_exit=1

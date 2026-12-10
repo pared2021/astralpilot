@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "mode": "astralpilot_round_state",
+  "round_id": "round01",
+  "generated_at": "2026-12-09T17:03:00Z",
+  "root": "D:\\xiix",
+  "objective_source": "2026-12-09 目标提示词（产品导向）；与 PROJECT_STATE.md 下方 2026-12-03 快照冲突时以新提示词与 AGENTS.md 为准",
+  "objective_summary": "截图 → 图文识别 → 场景判断 → 键鼠模拟，覆盖每日任务、主线推进、宝箱开启、锄大地，交付可交互 GUI 与基于视觉识别的自主判断；交付物是能用的工具，不是报告。",
+  "status": "not_complete",
+  "phase": "plan_gate",
+  "blocked_on": "user_confirmation_of_plan_and_next_round_choice",
+  "business_code_written": false,
+  "tests_run": false,
+  "github_synced_this_round": false,
+  "hypothesis": "项目已有 GUI、四类任务、感知、守卫、真实语料与 GitHub 同步，但与新成品定义存在结构性差距；差距必须先用实测证据固定，再决定第一轮改什么。",
+  "minimal_function": "现状账本 + 常驻规则补建 + 方案（不改业务代码）",
+  "raw_materials": [
+    "ACCEPTANCE.md",
+    "PROJECT_STATE.md",
+    "handoff.json（关键段）",
+    "github_sync.json",
+    "astralpilot/gui/app.py",
+    "astralpilot/gui/pages/dashboard.py",
+    "astralpilot/gui/pages/tasks.py",
+    "astralpilot/launcher.py",
+    "astralpilot/action/guard.py",
+    "astralpilot/runtime/engine.py"
+  ],
+  "success_criteria": [
+    "规则文件与账本落盘",
+    "第一屏差距有实测证据",
+    "启动链路自检退出码 0",
+    "不写业务代码、不提交、不推送、不删除既有文件"
+  ],
+  "failure_criteria": [
+    "把源码阅读当成产品行为证据",
+    "漏报授权门禁缺失",
+    "改动业务代码或覆盖未提交工作"
+  ],
+  "independent_verification": "unverified（本轮无独立验证机制；探针与账本由实现者本人运行）",
+  "evidence": [
+    {"path": "AGENTS.md", "sha256": "1d471f401a031a79ac4fbd8b0e4b116b9cc3d32a0a1e6b04ca75f2fe91247cb1", "bytes": 6083},
+    {"path": ".qoder/rules/safety-boundary.md", "sha256": "1fd31f91ea82ebd1146b092e3bc519eeaebdd3ad58acdafcabc90477cf43b26f", "bytes": 2380},
+    {"path": ".qoder/rules/github-sync.md", "sha256": "ad76d10951b11c32f9f9b4982aad14d5658a7d7445fd017c07e473d7c8fe2cb4", "bytes": 2848},
+    {"path": "PROJECT_STATE.md", "sha256": "24eed5f23cc4a7f4b827f86b95d30b70a9d98de6729882f47e8a6ba1da59e3a7", "bytes": 12076},
+    {"path": "data/reports/round01/launcher_check.log", "sha256": "7c127bee22187bb8085e99e2d5f8c2ad7409766b2cfc569e060e169c2f1dc565", "bytes": 79},
+    {"path": "data/reports/round01/probe_first_screen.py", "sha256": "8066b6cd15c6356e805111bf3d6febd51171b1a6a5ec82548e4bf472c877b003", "bytes": 3114},
+    {"path": "data/reports/round01/probe_first_screen.json", "sha256": "08ec7f307e6cf57a9453ce13be184c69106466c2c2012c4512886807bdfae9fc", "bytes": 3156},
+    {"path": "data/reports/round01/probe_first_screen.log", "sha256": "7bbd69387455bbfe59a6910fe8360ce92508e8e64f7d629b55d4a4980484714f", "bytes": 3774},
+    {"path": "data/reports/round01/status_ledger.md", "sha256": "3d1a14fe9f6313801c82b29e7fabd6b648ee6bd28aaad82eca09c2455e4de7a1", "bytes": 5503},
+    {"path": "data/reports/round01/plan.md", "sha256": "fbf08770e83fc9b9633850c298fc2d306ad2b08196a62a25839239330c34d5f8", "bytes": 9140}
+  ],
+  "observed_gaps": [
+    "第一屏不是单窗口四入口布局（10 页签；四类任务只在任务页作为参数卡）",
+    "无“授权执行”按钮",
+    "无“急停”按钮（仅 F12 热键，engine.py:562）",
+    "授权门禁实现缺失（guard.py 是在场守卫，不是授权门禁）",
+    "真实键鼠闭环未授权（real_input_authorized=false，keyboard_mouse_input_sent=false）",
+    "模板/OCR 基线实测数字未产出；统计阈值未冻结",
+    "可见桌面窗口启动未验证（需用户在场）"
+  ],
+  "open_question": {
+    "id": "next_round_choice",
+    "question": "下一轮先落地哪一个最小功能？",
+    "options": [
+      {"id": "A", "title": "授权执行门禁（推荐）", "why": "硬线“不可逆操作误触发 = 0”依赖它；没有它，“授权执行”按钮只能是假象。"},
+      {"id": "B", "title": "第一屏外壳", "why": "最快产生用户能亲手验的可见成果：四入口 + 状态/截图 + 三按钮，急停实测 1 秒内停住。"},
+      {"id": "C", "title": "模板/OCR 基线实测", "why": "阈值不冻结，后续任何“通过”都无法判定；第一版禁用 NN 的要求也在这里落地。"}
+    ],
+    "recommended": "A",
+    "asked": true
+  },
+  "safety": {
+    "mode": "learning_first_read_only",
+    "real_input_authorized": false,
+    "keyboard_mouse_input_sent": false,
+    "note": "本轮只做只读探查与文件落盘；未启动任何任务，未发送任何键鼠输入。"
+  },
+  "github_sync": {
+    "status": "synced",
+    "repository_url": "https://github.com/pared2021/astralpilot",
+    "visibility": "public",
+    "branch": "main",
+    "remote": "origin",
+    "last_successful_commit_sha": "97b4eee292156913ef0f3fa9b72f8382c4dc25f3",
+    "synced_this_round": false,
+    "reason_not_synced": "本轮未跑自动化测试，不满足第 10 节同步触发条件；产物只留本地。"
+  },
+  "inherited_dirty_files": [
+    "HANDOFF.md",
+    "data/reports/handoff/validation.json",
+    "data/reports/objective_completion_audit/pytest.log",
+    "data/reports/objective_completion_audit/report.json",
+    "data/reports/objective_completion_audit/run.json",
+    "github_sync.json",
+    "handoff.json",
+    "data/reports/objective_completion_audit/cli.log"
+  ],
+  "inherited_dirty_policy": "不得覆盖、不得删除、不得顺手提交；来自上一目标（审计链/交接）。",
+  "do_not_repeat": [
+    "不要重复建仓（仓库已存在且已授权）",
+    "不要把源码阅读当成产品行为证据",
+    "不要在 learning-first 下发送真实键鼠输入",
+    "不要用 mock/fixture 冒充真实任务结果",
+    "不要在阈值冻结前宣称识别达标",
+    "不要用无锚定子串通配写 .gitignore"
+  ],
+  "resume": {
+    "command": "/goal resume",
+    "first_action": "读 data/reports/round01/round01_state.json 与 plan.md，确认用户对 next_round_choice 的选择后，只落地被选中的那一个最小功能。",
+    "verify_command": "python data/reports/round01/probe_first_screen.py"
+  }
+}

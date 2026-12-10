@@ -1,0 +1,27 @@
+{
+  "generated_at": "2026-12-10T19:25:00+08:00",
+  "algorithm": "SHA-256",
+  "files": {
+    "astralpilot/gui/first_screen.py": "de14be3b3eb231b416403e41b2e41e4cca737b412bfdce808e62883e339a4577",
+    "astralpilot/gui/app.py": "9ab00c0b939cae9e748c0b6fed566f5fe285e40fdec3ca9692e14a8ae6674b95",
+    "astralpilot/cli.py": "ef035a976bd122fd18614bf0901110794230b8d3a8a1d189e7f0d8218ae6b731",
+    "astralpilot/action/base.py": "fa6417245c371568d2a5a2a273e1a55010d6d05e576810dc516086e64b96ef11",
+    "astralpilot/action/authorization.py": "7eba7e37dc6e5c8f2b9f018bec490e99e8b92394b9ac9ab6f1b8e55f9f303487",
+    "astralpilot/action/win32ctl.py": "75c2469f4b41211f6a7d981deeeb659177bc2e30127f2eb7e885adfe550145c4",
+    "astralpilot/action/mock.py": "09d4a645fde22c88b30074378476d506381e6bbb9cf894ddc86089c0ad2ef17d",
+    "astralpilot/runtime/engine.py": "a7f941b0886583137d080a18ff00fa900ddd157ed4b07bbfd9ad86df505e933f",
+    "tests/test_first_screen.py": "7b21fc720e58182e74d0981b048c522e15b8f741c57a8d31132794259b94e173",
+    "tests/test_authorization_gate.py": "dc9e0884b00264c315a950c875c0c9fe2f21bf5aee9bfacd667dd459fc8a37fa",
+    "tests/test_runtime_lifecycle.py": "80065ad838b20da1e1a2ec644725820ce63f7324e7e3841d810e93112e957e78",
+    "scripts/capture_first_screen.py": "ef55ba4fd456688cf6c8460aa34225fee64dec4d86415534fa54eef3edff2373",
+    "data/reports/round03/gate_control.py": "fafdf3ef6e887fe4f32f59e1717a12b7b238e9fb794135f81895949e996e49e6",
+    "data/reports/round03/gate_control_results.json": "4e80586e0d0912416c4226dfcb0cf772bf8b59855b8eb99bb4ca20913b1624ac",
+    "data/reports/round03/first_screen_demo.png": "cfd6e1398223e441d8762ad05854ff6d4bf1514e324f9a280dffc4c4998cd362",
+    "data/reports/round03/first_screen_no_window.png": "5ead17ed2a8b7eb752295fe4fc76b1293faf60777349b7dcc85c771210dfce68",
+    "data/reports/round03/plan.md": "77829266c4ed4e3c08e947534a3bec43c10f7e13bf84a0d9e8769f9bca567458",
+    "data/reports/round03/report.md": "9a3c0ff08c8828b1ec640eee46ef42bad36cb7e8883eb979e6fb486e756eb82e",
+    "data/reports/round03/round03_state.json": "ce2eae83c748f35e8534fffacc0ee68fa2053018e7a2c0eccd6774a97e78f47f",
+    "data/reports/round03/full_regression.junit.xml": "76e13f698c07ba79b430eaf3ceb283f28a2dabc0c2e69bd7bb499d2be0767390",
+    "data/reports/round03/full_regression.log": "cad7d61d210e86814dc141b5d0024ebb34e0eda8c65290172d613cb0cf2a68b0"
+  }
+}

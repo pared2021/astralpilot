@@ -1,5 +1,6 @@
 import threading
 import time
+from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
@@ -33,6 +34,29 @@ class PassthroughController(Controller):
 
     def _execute(self, action: Action) -> None:
         pass
+
+
+@pytest.fixture
+def authorized_real_input(tmp_path):
+    """真实后端测试必须显式授权：授权门禁默认拒绝一切真实输入。"""
+    from astralpilot.action import authorization as auth
+
+    gate = auth.AuthorizationGate(tmp_path / "authorization_audit.jsonl")
+    auth.set_gate(gate)
+    now = datetime.now(timezone.utc)
+    gate.grant(
+        task="daily",
+        window_title="测试窗口",
+        window_hwnd=12345,
+        not_before=now - timedelta(minutes=1),
+        not_after=now + timedelta(minutes=10),
+        allowed_intents={"navigate"},
+        stop_conditions=("emergency_stop", "测试结束"),
+        granted_by="pytest",
+        reason="真实后端回归测试显式授权",
+    )
+    yield gate
+    auth.set_gate(None)
 
 
 @pytest.fixture
@@ -103,13 +127,19 @@ def test_recording_controller_inherits_independent_axis_scales():
     assert controller.to_device(1920, 1080) == (1005, 1007)
 
 
-def test_background_controller_uses_height_scale_for_y():
+def test_background_controller_uses_height_scale_for_y(monkeypatch, authorized_real_input):
     frame = Frame(np.zeros((1000, 1000, 3), np.uint8))
     controller = BackgroundController(123, humanize=False)
     controller.bind_frame(frame)
     controller._post = Mock()
+    monkeypatch.setattr(controller, "_current_window_title", lambda: "测试窗口")
+    monkeypatch.setattr(controller, "_current_window_hwnd", lambda: 12345)
+    controller.task_id = "daily"
 
-    controller._execute(Action.click(1920, 1080))
+    action = Action.click(1920, 1080)
+    action.intent = "navigate"
+    result = controller.send(action)
+    assert result.ok is True
 
     lparam = controller._post.call_args_list[0].args[2]
     assert (lparam & 0xFFFF, lparam >> 16) == (1000, 1000)
@@ -147,7 +177,7 @@ def test_build_controller_can_disable_foreground_policy(monkeypatch):
     assert constructor.call_args.kwargs["require_foreground"] is False
 
 
-def test_win32_controller_rejects_non_foreground(monkeypatch):
+def test_win32_controller_rejects_non_foreground(monkeypatch, authorized_real_input):
     from astralpilot.action import win32ctl
 
     controller = Win32Controller(humanize=False, require_foreground=True)
@@ -155,11 +185,17 @@ def test_win32_controller_rejects_non_foreground(monkeypatch):
     api = Mock()
     api.GetForegroundWindow.return_value = 456
     monkeypatch.setattr(win32ctl, "user32", api)
+    monkeypatch.setattr(controller, "_current_window_title", lambda: "测试窗口")
+    monkeypatch.setattr(controller, "_current_window_hwnd", lambda: 12345)
     controller._send = Mock()
+    controller.task_id = "daily"
 
-    with pytest.raises(PermissionError, match="游戏窗口不在前台"):
-        controller._execute(Action.click(10, 10))
+    action = Action.click(10, 10)
+    action.intent = "navigate"
+    result = controller.send(action)
 
+    assert result.ok is False
+    assert "游戏窗口不在前台" in (result.error or "")
     controller._send.assert_not_called()
 
 
@@ -465,7 +501,7 @@ def test_controller_delay_is_interrupted_by_stop(action, humanize, monkeypatch):
     assert controller.send(Action.noop()).ok is True
 
 
-def test_hold_move_stop_releases_keys_without_real_input(monkeypatch):
+def test_hold_move_stop_releases_keys_without_real_input(monkeypatch, authorized_real_input):
     controller = Win32Controller(humanize=False)
     entered = threading.Event()
     key_events = []
@@ -477,9 +513,14 @@ def test_hold_move_stop_releases_keys_without_real_input(monkeypatch):
 
     monkeypatch.setattr(controller, "_key_event", record_key)
     monkeypatch.setattr(controller, "_send", Mock())
+    monkeypatch.setattr(controller, "_current_window_title", lambda: "测试窗口")
+    monkeypatch.setattr(controller, "_current_window_hwnd", lambda: 12345)
+    controller.task_id = "daily"
     results = []
+    action = Action.hold_move(["w"], 5.0)
+    action.intent = "navigate"
     thread = threading.Thread(
-        target=lambda: results.append(controller.send(Action.hold_move(["w"], 5.0)))
+        target=lambda: results.append(controller.send(action))
     )
     thread.start()
     try:
@@ -500,7 +541,7 @@ def test_hold_move_stop_releases_keys_without_real_input(monkeypatch):
     assert not controller._held
 
 
-def test_drag_stop_releases_mouse_without_real_input(monkeypatch):
+def test_drag_stop_releases_mouse_without_real_input(monkeypatch, authorized_real_input):
     controller = Win32Controller(humanize=False)
     entered = threading.Event()
     inputs = []
@@ -512,9 +553,14 @@ def test_drag_stop_releases_mouse_without_real_input(monkeypatch):
 
     monkeypatch.setattr(controller, "_send", record_input)
     monkeypatch.setattr(controller, "_abs_coords", lambda x, y: (x, y))
+    monkeypatch.setattr(controller, "_current_window_title", lambda: "测试窗口")
+    monkeypatch.setattr(controller, "_current_window_hwnd", lambda: 12345)
+    controller.task_id = "daily"
     results = []
+    action = Action.drag(10, 20, 110, 220, 5.0)
+    action.intent = "navigate"
     thread = threading.Thread(
-        target=lambda: results.append(controller.send(Action.drag(10, 20, 110, 220, 5.0)))
+        target=lambda: results.append(controller.send(action))
     )
     thread.start()
     try:
