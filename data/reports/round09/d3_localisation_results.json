@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "mode": "task_d3_localisation",
+  "environment": "synthetic",
+  "real_input": false,
+  "cases": [
+    {
+      "scenario": "farming",
+      "task_id": "farming",
+      "max_steps": 400,
+      "status": "success",
+      "message": "完成 3/3 个子目标",
+      "task_reported": {
+        "kills": 5,
+        "harvests": 9,
+        "chests": 3,
+        "battles": 45,
+        "chests_opened": null,
+        "chests_total": null
+      },
+      "env_truth": {
+        "enemies_killed": 6,
+        "harvests_taken": 9,
+        "chests_opened": 3,
+        "chests_total": 6
+      },
+      "world_remaining": {
+        "enemies_alive": [
+          {
+            "id": "enemy_1",
+            "alive": true,
+            "x": 110.7,
+            "y": 46.7
+          },
+          {
+            "id": "enemy_4",
+            "alive": true,
+            "x": 62.6,
+            "y": 72.0
+          }
+        ],
+        "enemies_total": 8,
+        "harvests_not_taken": [
+          {
+            "id": "harvest_1",
+            "taken": false,
+            "x": 111.9,
+            "y": 88.3
+          }
+        ],
+        "harvests_total": 10,
+        "chests_not_opened": [
+          {
+            "id": "chest_0",
+            "opened": false,
+            "x": 121.2,
+            "y": 96.5
+          },
+          {
+            "id": "chest_3",
+            "opened": false,
+            "x": 142.4,
+            "y": 105.4
+          },
+          {
+            "id": "chest_4",
+            "opened": false,
+            "x": 121.1,
+            "y": 89.1
+          }
+        ],
+        "chests_total": 6
+      }
+    },
+    {
+      "scenario": "chest",
+      "task_id": "chest",
+      "max_steps": 400,
+      "status": "success",
+      "message": "完成 3/3 个子目标",
+      "task_reported": {
+        "kills": null,
+        "harvests": null,
+        "chests": null,
+        "battles": null,
+        "chests_opened": 10,
+        "chests_total": 12
+      },
+      "env_truth": {
+        "enemies_killed": 0,
+        "harvests_taken": 0,
+        "chests_opened": 10,
+        "chests_total": 12
+      },
+      "world_remaining": {
+        "enemies_alive": [
+          {
+            "id": "enemy_0",
+            "alive": true,
+            "x": 61.3,
+            "y": 163.3
+          }
+        ],
+        "enemies_total": 1,
+        "harvests_not_taken": [
+          {
+            "id": "harvest_0",
+            "taken": false,
+            "x": 117.0,
+            "y": 114.7
+          },
+          {
+            "id": "harvest_1",
+            "taken": false,
+            "x": 128.2,
+            "y": 104.7
+          }
+        ],
+        "harvests_total": 2,
+        "chests_not_opened": [
+          {
+            "id": "chest_0",
+            "opened": false,
+            "x": 121.2,
+            "y": 96.5
+          },
+          {
+            "id": "chest_4",
+            "opened": false,
+            "x": 121.1,
+            "y": 89.1
+          }
+        ],
+        "chests_total": 12
+      }
+    }
+  ]
+}

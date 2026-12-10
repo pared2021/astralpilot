@@ -1,0 +1,27 @@
+round09(d3-fixes): locate the real cause of the two failing task chains and fix it - 4/4 tasks now pass
+
+round08 showed the symptom (chest stuck at 10/12, farming at 5/6) but not the layer. This round
+reads three places at once - what the task reports, what the environment's truth says, and what
+is still alive in the world - and the difference turns out not to be exploration ability:
+
+- farming: the task reported kills=5 while the environment truth was enemies_killed=6 (target 6,
+  so the goal WAS reached). The subgoal predicate uses max(local counter, environment progress)
+  but on_finish reported only the local counter, i.e. one too few. on_finish now reports the same
+  max() measure the predicate uses, so the UI cannot show "5/6" for a finished run.
+- chest: 10 of 12 chests were opened and the run finished "success", because the task's
+  single-run cap max_chests_per_run=10 is smaller than the 12-chest checklist. That is a contract
+  mismatch, not an exploration defect: the completion condition now follows the checklist
+  (max_chests_per_run=0 means "open the whole checklist", >0 stays a safety valve) and the
+  config default moved from 10 to 0. The real safety net remains the subgoal step/timeout caps.
+
+Re-measured in the synthetic environment (step budget 800, no real input):
+- daily PASS (11/11 subgoals, 49 steps, 60.9s) - sign-in, mail, assign, re-dispatch, training rewards
+- main_story PASS (5/5, 87 steps, 24.7s) - 36 dialogue steps, 3 battles, chapter 4
+- chest PASS (3/3, 287 steps, 56.7s) - 12/12 opened, i.e. equal to the checklist
+- farming PASS (3/3, 364 steps, 65.2s) - kills 6/6, harvests 9/8
+4 tasks, 4 passed, 0 unmet items (round07 was 2/4 with 4 unmet).
+
+These are synthetic-environment results: they validate the task logic and the judging rules, not
+in-game completions. Existing task suites (chest/daily/world/core/selfimprove, 154 tests) still pass.
+
+- safety: read-only, no game connection, no keyboard/mouse input sent, not pushed to GitHub

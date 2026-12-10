@@ -154,7 +154,9 @@ DEFAULTS: dict[str, Any] = {
         # "推进第4章"…这些永不满足的子目标，机器人在世界里游荡到超时，任务判失败
         # （实测 main_story 目标已 100% 达成、状态却是 failed）。真实游戏按需调大。
         "main_story": {"enabled": True, "auto_dialog": True, "skip_cutscene": True, "auto_battle": True, "max_chapters": 3},
-        "chest": {"enabled": True, "detect_mode": "nn", "max_chests_per_run": 10, "interaction_range": 3.0},
+        # max_chests_per_run=0 表示"以给定清单为准"（目标提示词 §1：逐个开完清单）。
+        # >0 才是单次上限（安全阀），完成条件取 min(上限, 清单长度)。
+        "chest": {"enabled": True, "detect_mode": "nn", "max_chests_per_run": 0, "interaction_range": 3.0},
         # 锄大地的配额：达到 target_kills/target_harvests 才算成功；预算耗尽报失败。
         # 没有正配额时任务会巡逻到预算结束并失败，不会把预算耗尽伪装成目标达成。
         "farming": {"enabled": True, "route_mode": "vision", "max_minutes": 15, "target_kills": 6,

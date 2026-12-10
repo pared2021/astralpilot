@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "mode": "astralpilot_round_state",
+  "round_id": "round09",
+  "generated_at": "2026-12-10T21:00:00+08:00",
+  "root": "D:\\xiix",
+  "status": "four_tasks_all_pass_synthetic",
+  "phase": "complete_local_commit_only",
+  "plan_gate": {
+    "passed": true,
+    "auto_selected": false,
+    "user_confirmed": false,
+    "selected": "D3 探索逻辑定位（round08 收尾候选）",
+    "evidence": "data/reports/round09/plan.md"
+  },
+  "hypothesis": "两个『未通过』未必是探索能力问题，可能是计数口径与任务契约和环境清单对不上；用三处对照定位到层级再修。",
+  "minimal_function": "三处对照探针 + 两处修正（击杀计数口径、宝箱完成条件以清单为准）+ 四类任务复测。",
+  "raw_materials": [
+    "astralpilot/tasks/{chest,farming}.py",
+    "mockgame/{env,world}.py",
+    "astralpilot/core/config.py",
+    "astralpilot/gui/task_dryrun.py"
+  ],
+  "success_criteria": [
+    "三处对照指出差异在哪一层",
+    "能修的修掉且复测判定改变",
+    "不能修的写清原因",
+    "0 次真实键鼠输入",
+    "全量回归退出码 0"
+  ],
+  "failure_criteria": [
+    "只给现象不给层级",
+    "为让判定通过而放宽口径",
+    "改完不复测"
+  ],
+  "implementation_files": [
+    "astralpilot/tasks/farming.py",
+    "astralpilot/tasks/chest.py",
+    "astralpilot/core/config.py",
+    "data/reports/round09/_d3_localisation.py",
+    "data/reports/round09/run_all_task_dryruns.py"
+  ],
+  "localisation": {
+    "farming": {
+      "task_reported_kills": 5,
+      "env_truth_enemies_killed": 6,
+      "target_kills": 6,
+      "enemies_total": 8,
+      "enemies_alive": 2,
+      "layer": "任务自报指标少 1（谓词用 max(本地,环境进度)，上报只用本地计数）",
+      "fix": "on_finish 上报改用 max(本地计数, 环境进度)"
+    },
+    "chest": {
+      "opened": 10,
+      "checklist_total": 12,
+      "single_run_cap": 10,
+      "layer": "任务契约与清单错配：单次上限 10 < 清单 12，任务按自己的契约已收工",
+      "fix": "完成条件以清单为准（max_chests_per_run=0 表示不限；>0 只作安全阀），配置默认改为 0"
+    }
+  },
+  "measured_results": {
+    "tasks_tested": 4,
+    "passed": 4,
+    "unmet_total": 0,
+    "per_task": {
+      "daily": {
+        "verdict": "通过",
+        "subgoals": "11/11",
+        "steps": 49,
+        "seconds": 60.86,
+        "conditions": "5/5 达成"
+      },
+      "main_story": {
+        "verdict": "通过",
+        "subgoals": "5/5",
+        "steps": 87,
+        "seconds": 24.66,
+        "conditions": "对话 36 步、战斗 3 次、章节 4、finished=true"
+      },
+      "chest": {
+        "verdict": "通过",
+        "subgoals": "3/3",
+        "steps": 287,
+        "seconds": 56.72,
+        "conditions": "12/12 与清单一致（24 次战斗打断，1 次 GameStuckError 自愈）"
+      },
+      "farming": {
+        "verdict": "通过",
+        "subgoals": "3/3",
+        "steps": 364,
+        "seconds": 65.16,
+        "conditions": "击杀 6/6、采集 9/8"
+      }
+    },
+    "batch_report": "data/reports/round09/task_dryrun_results.json",
+    "localisation_report": "data/reports/round09/d3_localisation_results.json",
+    "existing_task_tests": {
+      "passed": 154,
+      "note": "test_chest_and_odometry / test_daily_flow / test_world_recognition / test_core / test_selfimprove"
+    },
+    "full_regression": {
+      "tests": 1965,
+      "passed": 1957,
+      "skipped": 8,
+      "failed": 0,
+      "errors": 0,
+      "seconds": 331.266,
+      "exit_code": 0,
+      "log": "data/reports/round09/full_regression.log",
+      "junit": "data/reports/round09/full_regression.junit.xml",
+      "note": "含 2 条新增宝箱完成语义测试（1963 + 2 = 1965）"
+    },
+    "chest_recheck": {
+      "verdict": "通过",
+      "opened": 12,
+      "total": 12,
+      "steps": 287,
+      "note": "收紧语义后复核（无清单时的兜底上限不影响有清单路径）"
+    }
+  },
+  "known_limitations": [
+    "结论只对合成环境成立；真实环境的分布与打断开销不同",
+    "锄大地 364 步 65 秒，真实环境可能触发 max_minutes=15 兜底",
+    "识别指标（top-1/关键按钮召回/拒识/延迟）未变，仍受 round04 的本体缺口所限",
+    "阈值冻结口径仍待用户确认"
+  ],
+  "safety": {
+    "mode": "learning_first_read_only",
+    "real_input_authorized": false,
+    "keyboard_mouse_input_sent": false,
+    "game_window_connected": false,
+    "note": "全部验证在合成环境 + mock 控制器里，未连游戏、未发送任何键鼠输入。"
+  },
+  "github_sync": {
+    "status": "pending",
+    "pushed": false,
+    "branch": "main",
+    "last_successful_commit_sha": "97b4eee292156913ef0f3fa9b72f8382c4dc25f3",
+    "reason_not_pushed": "推送属外部可见动作，尚未取得用户确认；本地提交已就绪。"
+  },
+  "next_candidates": [
+    {
+      "id": "F",
+      "title": "真实素材采集",
+      "note": "需要用户开着游戏配合：按自动生成的清单采集+导入；top-1 与『关键按钮召回』的唯一前提"
+    },
+    {
+      "id": "E",
+      "title": "授权执行端到端",
+      "note": "需要用户当轮显式授权：把四类任务的 dry-run 判定搬到真实游戏"
+    },
+    {
+      "id": "G2p",
+      "title": "拒识原因入审计结构化字段",
+      "note": "把『是哪一路拒的』写进 first_screen_audit.jsonl 的结构化字段"
+    }
+  ],
+  "resume": {
+    "command": "/goal resume",
+    "first_action": "读 data/reports/round09/round09_state.json 与 data/reports/round04/freeze_proposal.json；先确认阈值口径，再选 F/E/G2p。"
+  },
+  "breaking_change": {
+    "what": "tasks.chest.max_chests_per_run 默认 10 → 0（0 = 以清单为准；>0 仍是单次安全阀）",
+    "why": "目标提示词 §1 要求『给定清单逐个开启，开启数与清单一致』；旧默认让清单长于 10 时任务按上限收工，状态 success 却没开完清单",
+    "test_updated": "tests/test_task_completion_semantics.py::test_chest_default_target_is_bounded_to_ten → test_chest_default_target_follows_the_checklist（并新增 test_chest_explicit_cap_still_bounds_the_run）",
+    "safety_net": "探索步数上限（260 世界步 + 200 打断余量）与超时上限不变，触顶抛 TaskTimeoutError 而不是判成功"
+  },
+  "hardening_fixes": [
+    "farming.on_finish 上报计数改用 max(本地计数, 环境进度)，与子目标谓词同口径（修掉界面显示 5/6 而实际已完成 6 的少 1 问题）",
+    "chest 完成条件以清单为准（_chest_target），max_chests_per_run 降级为显式可选的安全阀，配置默认改 0"
+  ]
+}

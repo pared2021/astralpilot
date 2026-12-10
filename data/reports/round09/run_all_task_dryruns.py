@@ -1,0 +1,62 @@
+"""round09：四类任务链在修完计数口径与宝箱完成条件后的复测。
+
+预算说明：步数上限给到 800（子目标自身的步数上限仍是真正的约束，
+宝箱子目标的上限是 max_explore_steps + 200 = 460）。
+只读：合成环境 + mock 控制器，不连游戏、不发真实输入。
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
+
+from astralpilot.gui.task_dryrun import TASK_CN_NAME, run_task_dryrun  # noqa: E402
+
+OUT = ROOT / "data/reports/round09/task_dryrun_results.json"
+MAX_STEPS = 800
+
+
+def main() -> int:
+    results = []
+    for task_id in ("daily", "main_story", "chest", "farming"):
+        started = time.perf_counter()
+        try:
+            result = run_task_dryrun(task_id, max_steps=MAX_STEPS)
+        except Exception as exc:  # noqa: BLE001
+            result = {
+                "task_id": task_id, "task_name": TASK_CN_NAME.get(task_id, task_id),
+                "environment": "synthetic", "real_input": False, "verdict": "未通过",
+                "verdict_ok": False, "error": f"{type(exc).__name__}: {exc}",
+                "conditions": [], "unmet": [],
+            }
+        result["wall_seconds"] = round(time.perf_counter() - started, 2)
+        results.append(result)
+        print(f"[{result['verdict']}] {task_id} · {result.get('message', '')} "
+              f"· {result.get('wall_seconds')}s · unmet={result.get('unmet')}", flush=True)
+    payload = {
+        "schema_version": 1,
+        "mode": "task_dryrun_batch_after_d3_fixes",
+        "environment": "synthetic",
+        "real_input": False,
+        "max_steps": MAX_STEPS,
+        "note": "合成环境（合成画面 + mock 控制器）：验证任务链逻辑与后置条件判定口径，不是真实游戏结果",
+        "results": results,
+        "summary": {
+            "tasks": len(results),
+            "passed": sum(1 for r in results if r.get("verdict_ok")),
+            "unmet_total": sum(len(r.get("unmet") or []) for r in results),
+        },
+    }
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps(payload["summary"], ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

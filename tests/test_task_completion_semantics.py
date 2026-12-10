@@ -86,8 +86,38 @@ def test_story_complete_handler_does_not_double_count():
     assert ctx.progress["chapters_completed"] == 1
 
 
-def test_chest_default_target_is_bounded_to_ten():
-    assert ChestTask().target_chests == 10
+def test_chest_default_target_follows_the_checklist():
+    """默认**不设单次数量上限**：完成条件以给定清单为准（目标提示词 §1）。
+
+    旧契约是"默认上限 10 个"，于是清单长于 10 时任务按自己的上限收工，
+    却无法满足"开启数与清单一致"。现在数量上限降级为**显式可选**的安全阀
+    （max_chests_per_run > 0 才生效），真正兜底的是子目标的探索步数与超时上限。
+    """
+    assert ChestTask().target_chests == 0
+
+    task = ChestTask()
+    done = TaskContext(task_id="chest", progress={"chests_opened": 12, "chests_total": 12})
+    assert task.is_complete(done)
+
+    partial = TaskContext(task_id="chest", progress={"chests_opened": 11, "chests_total": 12})
+    assert not task.is_complete(partial)
+
+
+def test_chest_without_checklist_falls_back_to_a_bounded_default():
+    """没有清单时不能无限开箱：用内置上限兜底。"""
+    task = ChestTask()
+    ctx = TaskContext(task_id="chest", progress={"chests_opened": 9})
+    assert not task.is_complete(ctx)
+    ctx.progress["chests_opened"] = 10
+    assert task.is_complete(ctx)
+
+
+def test_chest_explicit_cap_still_bounds_the_run():
+    """显式配置上限时仍然生效（安全阀语义不变）。"""
+    task = ChestTask({"max_chests_per_run": 2})
+    ctx = TaskContext(task_id="chest", progress={"chests_opened": 2, "chests_total": 5})
+    assert task.is_complete(ctx)
+    assert task.target_chests == 2
 
 
 def test_chest_explore_budget_is_not_success():

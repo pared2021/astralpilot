@@ -209,11 +209,13 @@ class FarmingTask(Task):
                         source="task", task_id=ctx.task_id)
 
     def on_finish(self, ctx: TaskContext, status: TaskStatus) -> None:
+        # 上报的计数必须和子目标判定用同一口径（max(本地计数, 环境进度)）。
+        # 以前只报本地计数，比实际少 1：界面会显示"5/6"而实际已打死 6 个。
         self.progress.metrics.update({
             "minutes": round((time.time() - (self._t0 or time.time())) / 60, 2),
             "battles": self._battles,
-            "kills": self._kills_seen,
-            "harvests": self._harvests_seen,
-            "chests": self._chests_seen,
+            "kills": max(self._kills_seen, int(ctx.progress.get("enemies_killed", 0) or 0)),
+            "harvests": max(self._harvests_seen, int(ctx.progress.get("harvests_taken", 0) or 0)),
+            "chests": max(self._chests_seen, int(ctx.progress.get("chests_opened", 0) or 0)),
             "navigator": self.navigator.report() if self.navigator else {},
         })

@@ -37,7 +37,9 @@ class ChestTask(Task):
         self.store = store
         self.navigator = navigator
         o = self.options
-        self.target_chests = int(o.get("max_chests_per_run", 10))
+        # 0 = 以清单为准（目标提示词 §1：给定清单逐个开启，开启数与清单一致）。
+        # >0 = 单次上限（安全阀），此时完成条件取 min(上限, 清单长度)。
+        self.target_chests = int(o.get("max_chests_per_run", 0) or 0)
         self.max_explore_steps = int(o.get("max_explore_steps", 260))
         self._opened_at_start: int | None = None
         self._explore_steps = 0
@@ -49,7 +51,7 @@ class ChestTask(Task):
         return [
             SubGoal(name="进入大世界", screen_id="world", max_steps=40, timeout=90),
             SubGoal(name="探测并开启宝箱",
-                    predicate=lambda c: self._opened(c) >= min(self.target_chests, self._total(c) or 10 ** 9),
+                    predicate=lambda c: self._opened(c) >= self._chest_target(self._total(c)),
                     # 步数上限必须覆盖"探索预算(仅 world 步) + 打断开销(战斗/对话/结算/加载)。
                     # 曾只 +60：seed=1 打断 ~70 步，320 步上限先于 260 世界步预算触顶，
                     # 12 箱全开却判"子目标未达成"（e2e 2/5）。+200 留 ~2.8× 实测打断余量。
@@ -61,7 +63,21 @@ class ChestTask(Task):
     def is_complete(self, ctx: TaskContext) -> bool:
         opened = self._opened(ctx)
         total = self._total(ctx)
-        return opened >= min(self.target_chests, total or self.target_chests)
+        return opened >= self._chest_target(total)
+
+    def _chest_target(self, total: int | None) -> int:
+        """完成条件。
+
+        - **有清单**：以清单为准（目标提示词 §1：逐个开完，开启数与清单一致）；
+          显式配置了单次上限时取二者较小，差额在指标里如实报出。
+        - **无清单**：用单次上限兜底（显式值，未显式配置时用内置 10），
+          避免在不知道还剩多少的情况下无限开箱。
+        """
+        if total:
+            if self.target_chests:
+                return min(self.target_chests, int(total))
+            return int(total)
+        return int(self.target_chests or 10)
 
     def _opened(self, ctx: TaskContext) -> int:
         return int(ctx.progress.get("chests_opened", 0) or 0)
