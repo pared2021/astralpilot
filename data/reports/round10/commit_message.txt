@@ -1,0 +1,30 @@
+round10(corpus-audit+confidence-fix): quantify the real-asset corpus, prove the wrong-window capture failure mode, and cap fusion confidence at 1.0
+
+What the corpus actually contains (read-only inventory):
+- most of the 16,470 "frames" on disk are mockgame synthetic renders (frames/pseudo 13,700,
+  frames/unknown 610, dataset/images 2,160); a spot check of a 2026-11-06 frame shows the mock
+  "assign dispatch" screen, not gameplay
+- real-game candidates: 58 images in total; 29 carry labels (17 clean / 12 contaminated); 25 real
+  templates exist on disk
+- of the 11 clean candidates that were neither in training nor in the frozen set, 3 are mock
+  negatives and 4 are wrong-window desktop screenshots -> only 4 usable new real frames, unlabelled
+  (world_live attempts, all the same "simulated universe" hall)
+- so the labelled, training-free real corpus is 17 frames; F is a labelling/collection job, not a
+  "the files are already there" job
+
+Wrong-window failure mode, with evidence: the capture report of
+data/real_captures/20261130_missing_targets_current records the window as the game
+(title 崩坏：星穹铁道, UnityWndClass, hwnd 5180558) while the pixels are my own IDE desktop.
+The current pipeline rejects such a frame (screen_id=unknown, known=false, NN top-1 unknown 0.906).
+
+Fixed a live bug found on the way: the fusion layer's early-return branches returned
+round(best.total, 4) where best.total is the weighted sum of three sources (template 1.0 +
+ocr 0.85 + nn 1.15) and can exceed 1 - the current tree still returned confidence 1.0422 on that
+frame. Effects: the UI shows an impossible confidence, and the capture gate (--min-confidence,
+threshold domain [0,1]) is trivially satisfied by any value above 1. All confidence returns are now
+clamped to [0,1], with tests/test_confidence_bounds.py (2 cases).
+
+Full regression on the final tree: 1967 tests, 0 failures, 0 errors, 8 skipped (1959 passed),
+323.4s, exit code 0.
+
+- safety: read-only, no game connection, no keyboard/mouse input sent, not pushed to GitHub

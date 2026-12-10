@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "mode": "astralpilot_round_state",
+  "round_id": "round10",
+  "generated_at": "2026-12-10T21:35:00+08:00",
+  "root": "D:\\xiix",
+  "status": "corpus_quantified_and_confidence_fixed",
+  "phase": "complete_local_commit_only",
+  "plan_gate": {
+    "passed": true,
+    "auto_selected": false,
+    "user_confirmed": false,
+    "selected": "真实素材彻底盘点 + 抓错窗口失败模式取证 + 置信度封顶（不需要用户材料）",
+    "evidence": "data/reports/round10/plan.md"
+  },
+  "hypothesis": "真实素材可能早就在仓库里只是没被用上；盘点能把『用户要采多少』变成具体数字，同时暴露语料与流程的缺陷。",
+  "minimal_function": "真实素材盘点（来源/污染/16:9/合成甄别）+ 错窗帧取证 + 融合层置信度封顶与回归。",
+  "raw_materials": [
+    "data/{real_frames,real_captures,user_provided_real,user_screenshot_imports,template_validation,frames,dataset}",
+    "mockgame/{env,world}.py",
+    "astralpilot/cognition/state.py",
+    "scripts/capture_real_target.py"
+  ],
+  "success_criteria": [
+    "说清真实画面有多少/哪些污染/哪些还没用上",
+    "甄别合成渲染",
+    "取到抓错窗口的证据",
+    "修掉当前缺陷并有回归",
+    "0 次真实键鼠输入"
+  ],
+  "failure_criteria": [
+    "把合成渲染算进真实语料",
+    "把历史缺陷当当前缺陷报",
+    "只报告不修"
+  ],
+  "implementation_files": [
+    "astralpilot/cognition/state.py",
+    "tests/test_confidence_bounds.py",
+    "data/reports/round10/_real_material_inventory.py",
+    "data/reports/round10/_unused_clean_real_frames.py",
+    "data/reports/round10/_wrong_window_probe.py"
+  ],
+  "measured_results": {
+    "corpus_inventory": {
+      "synthetic_renders": {
+        "frames_pseudo": 13700,
+        "frames_unknown": 610,
+        "dataset_images": 2160,
+        "template_validation_mock_negatives": 3
+      },
+      "real_candidates_total": 58,
+      "real_labelled": 29,
+      "real_labelled_clean": 17,
+      "real_labelled_contaminated": 12,
+      "clean_unused_candidates": 11,
+      "of_which_truly_usable_real": 4,
+      "discarded": {
+        "mock_negatives": 3,
+        "wrong_window_desktop_shots": 4
+      },
+      "real_template_files": 25,
+      "clean_labelled_real_frames_total": 17,
+      "evidence": "data/reports/round10/real_material_inventory.json, unused_clean_real_frames.json"
+    },
+    "wrong_window_probe": {
+      "frame": "data/real_captures/20261130_missing_targets_current/attempt_01/frame.png",
+      "report_claimed_window": "崩坏：星穹铁道 / UnityWndClass / hwnd 5180558",
+      "actual_pixels": "agent IDE desktop (visually confirmed)",
+      "current_verdict": {
+        "screen_id": "unknown",
+        "known": false,
+        "nn_top1": "unknown(0.906)",
+        "ood": 0.3126
+      },
+      "confidence_before_fix": 1.0422,
+      "confidence_after_fix": 1,
+      "evidence": "data/reports/round10/wrong_window_probe.json"
+    },
+    "confidence_bounds_tests": {
+      "passed": 2
+    },
+    "full_regression": {
+      "tests": 1967,
+      "passed": 1959,
+      "skipped": 8,
+      "failed": 0,
+      "errors": 0,
+      "seconds": 323.417,
+      "exit_code": 0,
+      "log": "data/reports/round10/full_regression.log",
+      "junit": "data/reports/round10/full_regression.junit.xml",
+      "note": "含 2 条新增置信度边界测试（1965 + 2 = 1967）"
+    }
+  },
+  "root_cause": [
+    "融合层早退分支直接返回 best.total（三路证据加权之和，可 >1）→ 置信度越界，界面显示不可能的数，采集闸门 --min-confidence 恒真",
+    "采集流程以窗口标题自证抓对了窗口，没有像素级自检 → 2026-11-30 的 4 帧桌面截图被当作真实帧入库",
+    "仓库里绝大多数『帧』是 mockgame 合成渲染，被误当成真实语料（第一版盘点口径错误，已剔除）"
+  ],
+  "known_limitations": [
+    "抓错窗口的根因未修（采集脚本仍按窗口标题自证），只是证明当前感知会拒识这类帧",
+    "真实帧标签是 Agent 目视标注（与既有语料一致），不是用户标注",
+    "25 个界面 × 5 帧的建议采集量是估计，未与用户确认真实清单长度",
+    "阈值冻结口径仍待用户确认"
+  ],
+  "safety": {
+    "mode": "learning_first_read_only",
+    "real_input_authorized": false,
+    "keyboard_mouse_input_sent": false,
+    "game_window_connected": false,
+    "note": "全部为离线只读分析（读 PNG / 读报告），未连游戏、未发送任何键鼠输入。"
+  },
+  "github_sync": {
+    "status": "pending",
+    "pushed": false,
+    "branch": "main",
+    "last_successful_commit_sha": "97b4eee292156913ef0f3fa9b72f8382c4dc25f3",
+    "reason_not_pushed": "推送属外部可见动作，尚未取得用户确认；本地提交已就绪。"
+  },
+  "next_candidates": [
+    {
+      "id": "F",
+      "title": "真实素材采集",
+      "note": "需要用户开着游戏配合：按缺口清单采集+导入；采集时把窗口标题一起核对，避免错窗帧进库"
+    },
+    {
+      "id": "G4",
+      "title": "采集窗口校验",
+      "note": "给采集脚本加『抓到的帧必须与目标窗口一致』自检，错窗帧标记 rejected 而非入库"
+    },
+    {
+      "id": "E",
+      "title": "授权执行端到端",
+      "note": "需要用户当轮显式授权：把四类任务的 dry-run 判定搬到真实游戏"
+    }
+  ],
+  "resume": {
+    "command": "/goal resume",
+    "first_action": "读 data/reports/round10/round10_state.json 与 data/reports/round04/freeze_proposal.json；先确认阈值口径，再选 F/G4/E。"
+  }
+}

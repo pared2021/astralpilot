@@ -292,7 +292,7 @@ class StateEstimator:
         candidates = [(b.screen_id, round(b.total, 4)) for b in main_pool[:5]]
         labels: dict[str, float] = {}
         if best is not None:
-            labels[best.screen_id] = round(best.total, 4)
+            labels[best.screen_id] = round(min(1.0, best.total), 4)
         for sid, sc in overlays:
             labels[sid] = sc
 
@@ -319,12 +319,15 @@ class StateEstimator:
         strong = (best.template >= 0.85 and best.ocr > 0.2) or best.ocr_semantic
         # 情况 3：分数太低 -> 拒识，不再把低置信最高分当作已知界面。
         if best.total < self.cfg.unknown_threshold and not strong:
-            return ScreenEstimate(UNKNOWN, round(best.total, 4), known=False, candidates=candidates,
-                                  labels=labels, reason=f"证据不足({best.total:.3f}<{self.cfg.unknown_threshold})")
+            # 置信度必须落在 [0,1]：best.total 是三路加权之和，可能 >1
+            # （实测：非游戏画面被判 unknown 时曾返回 1.0422，界面显示与采集闸门都会被误导）。
+            return ScreenEstimate(UNKNOWN, round(min(1.0, max(0.0, best.total)), 4), known=False,
+                                  candidates=candidates, labels=labels,
+                                  reason=f"证据不足({best.total:.3f}<{self.cfg.unknown_threshold})")
 
         if best.screen_id == UNKNOWN:
-            return ScreenEstimate(UNKNOWN, round(best.total, 4), known=False, candidates=candidates,
-                                  labels=labels, reason="神经网络拒识标签胜出")
+            return ScreenEstimate(UNKNOWN, round(min(1.0, max(0.0, best.total)), 4), known=False,
+                                  candidates=candidates, labels=labels, reason="神经网络拒识标签胜出")
 
         # 情况 4：正常判定
         conf = min(1.0, best.total)
@@ -337,7 +340,7 @@ class StateEstimator:
         if len(main_pool) > 1:
             gap = best.total - main_pool[1].total
             margin = min(1.0, max(0.0, gap) / max(best.total, 1e-6))
-            conf = round(0.72 * conf + 0.28 * margin, 4)
+            conf = min(1.0, round(0.72 * conf + 0.28 * margin, 4))
         return ScreenEstimate(best.screen_id, conf, known=known, candidates=candidates,
                               labels=labels, reason="; ".join(best.evidence[:6]))
 

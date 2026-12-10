@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-12-10T21:35:00+08:00",
+  "algorithm": "SHA-256",
+  "files": {
+    "astralpilot/cognition/state.py": "07562b433fee796a0f68f4f80d9d4061c7c56d847cfb1d17bcc86899e55e64a8",
+    "tests/test_confidence_bounds.py": "0043048cd8c63fbe60c5038a74a723d0a71cb740becb02153349978a095b8622",
+    "data/reports/round10/_real_material_inventory.py": "75b80a6412e4f2fbf823cd806ab8f7c308da49393fedd9e04080c3fe671b86e4",
+    "data/reports/round10/_unused_clean_real_frames.py": "8636681be8d34b49e2689746d1bad76f5d4efc2b5c8d95fa8c2c359b98105349",
+    "data/reports/round10/_wrong_window_probe.py": "9540a50f83f58a430a325f455b4544bdebcfd8d11afb4f82957a87756673dac1",
+    "data/reports/round10/_read_capture_reports.py": "e45aa0173269cecf43282e982602aafab5968ecc395e2a0cc41d61bdd53fbbd5",
+    "data/reports/round10/real_material_inventory.json": "af0e5c781a037a240429954a1ffb4ca27a1a6f98e77a4cb562ee1b84c0c5b8ff",
+    "data/reports/round10/unused_clean_real_frames.json": "f934b1dd315878bca2fb21c341b5d2246c8a3aa5be4938020bc29c41bfc971d6",
+    "data/reports/round10/wrong_window_probe.json": "2f530f99a8c02317859d69d7104052cfa862e6fc05345c79da2e51f464fe3332",
+    "data/reports/round10/plan.md": "d34db1dd66e7ac1a93c09991848b7c946887134bb32759ea3e69b5c7bdcf3a7c",
+    "data/reports/round10/report.md": "14b1121053f2de788f4340275494b1df20500005a45946dfb1b8dad1ed82672a",
+    "data/reports/round10/round10_state.json": "1d65552bbb7684c85473690fe36831cb6d5874a2daa62cb475eb4fc48a254002",
+    "data/reports/round10/full_regression.log": "812f5455d0998b6fbf9a725c82d9d7d1230eb66dbd7987848d1d3e329c069d57",
+    "data/reports/round10/full_regression.junit.xml": "a523702321975aa144fb7b985ee367401ffc6ed5ade0c55f4946811641457c47"
+  }
+}

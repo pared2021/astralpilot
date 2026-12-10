@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "mode": "wrong_window_frame_probe",
+  "rows": [
+    {
+      "case": "抓错窗口（IDE 桌面）",
+      "path": "data/real_captures/20261130_missing_targets_current/attempt_01/frame.png",
+      "screen_id": "unknown",
+      "primary": "unknown",
+      "known": false,
+      "confidence": 1.0,
+      "reason": "nn:0.906",
+      "top_templates": [],
+      "nn_top1": {
+        "unknown": 0.90626,
+        "main_menu": 0.74469,
+        "dialog": 0.18674,
+        "battle": 0.1856,
+        "world": 0.1677,
+        "popup": 0.11978
+      },
+      "nn_known": false,
+      "nn_ood": 0.3126,
+      "ocr_texts": [
+        "站点",
+        "本机",
+        "变更",
+        "本地",
+        "更多"
+      ]
+    },
+    {
+      "case": "真实大世界帧",
+      "path": "data/real_frames/world_live_20261130/attempt_01/frame.png",
+      "screen_id": "dialog",
+      "primary": "dialog",
+      "known": true,
+      "confidence": 0.892,
+      "reason": "ocr_semantic:['Enter', '旁听']",
+      "top_templates": [
+        {
+          "id": "real/world/btn_phone_real_1795592342939385600",
+          "score": 0.86023
+        }
+      ],
+      "nn_top1": {
+        "world": 0.39517,
+        "main_menu": 0.224,
+        "popup": 0.17881,
+        "esc_menu": 0.17656,
+        "phone_menu": 0.17345,
+        "stamina_farm": 0.17296
+      },
+      "nn_known": false,
+      "nn_ood": 0.5902,
+      "ocr_texts": [
+        "状态效果",
+        "5",
+        "晖长石号",
+        "我如何遇到你的父亲",
+        "扑大哥"
+      ]
+    },
+    {
+      "case": "真实标题屏帧",
+      "path": "data/real_frames/login_live_20261129/frame_00_initial.png",
+      "screen_id": "unknown",
+      "primary": "unknown",
+      "known": false,
+      "confidence": 0.8838,
+      "reason": "nn:0.768",
+      "top_templates": [],
+      "nn_top1": {
+        "unknown": 0.76848,
+        "world": 0.66581,
+        "interact_prompt": 0.37437,
+        "main_menu": 0.25425,
+        "battle": 0.22815,
+        "network_error": 0.21831
+      },
+      "nn_known": false,
+      "nn_ood": 0.4666,
+      "ocr_texts": [
+        "退出",
+        "CNPR0DWin4.7.0_D17300783_A17211182_L17175930",
+        "点击进入",
+        "mi",
+        "登出"
+      ]
+    }
+  ]
+}

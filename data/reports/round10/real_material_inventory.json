@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "mode": "real_material_inventory",
+  "training_corpus_hashes": 2086,
+  "directories": [
+    {
+      "dir": "data/real_frames",
+      "images": 33,
+      "in_training_corpus": 10,
+      "not_in_training": 23
+    },
+    {
+      "dir": "data/real_captures",
+      "images": 4,
+      "in_training_corpus": 0,
+      "not_in_training": 4
+    },
+    {
+      "dir": "data/user_provided_real",
+      "images": 6,
+      "in_training_corpus": 6,
+      "not_in_training": 0
+    },
+    {
+      "dir": "data/user_screenshot_imports",
+      "images": 12,
+      "in_training_corpus": 12,
+      "not_in_training": 0
+    },
+    {
+      "dir": "data/template_validation",
+      "images": 3,
+      "in_training_corpus": 0,
+      "not_in_training": 3
+    },
+    {
+      "dir": "data/frames/unknown",
+      "images": 610,
+      "in_training_corpus": 75,
+      "not_in_training": 535
+    },
+    {
+      "dir": "data/frames/pseudo",
+      "images": 13700,
+      "in_training_corpus": 921,
+      "not_in_training": 12779
+    },
+    {
+      "dir": "data/dataset/images",
+      "images": 2160,
+      "in_training_corpus": 2160,
+      "not_in_training": 0
+    }
+  ],
+  "labelled_real_frames": {
+    "daily_reward": 2,
+    "daily_training": 3,
+    "login": 12,
+    "mail": 2,
+    "main_menu": 2,
+    "map": 4,
+    "world": 4
+  },
+  "labelled_real_sessions": {
+    "daily_reward": [
+      "daily_reward_live_20261130"
+    ],
+    "daily_training": [
+      "daily_training_live_20261130"
+    ],
+    "login": [
+      "login_live_20261129"
+    ],
+    "mail": [
+      "mail_live_20261130"
+    ],
+    "main_menu": [
+      "main_menu_live_20261130"
+    ],
+    "map": [
+      "map_live_20261130"
+    ],
+    "world": [
+      "world_live_20261130"
+    ]
+  },
+  "real_template_files_total": 25,
+  "note": "data/frames/* 与 data/dataset/images 是合成渲染（mockgame 画的界面），不是真实游戏画面；真实画面只在 data/real_frames、data/real_captures、data/user_provided_real、data/user_screenshot_imports 这几处"
+}

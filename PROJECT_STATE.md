@@ -1,5 +1,15 @@
 # AstralPilot / Marvis 当前执行状态
 
+## 2026-12-10 round10 状态（最新）
+
+- 本轮：**真实素材彻底盘点 + 抓错窗口取证 + 置信度封顶**。状态文件：`data/reports/round10/round10_state.json`；六节报告：`data/reports/round10/report.md`；方案：`data/reports/round10/plan.md`。
+- 盘点结论：仓库里 16,470 张"帧"绝大多数是 **mockgame 合成渲染**（frames/pseudo 13,700、frames/unknown 610、dataset 2,160）；真实画面候选只有 58 张，带标签 29 张（干净 17 / 污染 12），真实模板 25 张。未进训练且未进冻结集的 11 张候选里逐张目视后：**3 张是 mock 负样本、4 张是抓错窗口的桌面截图，真正可用只有 4 张**（world_live 的 attempt 帧，无标签）。
+- **抓错窗口取证**：`data/real_captures/20261130_missing_targets_*/target_capture_report.json` 写着窗口是《崩坏：星穹铁道》(hwnd 5180558)，像素却是我自己的 IDE 桌面；当前管线对这类帧判 unknown/known=false（拒识正确）。
+- **修掉一个真 bug**：融合层早退分支直接返回 `best.total`（三路加权之和，可 >1）→ 当前树上实测置信度 **1.0422**；界面会显示不可能的数，采集闸门 `--min-confidence` 对 >1 恒真、形同虚设。已统一封顶到 [0,1]，并新增 `tests/test_confidence_bounds.py`（2 条）。
+- **F 的工作量已量化**：干净且有标签的真实帧至今只有 **17 张**；要支撑 95% top-1 与"关键按钮召回"，需按缺口清单补带标签真实帧（25 界面 × 建议 5 帧），且采集要带窗口校验。
+- 安全口径不变：只读，0 次真实键鼠输入，未连游戏，未推 GitHub。
+- 下一轮候选：**F 真实素材采集（需用户配合）** / **G4 采集窗口校验** / **E 授权执行端到端（需用户当轮授权）**。
+
 ## 2026-12-10 round09 状态（最新）
 
 - 本轮：**D3 定位并修掉两个"未通过"的真因 → 四类任务链 4/4 通过**。状态文件：`data/reports/round09/round09_state.json`；六节报告：`data/reports/round09/report.md`；方案：`data/reports/round09/plan.md`。
