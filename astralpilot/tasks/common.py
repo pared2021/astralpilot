@@ -19,6 +19,9 @@ log = get_logger("tasks.common")
 
 _NUM = re.compile(r"-?\d+")
 
+#: 因同名控件歧义而**拒绝点击**的次数（可观测；硬线相关的安全计数）
+AMBIGUOUS_REFUSALS = 0
+
 
 def _expected_rects(store: AssetStore | None, keywords: Sequence[str]) -> list[Rect]:
     """登记了这些语义词的模板，其"期望出现位置"（用于同形控件消歧）。
@@ -107,10 +110,17 @@ def find_control(
         expected = _expected_rects(store, kws)
         if expected:
             picked = [c for c in ocr_cands
-                      if any(r.inset(8, 8).contains(*c[0].center) for r in expected)]
+                      if any(r.inset(60, 60).contains(*c[0].center) for r in expected)]
             if picked:
                 log.debug("同形控件消歧：%s 命中 %d 个，按期望位置取 %s", kws, len(ocr_cands), picked[0][1])
                 return picked[0][0].center
+            # 知道这个控件"该长在哪"，但没有一个候选落在那儿 → 那些命中是**别的实例**。
+            # 此时取第一个就是在点错东西（领取/删除这类不可逆操作尤其危险）→ 拒绝执行。
+            global AMBIGUOUS_REFUSALS
+            AMBIGUOUS_REFUSALS += 1
+            log.warning("同名控件歧义拒绝：%s 命中 %d 个但都不在期望位置 %s，拒绝点击",
+                        kws, len(ocr_cands), [(r.x, r.y, r.w, r.h) for r in expected])
+            return None
         log.debug("同形控件歧义：%s 命中 %d 个且无期望位置可用，取第一个", kws, len(ocr_cands))
         return ocr_cands[0][0].center
     return None
