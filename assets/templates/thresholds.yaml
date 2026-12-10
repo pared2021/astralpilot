@@ -46,3 +46,5 @@ thresholds:
   real/task_menu/tab_04_selected_real: 0.9
   real/task_menu/tab_01_real: 0.9
   real/task_menu/item_main_story_real: 0.9
+  real/login/icon_update_real: 0.9
+  real/login/icon_logout_real: 0.9

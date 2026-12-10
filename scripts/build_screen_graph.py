@@ -272,6 +272,8 @@ REAL_ANCHORS: dict[str, dict[str, float]] = {
     "world": {"real/world/poi_currency_wars": 1.0},
     "interact_prompt": {"real/interact_prompt/btn_currency_wars": 1.0},
     "map": {"real/map/title_real": 1.0},
+    # 真实标题屏（登录界面）：只有 mock 锚点时真实画面必然落 unknown/world（G8）。
+    "login": {"real/login/icon_update_real": 1.0, "real/login/icon_logout_real": 1.0},
 }
 
 #: 已在真实窗口验证过的主动边；不参与 mock 判别力审计。
@@ -593,6 +595,18 @@ def audit_discriminativeness(screens: dict[str, Any], threshold: float | None = 
                 continue
             node["required_anchors"] = [tid]
             required_added.append(f"{sid}:{tid.split('/')[-2]}")
+            break
+
+    # 3b) 真实渲染也要能过"必需锚点"这道闸：把该界面已验证的真实锚点也登记进去。
+    #     融合层按命名空间分组判定（mock 组 / real 组，任一组整体命中即满足），
+    #     否则真实画面会被"必需锚点缺失"一票否决（G8 实测）。
+    for sid, node in screens.items():
+        real_anchors = REAL_ANCHORS.get(sid) or {}
+        if not real_anchors or not node.get("required_anchors"):
+            continue
+        for tid in real_anchors:
+            if tid not in node["required_anchors"]:
+                node["required_anchors"].append(tid)
             break
 
     empty = [sid for sid, n in screens.items() if not (n.get("anchors") or {}) and sid != "unknown"]

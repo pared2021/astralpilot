@@ -1,5 +1,18 @@
 # AstralPilot / Marvis 当前执行状态
 
+
+## 2026-12-10 round13 状态（最新）
+
+- 本轮：**真实标题屏（登录界面）真实锚点 G8 + 真实渲染否决口径修复**。状态文件：`data/reports/round13/round13_state.json`；六节报告：`data/reports/round13/report.md`；方案：`data/reports/round13/plan.md`。
+- **根因不是模型，是两处口径**：① 界面图 `login` 节点只有 mock 锚点（真实画面必然落 unknown/world）；② 必需锚点按 AND 判定，真实帧缺 mock 锚点 → 被 `veto:必需锚点缺失` 一票否决（模板命中 1.000 端到端仍判 unknown）。
+- 修法：新增真实模板 `real/login/icon_update_real`、`real/login/icon_logout_real`（裁自真实窗口帧，经负对照筛选：非登录真实帧最高分 0.358）；融合层新增 `_required_anchors_satisfied()`——必需锚点**按命名空间分组**（组内 AND、组间 OR，单命名空间节点行为不变）；login/map 的必需集合补上真实锚点。
+- **实测**：v2 干净集（16 帧，已排除模板来源帧）场景 top-1 **17.6% → 87.5%**，登录类 **11/11**；污染集对照 29 帧 51.7% → 93.1%；产品配置单帧延迟 p50 **19.81ms** / p90 25.63ms（预算 200ms）；合成环境四类任务链仍 **4/4、0 条未达成**；全量回归 **1983 条 / 0 失败 / 退出码 0**。
+- **必须写明的限定**：12 张登录帧互为近重复（dHash ≤8 的对数 57/66），11/11 是**功能证据不是泛化证据**；按钮级召回仍不可测；NN 仍拒识标题屏（靠模板证据兜住）；daily_reward 与 chest_reward 语义重叠未解。
+- 新增可复用工具：`scripts/cut_real_template.py`（从真实帧裁模板并登记索引）；新增测试 11 条（登录锚点 7 + 命名空间语义 4）。
+- 安全口径不变：只读，0 次真实键鼠输入，未连游戏，未推 GitHub（真实模板素材按既有 .gitignore 策略留在本地，不入库）。
+- 阈值冻结口径更新为 `data/reports/round13/freeze_proposal_v2.json`（待用户确认）。
+- 下一轮候选：**F 真实素材采集（需用户配合，跨会话）** / **G9 真实渲染否决的其余界面（mail / sign_in / chest_reward / popup / network_error / story_complete / battle_victory）** / **G10 按钮级召回评测器**。
+
 ## 2026-12-10 round12 状态（最新）
 
 - 本轮：**帧级来源元数据（G5）**。状态文件：`data/reports/round12/round12_state.json`；六节报告：`data/reports/round12/report.md`；方案：`data/reports/round12/plan.md`。

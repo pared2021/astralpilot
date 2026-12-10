@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "mode": "astralpilot_round_state",
+  "round_id": "round13",
+  "generated_at": "2026-12-10T22:10:00+08:00",
+  "root": "D:\\xiix",
+  "status": "real_title_screen_supported",
+  "phase": "complete_local_commit_only",
+  "plan_gate": {
+    "passed": true,
+    "auto_selected": false,
+    "user_confirmed": false,
+    "selected": "G8 真实标题屏（登录界面）真实锚点 + 真实渲染否决口径修复",
+    "evidence": "data/reports/round13/plan.md"
+  },
+  "hypothesis": "干净集 17 帧里 12 帧是真实标题屏却必然判错，根因是素材缺口（login 节点只有 mock 锚点）+ 必需锚点按 AND 判定（真实渲染被一票否决），不是模型问题。",
+  "minimal_function": "给 login 接入真实模板锚点，并把必需锚点改成按命名空间分组判定；端到端必须把真实标题屏判成 login。",
+  "raw_materials": [
+    "data/real_frames/login_live_20261129/*.png",
+    "assets/templates/real/",
+    "assets/screens/screens.yaml",
+    "scripts/build_screen_graph.py",
+    "data/reports/round04/frozen_test_set.json"
+  ],
+  "success_criteria": [
+    "真实标题屏帧判成 login（端到端）",
+    "非登录真实帧不误判",
+    "产品配置单帧延迟 <=200ms",
+    "合成环境四类任务链仍 4/4",
+    "全量回归退出码 0"
+  ],
+  "failure_criteria": [
+    "模板在别的真实画面误命中",
+    "mock 环境任务链回归",
+    "把同会话近重复帧当成泛化证据"
+  ],
+  "implementation_files": [
+    "astralpilot/cognition/state.py",
+    "assets/screens/screens.yaml",
+    "scripts/build_screen_graph.py",
+    "scripts/cut_real_template.py",
+    "assets/templates/real/login/（本地素材，不入库）",
+    "tests/test_real_login_anchor.py",
+    "tests/test_required_anchor_namespaces.py"
+  ],
+  "measured_results": {
+    "root_cause": "login.required_anchors=[mock/login/title] 按 AND 判定 → 真实帧缺 mock 锚点 → veto:必需锚点缺失；模板命中 1.000 端到端仍判 unknown",
+    "fix": "必需锚点按命名空间分组（组内 AND、组间 OR），并把真实锚点登记进 login/map 的必需集合",
+    "clean_v2_eval_with_ocr": {
+      "manifest": "data/reports/round13/manifest_clean_v2.json",
+      "samples": 16,
+      "screen_top1": 0.875,
+      "login": "11/11",
+      "daily_training": "3/3",
+      "daily_reward": "0/2（判成 chest_reward，语义重叠未解）"
+    },
+    "clean_v1_for_contrast": {
+      "manifest": "data/reports/round04/manifest_clean.json",
+      "before": 0.176471,
+      "after": 0.882353,
+      "note": "v1 含模板来源帧（自证），只作对照，不作结论"
+    },
+    "contaminated_contrast": {
+      "manifest": "data/reports/round04/manifest_full.json",
+      "before": 0.517241,
+      "after": 0.931034,
+      "note": "污染集只作对照"
+    },
+    "product_policy_no_ocr": {
+      "screen_top1": 0.6875,
+      "note": "无 OCR 时 daily_training 3 帧落到 main_menu；login 11/11"
+    },
+    "template_level": {
+      "held_out_login_frames": 11,
+      "hit_rate": 1.0,
+      "min_score": 0.9997,
+      "negative_control_max_score_non_login_real_frames": 0.358,
+      "wrong_window_desktop_frames": "无命中"
+    },
+    "near_duplicate_caveat": {
+      "login_frames": 12,
+      "pairs_hamming_le_8": "57/66",
+      "min_hamming": 2,
+      "note": "登录帧互为近重复 → 11/11 是功能证据，不是跨会话泛化证据"
+    },
+    "latency_ms_product_policy": {
+      "p50": 19.81,
+      "p90": 25.63,
+      "max": 500.3,
+      "budget": 200,
+      "round04_for_contrast": { "p50": 19.97, "p90": 21.17 }
+    },
+    "latency_ms_forced_ocr_eval": { "p50": 1757.8, "p90": 2312.39 },
+    "nn_open_set_rejection": 0.909091,
+    "key_button_recall": null,
+    "key_button_recall_note": "按钮级真值仍为零，该指标依旧不可测；本轮只做到帧级锚点命中率",
+    "synthetic_task_chain": {
+      "environment": "synthetic",
+      "daily": "11/11",
+      "main_story": "5/5",
+      "chest": "3/3（287 步）",
+      "farming": "3/3（364 步）",
+      "passed": 4,
+      "unmet_total": 0,
+      "note": "合成环境，不等于真实游戏结果"
+    },
+    "gui_evidence": "data/reports/round13/first_screen_login.png（识别场景=login，可信度 1.000，命中框 2 个）",
+    "full_regression": {
+      "tests": 1983,
+      "passed": 1975,
+      "skipped": 8,
+      "failed": 0,
+      "errors": 0,
+      "seconds": 354.9,
+      "exit_code": 0,
+      "log": "data/reports/round13/full_regression.log",
+      "junit": "data/reports/round13/full_regression.junit.xml",
+      "note": "round12 的 1972 + 新增 11 条（登录锚点 7 + 命名空间语义 4）"
+    }
+  },
+  "known_limitations": [
+    "登录帧互为近重复 → login 命中率只是功能证据，跨会话泛化仍属 F 的采集范围",
+    "按钮级召回仍不可测（缺按钮级真值标注）",
+    "真实渲染被 mock 必需锚点否决的同类问题在 mail / sign_in / chest_reward / popup / network_error / story_complete / battle_victory 上依然存在",
+    "assets/screens/screens.yaml 与生成脚本存在既有漂移（OCR 关键词/排斥词），本轮只做 login/map 最小增量，生成物存证 screens_regenerated.yaml",
+    "真实模板素材按既有 .gitignore 策略（/assets/templates/real/）留在本地，不入库；克隆后需重建",
+    "NN 仍拒识标题屏（top1 unknown 0.80、OOD 0.8115），靠模板证据兜住",
+    "daily_reward 与 chest_reward 语义重叠未解",
+    "阈值冻结口径仍待用户确认（freeze_proposal_v2.json）"
+  ],
+  "safety": {
+    "mode": "learning_first_read_only",
+    "real_input_authorized": false,
+    "keyboard_mouse_input_sent": false,
+    "game_window_connected": false,
+    "note": "本轮只读：未连游戏、未采集、未发送任何输入；评测产物 input_controller_created=false / keyboard_mouse_input_sent=false / game_window_connected=false。"
+  },
+  "github_sync": {
+    "status": "pending",
+    "pushed": false,
+    "branch": "main",
+    "reason_not_pushed": "推送属外部可见动作，尚未取得用户确认；本地提交已就绪。"
+  },
+  "next_candidates": [
+    {
+      "id": "F",
+      "title": "真实素材采集（跨会话）",
+      "note": "需用户开着游戏配合：采新会话的登录/世界/地图帧，把 login 的 11/11 换成真正的跨会话证据；命令见 scripts/plan_real_capture.py"
+    },
+    {
+      "id": "G9",
+      "title": "真实渲染否决的其余界面",
+      "note": "mail / sign_in / chest_reward / popup / network_error / story_complete / battle_victory 仍只有 mock 必需锚点 → 真实画面必被否决；逐个补真实锚点"
+    },
+    {
+      "id": "G10",
+      "title": "按钮级召回评测器",
+      "note": "定义按钮级真值 schema + 召回计算 + 标注入口，让『关键按钮召回』从不可测变可测"
+    }
+  ],
+  "resume": {
+    "command": "/goal resume",
+    "first_action": "读 data/reports/round13/round13_state.json 与 data/reports/round13/freeze_proposal_v2.json；先确认阈值口径，再选 F / G9 / G10。"
+  }
+}

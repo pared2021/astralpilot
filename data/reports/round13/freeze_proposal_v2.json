@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "mode": "threshold_freeze_proposal_v2",
+  "generated_at": "2026-12-10T22:05:00+08:00",
+  "status": "awaiting_user_confirmation",
+  "supersedes": "data/reports/round04/freeze_proposal.json（v1 保留不动）",
+  "note": "目标提示词 §1：统计阈值是第一轮基线实测后由用户确认冻结。round13 补了真实标题屏锚点后基线变了，这里出 v2 供确认；round04 的 v1 产物不修改。",
+  "measurement_protocol": {
+    "clean_manifest": "data/reports/round13/manifest_clean_v2.json（round04 冻结集 v1 减去登录模板来源帧）",
+    "full_manifest": "data/reports/round04/manifest_full.json（污染集，仅作对照）",
+    "command": "python scripts/evaluate_real_samples.py --manifest data/reports/round13/manifest_clean_v2.json --out data/reports/round13/eval_clean_v2.json",
+    "rule": "干净集=从未进过训练语料且与真实训练图无感知近重复（汉明距离<=8），并额外排除模板裁剪来源帧",
+    "latency_rule": "产品真实配置（bootstrap.build_perception）+ 不强制 OCR；评测模式强制 OCR 的数字单列",
+    "caveat": "12 张登录帧互为近重复（dHash 汉明 <=8 的对数 57/66），login 命中率只是功能证据，不能当跨会话泛化证据"
+  },
+  "measured_baseline_clean_v2": {
+    "samples": 16,
+    "screen_top1_eval_with_ocr": 0.875,
+    "screen_top1_product_policy_no_ocr": 0.6875,
+    "per_class": {
+      "login": {
+        "samples": 11,
+        "top1": 11,
+        "rate": 1
+      },
+      "daily_training": {
+        "samples": 3,
+        "top1": 3,
+        "rate": 1
+      },
+      "daily_reward": {
+        "samples": 2,
+        "top1": 0,
+        "rate": 0,
+        "predicted_as": "chest_reward"
+      }
+    },
+    "screen_top1_contaminated_for_contrast": 0.931034,
+    "anchor_level_recall_on_login": 1,
+    "anchor_level_recall_note": "登录类 11/11 帧至少命中 1 个真实锚点；这不是『关键按钮召回』——按钮级标注仍为零，该指标依旧不可测",
+    "key_button_recall": null,
+    "key_button_recall_note": "分母仍为 0：没有按钮级真值标注，本轮未新增标注环节",
+    "nn_open_set_rejection": 0.909091,
+    "nn_supported_top1_accuracy": 0,
+    "nn_ece": 0.546758,
+    "latency_ms_product_policy": {
+      "p50": 19.81,
+      "p90": 25.63,
+      "max": 500.3,
+      "budget": 200
+    },
+    "latency_ms_forced_ocr_eval": {
+      "p50": 1757.8,
+      "p90": 2312.39
+    }
+  },
+  "delta_vs_v1": {
+    "screen_top1": "0.176 → 0.875（v2 口径；v1 同口径 0.176 → 0.882）",
+    "why": "12/16 帧是真实标题屏，此前因 login 节点只有 mock 锚点而被『必需锚点缺失』一票否决；本轮补真实锚点 + 必需锚点按命名空间分组后全部命中",
+    "latency": "产品配置 p50 19.97 → 19.81ms（p90 21.17 → 25.63ms，噪声量级，仍在 200ms 预算内）",
+    "reject": "NN 开集拒识 91.67% → 90.91%（样本基数 12 → 11，比例基本不变，仍低于 99% 目标）"
+  },
+  "proposed_thresholds": {
+    "note": "三档：当前实测基线（守护回归）/ 过渡目标（一轮可达）/ 目标值（目标提示词建议值）",
+    "screen_top1": {
+      "baseline": 0.875,
+      "transition": 0.875,
+      "target": 0.95,
+      "gate": "0.875 已是 v2 干净集实测值；到 0.95 需要 daily_reward 与 chest_reward 的语义拆分 + 更多带标签真实帧",
+      "caveat": "login 类 11/11 含近重复帧；按类别加权后的总体值会随新采集下降，别把 0.875 当作泛化水平"
+    },
+    "key_anchor_recall": {
+      "baseline": null,
+      "transition": null,
+      "target": 0.99,
+      "gate": "阻塞：需要按钮级真值标注 + 按钮级召回评测器；本轮只把登录类做到了『帧级锚点命中率 11/11』这一层"
+    },
+    "unknown_reject": {
+      "baseline": 0.909091,
+      "transition": 0.9,
+      "target": 0.99,
+      "gate": "NN 层开集拒识仍 ~91%；融合层在非游戏画面上拒识正确（round11 实测），但 99% 需要重新标定 OOD 阈值并扩大拒识样本"
+    },
+    "frame_latency_ms": {
+      "baseline": 20,
+      "transition": 100,
+      "target": 200,
+      "gate": "产品配置已达标；验收口径必须写明『不强制 OCR』，否则评测模式会把预算打穿 ~80 倍"
+    }
+  },
+  "blocking_inputs_needing_user": [
+    "真实素材与按钮级标注：需要开着《崩坏：星穹铁道》按 scripts/plan_real_capture.py 的清单采集",
+    "阈值冻结口径：采纳本 v2 三档 / 直接冻结建议值 / 暂不冻结",
+    "GitHub 推送确认：本地 16 个提交待推送"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "template_id": "real/login/icon_update_real",
+  "screen_id": "login",
+  "rect": [
+    1811,
+    150,
+    37,
+    36
+  ],
+  "kind": "icon",
+  "label": "更新",
+  "text": "",
+  "threshold": 0.9,
+  "search": 30,
+  "path": "D:\\xiix\\assets\\templates\\real\\login\\icon_update_real_1796909651275590500.png",
+  "sha256": "e8a2b4b141934e6446342ae5423bfd3625d73c2656853eef960d0a3e576e9270",
+  "source_image": "D:\\xiix\\data\\real_frames\\login_live_20261129\\frame_00_initial.png",
+  "source_sha256": "d85b22c06f70cf20bb9c46904ee06154caa02041e58108b641e700e1fdc24680"
+}

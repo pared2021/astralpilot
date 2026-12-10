@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "mode": "real_capture_plan",
-  "generated_at": "2026-12-10T12:46:59.700775+00:00",
+  "generated_at": "2026-12-10T13:51:39.616793+00:00",
   "summary": {
     "screens_total": 27,
-    "screens_needing_capture": 25,
-    "screens_with_real_anchor": 4,
+    "screens_needing_capture": 24,
+    "screens_with_real_anchor": 5,
     "screens_with_real_frames": 7,
-    "real_template_files_total": 25,
+    "real_template_files_total": 27,
     "captured_frames_total": 29
   },
   "rows": [
@@ -852,28 +852,36 @@
       "anchors": [
         "mock/login/title",
         "mock/login/btn_start",
-        "mock/login/text_ver"
+        "mock/login/text_ver",
+        "real/login/icon_update_real",
+        "real/login/icon_logout_real"
       ],
       "mock_anchors": [
         "mock/login/title",
         "mock/login/btn_start",
         "mock/login/text_ver"
       ],
-      "real_anchors": [],
+      "real_anchors": [
+        "real/login/icon_update_real",
+        "real/login/icon_logout_real"
+      ],
       "keywords": [
         "星穹铁道",
         "开始游戏"
       ],
-      "real_template_files": [],
-      "real_template_count": 0,
+      "real_template_files": [
+        "icon_logout_real_1796909651783131200.png",
+        "icon_update_real_1796909651275590500.png"
+      ],
+      "real_template_count": 2,
       "captured_frames": 12,
       "captured_sessions": [
         "login_live_20261129"
       ],
       "in_task_chain": false,
       "priority": "P1-评测集",
-      "needs_capture": true,
-      "reason": "界面图里没有 real 锚点（只有 mock 合成锚点）",
+      "needs_capture": false,
+      "reason": "",
       "suggested_anchor_slots": [
         "login/title",
         "login/btn_start",
@@ -1133,10 +1141,6 @@
       {
         "label": "task_menu",
         "note": "任务｜需要真实锚点与帧（建议 5 帧）｜参考槽位：无"
-      },
-      {
-        "label": "login",
-        "note": "登录界面｜需要真实锚点与帧（建议 5 帧）｜参考槽位：login/title、login/btn_start、login/text_ver"
       },
       {
         "label": "esc_menu",

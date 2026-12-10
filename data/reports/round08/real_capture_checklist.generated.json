@@ -74,10 +74,6 @@
       "note": "任务｜需要真实锚点与帧（建议 5 帧）｜参考槽位：无"
     },
     {
-      "label": "login",
-      "note": "登录界面｜需要真实锚点与帧（建议 5 帧）｜参考槽位：login/title、login/btn_start、login/text_ver"
-    },
-    {
       "label": "esc_menu",
       "note": "ESC菜单｜需要真实锚点与帧（建议 5 帧）｜参考槽位：esc_menu/item_settings、esc_menu/item_gallery、esc_menu/item_exit、esc_menu/panel_char、esc_menu/text_char、esc_menu/btn_back"
     },

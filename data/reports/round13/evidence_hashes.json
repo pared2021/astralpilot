@@ -1,0 +1,36 @@
+{
+  "generated_at": "2026-12-10T13:56:49.305256+00:00",
+  "algorithm": "SHA-256",
+  "files": {
+    "astralpilot/cognition/state.py": "c0f60e70d5b1a8e1fb56aa9f25792c9fd5cf90ad82dc4c3288c07cc114462a3c",
+    "scripts/build_screen_graph.py": "fda6690d410a9ad651033805f00ec5c52a4ec6eb1a7646ff34229e8f119319d3",
+    "scripts/cut_real_template.py": "39d9229b7731148bccd37ae589c0cf3a5bd8e6c7ff33dee9f8eadb38846a65aa",
+    "assets/screens/screens.yaml": "6217229ada4ec98779213b9d719614d0a5d9d8f44a628cf6a1c725b872e48b6c",
+    "assets/templates/thresholds.yaml": "3cf458b0d9f25d5fbeceff6b333e57164c7bcab1bcfb25710e5853921dae8298",
+    "tests/test_real_login_anchor.py": "cc0060008b88cfee2fb03031594bd716e92a7b8de6b1c9eff5808c23dd99a49e",
+    "tests/test_required_anchor_namespaces.py": "ed22c85140485d3980321c34d078a6512438fd0a08f921a911aad04bb24dd39a",
+    "data/reports/round13/plan.md": "d4b2cf0e8864cef6aa0d1c55260c43341f73af1340390224103618958bc68c30",
+    "data/reports/round13/report.md": "bea64c612043d09be8875ad15d055f78a385a7239fc7ec0bed0eda2963aed19e",
+    "data/reports/round13/round13_state.json": "c2341f19980c635117e8463820d435ac5decb4bbcf94542e341ed59ed53fb2b3",
+    "data/reports/round13/manifest_clean_v2.json": "f3a2dcfa42223748b7029fc93dbe1b5551e11183a711fc22cedf2ea27bde8dd0",
+    "data/reports/round13/eval_clean_v2.json": "0ea139e65314123fac55f70f0a69d1dd79c18784bcd4dd7a4d6fff86d0c38e7d",
+    "data/reports/round13/eval_clean_v1_after_g8.json": "479abfbce98293a255d54f57d731067acc85452368bf14b147233e7d2e62c6c7",
+    "data/reports/round13/eval_full_after_g8.json": "5b532b45d49c3f22a1c9801f6ef4951c0444ea5e12c5c4eab551a21fb0c099ad",
+    "data/reports/round13/bootstrap_policy_latency.json": "e88a516b122649d893d65b11ca388baa1cc6e46511b8b69b69ad4ad1da120a64",
+    "data/reports/round13/product_policy_latency.json": "b60c6e54d0098fe1f6113f4caab277e1cdac13fa0ad89c95d6090cc5ac42a5ad",
+    "data/reports/round13/freeze_proposal_v2.json": "ff0eebec017d223eb23e290a0637823e6717b9430fc6948c481ba7f5d12cd0e3",
+    "data/reports/round13/screens_regenerated.yaml": "01bee0c94e76e09ba184df10ac07db86f18157dddb36170762fe494bd8a81d07",
+    "data/reports/round13/task_dryrun_results.json": "741942cc3c4197255b32da0bdc05cc8d7c55ec8b87de0336032e6b521409204b",
+    "data/reports/round13/_probe_login.json": "d6c44e48873ff487a8bc141e356c46dec67f06e7aa4819891c0f8b24ad439bb9",
+    "data/reports/round13/_probe_crops.json": "0df7fa8509bf6e0a2cd1014c3efed1b310735d920ba2320f5223cd7360baf2af",
+    "data/reports/round13/first_screen_login.png": "534a3b0031e93abe544018f54097c16c3c6096392d241582d17274803b5b559d",
+    "data/reports/round13/full_regression.log": "f8ae29cac2f402345e516f4867410a18730d4e7de84e3f073d2b92d12a0e22b6",
+    "data/reports/round13/full_regression.junit.xml": "f26dfc62ebb06a2c86ab6ebe4ad7b3748d5574edb1f483f3f2ce9b41c34690a7"
+  },
+  "local_only_assets": {
+    "assets/templates/real/index.yaml": "e3d2407ced56a9bd2619ecfe5c87f9ecf51baafe222119d84e001542636b724d",
+    "assets/templates/real/login/icon_update_real_1796909651275590500.png": "e8a2b4b141934e6446342ae5423bfd3625d73c2656853eef960d0a3e576e9270",
+    "assets/templates/real/login/icon_logout_real_1796909651783131200.png": "433fed9d2907ec5fc2fdb45459e634ce0d66e5e1a365f1ddb0967a3db635c8c5"
+  },
+  "local_only_note": "真实模板 PNG 与索引按既有 .gitignore 策略留在本地（不入库）；克隆后需按 scripts/cut_real_template.py 与采集清单重建"
+}

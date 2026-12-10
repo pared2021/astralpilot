@@ -16,7 +16,7 @@
       "message": "完成 11/11 个子目标",
       "steps_done": 9,
       "steps_total": 11,
-      "elapsed_ms": 60741.9,
+      "elapsed_ms": 92219.2,
       "conditions": [
         {
           "key": "signed_in",
@@ -59,7 +59,7 @@
         "q_updates": 48,
         "oracle_reward": 22.8
       },
-      "wall_seconds": 60.86
+      "wall_seconds": 92.58
     },
     {
       "task_id": "main_story",
@@ -71,7 +71,7 @@
       "message": "完成 5/5 个子目标",
       "steps_done": 3,
       "steps_total": 5,
-      "elapsed_ms": 24543.4,
+      "elapsed_ms": 29347.7,
       "conditions": [
         {
           "key": "dialog_steps",
@@ -100,7 +100,7 @@
         "q_updates": 86,
         "oracle_reward": 63.2
       },
-      "wall_seconds": 24.66
+      "wall_seconds": 29.65
     },
     {
       "task_id": "chest",
@@ -112,7 +112,7 @@
       "message": "完成 3/3 个子目标",
       "steps_done": 1,
       "steps_total": 3,
-      "elapsed_ms": 56480.5,
+      "elapsed_ms": 54650.9,
       "conditions": [
         {
           "key": "chests_opened",
@@ -136,7 +136,7 @@
         "q_updates": 286,
         "oracle_reward": 119.2
       },
-      "wall_seconds": 56.72
+      "wall_seconds": 55.02
     },
     {
       "task_id": "farming",
@@ -148,7 +148,7 @@
       "message": "完成 3/3 个子目标",
       "steps_done": 1,
       "steps_total": 3,
-      "elapsed_ms": 65062.6,
+      "elapsed_ms": 69011.0,
       "conditions": [
         {
           "key": "kills",
@@ -167,7 +167,7 @@
       "verdict": "通过",
       "verdict_ok": true,
       "metrics": {
-        "minutes": 1.08,
+        "minutes": 1.15,
         "battles": 45,
         "kills": 6,
         "harvests": 9,
@@ -178,7 +178,7 @@
         "q_updates": 363,
         "oracle_reward": 39.4
       },
-      "wall_seconds": 65.16
+      "wall_seconds": 69.11
     }
   ],
   "summary": {

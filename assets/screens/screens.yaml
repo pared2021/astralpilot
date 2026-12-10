@@ -10,6 +10,8 @@ screens:
       mock/login/title: 1.0
       mock/login/btn_start: 0.95
       mock/login/text_ver: 0.8
+      real/login/icon_update_real: 1.0
+      real/login/icon_logout_real: 1.0
     keywords:
     - 星穹铁道
     - 开始游戏
@@ -58,6 +60,7 @@ screens:
     exclude_templates: []
     required_anchors:
     - mock/login/title
+    - real/login/icon_update_real
   loading:
     cn_name: 加载界面
     anchors:
@@ -1244,6 +1247,7 @@ screens:
     exclude_templates: []
     required_anchors:
     - mock/map/title
+    - real/map/title_real
   chest_reward:
     cn_name: 宝箱开启结算
     anchors:

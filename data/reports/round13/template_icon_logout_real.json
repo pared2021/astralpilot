@@ -1,0 +1,19 @@
+{
+  "template_id": "real/login/icon_logout_real",
+  "screen_id": "login",
+  "rect": [
+    1811,
+    353,
+    34,
+    20
+  ],
+  "kind": "icon",
+  "label": "登出",
+  "text": "",
+  "threshold": 0.9,
+  "search": 30,
+  "path": "D:\\xiix\\assets\\templates\\real\\login\\icon_logout_real_1796909651783131200.png",
+  "sha256": "433fed9d2907ec5fc2fdb45459e634ce0d66e5e1a365f1ddb0967a3db635c8c5",
+  "source_image": "D:\\xiix\\data\\real_frames\\login_live_20261129\\frame_00_initial.png",
+  "source_sha256": "d85b22c06f70cf20bb9c46904ee06154caa02041e58108b641e700e1fdc24680"
+}

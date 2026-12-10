@@ -71,6 +71,22 @@ class ScoreBreakdown:
     evidence: list[str] = field(default_factory=list)
 
 
+def _required_anchors_satisfied(required: list[str], tpl_by_id: dict[str, list[TemplateHit]]) -> bool:
+    """必需锚点按**命名空间分组**判定：组内全中即满足，组间任一组满足即可。
+
+    为什么改口径：同一个界面在 mock 渲染与真实渲染下的锚点不是同一个模板
+    （mock/login/title vs real/login/icon_update_real）。旧口径是"所有必需锚点都要中"，
+    于是**真实画面必然被"必需锚点缺失"一票否决**（G8 实测：模板命中 1.000 仍判 unknown）。
+    单命名空间的节点行为与旧口径完全一致（只有一组，组内仍是 AND）。
+    """
+    if not required:
+        return True
+    groups: dict[str, list[str]] = {}
+    for tid in required:
+        groups.setdefault(tid.split("/", 1)[0], []).append(tid)
+    return any(all(tid in tpl_by_id for tid in tids) for tids in groups.values())
+
+
 class StateEstimator:
     def __init__(self, graph: ScreenGraph, config: FusionConfig | None = None) -> None:
         self.graph = graph
@@ -148,17 +164,15 @@ class StateEstimator:
             anchors = node.anchor_ids()
             if anchors:
                 hit_scores: list[float] = []
-                required_ok = True
                 for tid in anchors:
                     hits = tpl_by_id.get(tid)
                     if not hits:
-                        if tid in node.required_anchors:
-                            required_ok = False
                         continue
                     w = float(node.anchors.get(tid, 1.0))
                     s = min(hits[0].score, self.cfg.anchor_score_cap) * w
                     hit_scores.append(s)
                     b.evidence.append(f"tpl:{tid.split('/')[-1]}={hits[0].score:.3f}*{w:.2f}")
+                required_ok = _required_anchors_satisfied(node.required_anchors, tpl_by_id)
                 if required_ok and len(hit_scores) >= max(1, node.min_anchors):
                     # 用 top-2 之和而非全部之和，避免"锚点多的界面天然占优"
                     top = sorted(hit_scores, reverse=True)[:2]
