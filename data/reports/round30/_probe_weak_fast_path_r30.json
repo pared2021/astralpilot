@@ -1,0 +1,2961 @@
+{
+  "mode": "real_frame_no_ocr_matrix",
+  "policy": "bootstrap.build_perception 默认预算（不强制 OCR）",
+  "frames": [
+    {
+      "label": "esc_menu",
+      "name": "cl_state.png",
+      "screen_id": "esc_menu",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 928.29,
+        "template": 40.79,
+        "total": 969.1
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "esc_menu",
+      "name": "cl_tmp.png",
+      "screen_id": "esc_menu",
+      "known": true,
+      "confidence": 0.9993,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 12.36,
+        "template": 17.57,
+        "total": 29.96
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "map",
+      "name": "current_state.png",
+      "screen_id": "map",
+      "known": true,
+      "confidence": 0.8749,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 12.77,
+        "template": 23.23,
+        "total": 36.01
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "travel_stories",
+      "name": "current_state2.png",
+      "screen_id": "travel_stories",
+      "known": true,
+      "confidence": 0.9833,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 15.16,
+        "template": 17.46,
+        "total": 32.64
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "esc_menu",
+      "name": "current_state3.png",
+      "screen_id": "esc_menu",
+      "known": true,
+      "confidence": 0.9992,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 27.81,
+        "template": 26.69,
+        "total": 54.52
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "travel_stories",
+      "name": "current_state_probe.png",
+      "screen_id": "world",
+      "known": false,
+      "confidence": 0.3733,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 27.14,
+        "template": 28.35,
+        "total": 55.51
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "daily_training",
+      "name": "d2_00.png",
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 0.9995,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 20.92,
+        "template": 30.43,
+        "total": 51.37
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "daily_training",
+      "name": "d2_01.png",
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 0.9995,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 23.79,
+        "template": 22.43,
+        "total": 46.23
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "daily_training",
+      "name": "d2_02.png",
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 0.9995,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 19.94,
+        "template": 20.29,
+        "total": 40.24
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "daily_training",
+      "name": "d2_03.png",
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 0.9995,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 17.19,
+        "template": 20.15,
+        "total": 37.35
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "daily_training",
+      "name": "d2_04.png",
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 0.9995,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 15.74,
+        "template": 20.52,
+        "total": 36.27
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "daily_training",
+      "name": "d2_tmp.png",
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 0.9995,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 14.28,
+        "template": 14.93,
+        "total": 29.22
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "dg_01_phone.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9651,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 14.12,
+        "template": 23.43,
+        "total": 37.55
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "daily_training",
+      "name": "dg_02_base.png",
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 21.56,
+        "template": 26.62,
+        "total": 48.19
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "daily_training",
+      "name": "dg_03_drag1.png",
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 22.11,
+        "template": 24.42,
+        "total": 46.55
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "daily_training",
+      "name": "dg_04_drag2.png",
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 24.51,
+        "template": 27.28,
+        "total": 51.8
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "dp_01_phone.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 23.36,
+        "template": 27.99,
+        "total": 51.35
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "dp_02_assign.png",
+      "screen_id": "main_menu",
+      "known": false,
+      "confidence": 0.5598,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 23.19,
+        "template": 23.12,
+        "total": 46.32
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "daily_training",
+      "name": "dr_00_guide.png",
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 0.9971,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 18.0,
+        "template": 22.35,
+        "total": 40.36
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "dr_01_phone.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 19.93,
+        "template": 19.16,
+        "total": 39.11
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "daily_training",
+      "name": "dr_01_reward.png",
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 0.9971,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 16.85,
+        "template": 18.82,
+        "total": 35.69
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "daily_training",
+      "name": "dr_02_after.png",
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 0.9971,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 15.69,
+        "template": 16.64,
+        "total": 32.35
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "daily_training",
+      "name": "dr_02_daily.png",
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 10.57,
+        "template": 18.21,
+        "total": 28.8
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "daily_training",
+      "name": "dr_claim_200.png",
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 14.58,
+        "template": 16.5,
+        "total": 31.09
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "daily_training",
+      "name": "dr_claim_300.png",
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 10.86,
+        "template": 13.3,
+        "total": 24.17
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "daily_training",
+      "name": "dr_claim_400.png",
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 11.09,
+        "template": 15.42,
+        "total": 26.52
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "daily_training",
+      "name": "dr_claim_500.png",
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 11.5,
+        "template": 15.68,
+        "total": 27.2
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "daily_training",
+      "name": "dr_tmp.png",
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 0.9971,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 14.12,
+        "template": 16.25,
+        "total": 30.38
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "esc_menu",
+      "name": "dt_00.png",
+      "screen_id": "esc_menu",
+      "known": true,
+      "confidence": 0.9999,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 14.1,
+        "template": 21.43,
+        "total": 35.54
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "dt_00_after_close.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9673,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 20.38,
+        "template": 21.63,
+        "total": 42.03
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "esc_menu",
+      "name": "dt_01.png",
+      "screen_id": "esc_menu",
+      "known": true,
+      "confidence": 0.9997,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 22.51,
+        "template": 26.38,
+        "total": 48.9
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "esc_menu",
+      "name": "dt_02.png",
+      "screen_id": "esc_menu",
+      "known": true,
+      "confidence": 0.9998,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 23.46,
+        "template": 30.43,
+        "total": 53.91
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "esc_menu",
+      "name": "dt_03.png",
+      "screen_id": "esc_menu",
+      "known": true,
+      "confidence": 0.9997,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 23.18,
+        "template": 25.6,
+        "total": 48.79
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "task_menu",
+      "name": "dtab_00.png",
+      "screen_id": "task_menu",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 20.1,
+        "template": 13.7,
+        "total": 33.81
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "task_menu",
+      "name": "dtab_01.png",
+      "screen_id": "task_menu",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 19.99,
+        "template": 12.14,
+        "total": 32.15
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "task_menu",
+      "name": "dtab_02.png",
+      "screen_id": "task_menu",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 14.77,
+        "template": 12.36,
+        "total": 27.14
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "task_menu",
+      "name": "dtab_03.png",
+      "screen_id": "task_menu",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 22.08,
+        "template": 27.35,
+        "total": 49.44
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "task_menu",
+      "name": "dtab_04.png",
+      "screen_id": "task_menu",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 24.77,
+        "template": 32.43,
+        "total": 57.2
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "esc_menu",
+      "name": "dtcl_00.png",
+      "screen_id": "esc_menu",
+      "known": true,
+      "confidence": 0.9995,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 23.06,
+        "template": 30.98,
+        "total": 54.06
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "esc_menu",
+      "name": "dtcl_01.png",
+      "screen_id": "esc_menu",
+      "known": true,
+      "confidence": 0.9952,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 23.12,
+        "template": 29.48,
+        "total": 52.61
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "esc_menu",
+      "name": "dtcl_02.png",
+      "screen_id": "esc_menu",
+      "known": true,
+      "confidence": 0.9997,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 28.94,
+        "template": 25.47,
+        "total": 54.42
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "esc_menu",
+      "name": "dtcl_03.png",
+      "screen_id": "esc_menu",
+      "known": true,
+      "confidence": 0.9993,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 20.18,
+        "template": 30.77,
+        "total": 50.96
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "dv_01_phone.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 18.29,
+        "template": 21.52,
+        "total": 39.82
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "daily_training",
+      "name": "dv_02_guide.png",
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 14.8,
+        "template": 19.04,
+        "total": 33.85
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "daily_training",
+      "name": "dv_03_daily_a.png",
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 16.6,
+        "template": 14.51,
+        "total": 31.13
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "daily_training",
+      "name": "dv_04_daily_b.png",
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 16.19,
+        "template": 13.86,
+        "total": 30.06
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "daily_training",
+      "name": "dv_05_daily_c.png",
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 14.56,
+        "template": 14.65,
+        "total": 29.23
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "map",
+      "name": "enav_0.png",
+      "screen_id": "map",
+      "known": true,
+      "confidence": 0.8668,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 16.4,
+        "template": 14.69,
+        "total": 31.11
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "enav_2.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9672,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 13.86,
+        "template": 17.69,
+        "total": 31.57
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "enav_4.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9672,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 18.74,
+        "template": 15.0,
+        "total": 33.75
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "travel_stories",
+      "name": "event_00.png",
+      "screen_id": "travel_stories",
+      "known": true,
+      "confidence": 0.982,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 15.71,
+        "template": 23.35,
+        "total": 39.07
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "travel_stories",
+      "name": "event_01.png",
+      "screen_id": "travel_stories",
+      "known": true,
+      "confidence": 0.9829,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 14.49,
+        "template": 19.64,
+        "total": 34.14
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "travel_stories",
+      "name": "event_02.png",
+      "screen_id": "travel_stories",
+      "known": true,
+      "confidence": 0.9797,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 26.65,
+        "template": 27.12,
+        "total": 53.79
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "travel_stories",
+      "name": "event_03.png",
+      "screen_id": "travel_stories",
+      "known": true,
+      "confidence": 0.9823,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 20.38,
+        "template": 26.66,
+        "total": 47.06
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "travel_stories",
+      "name": "event_04.png",
+      "screen_id": "travel_stories",
+      "known": true,
+      "confidence": 0.9838,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 25.58,
+        "template": 22.52,
+        "total": 48.12
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "travel_stories",
+      "name": "event_05.png",
+      "screen_id": "travel_stories",
+      "known": true,
+      "confidence": 0.9796,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 20.87,
+        "template": 25.4,
+        "total": 46.28
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "task_menu",
+      "name": "frame_12_world_initial.png",
+      "screen_id": "unknown",
+      "known": false,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 21.89,
+        "template": 28.65,
+        "total": 50.56
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "dialog",
+      "name": "frame_13_world_fg.png",
+      "screen_id": "world",
+      "known": false,
+      "confidence": 0.4863,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 14.6,
+        "template": 20.92,
+        "total": 35.53
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "dialog",
+      "name": "frame_14_before_esc.png",
+      "screen_id": "world",
+      "known": false,
+      "confidence": 0.4584,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 16.63,
+        "template": 19.46,
+        "total": 36.12
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "dialog",
+      "name": "frame_15_phone_menu.png",
+      "screen_id": "unknown",
+      "known": false,
+      "confidence": 0.412,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 13.33,
+        "template": 16.47,
+        "total": 29.81
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "dialog",
+      "name": "frame_16_after_esc_close.png",
+      "screen_id": "unknown",
+      "known": false,
+      "confidence": 0.4276,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 17.53,
+        "template": 23.17,
+        "total": 40.71
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "dialog",
+      "name": "frame_17_before_dinput_esc.png",
+      "screen_id": "unknown",
+      "known": false,
+      "confidence": 0.4091,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 23.15,
+        "template": 30.58,
+        "total": 53.74
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "dialog",
+      "name": "frame_18_dinput_phone.png",
+      "screen_id": "unknown",
+      "known": false,
+      "confidence": 0.3874,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 22.3,
+        "template": 28.51,
+        "total": 50.82
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "dialog",
+      "name": "frame_19_before_minimap.png",
+      "screen_id": "world",
+      "known": false,
+      "confidence": 0.467,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 24.43,
+        "template": 30.6,
+        "total": 55.04
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "dialog",
+      "name": "frame_20_after_minimap.png",
+      "screen_id": "unknown",
+      "known": false,
+      "confidence": 0.4433,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 25.89,
+        "template": 28.25,
+        "total": 54.15
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "dialog",
+      "name": "frame_21_before_peer_esc.png",
+      "screen_id": "unknown",
+      "known": false,
+      "confidence": 0.4033,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 13.17,
+        "template": 14.8,
+        "total": 27.99
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "dialog",
+      "name": "frame_22_peer_phone.png",
+      "screen_id": "unknown",
+      "known": false,
+      "confidence": 0.3998,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 11.89,
+        "template": 14.24,
+        "total": 26.14
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "dialog",
+      "name": "frame_23_before_pyauto_click.png",
+      "screen_id": "unknown",
+      "known": false,
+      "confidence": 0.4445,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 15.32,
+        "template": 16.15,
+        "total": 31.48
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "dialog",
+      "name": "frame_24_after_pyauto_click.png",
+      "screen_id": "unknown",
+      "known": false,
+      "confidence": 0.4012,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 10.8,
+        "template": 12.41,
+        "total": 23.22
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "dialog",
+      "name": "frame_25_before_scancode_esc.png",
+      "screen_id": "unknown",
+      "known": false,
+      "confidence": 0.3972,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 15.34,
+        "template": 18.36,
+        "total": 33.71
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "dialog",
+      "name": "frame_26_scancode_phone.png",
+      "screen_id": "unknown",
+      "known": false,
+      "confidence": 0.361,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 13.84,
+        "template": 22.87,
+        "total": 36.71
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "dialog",
+      "name": "frame_27_before_fixed_esc.png",
+      "screen_id": "unknown",
+      "known": false,
+      "confidence": 0.4306,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 27.72,
+        "template": 34.28,
+        "total": 62.02
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "dialog",
+      "name": "frame_28_fixed_phone.png",
+      "screen_id": "unknown",
+      "known": false,
+      "confidence": 0.3883,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 23.12,
+        "template": 33.37,
+        "total": 56.5
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "dialog",
+      "name": "frame_29_before_m.png",
+      "screen_id": "unknown",
+      "known": false,
+      "confidence": 0.3918,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 23.32,
+        "template": 26.08,
+        "total": 49.4
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "dialog",
+      "name": "frame_30_after_m.png",
+      "screen_id": "unknown",
+      "known": false,
+      "confidence": 0.4341,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 17.7,
+        "template": 17.72,
+        "total": 35.44
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "dialog",
+      "name": "frame_31_before_f.png",
+      "screen_id": "unknown",
+      "known": false,
+      "confidence": 0.3892,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 12.89,
+        "template": 14.41,
+        "total": 27.32
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "dialog",
+      "name": "frame_32_after_f.png",
+      "screen_id": "unknown",
+      "known": false,
+      "confidence": 0.3597,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 11.33,
+        "template": 15.12,
+        "total": 26.45
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "dialog",
+      "name": "frame_33_before_elevated_f.png",
+      "screen_id": "unknown",
+      "known": false,
+      "confidence": 0.4308,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 17.17,
+        "template": 28.59,
+        "total": 45.77
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "login",
+      "name": "frame_34_after_elevated_f.png",
+      "screen_id": "world",
+      "known": true,
+      "confidence": 0.8263,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 17.69,
+        "template": 24.85,
+        "total": 42.55
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "dialog",
+      "name": "frame_35_world_after_close.png",
+      "screen_id": "world",
+      "known": false,
+      "confidence": 0.4836,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 19.78,
+        "template": 36.73,
+        "total": 56.53
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "frame_36_phone_menu.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9555,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 29.43,
+        "template": 33.38,
+        "total": 62.82
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "mail",
+      "name": "frame_37_mail_list.png",
+      "screen_id": "mail",
+      "known": true,
+      "confidence": 0.9979,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 21.67,
+        "template": 29.41,
+        "total": 51.08
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "mail",
+      "name": "frame_38_mail_scroll.png",
+      "screen_id": "mail",
+      "known": true,
+      "confidence": 0.9986,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 14.41,
+        "template": 18.45,
+        "total": 32.87
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "mail",
+      "name": "frame_39_mail_scroll2.png",
+      "screen_id": "mail",
+      "known": true,
+      "confidence": 0.9991,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 15.28,
+        "template": 18.31,
+        "total": 33.6
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "mail",
+      "name": "frame_40_mail_open.png",
+      "screen_id": "mail",
+      "known": true,
+      "confidence": 0.9994,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 13.04,
+        "template": 16.76,
+        "total": 29.81
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "frame_44_map_default.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9642,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 15.74,
+        "template": 16.18,
+        "total": 31.94
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "frame_45_map_tab2.png",
+      "screen_id": "main_menu",
+      "known": false,
+      "confidence": 0.5526,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 12.38,
+        "template": 12.12,
+        "total": 24.51
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "frame_46_map_tab3.png",
+      "screen_id": "main_menu",
+      "known": false,
+      "confidence": 0.5543,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 16.5,
+        "template": 16.96,
+        "total": 33.48
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "frame_47_map_zoom.png",
+      "screen_id": "main_menu",
+      "known": false,
+      "confidence": 0.5486,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 25.39,
+        "template": 17.52,
+        "total": 42.93
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "frame_50_world_burst.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9642,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 22.9,
+        "template": 34.57,
+        "total": 57.49
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "frame_51_world_burst.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9642,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 25.34,
+        "template": 28.32,
+        "total": 53.67
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "frame_52_world_burst.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9642,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 21.16,
+        "template": 25.94,
+        "total": 47.12
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "frame_53_world_burst.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9642,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 18.16,
+        "template": 22.52,
+        "total": 40.68
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "frame_54_world_burst.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9642,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 18.43,
+        "template": 20.85,
+        "total": 39.29
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "frame_55_world_burst.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9642,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 12.13,
+        "template": 14.16,
+        "total": 26.3
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "frame_56_world_burst.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9642,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 14.08,
+        "template": 14.87,
+        "total": 28.96
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "frame_57_world_burst.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9642,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 27.52,
+        "template": 27.24,
+        "total": 54.78
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "frame_58_world_burst.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9642,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 22.56,
+        "template": 29.33,
+        "total": 51.9
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "frame_59_world_burst.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9642,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 17.12,
+        "template": 30.82,
+        "total": 47.96
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "frame_70_world_angle.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9673,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 24.85,
+        "template": 29.4,
+        "total": 54.26
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "frame_710_world_angle.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9672,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 23.06,
+        "template": 19.69,
+        "total": 42.76
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "frame_711_world_angle.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9672,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 11.97,
+        "template": 18.85,
+        "total": 30.84
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "frame_71_world_angle.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9673,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 11.67,
+        "template": 15.98,
+        "total": 27.67
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "frame_72_world_angle.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9672,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 15.68,
+        "template": 18.26,
+        "total": 33.95
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "frame_73_world_angle.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9672,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 14.78,
+        "template": 17.36,
+        "total": 32.16
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "frame_74_world_angle.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9672,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 14.48,
+        "template": 16.88,
+        "total": 31.38
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "frame_75_world_angle.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9672,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 15.62,
+        "template": 18.01,
+        "total": 33.64
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "frame_76_world_angle.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9672,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 13.14,
+        "template": 20.52,
+        "total": 33.67
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "frame_77_world_angle.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9672,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 13.98,
+        "template": 12.88,
+        "total": 26.87
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "frame_78_world_angle.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9672,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 16.67,
+        "template": 13.94,
+        "total": 30.62
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "frame_79_world_angle.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9672,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 12.26,
+        "template": 17.94,
+        "total": 30.21
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "task_menu",
+      "name": "gnav_0.png",
+      "screen_id": "task_menu",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 22.51,
+        "template": 32.67,
+        "total": 55.19
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "gnav_1.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9672,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 23.31,
+        "template": 31.95,
+        "total": 55.27
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "gnav_3.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9673,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 29.48,
+        "template": 31.65,
+        "total": 61.14
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "gnav_5.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9672,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 16.18,
+        "template": 24.01,
+        "total": 40.2
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "daily_training",
+      "name": "guide_00.png",
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 0.9962,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 13.92,
+        "template": 14.92,
+        "total": 28.86
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "daily_training",
+      "name": "guide_01.png",
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 0.9962,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 21.74,
+        "template": 13.13,
+        "total": 34.89
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "daily_training",
+      "name": "guide_02.png",
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 0.9962,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 12.48,
+        "template": 15.38,
+        "total": 27.88
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "daily_training",
+      "name": "guide_03.png",
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 0.9962,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 10.57,
+        "template": 25.18,
+        "total": 35.76
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "daily_training",
+      "name": "guide_04.png",
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 0.9962,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 21.83,
+        "template": 24.44,
+        "total": 46.28
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "daily_training",
+      "name": "guide_05.png",
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 0.9962,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 33.77,
+        "template": 34.38,
+        "total": 68.16
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "hs_01_phone.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 25.64,
+        "template": 52.14,
+        "total": 77.8
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "daily_training",
+      "name": "hs_02_guide.png",
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 31.2,
+        "template": 31.57,
+        "total": 62.78
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "daily_training",
+      "name": "hs_03_base.png",
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 26.29,
+        "template": 20.39,
+        "total": 46.69
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "daily_training",
+      "name": "hs_04_scroll1.png",
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 11.59,
+        "template": 14.11,
+        "total": 25.71
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "daily_training",
+      "name": "hs_05_scroll2.png",
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 18.91,
+        "template": 23.88,
+        "total": 42.8
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "daily_training",
+      "name": "hs_06_scroll3.png",
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 16.45,
+        "template": 21.6,
+        "total": 38.07
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "mail",
+      "name": "m2_00_mail.png",
+      "screen_id": "mail",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 12.92,
+        "template": 18.77,
+        "total": 31.7
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "mail",
+      "name": "m2_01_confirm.png",
+      "screen_id": "world",
+      "known": true,
+      "confidence": 0.7899,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 20.38,
+        "template": 21.69,
+        "total": 42.09
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "mail",
+      "name": "m2_02_after_cancel.png",
+      "screen_id": "mail",
+      "known": true,
+      "confidence": 0.9995,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 11.16,
+        "template": 20.6,
+        "total": 31.78
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "mail",
+      "name": "m2_tmp.png",
+      "screen_id": "mail",
+      "known": true,
+      "confidence": 0.9991,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 15.94,
+        "template": 16.06,
+        "total": 32.01
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "map",
+      "name": "mapscan_00.png",
+      "screen_id": "map",
+      "known": true,
+      "confidence": 0.8756,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 14.11,
+        "template": 20.15,
+        "total": 34.28
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "map",
+      "name": "mapscan_01.png",
+      "screen_id": "map",
+      "known": true,
+      "confidence": 0.8735,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 39.59,
+        "template": 27.66,
+        "total": 67.26
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "map",
+      "name": "mapscan_02.png",
+      "screen_id": "map",
+      "known": true,
+      "confidence": 0.8762,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 22.71,
+        "template": 28.16,
+        "total": 50.89
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "map",
+      "name": "mapscan_03.png",
+      "screen_id": "map",
+      "known": true,
+      "confidence": 0.8766,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 30.65,
+        "template": 35.6,
+        "total": 66.26
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "map",
+      "name": "mapscan_04.png",
+      "screen_id": "map",
+      "known": true,
+      "confidence": 0.8729,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 22.13,
+        "template": 25.48,
+        "total": 47.62
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "map",
+      "name": "mapscan_05.png",
+      "screen_id": "map",
+      "known": true,
+      "confidence": 0.8727,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 13.76,
+        "template": 16.98,
+        "total": 30.74
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "map",
+      "name": "mapscan_06.png",
+      "screen_id": "map",
+      "known": true,
+      "confidence": 0.8666,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 16.98,
+        "template": 12.04,
+        "total": 29.05
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "map",
+      "name": "mapscan_07.png",
+      "screen_id": "map",
+      "known": true,
+      "confidence": 0.8678,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 15.65,
+        "template": 12.41,
+        "total": 28.07
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "esc_menu",
+      "name": "mm_01_settings.png",
+      "screen_id": "esc_menu",
+      "known": true,
+      "confidence": 0.9994,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 12.81,
+        "template": 19.38,
+        "total": 32.2
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "esc_menu",
+      "name": "mm_02.png",
+      "screen_id": "esc_menu",
+      "known": true,
+      "confidence": 0.9991,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 20.64,
+        "template": 24.74,
+        "total": 45.4
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "esc_menu",
+      "name": "mm_03.png",
+      "screen_id": "esc_menu",
+      "known": true,
+      "confidence": 0.9972,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 23.27,
+        "template": 30.73,
+        "total": 54.01
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "esc_menu",
+      "name": "mm_04.png",
+      "screen_id": "esc_menu",
+      "known": true,
+      "confidence": 0.9992,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 18.96,
+        "template": 31.34,
+        "total": 50.31
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "mnav_1.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9676,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 22.23,
+        "template": 26.51,
+        "total": 48.74
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "nav_0.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9672,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 21.25,
+        "template": 35.81,
+        "total": 57.07
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "nav_2.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9673,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 22.42,
+        "template": 22.12,
+        "total": 44.55
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "nav_4.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9672,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 16.15,
+        "template": 18.74,
+        "total": 34.9
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "pc_00_start.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9651,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 17.79,
+        "template": 16.59,
+        "total": 34.39
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "pc_01_phone.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9651,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 12.42,
+        "template": 11.1,
+        "total": 23.53
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "daily_training",
+      "name": "pc_02_daily_postclaim.png",
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 11.73,
+        "template": 17.16,
+        "total": 28.9
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "pp_00_phone.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9672,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 13.26,
+        "template": 16.14,
+        "total": 29.41
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "travel_stories",
+      "name": "se_00.png",
+      "screen_id": "travel_stories",
+      "known": true,
+      "confidence": 0.9827,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 21.08,
+        "template": 31.89,
+        "total": 52.99
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "travel_stories",
+      "name": "se_01.png",
+      "screen_id": "travel_stories",
+      "known": true,
+      "confidence": 0.9799,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 22.93,
+        "template": 28.16,
+        "total": 51.1
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "travel_stories",
+      "name": "se_02.png",
+      "screen_id": "travel_stories",
+      "known": true,
+      "confidence": 0.9552,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 23.06,
+        "template": 34.94,
+        "total": 58.01
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "travel_stories",
+      "name": "se_03.png",
+      "screen_id": "world",
+      "known": true,
+      "confidence": 0.8429,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 17.6,
+        "template": 24.45,
+        "total": 42.07
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "travel_stories",
+      "name": "se_04.png",
+      "screen_id": "travel_stories",
+      "known": true,
+      "confidence": 0.9769,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 15.48,
+        "template": 27.96,
+        "total": 43.46
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "travel_stories",
+      "name": "se_05.png",
+      "screen_id": "world",
+      "known": false,
+      "confidence": 0.3753,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 23.54,
+        "template": 20.23,
+        "total": 43.79
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "travel_stories",
+      "name": "se_tmp.png",
+      "screen_id": "world",
+      "known": false,
+      "confidence": 0.3749,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 17.17,
+        "template": 13.5,
+        "total": 30.68
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "travel_stories",
+      "name": "si_00.png",
+      "screen_id": "travel_stories",
+      "known": true,
+      "confidence": 0.9792,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 20.69,
+        "template": 29.37,
+        "total": 50.07
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "travel_stories",
+      "name": "si_01.png",
+      "screen_id": "travel_stories",
+      "known": true,
+      "confidence": 0.9817,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 20.72,
+        "template": 27.31,
+        "total": 48.04
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "travel_stories",
+      "name": "si_02.png",
+      "screen_id": "travel_stories",
+      "known": true,
+      "confidence": 0.9616,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 23.39,
+        "template": 27.97,
+        "total": 51.36
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "travel_stories",
+      "name": "si_03.png",
+      "screen_id": "world",
+      "known": true,
+      "confidence": 0.84,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 26.4,
+        "template": 27.07,
+        "total": 53.47
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "travel_stories",
+      "name": "si_04.png",
+      "screen_id": "travel_stories",
+      "known": true,
+      "confidence": 0.979,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 24.49,
+        "template": 27.3,
+        "total": 51.8
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "travel_stories",
+      "name": "si_05.png",
+      "screen_id": "world",
+      "known": false,
+      "confidence": 0.3731,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 13.31,
+        "template": 13.33,
+        "total": 26.66
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "travel_stories",
+      "name": "si_tmp.png",
+      "screen_id": "world",
+      "known": false,
+      "confidence": 0.3743,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 15.18,
+        "template": 12.36,
+        "total": 27.55
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "smart_08.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9672,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 15.35,
+        "template": 13.62,
+        "total": 28.98
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "smart_21.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9672,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 13.12,
+        "template": 11.82,
+        "total": 24.95
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "travel_stories",
+      "name": "so_00.png",
+      "screen_id": "travel_stories",
+      "known": true,
+      "confidence": 0.9837,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 11.81,
+        "template": 13.76,
+        "total": 25.58
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "travel_stories",
+      "name": "so_01.png",
+      "screen_id": "travel_stories",
+      "known": true,
+      "confidence": 0.9801,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 17.48,
+        "template": 17.61,
+        "total": 35.11
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "travel_stories",
+      "name": "so_02.png",
+      "screen_id": "travel_stories",
+      "known": true,
+      "confidence": 0.9606,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 24.17,
+        "template": 29.78,
+        "total": 53.98
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "travel_stories",
+      "name": "so_03.png",
+      "screen_id": "world",
+      "known": true,
+      "confidence": 0.8408,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 20.06,
+        "template": 39.19,
+        "total": 59.26
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "travel_stories",
+      "name": "so_04.png",
+      "screen_id": "travel_stories",
+      "known": true,
+      "confidence": 0.9773,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 22.23,
+        "template": 29.11,
+        "total": 51.35
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "travel_stories",
+      "name": "so_05.png",
+      "screen_id": "world",
+      "known": false,
+      "confidence": 0.3746,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 26.88,
+        "template": 30.54,
+        "total": 57.44
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "travel_stories",
+      "name": "so_events.png",
+      "screen_id": "travel_stories",
+      "known": true,
+      "confidence": 0.9783,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 17.76,
+        "template": 20.23,
+        "total": 38.01
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "travel_stories",
+      "name": "so_tmp.png",
+      "screen_id": "world",
+      "known": false,
+      "confidence": 0.3738,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 11.98,
+        "template": 15.82,
+        "total": 27.81
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "task_menu",
+      "name": "task_00.png",
+      "screen_id": "task_menu",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 16.35,
+        "template": 19.48,
+        "total": 35.84
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "task_menu",
+      "name": "task_01.png",
+      "screen_id": "task_menu",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 22.04,
+        "template": 28.79,
+        "total": 50.83
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "task_menu",
+      "name": "task_02.png",
+      "screen_id": "task_menu",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 25.02,
+        "template": 28.91,
+        "total": 53.95
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "task_menu",
+      "name": "task_03.png",
+      "screen_id": "task_menu",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 13.97,
+        "template": 14.71,
+        "total": 28.7
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "task_menu",
+      "name": "task_04.png",
+      "screen_id": "task_menu",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 12.73,
+        "template": 15.95,
+        "total": 28.69
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "map",
+      "name": "tnav_0.png",
+      "screen_id": "map",
+      "known": true,
+      "confidence": 0.8681,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 12.75,
+        "template": 14.93,
+        "total": 27.72
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "map",
+      "name": "tp_anchor.png",
+      "screen_id": "map",
+      "known": true,
+      "confidence": 0.867,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 23.96,
+        "template": 39.41,
+        "total": 63.38
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "map",
+      "name": "tp_world_00.png",
+      "screen_id": "map",
+      "known": true,
+      "confidence": 0.8667,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 24.27,
+        "template": 24.12,
+        "total": 48.4
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "map",
+      "name": "tp_world_01.png",
+      "screen_id": "map",
+      "known": true,
+      "confidence": 0.8763,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 13.31,
+        "template": 17.21,
+        "total": 30.54
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "map",
+      "name": "tp_world_02.png",
+      "screen_id": "map",
+      "known": true,
+      "confidence": 0.8711,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 10.52,
+        "template": 15.66,
+        "total": 26.18
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "map",
+      "name": "tp_world_03.png",
+      "screen_id": "map",
+      "known": true,
+      "confidence": 0.8744,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 16.5,
+        "template": 18.25,
+        "total": 34.77
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "map",
+      "name": "tp_world_04.png",
+      "screen_id": "map",
+      "known": true,
+      "confidence": 0.8689,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 9.1,
+        "template": 13.93,
+        "total": 23.04
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "map",
+      "name": "wp_map_selected.png",
+      "screen_id": "map",
+      "known": true,
+      "confidence": 0.8709,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 15.72,
+        "template": 18.24,
+        "total": 33.97
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "map",
+      "name": "wp_world_00.png",
+      "screen_id": "map",
+      "known": true,
+      "confidence": 0.872,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 11.63,
+        "template": 19.76,
+        "total": 31.4
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "map",
+      "name": "wp_world_01.png",
+      "screen_id": "map",
+      "known": true,
+      "confidence": 0.8647,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 21.02,
+        "template": 28.68,
+        "total": 49.71
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "map",
+      "name": "wp_world_02.png",
+      "screen_id": "map",
+      "known": true,
+      "confidence": 0.8758,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 25.37,
+        "template": 34.04,
+        "total": 59.43
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "map",
+      "name": "wp_world_03.png",
+      "screen_id": "map",
+      "known": true,
+      "confidence": 0.867,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 17.86,
+        "template": 25.25,
+        "total": 43.12
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "daily_training",
+      "name": "wpnav_0.png",
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 0.9962,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 16.79,
+        "template": 19.32,
+        "total": 36.13
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "wpnav_1.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9672,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 15.61,
+        "template": 18.89,
+        "total": 34.5
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "wpnav_3.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9672,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 15.95,
+        "template": 20.1,
+        "total": 36.07
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "phone_menu",
+      "name": "wpnav_5.png",
+      "screen_id": "phone_menu",
+      "known": true,
+      "confidence": 0.9672,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 17.05,
+        "template": 17.33,
+        "total": 34.39
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "dialog",
+      "name": "frame.png",
+      "screen_id": "world",
+      "known": false,
+      "confidence": 0.4485,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 11.62,
+        "template": 14.21,
+        "total": 25.84
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "dialog",
+      "name": "frame.png",
+      "screen_id": "unknown",
+      "known": false,
+      "confidence": 0.3841,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 18.36,
+        "template": 21.94,
+        "total": 40.31
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "dialog",
+      "name": "frame.png",
+      "screen_id": "unknown",
+      "known": false,
+      "confidence": 0.3872,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 17.82,
+        "template": 23.78,
+        "total": 41.62
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "dialog",
+      "name": "frame.png",
+      "screen_id": "unknown",
+      "known": false,
+      "confidence": 0.4147,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 24.44,
+        "template": 22.48,
+        "total": 46.92
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "mail",
+      "name": "mail_20261129_042231_619350.png",
+      "screen_id": "mail",
+      "known": true,
+      "confidence": 0.9995,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 21.11,
+        "template": 35.04,
+        "total": 56.17
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "mail",
+      "name": "mail_20261129_042235_689365.png",
+      "screen_id": "mail",
+      "known": true,
+      "confidence": 0.9992,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 27.18,
+        "template": 29.18,
+        "total": 56.36
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "mail",
+      "name": "mail_20261129_042239_825320.png",
+      "screen_id": "mail",
+      "known": true,
+      "confidence": 0.999,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 18.9,
+        "template": 25.73,
+        "total": 44.64
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "mail",
+      "name": "mail_20261129_042336_778401.png",
+      "screen_id": "mail",
+      "known": true,
+      "confidence": 0.9994,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 24.22,
+        "template": 23.05,
+        "total": 47.29
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "mail",
+      "name": "mail_20261129_042340_877377.png",
+      "screen_id": "mail",
+      "known": true,
+      "confidence": 0.9992,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 12.05,
+        "template": 17.72,
+        "total": 29.79
+      },
+      "template_scores": {}
+    },
+    {
+      "label": "mail",
+      "name": "mail_20261129_042344_947676.png",
+      "screen_id": "mail",
+      "known": true,
+      "confidence": 0.9992,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 13.52,
+        "template": 22.51,
+        "total": 36.04
+      },
+      "template_scores": {}
+    }
+  ],
+  "by_label": {
+    "daily_training": {
+      "samples": 35,
+      "correct_no_ocr": 35,
+      "predictions": {
+        "daily_training": 35
+      }
+    },
+    "dialog": {
+      "samples": 26,
+      "correct_no_ocr": 0,
+      "predictions": {
+        "unknown": 21,
+        "world": 5
+      }
+    },
+    "esc_menu": {
+      "samples": 15,
+      "correct_no_ocr": 15,
+      "predictions": {
+        "esc_menu": 15
+      }
+    },
+    "login": {
+      "samples": 1,
+      "correct_no_ocr": 0,
+      "predictions": {
+        "world": 1
+      }
+    },
+    "mail": {
+      "samples": 14,
+      "correct_no_ocr": 13,
+      "predictions": {
+        "mail": 13,
+        "world": 1
+      }
+    },
+    "map": {
+      "samples": 22,
+      "correct_no_ocr": 22,
+      "predictions": {
+        "map": 22
+      }
+    },
+    "phone_menu": {
+      "samples": 51,
+      "correct_no_ocr": 47,
+      "predictions": {
+        "main_menu": 4,
+        "phone_menu": 47
+      }
+    },
+    "task_menu": {
+      "samples": 12,
+      "correct_no_ocr": 11,
+      "predictions": {
+        "task_menu": 11,
+        "unknown": 1
+      }
+    },
+    "travel_stories": {
+      "samples": 30,
+      "correct_no_ocr": 20,
+      "predictions": {
+        "travel_stories": 20,
+        "world": 10
+      }
+    }
+  },
+  "template_matrix": {}
+}

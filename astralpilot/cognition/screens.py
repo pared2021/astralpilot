@@ -88,6 +88,12 @@ class ScreenNode:
     keywords: list[str] = field(default_factory=list)
     #: 必须整组同时命中的完整 OCR 文本；用于 NN 拒识时的强语义佐证
     ocr_semantic_groups: list[list[str]] = field(default_factory=list)
+    #: **位置受限**的 OCR 语义组：整组文本都必须出现在本界面登记的 ocr_regions 内。
+    #: 为什么要有它：同一个词可能在多个界面的画面里出现（例：手机菜单里的「旅情事记」
+    #: 按钮在 x=1299，旅情事记页面的标题在 x=104）。只按文本匹配会让两个界面同时点亮；
+    #: 加上区域约束后互不串台（round30 实测：标题区 OCR 在 30/30 旅情事记帧命中、
+    #: 0/176 其它帧命中，而整屏 OCR 下手机菜单帧也会读到「旅情事记」）。
+    ocr_scoped_groups: list[list[str]] = field(default_factory=list)
     #: 整组高置信 OCR 文本命中时否决本界面；用于背包等覆盖层负例
     ocr_exclude_groups: list[list[str]] = field(default_factory=list)
     exclude_keywords: list[str] = field(default_factory=list)
@@ -237,6 +243,7 @@ class ScreenGraph:
             required_anchors=list(s.get("required_anchors", []) or []),
             keywords=list(s.get("keywords", []) or []),
             ocr_semantic_groups=[list(group) for group in (s.get("ocr_semantic_groups", []) or [])],
+            ocr_scoped_groups=[list(group) for group in (s.get("ocr_scoped_groups", []) or [])],
             ocr_exclude_groups=[list(group) for group in (s.get("ocr_exclude_groups", []) or [])],
             exclude_keywords=list(s.get("exclude_keywords", []) or []),
             exclude_templates=list(s.get("exclude_templates", []) or []),
@@ -448,6 +455,7 @@ class ScreenGraph:
                 "required_anchors": n.required_anchors,
                 "keywords": n.keywords,
                 "ocr_semantic_groups": n.ocr_semantic_groups,
+                "ocr_scoped_groups": n.ocr_scoped_groups,
                 "ocr_exclude_groups": n.ocr_exclude_groups,
                 "exclude_keywords": n.exclude_keywords,
                 "exclude_templates": n.exclude_templates,

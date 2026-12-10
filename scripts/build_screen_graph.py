@@ -353,6 +353,9 @@ def real_screen_nodes() -> dict[str, dict[str, Any]]:
                 "real/travel_stories/title_real": 1.0,
             },
             "keywords": ["旅情事记", "事件", "剧情", "回顾"],
+            # 位置受限的语义组：标题「旅情事记」必须出现在左上标题区内。
+            # 手机菜单里也有同名按钮（x=1299），不限定区域会让两个界面同时点亮。
+            "ocr_scoped_groups": [["旅情事记"]],
             "min_anchors": 1,
             "overlay": False,
             "dismiss": True,

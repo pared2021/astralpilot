@@ -1,0 +1,1904 @@
+# 自动生成，请勿手工编辑：python scripts/build_screen_graph.py
+# 来源：mockgame.env.specs（锚点/goto）+ 本脚本内的 PASSIVE_EDGES/KEYWORDS 设计
+#        + 素材判别力审计（自动剔除跨界面误命中的锚点）
+# passive=true 表示被动转移（对话结束、战斗胜利、加载完成等），
+# 缺了它们 dialog/battle/loading 会成为孤岛导致寻路失败。
+screens:
+  login:
+    cn_name: 登录界面
+    anchors:
+      mock/login/title: 1.0
+      mock/login/btn_start: 0.95
+      mock/login/text_ver: 0.8
+      real/login/icon_update_real: 1.0
+      real/login/icon_logout_real: 1.0
+    keywords:
+    - 星穹铁道
+    - 开始游戏
+    min_anchors: 1
+    overlay: false
+    dismiss: true
+    actionable: true
+    tags: []
+    edges:
+      click_btn_start:
+        target: loading
+        kind: click_template
+        template_id: mock/login/btn_start
+        cost: 1.0
+      key_enter:
+        target: loading
+        kind: key
+        key: enter
+        cost: 1.1
+      to_loading:
+        target: loading
+        kind: wait
+        cost: 0.3
+        passive: true
+        tags: []
+        wait: 0.6
+      text_btn_start:
+        target: loading
+        kind: click_template
+        requires_text:
+        - 开始游戏
+        cost: 1.3
+        min_confidence: 0.0
+    ocr_semantic_groups:
+    - - 星穹铁道
+      - 开始游戏
+    - - 星穹铁道
+      - 登录
+    - - 开始游戏
+      - 登录
+    ocr_regions:
+    - - 600
+      - 200
+      - 700
+      - 140
+    exclude_templates: []
+    required_anchors:
+    - mock/login/title
+    - real/login/icon_update_real
+  loading:
+    cn_name: 加载界面
+    anchors:
+      mock/loading/icon_spinner: 0.7
+      mock/loading/bar_progress: 0.7
+      mock/loading/text_tip: 0.8
+    keywords:
+    - 加载中
+    - 载入
+    min_anchors: 1
+    overlay: false
+    dismiss: true
+    actionable: false
+    tags: []
+    edges:
+      auto:
+        target: loading
+        kind: wait
+        wait: 0.6
+        cost: 0.3
+      arrive_world:
+        target: world
+        kind: wait
+        cost: 0.4
+        passive: true
+        tags: []
+        wait: 0.6
+      arrive_main_menu:
+        target: main_menu
+        kind: wait
+        cost: 0.5
+        passive: true
+        tags: []
+        wait: 0.6
+      arrive_dialog:
+        target: dialog
+        kind: wait
+        cost: 0.6
+        passive: true
+        tags: []
+        wait: 0.6
+      arrive_battle:
+        target: battle
+        kind: wait
+        cost: 0.6
+        passive: true
+        tags: []
+        wait: 0.6
+      arrive_story_complete:
+        target: story_complete
+        kind: wait
+        cost: 0.7
+        passive: true
+        tags: []
+        wait: 0.6
+      arrive_daily_training:
+        target: daily_training
+        kind: wait
+        cost: 0.7
+        passive: true
+        tags: []
+        wait: 0.6
+      arrive_stamina_farm:
+        target: stamina_farm
+        kind: wait
+        cost: 0.7
+        passive: true
+        tags: []
+        wait: 0.6
+    ocr_regions:
+    - - 600
+      - 900
+      - 700
+      - 90
+    exclude_templates: []
+  main_menu:
+    cn_name: 主菜单
+    anchors:
+      mock/main_menu/icon_minimap: 0.7
+      mock/main_menu/btn_phone: 0.475
+      mock/main_menu/btn_map: 0.475
+      mock/main_menu/btn_adventure: 0.475
+      mock/main_menu/btn_farm: 0.475
+      mock/main_menu/text_tracker: 0.4
+      mock/main_menu/bar_hint: 0.4
+    keywords:
+    - 进行中
+    - 开始探索
+    - W移动
+    min_anchors: 1
+    overlay: false
+    dismiss: true
+    actionable: true
+    tags: []
+    edges:
+      click_btn_phone:
+        target: phone_menu
+        kind: click_template
+        template_id: mock/main_menu/btn_phone
+        cost: 1.0
+      click_btn_map:
+        target: map
+        kind: click_template
+        template_id: mock/main_menu/btn_map
+        cost: 1.0
+      click_btn_adventure:
+        target: world
+        kind: click_template
+        template_id: mock/main_menu/btn_adventure
+        cost: 1.0
+      click_btn_farm:
+        target: stamina_farm
+        kind: click_template
+        template_id: mock/main_menu/btn_farm
+        cost: 1.0
+      key_esc:
+        target: esc_menu
+        kind: key
+        key: esc
+        cost: 1.1
+      key_m:
+        target: map
+        kind: key
+        key: m
+        cost: 1.1
+      enter_world:
+        target: world
+        kind: key
+        cost: 0.5
+        passive: true
+        tags: []
+        key: w
+      text_btn_phone:
+        target: phone_menu
+        kind: click_template
+        requires_text:
+        - 手机
+        cost: 1.3
+        min_confidence: 0.0
+      text_btn_map:
+        target: map
+        kind: click_template
+        requires_text:
+        - 地图
+        cost: 1.3
+        min_confidence: 0.0
+      text_btn_adventure:
+        target: world
+        kind: click_template
+        requires_text:
+        - 开始探索
+        cost: 1.3
+        min_confidence: 0.0
+      text_btn_farm:
+        target: stamina_farm
+        kind: click_template
+        requires_text:
+        - 副本挑战
+        cost: 1.3
+        min_confidence: 0.0
+    exclude_keywords:
+    - 每日实训
+    ocr_semantic_groups:
+    - - 开始探索
+      - 副本挑战
+    - - 开始探索
+      - 手机
+      - 地图
+    - - 星穹铁道
+      - 开始探索
+    - - 主线已全部完成
+      - 开始探索
+    ocr_exclude_groups:
+    - - 背包
+      - 光锥
+    - - 背包
+      - 强化
+      - 详情
+    - - 背包
+      - 分解
+    ocr_regions:
+    - - 30
+      - 870
+      - 420
+      - 80
+    needs_ocr: true
+    exclude_templates: []
+  world:
+    cn_name: 大世界
+    anchors:
+      mock/world/btn_phone: 0.3167
+      mock/world/btn_map: 0.3167
+      mock/world/bar_hotkey: 0.7
+      real/world/poi_currency_wars: 1.0
+      real/world/btn_phone_real: 1.0
+      real/world/btn_map_real: 1.0
+      real/world/btn_minimap_real: 1.0
+    keywords:
+    - 交互
+    - 宝箱
+    - 采集
+    min_anchors: 1
+    overlay: false
+    dismiss: true
+    actionable: true
+    tags:
+    - world
+    edges:
+      click_btn_phone:
+        target: phone_menu
+        kind: click_template
+        template_id: mock/world/btn_phone
+        cost: 1.0
+      click_btn_map:
+        target: map
+        kind: click_template
+        template_id: mock/world/btn_map
+        cost: 1.0
+      key_esc:
+        target: esc_menu
+        kind: key
+        key: esc
+        cost: 1.1
+      key_m:
+        target: map
+        kind: key
+        key: m
+        cost: 1.1
+      key_f:
+        target: world
+        kind: key
+        key: f
+        cost: 1.1
+      encounter_battle:
+        target: battle
+        kind: wait
+        cost: 0.8
+        passive: true
+        tags: []
+        wait: 0.6
+      open_chest:
+        target: chest_reward
+        kind: wait
+        cost: 0.6
+        passive: true
+        tags: []
+        wait: 0.6
+      start_dialog:
+        target: dialog
+        kind: wait
+        cost: 0.7
+        passive: true
+        tags: []
+        wait: 0.6
+      to_interact_prompt:
+        target: interact_prompt
+        kind: wait
+        cost: 0.2
+        passive: true
+        tags: []
+        wait: 0.6
+      text_btn_phone:
+        target: phone_menu
+        kind: click_template
+        requires_text:
+        - 手机
+        cost: 1.3
+        min_confidence: 0.0
+      text_btn_map:
+        target: map
+        kind: click_template
+        requires_text:
+        - 地图
+        cost: 1.3
+        min_confidence: 0.0
+    exclude_keywords:
+    - 每日实训
+    - 活跃度
+    ocr_regions:
+    - - 300
+      - 20
+      - 700
+      - 60
+    needs_ocr: true
+    exclude_templates: []
+  interact_prompt:
+    cn_name: 交互提示
+    anchors:
+      mock/interact_prompt/btn_action: 0.95
+      real/interact_prompt/btn_currency_wars: 1.0
+    keywords:
+    - 开启宝箱
+    - 继续任务
+    - 采集
+    - 对话
+    min_anchors: 1
+    overlay: true
+    dismiss: false
+    actionable: true
+    tags:
+    - world
+    edges:
+      click_btn_action:
+        target: world
+        kind: click_template
+        template_id: mock/interact_prompt/btn_action
+        cost: 1.0
+      key_f:
+        target: world
+        kind: key
+        key: f
+        cost: 1.1
+      open_chest:
+        target: chest_reward
+        kind: wait
+        cost: 0.3
+        passive: true
+        tags: []
+        wait: 0.6
+      start_dialog:
+        target: dialog
+        kind: wait
+        cost: 0.4
+        passive: true
+        tags: []
+        wait: 0.6
+      start_battle:
+        target: battle
+        kind: wait
+        cost: 0.5
+        passive: true
+        tags: []
+        wait: 0.6
+      harvest:
+        target: reward_popup
+        kind: wait
+        cost: 0.3
+        passive: true
+        tags: []
+        wait: 0.6
+      back_to_world:
+        target: world
+        kind: wait
+        cost: 0.2
+        passive: true
+        tags: []
+        wait: 0.6
+    ocr_regions:
+    - - 1400
+      - 760
+      - 480
+      - 120
+    exclude_templates: []
+  dialog:
+    cn_name: 对话
+    anchors:
+      mock/dialog/box_main: 0.7
+      mock/dialog/text_speaker: 0.8
+      mock/dialog/btn_option1: 0.95
+      mock/dialog/btn_option2: 0.95
+      mock/dialog/btn_auto: 0.95
+      mock/dialog/btn_speed: 0.95
+    keywords:
+    - 自动
+    - 加速
+    min_anchors: 1
+    overlay: false
+    dismiss: true
+    actionable: true
+    tags: []
+    edges:
+      click_option:
+        target: dialog
+        kind: click_template
+        template_id: mock/dialog/btn_option1
+        cost: 1.0
+      click_blank:
+        target: dialog
+        kind: click_ratio
+        ratio:
+        - 0.5833
+        - 0.463
+        - 0.8958
+        - 0.5241
+        cost: 1.2
+      finish:
+        target: dialog
+        kind: wait
+        wait: 0.6
+        cost: 0.4
+      finish_to_world:
+        target: world
+        kind: click_ratio
+        cost: 0.5
+        passive: true
+        tags: []
+        ratio:
+        - 0.42
+        - 0.68
+        - 0.58
+        - 0.74
+      to_cutscene:
+        target: cutscene
+        kind: wait
+        cost: 0.6
+        passive: true
+        tags: []
+        wait: 0.6
+      to_battle:
+        target: battle
+        kind: wait
+        cost: 0.7
+        passive: true
+        tags: []
+        wait: 0.6
+    ocr_semantic_groups:
+    - - Enter
+      - 旁听
+    - - 自动
+      - 加速
+    ocr_regions:
+    - - 260
+      - 700
+      - 1500
+      - 340
+    exclude_templates: []
+  cutscene:
+    cn_name: 过场动画
+    anchors:
+      mock/cutscene/btn_skip: 0.95
+      mock/cutscene/bar_black_top: 0.7
+      mock/cutscene/bar_black_bottom: 0.7
+    keywords:
+    - 跳过
+    min_anchors: 1
+    overlay: false
+    dismiss: true
+    actionable: true
+    tags: []
+    edges:
+      click_btn_skip:
+        target: world
+        kind: click_template
+        template_id: mock/cutscene/btn_skip
+        cost: 1.0
+        tags:
+        - star_back
+      auto:
+        target: cutscene
+        kind: wait
+        wait: 0.6
+        cost: 0.3
+      to_dialog:
+        target: dialog
+        kind: wait
+        cost: 0.6
+        passive: true
+        tags: []
+        wait: 0.6
+      to_world:
+        target: world
+        kind: wait
+        cost: 0.5
+        passive: true
+        tags: []
+        wait: 0.6
+      to_battle:
+        target: battle
+        kind: wait
+        cost: 0.7
+        passive: true
+        tags: []
+        wait: 0.6
+    ocr_regions:
+    - - 1500
+      - 60
+      - 350
+      - 100
+    exclude_templates: []
+  battle:
+    cn_name: 战斗
+    anchors:
+      mock/battle/skill4: 0.7
+      mock/battle/btn_auto: 0.95
+      mock/battle/text_round: 0.8
+      mock/battle/bar_enemy_hp: 0.7
+      real/battle/wave_counter: 1.0
+    keywords:
+    - 回合
+    - 自动战斗
+    min_anchors: 1
+    overlay: false
+    dismiss: true
+    actionable: true
+    tags: []
+    edges:
+      click_btn_auto:
+        target: battle
+        kind: click_template
+        template_id: mock/battle/btn_auto
+        cost: 1.0
+      click_skill:
+        target: battle
+        kind: click_template
+        template_id: mock/battle/skill1
+        cost: 1.0
+      win:
+        target: battle_victory
+        kind: wait
+        wait: 0.6
+        cost: 0.8
+        passive: true
+      text_btn_auto:
+        target: battle
+        kind: click_template
+        requires_text:
+        - 自动战斗
+        cost: 1.3
+        min_confidence: 0.0
+    exclude_keywords:
+    - 战斗胜利
+    - 点击空白处继续
+    ocr_regions:
+    - - 860
+      - 30
+      - 220
+      - 60
+    needs_ocr: true
+    exclude_templates: []
+  battle_victory:
+    cn_name: 战斗胜利
+    anchors:
+      mock/battle_victory/title: 1.0
+      mock/battle_victory/item1: 0.7
+      mock/battle_victory/item2: 0.7
+      mock/battle_victory/item3: 0.7
+      mock/battle_victory/text_continue: 0.8
+    keywords:
+    - 战斗胜利
+    - 点击空白处继续
+    min_anchors: 1
+    overlay: false
+    dismiss: true
+    actionable: true
+    tags: []
+    edges:
+      click_any:
+        target: world
+        kind: click_ratio
+        ratio:
+        - 0.45
+        - 0.5
+        - 0.55
+        - 0.6
+        cost: 1.0
+        tags:
+        - star_back
+      to_dialog:
+        target: dialog
+        kind: click_ratio
+        cost: 0.5
+        passive: true
+        tags: []
+        ratio:
+        - 0.45
+        - 0.5
+        - 0.55
+        - 0.6
+      to_story_complete:
+        target: story_complete
+        kind: click_ratio
+        cost: 0.6
+        passive: true
+        tags: []
+        ratio:
+        - 0.45
+        - 0.5
+        - 0.55
+        - 0.6
+      to_chest_reward:
+        target: chest_reward
+        kind: wait
+        cost: 0.6
+        passive: true
+        tags: []
+        wait: 0.6
+    ocr_regions:
+    - - 500
+      - 150
+      - 900
+      - 140
+    exclude_templates: []
+    required_anchors:
+    - mock/battle_victory/title
+  phone_menu:
+    cn_name: 手机菜单
+    anchors:
+      mock/phone_menu/panel: 0.7
+      mock/phone_menu/icon_mail: 0.95
+      mock/phone_menu/icon_assign: 0.3167
+      mock/phone_menu/icon_shop: 0.95
+      real/phone_menu/btn_tasks_real: 1.0
+      real/phone_menu/btn_close_real: 1.0
+      real/phone_menu/btn_travel_stories_real: 1.0
+    keywords:
+    - 每日实训
+    - 邮件
+    - 派遣
+    - 签到
+    - 商城
+    min_anchors: 1
+    overlay: false
+    dismiss: true
+    actionable: true
+    tags: []
+    edges:
+      click_icon_daily:
+        target: daily_training
+        kind: click_template
+        template_id: mock/phone_menu/icon_daily
+        cost: 1.0
+      click_icon_mail:
+        target: mail
+        kind: click_template
+        template_id: mock/phone_menu/icon_mail
+        cost: 1.0
+      click_icon_assign:
+        target: assign
+        kind: click_template
+        template_id: mock/phone_menu/icon_assign
+        cost: 1.0
+      click_icon_sign:
+        target: sign_in
+        kind: click_template
+        template_id: mock/phone_menu/icon_sign
+        cost: 1.0
+      click_icon_map:
+        target: map
+        kind: click_template
+        template_id: mock/phone_menu/icon_map
+        cost: 1.0
+      click_icon_shop:
+        target: popup
+        kind: click_template
+        template_id: mock/phone_menu/icon_shop
+        cost: 1.0
+      key_esc:
+        target: main_menu
+        kind: key
+        key: esc
+        cost: 1.1
+      manual_open_guide:
+        target: guide_page
+        kind: wait
+        cost: 5.0
+        passive: true
+        tags:
+        - manual_only
+        wait: 0.6
+      click_btn_tasks_real:
+        target: task_menu
+        kind: click_template
+        template_id: real/phone_menu/btn_tasks_real
+        cost: 1.0
+      click_btn_travel_stories_real:
+        target: travel_stories
+        kind: click_template
+        template_id: real/phone_menu/btn_travel_stories_real
+        cost: 1.0
+      text_icon_daily:
+        target: daily_training
+        kind: click_template
+        requires_text:
+        - 每日实训
+        cost: 1.3
+        min_confidence: 0.0
+      text_icon_mail:
+        target: mail
+        kind: click_template
+        requires_text:
+        - 邮件
+        cost: 1.3
+        min_confidence: 0.0
+      text_icon_assign:
+        target: assign
+        kind: click_template
+        requires_text:
+        - 派遣
+        cost: 1.3
+        min_confidence: 0.0
+      text_icon_sign:
+        target: sign_in
+        kind: click_template
+        requires_text:
+        - 签到
+        cost: 1.3
+        min_confidence: 0.0
+      text_icon_map:
+        target: map
+        kind: click_template
+        requires_text:
+        - 地图
+        cost: 1.3
+        min_confidence: 0.0
+      text_icon_shop:
+        target: popup
+        kind: click_template
+        requires_text:
+        - 商城
+        cost: 1.3
+        min_confidence: 0.0
+    exclude_keywords:
+    - 活跃度
+    ocr_semantic_groups:
+    - - 指南
+      - 导航
+      - 任务
+    - - 短信
+      - 跃迁
+      - 角色
+    - - 商店
+      - 好友
+      - 委托
+    ocr_regions:
+    - - 1280
+      - 120
+      - 620
+      - 120
+    needs_ocr: true
+    exclude_templates: []
+  daily_training:
+    cn_name: 每日实训
+    anchors:
+      mock/daily_training/bar_activity: 0.7
+      mock/daily_training/text_points: 0.8
+      mock/daily_training/text_task1: 0.8
+      mock/daily_training/text_task2: 0.8
+      mock/daily_training/text_task3: 0.8
+      mock/daily_training/text_task4: 0.8
+      mock/daily_training/text_task5: 0.8
+      mock/daily_training/check_task1: 0.7
+      mock/daily_training/check_task2: 0.7
+      mock/daily_training/check_task3: 0.7
+      mock/daily_training/check_task4: 0.7
+      mock/daily_training/check_task5: 0.7
+      mock/daily_training/btn_goto1: 0.95
+      mock/daily_training/btn_goto2: 0.95
+      mock/daily_training/btn_goto3: 0.95
+      mock/daily_training/btn_goto4: 0.95
+      mock/daily_training/btn_goto5: 0.95
+      mock/daily_training/btn_claim: 0.95
+      real/daily_training/title_real: 1.0
+    keywords:
+    - 每日实训
+    - 活跃度
+    - 领取奖励
+    min_anchors: 1
+    overlay: false
+    dismiss: true
+    actionable: true
+    tags: []
+    edges:
+      click_btn_goto:
+        target: loading
+        kind: click_template
+        template_id: mock/daily_training/btn_goto1
+        cost: 1.0
+      click_btn_claim:
+        target: daily_reward
+        kind: click_template
+        template_id: mock/daily_training/btn_claim
+        cost: 1.0
+      click_btn_back:
+        target: phone_menu
+        kind: click_template
+        template_id: mock/daily_training/btn_back
+        cost: 1.0
+      ratio_btn_back:
+        target: phone_menu
+        kind: click_ratio
+        ratio:
+        - 0.0729
+        - 0.8241
+        - 0.1615
+        - 0.8833
+        cost: 1.1
+      text_btn_claim:
+        target: daily_reward
+        kind: click_template
+        requires_text:
+        - 领取奖励
+        cost: 1.3
+        min_confidence: 0.0
+      text_btn_back:
+        target: phone_menu
+        kind: click_template
+        requires_text:
+        - 返回
+        cost: 1.3
+        min_confidence: 0.0
+    exclude_keywords:
+    - 邮件
+    - 签到
+    - 派遣委托
+    ocr_semantic_groups:
+    - - 每日实训
+      - 活跃度
+    - - 每日实训
+      - 领取奖励
+    - - 每日实训
+      - 前往
+    ocr_exclude_groups:
+    - - 星际和平指南
+    ocr_regions:
+    - - 1330
+      - 130
+      - 320
+      - 70
+    - - 180
+      - 220
+      - 1500
+      - 600
+    needs_ocr: true
+    exclude_templates: []
+  daily_reward:
+    cn_name: 实训奖励结算
+    anchors:
+      mock/daily_reward/title: 1.0
+      mock/daily_reward/btn_confirm: 0.95
+      real/daily_reward/title_real: 1.0
+    keywords:
+    - 获得
+    - 确认
+    min_anchors: 1
+    overlay: false
+    dismiss: true
+    actionable: true
+    tags: []
+    edges:
+      click_btn_confirm:
+        target: daily_training
+        kind: click_template
+        template_id: mock/daily_reward/btn_confirm
+        cost: 1.0
+      ratio_btn_confirm:
+        target: daily_training
+        kind: click_ratio
+        ratio:
+        - 0.4271
+        - 0.7593
+        - 0.5729
+        - 0.8296
+        cost: 1.1
+      back_to_daily_training:
+        target: daily_training
+        kind: wait
+        cost: 0.2
+        passive: true
+        tags: []
+        wait: 0.6
+      back_to_world:
+        target: world
+        kind: wait
+        cost: 0.5
+        passive: true
+        tags: []
+        wait: 0.6
+      text_btn_confirm:
+        target: daily_training
+        kind: click_template
+        requires_text:
+        - 确认
+        cost: 1.3
+        min_confidence: 0.0
+    exclude_keywords:
+    - 派遣委托
+    - 未读邮件
+    ocr_regions:
+    - - 120
+      - 40
+      - 600
+      - 110
+    needs_ocr: true
+    exclude_templates: []
+    required_anchors:
+    - mock/daily_reward/title
+    - real/daily_reward/title_real
+  mail:
+    cn_name: 邮件
+    anchors:
+      mock/mail/list_item1: 0.7
+      mock/mail/list_item2: 0.7
+      mock/mail/list_item3: 0.7
+      mock/mail/list_item4: 0.7
+      mock/mail/list_item5: 0.7
+      mock/mail/text_content: 0.8
+      mock/mail/btn_claim_all: 0.475
+      real/mail/title_real: 1.0
+    keywords:
+    - 邮件
+    - 一键领取
+    - 未读
+    min_anchors: 1
+    overlay: false
+    dismiss: true
+    actionable: true
+    tags: []
+    edges:
+      click_btn_claim_all:
+        target: reward_popup
+        kind: click_template
+        template_id: mock/mail/btn_claim_all
+        cost: 1.0
+      click_btn_back:
+        target: phone_menu
+        kind: click_template
+        template_id: mock/mail/btn_back
+        cost: 1.0
+      ratio_btn_back:
+        target: phone_menu
+        kind: click_ratio
+        ratio:
+        - 0.0729
+        - 0.8148
+        - 0.1615
+        - 0.8741
+        cost: 1.1
+      text_btn_claim_all:
+        target: reward_popup
+        kind: click_template
+        requires_text:
+        - 一键领取
+        cost: 1.3
+        min_confidence: 0.0
+      text_btn_back:
+        target: phone_menu
+        kind: click_template
+        requires_text:
+        - 返回
+        cost: 1.3
+        min_confidence: 0.0
+    exclude_keywords:
+    - 派遣委托
+    - 派遣中
+    - 已派遣
+    - 活跃度
+    - 每日实训
+    - 每日签到
+    ocr_semantic_groups:
+    - - 邮件
+      - 一键领取
+    - - 邮件
+      - 全部领取
+    - - 邮件
+      - 已领取
+    - - 邮件
+      - 帕姆
+    - - 邮件
+      - 系统
+    ocr_regions:
+    - - 140
+      - 120
+      - 900
+      - 700
+    needs_ocr: true
+    exclude_templates: []
+  assign:
+    cn_name: 派遣
+    anchors:
+      mock/assign/slot1: 0.7
+      mock/assign/slot2: 0.7
+      mock/assign/slot3: 0.7
+      mock/assign/slot4: 0.7
+      mock/assign/btn_claim_all: 0.475
+      mock/assign/btn_dispatch_all: 0.95
+    keywords:
+    - 派遣委托
+    - 派遣
+    - 一键领取
+    - 一键派遣
+    - 已领取
+    - 已派遣
+    - 派遣中
+    min_anchors: 1
+    overlay: false
+    dismiss: true
+    actionable: true
+    tags: []
+    edges:
+      click_btn_claim_all:
+        target: reward_popup
+        kind: click_template
+        template_id: mock/assign/btn_claim_all
+        cost: 1.0
+      click_btn_dispatch_all:
+        target: assign
+        kind: click_template
+        template_id: mock/assign/btn_dispatch_all
+        cost: 1.0
+      click_btn_back:
+        target: phone_menu
+        kind: click_template
+        template_id: mock/assign/btn_back
+        cost: 1.0
+      ratio_btn_back:
+        target: phone_menu
+        kind: click_ratio
+        ratio:
+        - 0.0729
+        - 0.787
+        - 0.1615
+        - 0.8463
+        cost: 1.1
+      text_btn_claim_all:
+        target: reward_popup
+        kind: click_template
+        requires_text:
+        - 一键领取
+        cost: 1.3
+        min_confidence: 0.0
+      text_btn_dispatch_all:
+        target: assign
+        kind: click_template
+        requires_text:
+        - 一键派遣
+        cost: 1.3
+        min_confidence: 0.0
+      text_btn_back:
+        target: phone_menu
+        kind: click_template
+        requires_text:
+        - 返回
+        cost: 1.3
+        min_confidence: 0.0
+    exclude_keywords:
+    - 未读邮件
+    - 活跃度
+    - 每日实训
+    - 每日签到
+    - 收件箱
+    ocr_regions:
+    - - 100
+      - 40
+      - 600
+      - 110
+    needs_ocr: true
+    exclude_templates: []
+  sign_in:
+    cn_name: 签到
+    anchors:
+      mock/sign_in/title: 1.0
+      mock/sign_in/day1: 0.7
+      mock/sign_in/day2: 0.7
+      mock/sign_in/day3: 0.7
+      mock/sign_in/day4: 0.7
+      mock/sign_in/day5: 0.7
+      mock/sign_in/day6: 0.7
+      mock/sign_in/day7: 0.7
+      mock/sign_in/btn_sign: 0.95
+    keywords:
+    - 签到
+    - 每日签到
+    - 已签到
+    min_anchors: 1
+    overlay: false
+    dismiss: true
+    actionable: true
+    tags: []
+    edges:
+      click_btn_sign:
+        target: sign_in
+        kind: click_template
+        template_id: mock/sign_in/btn_sign
+        cost: 1.0
+      click_btn_back:
+        target: phone_menu
+        kind: click_template
+        template_id: mock/sign_in/btn_back
+        cost: 1.0
+      ratio_btn_back:
+        target: phone_menu
+        kind: click_ratio
+        ratio:
+        - 0.0729
+        - 0.8148
+        - 0.1615
+        - 0.8741
+        cost: 1.1
+      text_btn_sign:
+        target: sign_in
+        kind: click_template
+        requires_text:
+        - 签到
+        cost: 1.3
+        min_confidence: 0.0
+      text_btn_back:
+        target: phone_menu
+        kind: click_template
+        requires_text:
+        - 返回
+        cost: 1.3
+        min_confidence: 0.0
+    exclude_keywords:
+    - 派遣委托
+    - 派遣中
+    - 活跃度
+    - 未读邮件
+    ocr_regions:
+    - - 100
+      - 40
+      - 600
+      - 110
+    needs_ocr: true
+    exclude_templates: []
+    required_anchors:
+    - mock/sign_in/title
+  map:
+    cn_name: 大地图
+    anchors:
+      mock/map/title: 1.0
+      mock/map/warp1: 0.7
+      mock/map/warp2: 0.7
+      mock/map/warp3: 0.7
+      mock/map/warp4: 0.7
+      mock/map/warp5: 0.7
+      mock/map/warp6: 0.7
+      mock/map/btn_teleport: 0.95
+      real/map/title_real: 1.0
+    keywords:
+    - 星轨航图
+    - 传送
+    - 雅利洛
+    min_anchors: 1
+    overlay: false
+    dismiss: true
+    actionable: true
+    tags: []
+    edges:
+      click_warp:
+        target: map
+        kind: click_template
+        template_id: mock/map/warp1
+        cost: 1.0
+      click_btn_teleport:
+        target: loading
+        kind: click_template
+        template_id: mock/map/btn_teleport
+        cost: 1.0
+      click_btn_back:
+        target: main_menu
+        kind: click_template
+        template_id: mock/map/btn_back
+        cost: 1.0
+      ratio_btn_back:
+        target: main_menu
+        kind: click_ratio
+        ratio:
+        - 0.0729
+        - 0.8333
+        - 0.1615
+        - 0.8926
+        cost: 1.1
+      text_btn_teleport:
+        target: loading
+        kind: click_template
+        requires_text:
+        - 传送
+        cost: 1.3
+        min_confidence: 0.0
+      text_btn_back:
+        target: main_menu
+        kind: click_template
+        requires_text:
+        - 返回
+        cost: 1.3
+        min_confidence: 0.0
+    ocr_semantic_groups:
+    - - 星轨航图
+      - 传送
+    - - 星轨航图
+      - 导航
+    ocr_regions:
+    - - 120
+      - 40
+      - 400
+      - 90
+    needs_ocr: true
+    exclude_templates: []
+    required_anchors:
+    - mock/map/title
+    - real/map/title_real
+  chest_reward:
+    cn_name: 宝箱开启结算
+    anchors:
+      mock/chest_reward/icon_chest: 0.7
+      mock/chest_reward/btn_close: 0.95
+    keywords:
+    - 宝箱
+    - 获得
+    min_anchors: 1
+    overlay: false
+    dismiss: true
+    actionable: true
+    tags:
+    - world
+    edges:
+      click_btn_close:
+        target: world
+        kind: click_template
+        template_id: mock/chest_reward/btn_close
+        cost: 1.0
+      ratio_btn_close:
+        target: world
+        kind: click_ratio
+        ratio:
+        - 0.4271
+        - 0.7778
+        - 0.5729
+        - 0.8444
+        cost: 1.1
+      close_to_world:
+        target: world
+        kind: wait
+        cost: 0.2
+        passive: true
+        tags: []
+        wait: 0.6
+      text_btn_close:
+        target: world
+        kind: click_template
+        requires_text:
+        - 关闭
+        cost: 1.3
+        min_confidence: 0.0
+    ocr_regions:
+    - - 600
+      - 120
+      - 700
+      - 110
+    needs_ocr: true
+    exclude_templates: []
+  reward_popup:
+    cn_name: 获得物品弹窗
+    anchors:
+      mock/reward_popup/title: 1.0
+      mock/reward_popup/icon_item: 0.7
+      mock/reward_popup/text_count: 0.8
+      mock/reward_popup/btn_confirm: 0.95
+    keywords:
+    - 获得
+    - 确认
+    min_anchors: 1
+    overlay: false
+    dismiss: true
+    actionable: true
+    tags: []
+    edges:
+      click_btn_confirm:
+        target: world
+        kind: click_template
+        template_id: mock/reward_popup/btn_confirm
+        cost: 1.0
+        tags: &id001
+        - star_back
+      ratio_btn_confirm:
+        target: world
+        kind: click_ratio
+        ratio:
+        - 0.4271
+        - 0.7037
+        - 0.5729
+        - 0.7704
+        cost: 1.1
+      back_to_phone_menu:
+        target: phone_menu
+        kind: wait
+        cost: 0.3
+        passive: true
+        tags: []
+        wait: 0.6
+      back_to_world:
+        target: world
+        kind: wait
+        cost: 0.4
+        passive: true
+        tags: []
+        wait: 0.6
+      back_to_mail:
+        target: mail
+        kind: wait
+        cost: 0.4
+        passive: true
+        tags: []
+        wait: 0.6
+      back_to_assign:
+        target: assign
+        kind: wait
+        cost: 0.4
+        passive: true
+        tags: []
+        wait: 0.6
+      back_to_sign_in:
+        target: sign_in
+        kind: wait
+        cost: 0.4
+        passive: true
+        tags: []
+        wait: 0.6
+      back_to_daily_training:
+        target: daily_training
+        kind: wait
+        cost: 0.4
+        passive: true
+        tags: []
+        wait: 0.6
+      click_btn_confirm_to_assign:
+        target: assign
+        kind: click_template
+        template_id: mock/reward_popup/btn_confirm
+        cost: 1.5
+        tags: *id001
+      click_btn_confirm_to_mail:
+        target: mail
+        kind: click_template
+        template_id: mock/reward_popup/btn_confirm
+        cost: 1.5
+        tags: *id001
+    ocr_regions:
+    - - 600
+      - 120
+      - 700
+      - 110
+    exclude_templates: []
+    required_anchors:
+    - mock/reward_popup/title
+  popup:
+    cn_name: 活动公告弹窗
+    anchors:
+      mock/popup/panel: 0.7
+      mock/popup/title: 1.0
+      mock/popup/btn_close: 0.95
+    keywords:
+    - 公告
+    - 活动
+    - 知道了
+    min_anchors: 1
+    overlay: true
+    dismiss: true
+    actionable: true
+    tags: []
+    edges:
+      click_btn_close:
+        target: world
+        kind: click_template
+        template_id: mock/popup/btn_close
+        cost: 1.0
+        tags: &id002
+        - star_back
+      ratio_btn_close:
+        target: world
+        kind: click_ratio
+        ratio:
+        - 0.7188
+        - 0.1944
+        - 0.7521
+        - 0.2537
+        cost: 1.1
+      dismiss_to_world:
+        target: world
+        kind: click_point
+        cost: 0.4
+        passive: true
+        tags: []
+        point:
+        - 1795
+        - 135
+      dismiss_to_main_menu:
+        target: main_menu
+        kind: click_point
+        cost: 0.5
+        passive: true
+        tags: []
+        point:
+        - 1795
+        - 135
+      dismiss_to_phone_menu:
+        target: phone_menu
+        kind: click_point
+        cost: 0.5
+        passive: true
+        tags: []
+        point:
+        - 1795
+        - 135
+      click_btn_close_to_phone_menu:
+        target: phone_menu
+        kind: click_template
+        template_id: mock/popup/btn_close
+        cost: 1.5
+        tags: *id002
+    exclude_templates: []
+    required_anchors:
+    - mock/popup/title
+  network_error:
+    cn_name: 网络异常
+    anchors:
+      mock/network_error/panel: 0.7
+      mock/network_error/text_title: 1.0
+      mock/network_error/btn_reconnect: 0.95
+    keywords:
+    - 网络连接中断
+    - 重新连接
+    min_anchors: 1
+    overlay: true
+    dismiss: true
+    actionable: true
+    tags: []
+    edges:
+      click_btn_reconnect:
+        target: loading
+        kind: click_template
+        template_id: mock/network_error/btn_reconnect
+        cost: 1.0
+      reconnect_loading:
+        target: loading
+        kind: wait
+        cost: 0.2
+        passive: true
+        tags: []
+        wait: 0.6
+      text_btn_reconnect:
+        target: loading
+        kind: click_template
+        requires_text:
+        - 重新连接
+        cost: 1.3
+        min_confidence: 0.0
+    ocr_regions:
+    - - 600
+      - 300
+      - 700
+      - 140
+    exclude_templates: []
+  esc_menu:
+    cn_name: ESC菜单
+    anchors:
+      mock/esc_menu/item_settings: 0.95
+      mock/esc_menu/item_gallery: 0.95
+      mock/esc_menu/item_exit: 0.95
+      mock/esc_menu/panel_char: 0.7
+      mock/esc_menu/text_char: 0.8
+      mock/esc_menu/btn_back: 0.95
+      real/esc_menu/title_real: 1.0
+    keywords:
+    - 设置
+    - 图鉴
+    - 退出游戏
+    min_anchors: 1
+    overlay: false
+    dismiss: true
+    actionable: true
+    tags: []
+    edges:
+      click_item_exit:
+        target: login
+        kind: click_template
+        template_id: mock/esc_menu/item_exit
+        cost: 1.0
+      click_btn_back:
+        target: world
+        kind: click_template
+        template_id: mock/esc_menu/btn_back
+        cost: 1.0
+        tags: &id003
+        - star_back
+      key_esc:
+        target: world
+        kind: key
+        key: esc
+        cost: 1.1
+        tags: &id004
+        - star_back
+      ratio_btn_back:
+        target: world
+        kind: click_ratio
+        ratio:
+        - 0.1042
+        - 0.6667
+        - 0.3229
+        - 0.7444
+        cost: 1.1
+      to_main_menu:
+        target: main_menu
+        kind: wait
+        cost: 0.6
+        passive: true
+        tags: []
+        wait: 0.6
+      to_world:
+        target: world
+        kind: wait
+        cost: 0.6
+        passive: true
+        tags: []
+        wait: 0.6
+      text_item_exit:
+        target: login
+        kind: click_template
+        requires_text:
+        - 退出游戏
+        cost: 1.3
+        min_confidence: 0.0
+      click_btn_back_to_main_menu:
+        target: main_menu
+        kind: click_template
+        template_id: mock/esc_menu/btn_back
+        cost: 1.5
+        tags: *id003
+      key_esc_to_main_menu:
+        target: main_menu
+        kind: key
+        key: esc
+        cost: 1.6
+        tags: *id004
+    ocr_regions:
+    - - 120
+      - 60
+      - 500
+      - 110
+    exclude_templates: []
+  stamina_farm:
+    cn_name: 体力刷本
+    anchors:
+      mock/stamina_farm/text_dungeon: 1.0
+      mock/stamina_farm/text_stamina: 0.8
+      mock/stamina_farm/text_count: 0.8
+      mock/stamina_farm/icon_dungeon: 0.7
+      mock/stamina_farm/btn_challenge: 0.95
+    keywords:
+    - 挑战
+    - 开拓力
+    min_anchors: 1
+    overlay: false
+    dismiss: true
+    actionable: true
+    tags: []
+    edges:
+      click_btn_challenge:
+        target: loading
+        kind: click_template
+        template_id: mock/stamina_farm/btn_challenge
+        cost: 1.0
+      click_btn_back:
+        target: main_menu
+        kind: click_template
+        template_id: mock/stamina_farm/btn_back
+        cost: 1.0
+      ratio_btn_back:
+        target: main_menu
+        kind: click_ratio
+        ratio:
+        - 0.0729
+        - 0.8148
+        - 0.1615
+        - 0.8741
+        cost: 1.1
+      text_btn_challenge:
+        target: loading
+        kind: click_template
+        requires_text:
+        - 挑战
+        cost: 1.3
+        min_confidence: 0.0
+      text_btn_back:
+        target: main_menu
+        kind: click_template
+        requires_text:
+        - 返回
+        cost: 1.3
+        min_confidence: 0.0
+    ocr_exclude_groups:
+    - - 背包
+      - 光锥
+    - - 背包
+      - 强化
+      - 详情
+    - - 背包
+      - 分解
+    ocr_regions:
+    - - 1000
+      - 200
+      - 700
+      - 400
+    needs_ocr: true
+    exclude_templates: []
+  story_complete:
+    cn_name: 章节完成
+    anchors:
+      mock/story_complete/title: 1.0
+      mock/story_complete/item2: 0.7
+      mock/story_complete/btn_continue: 0.95
+    keywords:
+    - 章节完成
+    min_anchors: 1
+    overlay: false
+    dismiss: true
+    actionable: true
+    tags: []
+    edges:
+      click_btn_continue:
+        target: world
+        kind: click_template
+        template_id: mock/story_complete/btn_continue
+        cost: 1.0
+      ratio_btn_continue:
+        target: world
+        kind: click_ratio
+        ratio:
+        - 0.4271
+        - 0.7407
+        - 0.5729
+        - 0.8111
+        cost: 1.1
+      next_chapter_dialog:
+        target: dialog
+        kind: click_ratio
+        cost: 0.5
+        passive: true
+        tags: []
+        ratio:
+        - 0.45
+        - 0.5
+        - 0.55
+        - 0.6
+      to_loading:
+        target: loading
+        kind: wait
+        cost: 0.6
+        passive: true
+        tags: []
+        wait: 0.6
+      text_btn_continue:
+        target: world
+        kind: click_template
+        requires_text:
+        - 继续
+        cost: 1.3
+        min_confidence: 0.0
+    ocr_regions:
+    - - 500
+      - 150
+      - 900
+      - 140
+    needs_ocr: true
+    exclude_templates: []
+    required_anchors:
+    - mock/story_complete/title
+  unknown:
+    cn_name: 未知界面
+    anchors: {}
+    keywords: []
+    min_anchors: 99
+    overlay: false
+    dismiss: true
+    actionable: false
+    tags:
+    - fallback
+    edges: {}
+  guide_page:
+    cn_name: 星际和平指南
+    anchors: {}
+    keywords:
+    - 星际和平指南
+    - 每日实训
+    - 活跃度
+    - 领取奖励
+    ocr_semantic_groups:
+    - - 星际和平指南
+      - 每日实训
+    - - 星际和平指南
+      - 活跃度
+    - - 星际和平指南
+      - 领取奖励
+    min_anchors: 1
+    overlay: false
+    dismiss: true
+    actionable: false
+    needs_ocr: true
+    tags: []
+    edges:
+      manual_close:
+        target: phone_menu
+        kind: wait
+        wait: 0.5
+        cost: 5.0
+        passive: true
+        tags:
+        - manual_only
+    ocr_regions:
+    - - 0
+      - 0
+      - 1920
+      - 1080
+    meta:
+      real_only: true
+      capture_only: true
+      entry_verified: false
+    exclude_templates: []
+  travel_stories:
+    cn_name: 旅情事记
+    anchors:
+      real/travel_stories/title_real: 1.0
+    keywords:
+    - 旅情事记
+    - 事件
+    - 剧情
+    - 回顾
+    ocr_scoped_groups:
+    - - 旅情事记
+    min_anchors: 1
+    overlay: false
+    dismiss: true
+    actionable: true
+    tags: []
+    edges:
+      key_esc:
+        target: phone_menu
+        kind: key
+        key: esc
+        cost: 1.1
+    ocr_regions:
+    - - 20
+      - 20
+      - 700
+      - 120
+    needs_ocr: true
+    meta:
+      real_only: true
+      capture_only: true
+      entry_verified: false
+    exclude_templates: []
+  task_menu:
+    cn_name: 任务
+    anchors:
+      real/task_menu/title_real: 1.0
+      real/task_menu/tab_01_selected_real: 1.0
+      real/task_menu/tab_02_selected_real: 1.0
+      real/task_menu/tab_03_selected_real: 1.0
+      real/task_menu/tab_04_selected_real: 1.0
+    keywords:
+    - 任务
+    - 全部任务
+    - 开拓任务
+    - 开拓续闻
+    - 同行任务
+    - 冒险任务
+    ocr_semantic_groups:
+    - - 任务
+      - 全部任务
+    - - 任务
+      - 开拓任务
+    - - 任务
+      - 开拓续闻
+    - - 任务
+      - 同行任务
+    - - 任务
+      - 冒险任务
+    min_anchors: 1
+    overlay: false
+    dismiss: true
+    actionable: true
+    tags: []
+    edges:
+      key_esc:
+        target: phone_menu
+        kind: key
+        key: esc
+        cost: 1.1
+    ocr_regions:
+    - - 20
+      - 20
+      - 700
+      - 120
+    - - 700
+      - 0
+      - 600
+      - 120
+    needs_ocr: true
+    meta:
+      real_only: true
+      entry_verified: iteration130
+      daily_training_entry_verified: false
+    exclude_templates: []
+audit:
+  pruned_anchors: 118
+  pruned_ids:
+  - mock/assign/btn_back
+  - mock/assign/title
+  - mock/battle/skill1
+  - mock/battle/skill2
+  - mock/battle/skill3
+  - mock/chest_reward/item1
+  - mock/chest_reward/item2
+  - mock/chest_reward/item3
+  - mock/daily_reward/item1
+  - mock/daily_reward/item2
+  - mock/daily_reward/item3
+  - mock/daily_reward/item4
+  - mock/daily_training/btn_back
+  - mock/daily_training/title
+  - mock/mail/btn_back
+  - mock/mail/title
+  - mock/map/btn_back
+  - mock/phone_menu/icon_daily
+  - mock/phone_menu/icon_map
+  - mock/phone_menu/icon_sign
+  - mock/sign_in/btn_back
+  - mock/stamina_farm/btn_back
+  - mock/story_complete/item1
+  reweighted: 11
+  exclude_added: 0
+  needs_ocr_screens:
+  - main_menu
+  - world
+  - battle
+  - phone_menu
+  - daily_training
+  - daily_reward
+  - mail
+  - assign
+  - sign_in
+  - map
+  - chest_reward
+  - stamina_farm
+  - story_complete
+  low_variance:
+  - mock/cutscene/bar_black_bottom
+  - mock/cutscene/bar_black_top
+  frames_audited: 23
+  empty_anchor_screens:
+  - guide_page

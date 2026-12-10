@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "round_id": "round30",
+  "hash_algorithm": "sha256",
+  "artifacts": {
+    "plan.md": {
+      "sha256": "08eb2afd7d29be45333223c6229cf6a20a87f04c23569eece91cd2239127e91f",
+      "bytes": 3430
+    },
+    "report.md": {
+      "sha256": "69b7c47aec98ec0daa9ccb41022ab338ed50d4e7ad1ec8160edd7887ef1fae57",
+      "bytes": 8499
+    },
+    "eval_weak_206_after_scoped.json": {
+      "sha256": "3a6dc6bbbfc0979bbccb4cce32eb93359db8553f2323e113e2f0a21a75994777",
+      "bytes": 2124035
+    },
+    "eval_206_scoped.log": {
+      "sha256": "cf3042467b079b6a945cf39b4cff509d912f8df3bcab996eb201c8e269158b11",
+      "bytes": 131294
+    },
+    "label_audit.json": {
+      "sha256": "1cc086fe3b97383a707c50669668364c9356249ad6e3cc7991a32a9062e5c2dd",
+      "bytes": 9992
+    },
+    "_probe_roi_ocr.json": {
+      "sha256": "ce2b7a1c140f349b78cb7da0fabd87357d001152a595451152833023a5e81a1d",
+      "bytes": 62367
+    },
+    "_probe_roi_ocr.py": {
+      "sha256": "6f1eba10a2e9b68829af36403aa92002f54c26889145e9663cc7ac2fd0dab61e",
+      "bytes": 1407
+    },
+    "_probe_travel_tpl.py": {
+      "sha256": "3b8b32a70d73d08669d0d5ae4fa30baa6afb67c323f1b32dcc77e04d3bf1dd3a",
+      "bytes": 1009
+    },
+    "_probe_travel_candidates.py": {
+      "sha256": "d1af2c77bdf13979a205fe48ba0d505c0a346160a93fc2f775b5d061b41706d5",
+      "bytes": 2836
+    },
+    "_probe_travel_candidates.json": {
+      "sha256": "da5abe203ab824be815c39f1dc87721f2b5d1642b2a4123fb6453a66a0928516",
+      "bytes": 9115
+    },
+    "_probe_tiles.py": {
+      "sha256": "1067241acaead0a89e8477d169bc164882eb9a3795612930a29ce913fedfa5e6",
+      "bytes": 1447
+    },
+    "_probe_tiles_visual2.py": {
+      "sha256": "bb91cc37d2013cc18566d79fff6b9f6d7e270c0dac176b8ec3b303e2c2ee42d3",
+      "bytes": 1238
+    },
+    "_probe_runtime_path.py": {
+      "sha256": "6f23764e7e77a7c66db73e478c377f23541d317f633cd99decb41a6d095c6438",
+      "bytes": 1264
+    },
+    "_probe_eval_delta.py": {
+      "sha256": "3f2000ac3eec6b6a610a2166550998ed1c33f4d638d8259fcade976f7ec457ae",
+      "bytes": 1358
+    },
+    "fast_path_r30.log": {
+      "sha256": "82d9f2fffc12d0c138222dbbdfc2d3f79f24b57792553dd927f0ecdf7ef4779e",
+      "bytes": 3790
+    },
+    "_probe_weak_fast_path_r30.json": {
+      "sha256": "8d27e8330c5ab68eb92da8d559565e0b5d5032c373feb9126f61aca421fb25e7",
+      "bytes": 68246
+    },
+    "task_dryruns.log": {
+      "sha256": "a1c586269c7d8497d9b3af76cd0c0f271260f00afc9c1a06433b7255f1e9762e",
+      "bytes": 8290
+    },
+    "full_regression.log": {
+      "sha256": "7f246ba659ef4d8c96a821d1590885cd1840ea371ca8572ec2d27a281d8d6bb1",
+      "bytes": 6142
+    },
+    "full_regression.junit.xml": {
+      "sha256": "30ac7c3e1f0bea0c5d61c92d3b669f5e181dc0c751512a7a4719ac8b2eadec2f",
+      "bytes": 262034
+    },
+    "travel_title_crops.png": {
+      "sha256": "87e0570f2ea3c6e49441eef2f016c03470c1588428646abd7e8d78af07db12b8",
+      "bytes": 292756
+    },
+    "travel_leftlist_tiles.png": {
+      "sha256": "4010fd720f9770c0164985defd613784c5368caff6bb1e767915864913f7701f",
+      "bytes": 582104
+    }
+  },
+  "sources": {
+    "astralpilot/cognition/screens.py": {
+      "sha256": "1a70a3daf147d6954bbf203c0c8ee62a13daa5d1eed671dbf312b273dfc91beb",
+      "bytes": 22191
+    },
+    "astralpilot/cognition/state.py": {
+      "sha256": "f9c506dd91ff296c592213596794b016814b4d73110fe3cfafb1e388984e814d",
+      "bytes": 23545
+    },
+    "scripts/build_screen_graph.py": {
+      "sha256": "9421607b04ccb7b8b11cbaa7ce72bd6e9682b2164262188eeb8aa2e9c472c842",
+      "bytes": 47746
+    },
+    "scripts/audit_label_noise.py": {
+      "sha256": "2fe40bfe4c40bd5a52b7507098732f615fa9b4b5c288c4047edcae5bdb5b483c",
+      "bytes": 4474
+    },
+    "assets/screens/screens.yaml": {
+      "sha256": "331fbc2e6a3fb730e7c850fc1b3977873de895b25da8c79d9fda81dcec3fe439",
+      "bytes": 43650
+    },
+    "tests/test_scoped_ocr_groups.py": {
+      "sha256": "b36e94cbcb8546edb010f65e35aab57eb6d5778e6e7167277edde5acbd20091c",
+      "bytes": 5323
+    }
+  }
+}

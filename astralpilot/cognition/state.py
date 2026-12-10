@@ -92,6 +92,33 @@ def _required_anchors_satisfied(required: list[str], tpl_by_id: dict[str, list[T
     return any(all(tid in tpl_by_id for tid in tids) for tids in groups.values())
 
 
+def _text_in_regions(
+    keyword: str,
+    regions: list[Rect],
+    perc: Perception,
+    min_score: float,
+) -> bool:
+    """关键词是否以足够置信度出现在**给定区域集合**内。
+
+    判定口径与整屏 OCR 语义组一致：
+    - 文本必须**完整相等**（去空白后），子串不算（例：「任务日志」不能当「任务」）；
+    - 分数必须 >= min_score；
+    - 命中框的**中心点**必须落在区域内（中心点比四角更抗 OCR 框轻微越界）。
+    """
+    key = re.sub(r"\s+", "", keyword)
+    if not key:
+        return False
+    for hit in perc.texts:
+        if re.sub(r"\s+", "", hit.text) != key:
+            continue
+        if hit.score < min_score:
+            continue
+        cx, cy = hit.rect.center
+        if any(r.contains(cx, cy) for r in regions):
+            return True
+    return False
+
+
 class StateEstimator:
     def __init__(self, graph: ScreenGraph, config: FusionConfig | None = None) -> None:
         self.graph = graph
@@ -202,6 +229,21 @@ class StateEstimator:
                     b.ocr_semantic = True
                     b.ocr = max(b.ocr, 1.0)
                     b.evidence.append(f"ocr_semantic:{group}")
+                    break
+            # --- 位置受限的 OCR 语义组：文本必须在**本界面登记的 OCR 区域内** ---
+            # 为什么不能只看文本：同一个词可能在别的界面也出现（例：手机菜单里的
+            # 「旅情事记」按钮 x=1299 vs 旅情事记页面标题 x=104）。
+            # 只按文本匹配会让两个界面同时点亮；限定区域后互不串台。
+            for group in node.ocr_scoped_groups:
+                if not group or not node.ocr_regions:
+                    continue
+                if all(
+                    _text_in_regions(kw, node.ocr_regions, perc, self.cfg.ocr_semantic_min_score)
+                    for kw in group
+                ):
+                    b.ocr_semantic = True
+                    b.ocr = max(b.ocr, 1.0)
+                    b.evidence.append(f"ocr_scoped:{group}")
                     break
             if anchors and not required_ok and not b.ocr_semantic:
                 b.veto = True
