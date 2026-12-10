@@ -1,0 +1,17 @@
+{
+  "generated_at": "2026-12-10T19:37:13.179722+00:00",
+  "algorithm": "SHA-256",
+  "files": {
+    "astralpilot/tasks/base.py": "eec8aaffa0e9a05dbe1e139de9762555168c7ddce6d007afb499b3f7250fcb54",
+    "astralpilot/tasks/common.py": "fb5f36fc0407b0a9ca80b0839189720d38e76209ce22b240da8eda453cd455c1",
+    "astralpilot/runtime/engine.py": "6f5d46589773a3589e95c5a4e31c1a44e868f89a4990074bdd0f3776583bba60",
+    "astralpilot/gui/task_dryrun.py": "fb4751210db9fa8586b831b8b0f6bd04534fb58e7419af5a1342ca390f84492b",
+    "tests/test_ambiguity_refusal.py": "a866b204fae4c801756fed32cc856c4d6b7986afe471a4dc6f5a706732f4c721",
+    "data/reports/round28/plan.md": "93d34ddfb453ddd2bc11eed022de11e0022bc8d260b4137cb3cf22f34662be95",
+    "data/reports/round28/report.md": "9d03883c1b9f03618d8823a71709afd8fa22924f3dbca772b7d62539d0fd1354",
+    "data/reports/round28/round28_state.json": "616e739a00ee7c52094cea211bb390449ab233db6474e9319ef3cbdf1fd2b6fc",
+    "data/reports/round28/mock_dryruns.log": "41b75c67abe981521273225010dd609714ac6bdc66ae761e07234ae36e99cef9",
+    "data/reports/round28/full_regression.log": "c614db21132846796198f56b74feac21c647647d152eda826b96c5ef918e1fa1",
+    "data/reports/round28/full_regression.junit.xml": "598b5fdb41a4b97401a4fd5131bc3284a2932117f6a128cc4c428e3a0fedcf89"
+  }
+}
