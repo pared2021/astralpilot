@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-12-10T18:43:31.397166+00:00",
+  "algorithm": "SHA-256",
+  "files": {
+    "astralpilot/tasks/common.py": "03eb359649d1ddbc779a44b3ffebb30d027441efb8ab5f74846e43d13f2ce655",
+    "astralpilot/gui/task_dryrun.py": "bffea890ad1840a5fdbfa5d05be5a9af162ca59338391b5d14513859b76d5f91",
+    "astralpilot/gui/first_screen.py": "6497a93d43ea0e16ead272364dec40a673a5a7c155ad112d92a665563c294465",
+    "tests/test_refusal_visibility.py": "a451420c5f1a61002d6a59842739f437201c29113795d9c6a0d3857ab640b5dc",
+    "data/reports/round22/plan.md": "2146516c8e30e779cde57995b464a9af814a4874721e5f4ea2be9856f7a61d3f",
+    "data/reports/round22/report.md": "0398428c617c4cb5e7253fe3e5ea6d39c7bfd9f057a7eba9ff2037896afd3108",
+    "data/reports/round22/round22_state.json": "f7d18d12a1c677990e40844659eb4914680ad19c230e2951565f107eab19c685",
+    "data/reports/round22/first_screen_refusals.png": "780945fa6089b14900b16e396b70c55fa25090961657915d30797174bd8dd20c",
+    "data/reports/round22/full_regression.log": "f3f1b9fd43b6ade082b694e5996fdf90cb79ea9c4c7b713c018b78583290b1ad",
+    "data/reports/round22/full_regression.junit.xml": "d546e77f2571b8bec9e983143a4acfa9d3cfa430773e87d6bc48936aa46b5f0d"
+  }
+}

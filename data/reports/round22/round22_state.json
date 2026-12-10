@@ -52,21 +52,25 @@
     },
     "synthetic_task_chain": {
       "environment": "synthetic",
-      "passed": null,
-      "unmet_total": null,
-      "note": "待回填"
+      "daily": "11/11（76.91s）",
+      "main_story": "5/5（15.63s）",
+      "chest": "3/3（54.80s）",
+      "farming": "3/3（73.06s）",
+      "passed": 4,
+      "unmet_total": 0,
+      "note": "与回归并发运行，耗时比 round21 略高（CPU 争用），判定不受影响"
     },
     "full_regression": {
-      "tests": null,
-      "passed": null,
-      "skipped": null,
-      "failed": null,
-      "errors": null,
-      "seconds": null,
-      "exit_code": null,
+      "tests": 2008,
+      "passed": 2000,
+      "skipped": 8,
+      "failed": 0,
+      "errors": 0,
+      "seconds": 397.74,
+      "exit_code": 0,
       "log": "data/reports/round22/full_regression.log",
       "junit": "data/reports/round22/full_regression.junit.xml",
-      "note": "待回填"
+      "note": "round21 的 2005 + 本轮新增 3 条可见性测试"
     }
   },
   "known_limitations": [
