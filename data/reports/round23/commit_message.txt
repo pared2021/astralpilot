@@ -1,0 +1,11 @@
+round23(G19): 把"歧义拒绝"接进真实执行路径（事件总线）
+
+- 新增 Ev.CONTROL_REFUSED = "control_refused"（astralpilot/core/logger.py）
+- 引擎决策阶段前后比较拒绝次数；增长则发布事件（refusals / last_reason / screen_id / task_id / level），
+  没有增长不发（不制造噪音）
+- 抽出 Engine._publish_control_refusal() 以便单测（一度内联在 step() 里，可测性差）
+- 为什么：round22 只让 dry-run/观察路径看得见拒绝；真实执行路径（授权后真机）里的"没点"仍只进日志
+  → 现在三条路径都可被 GUI / 审计 / 日志订阅
+- 新增 3 条测试（发布且字段齐全 / 无拒绝不发 / 事件名登记）
+- 过程真 bug：编辑锚点凭记忆写错导致方法没插进去 → 先读精确行再插入
+- 安全：只读，0 次真实键鼠输入，未连游戏，未推远端

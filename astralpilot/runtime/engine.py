@@ -87,6 +87,25 @@ class EngineState:
     human_takeover: bool = False
 
 
+def _ambiguity_refusals() -> int:
+    """本轮因同名控件歧义而拒绝点击的次数（0 表示没有）。"""
+    try:
+        from astralpilot.tasks.common import ambiguity_stats
+
+        return int(ambiguity_stats().get("refusals") or 0)
+    except Exception:  # noqa: BLE001
+        return 0
+
+
+def _ambiguity_last_reason() -> str:
+    try:
+        from astralpilot.tasks.common import ambiguity_stats
+
+        return str(ambiguity_stats().get("last_reason") or "")
+    except Exception:  # noqa: BLE001
+        return ""
+
+
 class Engine:
     """单任务/任务链执行引擎。"""
 
@@ -322,7 +341,11 @@ class Engine:
                         message="未知界面拒识：未发送点击或按键，等待画面恢复或人工处理",
                     )
                 else:
+                    # 同名控件歧义导致的"拒绝点击"必须让运行时可见（硬线相关）。
+                    refusals_before = _ambiguity_refusals()
                     decision = self.planner.decide(perc, est, ctx, sub)
+                    self._publish_control_refusal(refusals_before, est.screen_id,
+                                                  task.id if task else "")
             self._check_safety()
             if self.state.paused or self._pause_generation != pause_generation:
                 # 恢复后重新截图与规划，不发送暂停前的旧动作。
@@ -491,6 +514,23 @@ class Engine:
             meta={"nn": est.sources.get("nn", 0.0), "template": est.sources.get("template", 0.0),
                   "ocr": est.sources.get("ocr", 0.0), "step": self.state.steps},
         ))
+
+    def _publish_control_refusal(self, before: int, screen_id: str, task_id: str) -> int:
+        """同名控件歧义导致拒绝点击时发事件（硬线相关的安全可见性）。
+
+        返回本轮累计拒绝次数；没有新增就不发事件。
+        """
+        after = _ambiguity_refusals()
+        if after <= before:
+            return after
+        reason = _ambiguity_last_reason()
+        log.warning("同名控件歧义：拒绝点击（%s）", reason)
+        self.bus.publish(
+            Ev.CONTROL_REFUSED, level="warn",
+            refusals=after, last_reason=reason,
+            screen_id=screen_id, task_id=task_id,
+        )
+        return after
 
     def _dump_frame(self, frame: Frame, tag: str) -> str:
         try:

@@ -101,6 +101,7 @@ class Ev:
     TASK = "task"  # data: task_id, status, percent, message
     LOG = "log"  # data: level, message
     TRAIN = "train"  # data: epoch, loss, acc
+    CONTROL_REFUSED = "control_refused"  # data: refusals, last_reason, screen_id, task_id
     ALERT = "alert"  # data: level, message
     ENGINE = "engine"  # data: state (idle/running/paused/stopped)
     MODEL = "model"  # data: version, ready, classes
