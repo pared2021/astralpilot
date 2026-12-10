@@ -56,6 +56,25 @@ def test_first_screen_shows_the_refusal_row(qapp) -> None:
         win.close()
 
 
+def test_first_screen_subscribes_to_control_refused_event(qapp, tmp_path) -> None:
+    """真实执行路径的拒绝事件必须能进到第一屏（跨线程 → Qt Signal → 主线程更新）。"""
+    from astralpilot.core.logger import Ev, GLOBAL_BUS
+
+    win = fs.FirstScreenWindow(source=fs.WindowObservationSource(),
+                               recognizer=fs.SceneRecognizer(),
+                               audit_path=tmp_path / "audit.jsonl")
+    try:
+        GLOBAL_BUS.publish(Ev.CONTROL_REFUSED, refusals=3,
+                           last_reason="前往 命中 2 个同名候选，但都不在期望位置",
+                           screen_id="daily_training", task_id="daily")
+        qapp.processEvents()
+        text = win.lb_refusals.text()
+        assert "3 次" in text, text
+        assert "同名候选" in text, text
+    finally:
+        win.close()
+
+
 def test_dryrun_result_carries_the_refusal_count(qapp) -> None:
     """dry-run 结果必须带上本轮的拒绝次数（审计与界面都读它）。"""
     from astralpilot.gui import task_dryrun

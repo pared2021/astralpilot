@@ -1,0 +1,10 @@
+round24(G20): 第一屏订阅拒绝事件——真实执行路径的"没动作"也显示出来
+
+- 拒绝可见性这条链闭环：round21 拒绝 -> round22 计数 -> round23 事件 -> round24 第一屏订阅
+- astralpilot/gui/first_screen.py：新增 controlRefused = Signal(dict)；构造时订阅 GLOBAL_BUS 的
+  Ev.CONTROL_REFUSED（回调只 emit Signal，不碰控件）；_on_control_refused 更新「安全拒绝」行并写审计；
+  closeEvent 退订
+- astralpilot/gui/bridge.py：BusBridge 增加 control_refused 信号与事件映射（工作台也能收到）
+- 新增 1 条测试（发布事件 -> 第一屏行更新）；聚焦回归 7 passed
+- 过程真 bug：跨线程直接 emit 了 Event 对象（Signal(dict) 不能转换）-> 回调里先 dict(event.data) 再 emit
+- 安全：只读，0 次真实键鼠输入，未连游戏，未推远端

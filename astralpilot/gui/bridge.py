@@ -28,11 +28,13 @@ class BusBridge(QObject):
     log = Signal(dict)
     train = Signal(dict)
     model = Signal(dict)
+    control_refused = Signal(dict)
 
     _MAP: dict[str, str] = {
         Ev.FRAME: "frame", Ev.SCREEN: "screen", Ev.ACTION: "action",
         Ev.STEP: "step", Ev.TASK: "task", Ev.ENGINE: "engine",
         Ev.ALERT: "alert", Ev.LOG: "log", Ev.TRAIN: "train", Ev.MODEL: "model",
+        Ev.CONTROL_REFUSED: "control_refused",
     }
 
     def __init__(self, parent: QObject | None = None) -> None:

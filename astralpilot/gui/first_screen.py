@@ -385,6 +385,9 @@ class ObservationWorker(QThread):
 class FirstScreenWindow(QMainWindow):
     """第一屏窗口。"""
 
+    #: 运行时"拒绝点击"事件（跨线程 → 用 Qt Signal 回到主线程再更新控件）
+    controlRefused = Signal(dict)
+
     def __init__(
         self,
         ctx: Any = None,
@@ -417,6 +420,19 @@ class FirstScreenWindow(QMainWindow):
         self._build_ui()
         self._set_task_labels(TASK_ENTRIES[0][0])
         self._refresh_authorization_state()
+        # 订阅运行时的"歧义拒绝"事件（真实执行路径上的"没动作"也要在第一屏可见）
+        try:
+            from astralpilot.core.logger import Ev, GLOBAL_BUS
+
+            self.controlRefused.connect(self._on_control_refused)
+
+            def _on_bus_event(event) -> None:  # noqa: ANN001
+                # 回调只允许 emit Qt Signal（事件回调跑在引擎工作线程里）
+                self.controlRefused.emit(dict(event.data))
+
+            self._bus_unsub = GLOBAL_BUS.subscribe(Ev.CONTROL_REFUSED, _on_bus_event)
+        except Exception:  # noqa: BLE001
+            self._bus_unsub = None
 
     # ------------------------------------------------------------------ #
     # 界面
@@ -943,6 +959,20 @@ class FirstScreenWindow(QMainWindow):
     def _set_state(self, text: str) -> None:
         self.lb_state.setText(text)
 
+    def _on_control_refused(self, data: dict[str, Any]) -> None:
+        """运行时事件（可能来自工作线程）→ 只更新计数，不碰其它状态。"""
+        count = int(data.get("refusals") or 0)
+        reason = str(data.get("last_reason") or "")
+        if count <= 0:
+            return
+        if reason:
+            self.lb_refusals.setText(f"{count} 次（同名控件歧义，未点击）\n{reason}")
+        else:
+            self.lb_refusals.setText(f"{count} 次（同名控件歧义，未点击）")
+        write_audit(self._audit_path, "control_refused", refusals=count, reason=reason,
+                    screen_id=str(data.get("screen_id") or ""),
+                    task_id=str(data.get("task_id") or ""))
+
     def _refresh_refusals(self, result: dict | None = None) -> None:
         """安全侧计数：同名控件歧义而**拒绝点击**的次数（硬线相关，必须让用户看见）。"""
         if result is not None:
@@ -995,6 +1025,13 @@ class FirstScreenWindow(QMainWindow):
             self._source.close()
         except Exception:  # noqa: BLE001
             pass
+        unsub = getattr(self, "_bus_unsub", None)
+        if unsub is not None:
+            try:
+                unsub()
+            except Exception:  # noqa: BLE001
+                pass
+            self._bus_unsub = None
         super().closeEvent(event)
 
 

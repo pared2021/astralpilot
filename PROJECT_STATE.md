@@ -1,6 +1,17 @@
 # AstralPilot / Marvis 当前执行状态
 
 
+## 2026-12-13 round24 状态（最新）
+
+- 本轮：**G20 第一屏订阅拒绝事件**——拒绝可见性闭环。状态文件：`data/reports/round24/round24_state.json`；六节报告：`data/reports/round24/report.md`。
+- **闭环链**：round21 拒绝（find_control 返回 None + 计数）→ round22 计数显示到第一屏 → round23 运行时事件 `Ev.CONTROL_REFUSED` → **round24 第一屏订阅事件**。
+- **改什么**：第一屏新增 `controlRefused = Signal(dict)`（跨线程 → Qt Signal → 主线程更新），构造时订阅 `GLOBAL_BUS`，收到就更新「安全拒绝」行并写 `control_refused` 审计；关窗退订。`BusBridge` 同步加 `control_refused` 映射（工作台也能收到）。
+- **实测**：新增 1 条测试（发布事件 → 第一屏行更新）；聚焦回归 7 passed；合成四类任务链 4/4；全量回归见状态文件。
+- **过程真 bug**：跨线程直接 emit 了 Event 对象（`Signal(dict)` 不能转换）→ 回调里先 `dict(event.data)` 再 emit。
+- 已知限制：工作台只加了事件映射、还没有页面消费；计数仍是进程级全局；真实按钮类模板还没进正式库 → 真机上暂时不会产生拒绝；真机未验证。
+- 安全：只读，0 次真实键鼠输入，未连游戏，未推 GitHub。
+- 下一轮候选：**F 跨会话真实素材采集（需用户配合）** / **G21 工作台也展示拒绝** / **G14 阈值冻结口径定档**。
+
 ## 2026-12-13 round23 状态（最新）
 
 - 本轮：**G19 把「歧义拒绝」接进真实执行路径**。状态文件：`data/reports/round23/round23_state.json`；六节报告：`data/reports/round23/report.md`。
