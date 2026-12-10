@@ -79,6 +79,27 @@ def test_no_expected_position_keeps_old_behavior() -> None:
     assert ctx.ambiguity_refusals == 0
 
 
+def test_refusal_history_accumulates_and_aggregates() -> None:
+    """每次拒绝都要进历史，并能按关键词聚合（"哪类控件最容易被拒"）。"""
+    from astralpilot.tasks.common import summarize_ambiguity_events
+
+    store = _Store({"real/daily_training/btn_goto_real": _Asset("前往", "前往", "button", Rect(700, 800, 55, 33))})
+    frame = Frame(np.zeros((1080, 1920, 3), np.uint8))
+    perc = Perception(frame, texts=[
+        OcrHit(text="前往", rect=Rect(400, 805, 50, 30), score=0.99),
+        OcrHit(text="前往", rect=Rect(1200, 805, 50, 30), score=0.98),
+    ])
+    ctx = _ctx(perc)
+    find_control(ctx, ["前往"], store=store)
+    find_control(ctx, ["前往"], store=store)
+    assert len(ctx.ambiguity_events) == 2
+    summary = summarize_ambiguity_events(ctx.ambiguity_events)
+    assert summary["total"] == 2
+    assert summary["by_keyword"] == {"前往": 2}
+    assert summary["candidate_count_histogram"] == {"2": 2}
+    assert summary["max_candidates"] == 2
+
+
 def test_counters_are_per_task_not_process_global() -> None:
     """两个任务各拒一次 -> 各自计数，互不污染（第一屏与工作台可能在同一进程各跑任务）。"""
     store = _Store({"real/daily_training/btn_goto_real": _Asset("前往", "前往", "button", Rect(700, 800, 55, 33))})

@@ -65,6 +65,8 @@ class TaskContext:
     ambiguity_last_reason: str = ""
     #: 最近一次拒绝的**结构化**明细（便于统计与审计按字段比对）
     ambiguity_last_event: dict[str, Any] = field(default_factory=dict)
+    #: 本任务**全部**拒绝事件（用于聚合统计：哪类控件最容易被拒）
+    ambiguity_events: list[dict[str, Any]] = field(default_factory=list)
     messages: list[str] = field(default_factory=list)
 
     def log(self, msg: str) -> None:

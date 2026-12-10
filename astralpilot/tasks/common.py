@@ -23,6 +23,26 @@ _NUM = re.compile(r"-?\d+")
 #: 第一屏的 dry-run 与工作台的任务可能在同一进程各跑各的任务，用全局会互相污染。
 
 
+def summarize_ambiguity_events(events: Sequence[dict]) -> dict[str, object]:
+    """聚合拒绝事件：按关键词 / 候选数分布统计（"哪类控件最容易被拒"）。
+
+    只用结构化字段，不解析人话文本。
+    """
+    by_keyword: dict[str, int] = {}
+    candidate_hist: dict[str, int] = {}
+    for event in events:
+        for keyword in event.get("keywords") or []:
+            by_keyword[str(keyword)] = by_keyword.get(str(keyword), 0) + 1
+        count = str(int(event.get("candidate_count") or 0))
+        candidate_hist[count] = candidate_hist.get(count, 0) + 1
+    return {
+        "total": len(events),
+        "by_keyword": dict(sorted(by_keyword.items(), key=lambda kv: (-kv[1], kv[0]))),
+        "candidate_count_histogram": dict(sorted(candidate_hist.items(), key=lambda kv: int(kv[0]))),
+        "max_candidates": max((int(e.get("candidate_count") or 0) for e in events), default=0),
+    }
+
+
 def _expected_rects(store: AssetStore | None, keywords: Sequence[str]) -> list[Rect]:
     """登记了这些语义词的模板，其"期望出现位置"（用于同形控件消歧）。
 
@@ -131,6 +151,7 @@ def find_control(
                 ),
             }
             ctx.ambiguity_last_reason = ctx.ambiguity_last_event["reason"]
+            ctx.ambiguity_events.append(dict(ctx.ambiguity_last_event))
             log.warning("同名控件歧义拒绝：%s", ctx.ambiguity_last_reason)
             return None
         log.debug("同形控件歧义：%s 命中 %d 个且无期望位置可用，取第一个", kws, len(ocr_cands))

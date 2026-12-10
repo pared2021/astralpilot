@@ -164,12 +164,16 @@ def run_task_dryrun(
     refusal_count = int(metrics.get("ambiguity_refusals") or 0)
     refusal_reason = str(metrics.get("ambiguity_last_reason") or "")
     refusal_event = dict(metrics.get("ambiguity_last_event") or {})
+    refusal_events = list(metrics.get("ambiguity_events") or [])
+    refusal_summary = dict(metrics.get("ambiguity_summary") or {})
 
     return {
         "task_id": task_id,
         "ambiguity_refusals": refusal_count,
         "ambiguity_last_reason": refusal_reason,
         "ambiguity_last_event": refusal_event,
+        "ambiguity_events": refusal_events,
+        "ambiguity_summary": refusal_summary,
         "task_name": TASK_CN_NAME.get(task_id, task_id),
         "environment": "synthetic",
         "environment_note": "合成环境（合成画面 + mock 控制器）；验证任务链逻辑与判定口径，不是真实游戏结果",

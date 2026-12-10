@@ -87,6 +87,17 @@ class EngineState:
     human_takeover: bool = False
 
 
+def summarize_ambiguity_events(events: list[dict]) -> dict:
+    """聚合拒绝事件（引擎侧薄封装，避免在 runtime 里 import 任务层造成循环依赖）。"""
+    try:
+        from astralpilot.tasks.common import summarize_ambiguity_events as _summarize
+
+        return dict(_summarize(events))
+    except Exception:  # noqa: BLE001
+        return {"total": len(events), "by_keyword": {}, "candidate_count_histogram": {},
+                "max_candidates": 0}
+
+
 class Engine:
     """单任务/任务链执行引擎。"""
 
@@ -700,6 +711,8 @@ class Engine:
             "ambiguity_refusals": int(ctx.ambiguity_refusals),
             "ambiguity_last_reason": str(ctx.ambiguity_last_reason or ""),
             "ambiguity_last_event": dict(ctx.ambiguity_last_event or {}),
+            "ambiguity_events": list(ctx.ambiguity_events or []),
+            "ambiguity_summary": summarize_ambiguity_events(list(ctx.ambiguity_events or [])),
         }
         if hasattr(self.controller, "take_feedback"):
             metrics["oracle_reward"] = round(sum(h.get("reward", 0.0) for h in self.history), 3)

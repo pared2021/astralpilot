@@ -1,6 +1,17 @@
 # AstralPilot / Marvis 当前执行状态
 
 
+## 2026-12-13 round28 状态（最新）
+
+- 本轮：**G24 拒绝历史累计 + 可聚合统计**。状态文件：`data/reports/round28/round28_state.json`；六节报告：`data/reports/round28/report.md`。
+- **改什么**：每次拒绝都进 `ctx.ambiguity_events` 历史；新增 `summarize_ambiguity_events()`（total / by_keyword / candidate_count_histogram / max_candidates，只用结构化字段、不解析人话）；引擎 metrics 与 dry-run 结果都带上历史与聚合。
+- **为什么**：结构化字段的价值在于能被聚合；只存最后一次等于放弃聚合能力。
+- **实测**：12 条拒绝相关测试通过（新增：两次拒绝 → 历史 2 条、by_keyword={"前往": 2}、直方图 {"2": 2}）；合成四类任务链 4/4；全量回归见状态文件。
+- **过程真 bug**：runtime 直接 import 任务层会形成循环依赖 → 引擎侧改用薄封装按需 import（聚合逻辑仍只有一份）。
+- 已知限制：历史无上限（长时间运行建议加环形上限）；真实按钮类模板还没进正式库 → 真机上暂时不会产生拒绝；真机未验证。
+- 安全：只读，0 次真实键鼠输入，未连游戏，未推 GitHub。
+- 下一轮候选：**F 跨会话真实素材采集（需用户配合）** / **G25 拒绝历史环形上限** / **G14 阈值冻结口径定档**。
+
 ## 2026-12-13 round27 状态（最新）
 
 - 本轮：**G23 拒绝原因结构化**（人话 + 字段并存）。状态文件：`data/reports/round27/round27_state.json`；六节报告：`data/reports/round27/report.md`。

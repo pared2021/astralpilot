@@ -1,0 +1,11 @@
+round28(G24): 拒绝历史累计 + 可聚合统计
+
+- 每次拒绝都进 ctx.ambiguity_events 历史（不再只留最后一次）
+- 新增 summarize_ambiguity_events()：total / by_keyword / candidate_count_histogram / max_candidates
+  （只用结构化字段，不解析人话）
+- 引擎 metrics 与 dry-run 结果都带 ambiguity_events / ambiguity_summary
+- 过程真 bug：runtime 直接 import 任务层会形成循环依赖 -> 引擎侧薄封装按需 import（聚合逻辑仍只有一份）
+- 实测：12 条拒绝相关测试通过（新增：两次拒绝 -> 历史 2 条、by_keyword={"前往": 2}、直方图 {"2": 2}）；
+  合成四类任务链 4/4；全量回归见状态文件
+- 已知限制：历史无上限（长时间运行建议加环形上限）；真实按钮类模板还没进正式库；真机未验证
+- 安全：只读，0 次真实键鼠输入，未连游戏，未推远端
