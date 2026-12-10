@@ -1,0 +1,341 @@
+{
+  "schema_version": 1,
+  "mode": "button_recall_two_detectors",
+  "protocol": {
+    "ocr_detector": "OCR 文本命中且像素位置漂移<=8px（产品实际点击按钮用的就是 OCR 语义边）",
+    "template_detector": "round18：真实按钮模板 + 运行时 ROI 匹配（阈值 0.9）",
+    "ground_truth": "data/reports/round18/button_gt.json（derived 弱监督）"
+  },
+  "summary": {
+    "buttons": 23,
+    "gt_button_instances": 297,
+    "ocr_hits": 297,
+    "button_recall_ocr": 1.0,
+    "button_recall_template": 0.9184,
+    "note": "模板口径在同页同形/多状态按钮上会漏（纯像素）；OCR 口径按文字+位置，跨状态都算命中"
+  },
+  "buttons": [
+    {
+      "screen_id": "phone_menu",
+      "button_text": "合成",
+      "rect": [
+        1579,
+        524,
+        46,
+        27
+      ],
+      "gt_frames": 47,
+      "ocr_hits": 47,
+      "ocr_recall": 1.0,
+      "misses": []
+    },
+    {
+      "screen_id": "phone_menu",
+      "button_text": "展开",
+      "rect": [
+        81,
+        253,
+        56,
+        33
+      ],
+      "gt_frames": 47,
+      "ocr_hits": 47,
+      "ocr_recall": 1.0,
+      "misses": []
+    },
+    {
+      "screen_id": "daily_training",
+      "button_text": "前往",
+      "rect": [
+        744,
+        811,
+        55,
+        33
+      ],
+      "gt_frames": 29,
+      "ocr_hits": 29,
+      "ocr_recall": 1.0,
+      "misses": []
+    },
+    {
+      "screen_id": "daily_training",
+      "button_text": "前往",
+      "rect": [
+        409,
+        811,
+        55,
+        33
+      ],
+      "gt_frames": 16,
+      "ocr_hits": 16,
+      "ocr_recall": 1.0,
+      "misses": []
+    },
+    {
+      "screen_id": "esc_menu",
+      "button_text": "设置",
+      "rect": [
+        100,
+        36,
+        46,
+        30
+      ],
+      "gt_frames": 15,
+      "ocr_hits": 15,
+      "ocr_recall": 1.0,
+      "misses": []
+    },
+    {
+      "screen_id": "travel_stories",
+      "button_text": "前往参与",
+      "rect": [
+        1605,
+        970,
+        98,
+        28
+      ],
+      "gt_frames": 14,
+      "ocr_hits": 14,
+      "ocr_recall": 1.0,
+      "misses": []
+    },
+    {
+      "screen_id": "daily_training",
+      "button_text": "领取",
+      "rect": [
+        411,
+        813,
+        53,
+        29
+      ],
+      "gt_frames": 13,
+      "ocr_hits": 13,
+      "ocr_recall": 1.0,
+      "misses": []
+    },
+    {
+      "screen_id": "mail",
+      "button_text": "全部领取",
+      "rect": [
+        408,
+        971,
+        91,
+        27
+      ],
+      "gt_frames": 13,
+      "ocr_hits": 13,
+      "ocr_recall": 1.0,
+      "misses": []
+    },
+    {
+      "screen_id": "mail",
+      "button_text": "删除",
+      "rect": [
+        1647,
+        965,
+        58,
+        37
+      ],
+      "gt_frames": 13,
+      "ocr_hits": 13,
+      "ocr_recall": 1.0,
+      "misses": []
+    },
+    {
+      "screen_id": "mail",
+      "button_text": "删除已读",
+      "rect": [
+        162,
+        970,
+        90,
+        28
+      ],
+      "gt_frames": 13,
+      "ocr_hits": 13,
+      "ocr_recall": 1.0,
+      "misses": []
+    },
+    {
+      "screen_id": "daily_training",
+      "button_text": "前往",
+      "rect": [
+        1080,
+        810,
+        53,
+        33
+      ],
+      "gt_frames": 9,
+      "ocr_hits": 9,
+      "ocr_recall": 1.0,
+      "misses": []
+    },
+    {
+      "screen_id": "task_menu",
+      "button_text": "前往",
+      "rect": [
+        1647,
+        969,
+        55,
+        30
+      ],
+      "gt_frames": 8,
+      "ocr_hits": 8,
+      "ocr_recall": 1.0,
+      "misses": []
+    },
+    {
+      "screen_id": "travel_stories",
+      "button_text": "前往跃迁",
+      "rect": [
+        1267,
+        964,
+        98,
+        28
+      ],
+      "gt_frames": 7,
+      "ocr_hits": 7,
+      "ocr_recall": 1.0,
+      "misses": []
+    },
+    {
+      "screen_id": "travel_stories",
+      "button_text": "已领取",
+      "rect": [
+        1703,
+        867,
+        69,
+        27
+      ],
+      "gt_frames": 7,
+      "ocr_hits": 7,
+      "ocr_recall": 1.0,
+      "misses": []
+    },
+    {
+      "screen_id": "travel_stories",
+      "button_text": "开始试用",
+      "rect": [
+        1622,
+        962,
+        101,
+        31
+      ],
+      "gt_frames": 7,
+      "ocr_hits": 7,
+      "ocr_recall": 1.0,
+      "misses": []
+    },
+    {
+      "screen_id": "daily_training",
+      "button_text": "使用",
+      "rect": [
+        1607,
+        477,
+        57,
+        37
+      ],
+      "gt_frames": 6,
+      "ocr_hits": 6,
+      "ocr_recall": 1.0,
+      "misses": []
+    },
+    {
+      "screen_id": "daily_training",
+      "button_text": "前往",
+      "rect": [
+        711,
+        811,
+        55,
+        33
+      ],
+      "gt_frames": 6,
+      "ocr_hits": 6,
+      "ocr_recall": 1.0,
+      "misses": []
+    },
+    {
+      "screen_id": "esc_menu",
+      "button_text": "图像设置",
+      "rect": [
+        99,
+        141,
+        117,
+        37
+      ],
+      "gt_frames": 6,
+      "ocr_hits": 6,
+      "ocr_recall": 1.0,
+      "misses": []
+    },
+    {
+      "screen_id": "daily_training",
+      "button_text": "前往",
+      "rect": [
+        1048,
+        812,
+        52,
+        31
+      ],
+      "gt_frames": 5,
+      "ocr_hits": 5,
+      "ocr_recall": 1.0,
+      "misses": []
+    },
+    {
+      "screen_id": "daily_training",
+      "button_text": "领取",
+      "rect": [
+        378,
+        813,
+        54,
+        30
+      ],
+      "gt_frames": 5,
+      "ocr_hits": 5,
+      "ocr_recall": 1.0,
+      "misses": []
+    },
+    {
+      "screen_id": "phone_menu",
+      "button_text": "合成材料",
+      "rect": [
+        943,
+        156,
+        106,
+        35
+      ],
+      "gt_frames": 4,
+      "ocr_hits": 4,
+      "ocr_recall": 1.0,
+      "misses": []
+    },
+    {
+      "screen_id": "phone_menu",
+      "button_text": "领取奖励",
+      "rect": [
+        1457,
+        910,
+        120,
+        34
+      ],
+      "gt_frames": 4,
+      "ocr_hits": 4,
+      "ocr_recall": 1.0,
+      "misses": []
+    },
+    {
+      "screen_id": "travel_stories",
+      "button_text": "前往装备",
+      "rect": [
+        1446,
+        738,
+        107,
+        30
+      ],
+      "gt_frames": 3,
+      "ocr_hits": 3,
+      "ocr_recall": 1.0,
+      "misses": []
+    }
+  ]
+}

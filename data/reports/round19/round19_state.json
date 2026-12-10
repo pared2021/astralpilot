@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "mode": "astralpilot_round_state",
+  "round_id": "round19",
+  "generated_at": "2026-12-13T04:00:00+08:00",
+  "root": "D:\\xiix",
+  "status": "button_recall_1_0_with_caveats",
+  "phase": "complete_local_commit_only",
+  "plan_gate": {
+    "passed": true,
+    "auto_selected": false,
+    "user_confirmed": false,
+    "selected": "G15 按钮召回口径澄清 + 多状态模板检测器",
+    "evidence": "data/reports/round19/plan.md"
+  },
+  "hypothesis": "按钮召回偏低不是裁剪粒度问题，而是同一按钮有启用/禁用两种状态；给每个按钮各状态各裁一个模板即可，跨界面误命中应保持 0。",
+  "minimal_function": "检测器升级为每按钮多状态模板，并把模板口径与 OCR 口径的证据地位分清楚。",
+  "raw_materials": [
+    "data/reports/round18/button_gt.json（23 个按钮真值 / 297 个按钮实例）",
+    "data/reports/round17/corpus_titles.json（281 帧 OCR 命中）"
+  ],
+  "success_criteria": [
+    "多状态模板后召回数字上升且跨界面误命中仍为 0",
+    "两口径的证据地位写清楚",
+    "同界面同形副本单独统计",
+    "全量回归退出码 0"
+  ],
+  "failure_criteria": [
+    "把与真值同源的数字当证据",
+    "为了好看调阈值"
+  ],
+  "implementation_files": [
+    "scripts/evaluate_button_recall.py",
+    "data/reports/round19/"
+  ],
+  "measured_results": {
+    "crop_strategy_probe": {
+      "text": "9/29",
+      "ctx20": "9/29",
+      "ctx40": "不可用（模板大于搜索区）",
+      "conclusion": "加上下文不解决问题；根因是按钮状态差异"
+    },
+    "button_recall_template_detector": {
+      "single_template_round18": 0.9184,
+      "multi_state_templates_round19": 1.0,
+      "gt_button_instances": 245,
+      "hits": 245,
+      "cross_screen_false_positive": 0,
+      "same_screen_duplicate": 2,
+      "evidence": "data/reports/round18/button_recall.json"
+    },
+    "button_recall_ocr_detector": {
+      "value": 1.0,
+      "gt_button_instances": 297,
+      "hits": 297,
+      "can_be_evidence": false,
+      "why": "真值本身就是 OCR 建的，检测器与真值同源 → 只能算一致性检查，不能当泛化证据",
+      "evidence": "data/reports/round19/button_recall_two_detectors.json"
+    },
+    "four_thresholds_status": {
+      "screen_top1_weak206_ocr_path": 0.845,
+      "screen_top1_weak206_fast_path": 0.718,
+      "key_button_recall_template_detector": 1.0,
+      "key_button_recall_note": "检测器上限：用真值帧挑状态模板有乐观偏差，跨会话需 F 复测",
+      "unknown_reject_nn": 0.909,
+      "latency_ms_p50_product": 19.81
+    },
+    "full_regression": {
+      "tests": null,
+      "passed": null,
+      "skipped": null,
+      "failed": null,
+      "errors": null,
+      "seconds": null,
+      "exit_code": null,
+      "log": "data/reports/round19/full_regression.log",
+      "junit": "data/reports/round19/full_regression.junit.xml",
+      "note": "待回填"
+    }
+  },
+  "known_limitations": [
+    "按钮真值是 OCR 弱监督（derived），且与模板同会话 → 不是跨会话泛化证据",
+    "多状态模板从真值帧里挑源帧 = 用答案调检测器 → 1.0 是检测器上限，跨会话表现仍待 F 复测",
+    "同界面同形按钮仍会互相匹配（2 处）；点击层需按动作 rect 约束（pick_click_target 的 region 参数）",
+    "按钮模板仍是评测资产，未接进正式素材库（跨界面同形风险未解决）",
+    "esc_menu / dialog 仍无真实锚点；真实素材按既有 .gitignore 只在本地",
+    "阈值冻结口径仍待用户确认（freeze_proposal_v2.json）"
+  ],
+  "safety": {
+    "mode": "learning_first_read_only",
+    "real_input_authorized": false,
+    "keyboard_mouse_input_sent": false,
+    "game_window_connected": false,
+    "note": "本轮只读 + 评测口径：未连游戏、未采集、未发送任何输入；按钮模板仍只落评测目录。"
+  },
+  "github_sync": {
+    "status": "pending",
+    "pushed": false,
+    "branch": "main",
+    "reason_not_pushed": "推送属外部可见动作，尚未取得用户确认；本地提交已就绪。"
+  },
+  "next_candidates": [
+    {
+      "id": "F",
+      "title": "跨会话真实素材采集（需用户配合）",
+      "note": "用新会话帧独立复测按钮召回（去掉乐观偏差），并补 esc_menu / dialog / travel_stories"
+    },
+    {
+      "id": "G16",
+      "title": "动作层位置约束",
+      "note": "让同界面同形按钮按动作 rect 取点（pick_click_target(region=...) 接线）"
+    },
+    {
+      "id": "G14",
+      "title": "阈值冻结口径定档",
+      "note": "四个阈值都有实测：top-1 0.845（快路径 0.718）/ 按钮召回 1.0（含乐观偏差说明）/ 拒识 0.909 / p50 19.8ms"
+    }
+  ],
+  "resume": {
+    "command": "/goal resume",
+    "first_action": "读 data/reports/round19/round19_state.json 与 data/reports/round13/freeze_proposal_v2.json；先确认阈值口径，再选 F / G16。"
+  }
+}

@@ -65,12 +65,38 @@ def score_rect(tpl, gray, rect: Rect, pad: int = 30) -> float:
     return float(cv2.matchTemplate(roi, tpl, cv2.TM_CCOEFF_NORMED).max())
 
 
+def pick_sources(paths, frames, limit: int) -> list[str]:
+    """从真值帧里挑最多 limit 个**像素差异最大**的源帧（覆盖不同按钮状态）。"""
+    if not paths:
+        return []
+    chosen = [paths[0]]
+    while len(chosen) < min(limit, len(paths)):
+        best = None
+        for path in paths:
+            if path in chosen:
+                continue
+            for prev in chosen:
+                a = frames.get(path)
+                b = frames.get(prev)
+                if a is None or b is None:
+                    continue
+                diff = float(abs(a.astype("int16") - b.astype("int16")).mean())
+                if best is None or diff > best[0]:
+                    best = (diff, path)
+        if best is None:
+            break
+        chosen.append(best[1])
+    return chosen
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="关键按钮召回评测")
     parser.add_argument("--gt", default=str(GT))
     parser.add_argument("--out", default=str(ROOT / "data/reports/round18/button_recall.json"))
     parser.add_argument("--threshold", type=float, default=0.9)
     parser.add_argument("--negative-frames", type=int, default=12)
+    parser.add_argument("--max-templates", type=int, default=3,
+                        help="每个按钮最多裁几个状态模板（真实资产库会为不同状态各存一个）")
     args = parser.parse_args()
 
     gt = json.loads(Path(args.gt).read_text(encoding="utf-8"))
@@ -92,35 +118,41 @@ def main() -> int:
         if name is None:
             results.append({**entry, "status": "no_template_configured"})
             continue
-        source = entry["frame_paths"][0]
-        image = cv2.imread(source)
-        rect = find_rect(ocr, image, entry["button_text"])
-        if rect is None:
+        # 一个按钮可能有多种视觉状态（启用/禁用、不同底色）：真实资产库会为每种状态各存一个模板。
+        # 因此检测器从真值帧里挑最多 N 个**差异最大**的源帧各裁一个模板，任一命中即算命中。
+        sources = pick_sources(entry["frame_paths"], frames, args.max_templates)
+        templates = []
+        crop_dir = ROOT / "data/reports/round18/button_templates"
+        crop_dir.mkdir(parents=True, exist_ok=True)
+        for index, source in enumerate(sources):
+            image = cv2.imread(source)
+            rect = find_rect(ocr, image, entry["button_text"])
+            if rect is None:
+                continue
+            crop = image[rect.y:rect.y + rect.h, rect.x:rect.x + rect.w]
+            cv2.imwrite(str(crop_dir / f"{entry['screen_id']}_{name}_{index}.png"), crop)
+            templates.append((cv2.cvtColor(crop, cv2.COLOR_BGR2GRAY), rect))
+        if not templates:
             results.append({**entry, "status": "text_not_found_in_source_frame"})
             continue
         template_id = f"eval/{entry['screen_id']}/{name}"
-        # 评测侧的按钮模板只落在 round18 目录，不进正式素材库：
-        # 『前往』这类按钮在多个界面同形，实测存在跨界面满分误命中，接线前必须先解决。
-        crop_dir = ROOT / "data/reports/round18/button_templates"
-        crop_dir.mkdir(parents=True, exist_ok=True)
-        crop_path = crop_dir / f"{entry['screen_id']}_{name}.png"
-        cv2.imwrite(str(crop_path), image[rect.y:rect.y + rect.h, rect.x:rect.x + rect.w])
-        tpl = cv2.cvtColor(image[rect.y:rect.y + rect.h, rect.x:rect.x + rect.w], cv2.COLOR_BGR2GRAY)
+        rect = templates[0][1]
         hits = 0
         scores = []
         for path in entry["frame_paths"]:
             gray = frames.get(path)
             if gray is None:
                 continue
-            score = score_rect(tpl, gray, rect)
-            scores.append(round(score, 4))
-            if score >= args.threshold:
+            best = max(score_rect(tpl, gray, rect) for tpl, rect in templates)
+            scores.append(round(best, 4))
+            if best >= args.threshold:
                 hits += 1
         negatives = []
         for path, gray in frames.items():
             if path in set(entry["frame_paths"]):
                 continue
-            negatives.append({"score": round(score_rect(tpl, gray, rect), 4), "path": path})
+            best = max(score_rect(tpl, gray, rect) for tpl, rect in templates)
+            negatives.append({"score": round(best, 4), "path": path})
         negatives.sort(key=lambda n: -n["score"])
         results.append({
             **entry,

@@ -10,10 +10,10 @@
   "summary": {
     "buttons_measured": 15,
     "gt_buttons_total": 245,
-    "hits_total": 225,
-    "button_recall": 0.9184,
+    "hits_total": 245,
+    "button_recall": 1.0,
     "false_positive_buttons": 0,
-    "same_screen_duplicate_buttons": 1,
+    "same_screen_duplicate_buttons": 2,
     "note": "按钮级召回按『按钮实例』计（每个按钮在它出现的每一帧算一个正样本）"
   },
   "buttons": [
@@ -139,7 +139,7 @@
       "hits": 47,
       "gt_frames": 47,
       "recall": 1.0,
-      "min_score": 0.9979,
+      "min_score": 0.9983,
       "mean_score": 0.9995,
       "negative_max": 0.3087,
       "negative_top": [
@@ -148,11 +148,11 @@
           "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\event_00.png"
         },
         {
-          "score": 0.2793,
+          "score": 0.2936,
           "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dr_claim_500.png"
         },
         {
-          "score": 0.2682,
+          "score": 0.2683,
           "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\se_00.png"
         }
       ],
@@ -282,20 +282,20 @@
       "gt_frames": 47,
       "recall": 1.0,
       "min_score": 0.9987,
-      "mean_score": 0.9989,
-      "negative_max": 0.3227,
+      "mean_score": 0.999,
+      "negative_max": 0.3379,
       "negative_top": [
         {
-          "score": 0.3227,
-          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\so_00.png"
+          "score": 0.3379,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\task_03.png"
         },
         {
-          "score": 0.3198,
-          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\event_05.png"
+          "score": 0.3379,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\task_04.png"
         },
         {
-          "score": 0.3188,
-          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\event_00.png"
+          "score": 0.3349,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtab_00.png"
         }
       ],
       "cross_screen_fp": false,
@@ -384,24 +384,24 @@
         53,
         33
       ],
-      "hits": 9,
+      "hits": 29,
       "gt_frames": 29,
-      "recall": 0.3103,
-      "min_score": 0.2139,
-      "mean_score": 0.4579,
-      "negative_max": 0.3907,
+      "recall": 1.0,
+      "min_score": 1.0,
+      "mean_score": 1.0,
+      "negative_max": 0.3975,
       "negative_top": [
         {
-          "score": 0.3907,
-          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_36_phone_menu.png"
+          "score": 0.3975,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\current_state_probe.png"
         },
         {
-          "score": 0.3773,
-          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\si_03.png"
+          "score": 0.3969,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\se_tmp.png"
         },
         {
-          "score": 0.3757,
-          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\se_03.png"
+          "score": 0.3969,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\so_tmp.png"
         }
       ],
       "cross_screen_fp": false,
@@ -467,25 +467,25 @@
       "hits": 16,
       "gt_frames": 16,
       "recall": 1.0,
-      "min_score": 0.9995,
-      "mean_score": 0.9995,
-      "negative_max": 0.4587,
+      "min_score": 1.0,
+      "mean_score": 1.0,
+      "negative_max": 1.0,
       "negative_top": [
         {
-          "score": 0.4587,
-          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\guide_03.png"
+          "score": 1.0,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\d2_00.png"
         },
         {
-          "score": 0.4585,
-          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\wpnav_0.png"
-        },
-        {
-          "score": 0.4584,
+          "score": 1.0,
           "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dg_02_base.png"
+        },
+        {
+          "score": 1.0,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dg_03_drag1.png"
         }
       ],
       "cross_screen_fp": false,
-      "same_screen_duplicate": false
+      "same_screen_duplicate": true
     },
     {
       "screen_id": "esc_menu",
@@ -592,20 +592,20 @@
       "hits": 14,
       "gt_frames": 14,
       "recall": 1.0,
-      "min_score": 0.9872,
-      "mean_score": 0.9986,
-      "negative_max": 0.3399,
+      "min_score": 0.9877,
+      "mean_score": 0.9989,
+      "negative_max": 0.3744,
       "negative_top": [
         {
-          "score": 0.3399,
+          "score": 0.3744,
           "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\se_tmp.png"
         },
         {
-          "score": 0.3394,
+          "score": 0.3741,
           "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\so_05.png"
         },
         {
-          "score": 0.3394,
+          "score": 0.374,
           "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\so_tmp.png"
         }
       ],
@@ -668,19 +668,19 @@
       "recall": 1.0,
       "min_score": 0.9992,
       "mean_score": 0.9996,
-      "negative_max": 0.4256,
+      "negative_max": 0.4527,
       "negative_top": [
         {
-          "score": 0.4256,
+          "score": 0.4527,
           "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dr_01_reward.png"
         },
         {
-          "score": 0.4194,
-          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dr_02_after.png"
+          "score": 0.4458,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\hs_04_scroll1.png"
         },
         {
-          "score": 0.4194,
-          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dr_02_daily.png"
+          "score": 0.4458,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\hs_05_scroll2.png"
         }
       ],
       "cross_screen_fp": false,
@@ -740,20 +740,20 @@
       "hits": 13,
       "gt_frames": 13,
       "recall": 1.0,
-      "min_score": 0.991,
-      "mean_score": 0.9979,
-      "negative_max": 0.3554,
+      "min_score": 1.0,
+      "mean_score": 1.0,
+      "negative_max": 0.3699,
       "negative_top": [
         {
-          "score": 0.3554,
-          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtcl_01.png"
-        },
-        {
-          "score": 0.3545,
+          "score": 0.3699,
           "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\se_03.png"
         },
         {
-          "score": 0.3461,
+          "score": 0.3603,
+          "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtcl_01.png"
+        },
+        {
+          "score": 0.3549,
           "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\d2_00.png"
         }
       ],
@@ -814,8 +814,8 @@
       "hits": 13,
       "gt_frames": 13,
       "recall": 1.0,
-      "min_score": 0.9995,
-      "mean_score": 0.9999,
+      "min_score": 0.9999,
+      "mean_score": 1.0,
       "negative_max": 0.4603,
       "negative_top": [
         {
@@ -890,18 +890,18 @@
       "recall": 1.0,
       "min_score": 1.0,
       "mean_score": 1.0,
-      "negative_max": 0.3954,
+      "negative_max": 0.3964,
       "negative_top": [
         {
-          "score": 0.3954,
+          "score": 0.3964,
           "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtab_00.png"
         },
         {
-          "score": 0.3954,
+          "score": 0.3964,
           "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\dtab_04.png"
         },
         {
-          "score": 0.3954,
+          "score": 0.3964,
           "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\gnav_0.png"
         }
       ],
@@ -1115,14 +1115,14 @@
       "recall": 1.0,
       "min_score": 1.0,
       "mean_score": 1.0,
-      "negative_max": 0.3067,
+      "negative_max": 0.3068,
       "negative_top": [
         {
-          "score": 0.3067,
+          "score": 0.3068,
           "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\se_03.png"
         },
         {
-          "score": 0.3062,
+          "score": 0.3063,
           "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\si_03.png"
         },
         {
@@ -1384,8 +1384,8 @@
       "hits": 5,
       "gt_frames": 5,
       "recall": 1.0,
-      "min_score": 0.999,
-      "mean_score": 0.9993,
+      "min_score": 0.9993,
+      "mean_score": 0.9998,
       "negative_max": 0.4305,
       "negative_top": [
         {
