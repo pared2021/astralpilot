@@ -1,5 +1,14 @@
 # AstralPilot / Marvis 当前执行状态
 
+## 2026-12-10 round12 状态（最新）
+
+- 本轮：**帧级来源元数据（G5）**。状态文件：`data/reports/round12/round12_state.json`；六节报告：`data/reports/round12/report.md`；方案：`data/reports/round12/plan.md`。
+- 语料每帧现在**自证来源**：`source_kind` / `window_title` / `backend` / `sha256` / **`cross_checked`（本帧是否做过 mss↔PrintWindow 交叉校验）** / **`regrabbed`（是否因不一致而重抓过）** / `input_controller_created` / `keyboard_mouse_input_sent`。
+- 实现：`astralpilot/capture/window.py` 暴露每帧的交叉校验状态；`scripts/capture_real_frame.py` 的 `save_capture()` 记录这两个字段；新增 `test_manifest_records_cross_check_provenance`。
+- 回归：`tests/test_capture_contamination_guard.py` 5 条全过；全量回归见状态文件。
+- 安全口径不变：只读，0 次真实键鼠输入，未连游戏，未推 GitHub。
+- 下一轮候选：**F 真实素材采集（需用户配合）** / **D 四类任务接线** / **G6 标注环节元数据**。
+
 ## 2026-12-10 round11 状态（最新）
 
 - 本轮：**采集防污染（G4）**。状态文件：`data/reports/round11/round11_state.json`；六节报告：`data/reports/round11/report.md`；方案：`data/reports/round11/plan.md`。

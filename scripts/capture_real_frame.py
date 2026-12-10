@@ -69,6 +69,8 @@ def save_capture(
     backend: str = "",
     window_title: str = "",
     png_bytes: bytes | None = None,
+    cross_checked: bool = False,
+    regrabbed: bool = False,
 ) -> dict[str, Any]:
     if not re.fullmatch(r"[A-Za-z0-9_-]+", label):
         raise ValueError("label 只能包含字母、数字、短横线和下划线")
@@ -132,6 +134,9 @@ def save_capture(
         "height": height,
         "backend": backend,
         "window_title": window_title,
+        # 来源证据：这帧是否做过 mss ↔ PrintWindow 交叉校验、是否因不一致而重抓过。
+        "cross_checked": bool(cross_checked),
+        "regrabbed": bool(regrabbed),
         "input_controller_created": False,
         "keyboard_mouse_input_sent": False,
     }
@@ -290,6 +295,8 @@ def capture_window(
             source_kind="window_capture",
             backend=capture.backend or backend,
             window_title=str(getattr(window, "title", "") or ""),
+            cross_checked=bool(getattr(capture, "last_cross_checked", False)),
+            regrabbed=bool(getattr(capture, "last_regrabbed", False)),
         )
     finally:
         capture.close()

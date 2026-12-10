@@ -254,6 +254,11 @@ class WindowCapture(CaptureSource):
         self.stats = {"frames": 0, "errors": 0, "reacquire": 0, "last_ms": 0.0,
                       "mss": 0, "printwindow": 0, "occluded": 0, "verify_mismatch": 0}
 
+        # 本帧是否做过 mss ↔ PrintWindow 交叉校验、是否因不一致而重抓过。
+        # 这两个标记会写进语料 manifest，让每帧自带来源证据。
+        self.last_cross_checked = False
+        self.last_regrabbed = False
+
     # ------------------------------------------------------------------ #
     def open(self) -> None:
         set_dpi_awareness()
@@ -332,6 +337,8 @@ class WindowCapture(CaptureSource):
             raise CaptureError("窗口信息不可用")
         assert self.hwnd is not None
 
+        self.last_cross_checked = False
+        self.last_regrabbed = False
         fg = is_foreground(self.hwnd)
         iconic = is_iconic(self.hwnd)
         occluded = False if (iconic or fg is False and self.background) else is_occluded(self.hwnd)
@@ -371,6 +378,7 @@ class WindowCapture(CaptureSource):
         if (self.verify_every and backend == "mss"
                 and self._grab_count % self.verify_every == 0):
             mismatch = False
+            self.last_cross_checked = True
             try:
                 ref = self._grab_printwindow()
                 if self.region:
@@ -386,6 +394,7 @@ class WindowCapture(CaptureSource):
                 self.backend_pref = "printwindow"
                 img = self._grab_printwindow()
                 self.backend = "printwindow"
+                self.last_regrabbed = True
         return img
 
     def _grab_mss(self) -> np.ndarray:

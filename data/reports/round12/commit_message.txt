@@ -1,0 +1,18 @@
+round12(corpus-provenance): record per-frame capture provenance in the corpus manifest
+
+Round11 sealed the wrong-window path; this round makes the corpus self-describing so that
+failure modes stay countable instead of relying on somebody eyeballing thousands of frames.
+
+- astralpilot/capture/window.py: WindowCapture now exposes last_cross_checked and
+  last_regrabbed for the frame it just returned (was the mss <-> PrintWindow cross-check run,
+  and was the frame re-grabbed after a mismatch).
+- scripts/capture_real_frame.py: save_capture() records cross_checked / regrabbed next to the
+  existing source_kind / window_title / backend / sha256, and capture_window() passes the
+  current frame's verification state through.
+- tests/test_capture_contamination_guard.py: new test_manifest_records_cross_check_provenance
+  (5 tests in the file now).
+
+Full regression on the final tree: 1972 tests, 0 failures, 0 errors, 8 skipped (1964 passed),
+332.0s, exit code 0.
+
+- safety: read-only, no game connection, no keyboard/mouse input sent, not pushed to GitHub

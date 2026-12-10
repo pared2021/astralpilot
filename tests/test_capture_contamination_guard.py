@@ -76,6 +76,39 @@ def test_cross_verification_regrabs_mismatched_frame(monkeypatch) -> None:
     assert np.array_equal(result, window_frame)
 
 
+def test_manifest_records_cross_check_provenance(tmp_path, monkeypatch) -> None:
+    """语料 manifest 必须逐帧记录交叉校验状态（每帧自带来源证据）。"""
+    from types import SimpleNamespace
+
+    from scripts import capture_real_frame
+
+    frame = np.zeros((90, 160, 3), np.uint8)
+
+    class FakeCapture:
+        def __init__(self, **kwargs):
+            self.backend = "printwindow"
+            self.window = SimpleNamespace(title="崩坏：星穹铁道")
+            self.last_cross_checked = True
+            self.last_regrabbed = False
+
+        def open(self):
+            return None
+
+        def grab(self):
+            return frame
+
+        def close(self):
+            return None
+
+    monkeypatch.setattr("astralpilot.capture.window.WindowCapture", FakeCapture)
+    out = tmp_path / "corpus"
+    capture_real_frame.capture_window(out, "world", backend="printwindow", background=True)
+    record = json.loads((out / "manifest.json").read_text(encoding="utf-8"))["frames"][0]
+    assert record["cross_checked"] is True
+    assert record["regrabbed"] is False
+    assert record["window_title"] == "崩坏：星穹铁道"
+
+
 def test_capture_manifest_records_window_title() -> None:
     """入库的帧必须带窗口标题，便于事后复核来源。"""
     path = ROOT / "data/real_frames/world_live_20261130/manifest.json"

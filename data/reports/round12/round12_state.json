@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "mode": "astralpilot_round_state",
+  "round_id": "round12",
+  "generated_at": "2026-12-10T21:55:00+08:00",
+  "root": "D:\\xiix",
+  "status": "corpus_provenance_recorded",
+  "phase": "complete_local_commit_only",
+  "plan_gate": {
+    "passed": true,
+    "auto_selected": false,
+    "user_confirmed": false,
+    "selected": "G5 帧级来源元数据（round11 收尾候选；让语料逐帧自证来源）",
+    "evidence": "data/reports/round12/plan.md"
+  },
+  "hypothesis": "错窗/抓错帧这类失败模式，只有在入库时就被标记并可统计，才谈得上防；事后靠人眼看上万张帧不可持续。",
+  "minimal_function": "把交叉校验状态做成逐帧字段写进语料 manifest，并锁测试。",
+  "raw_materials": [
+    "astralpilot/capture/window.py",
+    "scripts/capture_real_frame.py",
+    "tests/test_capture_contamination_guard.py"
+  ],
+  "success_criteria": [
+    "逐帧记录来源字段",
+    "既有字段不丢",
+    "回归测试锁住",
+    "全量回归退出码 0"
+  ],
+  "failure_criteria": [
+    "只加字段不加测试",
+    "破坏既有 manifest 字段"
+  ],
+  "implementation_files": [
+    "astralpilot/capture/window.py",
+    "scripts/capture_real_frame.py",
+    "tests/test_capture_contamination_guard.py"
+  ],
+  "measured_results": {
+    "guard_tests": {
+      "passed": 5
+    },
+    "per_frame_provenance_fields": [
+      "source_kind",
+      "window_title",
+      "backend",
+      "sha256",
+      "cross_checked",
+      "regrabbed",
+      "input_controller_created",
+      "keyboard_mouse_input_sent"
+    ],
+    "full_regression": {
+      "tests": 1972,
+      "passed": 1964,
+      "skipped": 8,
+      "failed": 0,
+      "errors": 0,
+      "seconds": 332.04,
+      "exit_code": 0,
+      "log": "data/reports/round12/full_regression.log",
+      "junit": "data/reports/round12/full_regression.junit.xml",
+      "note": "含 1 条新增来源元数据测试（1971 + 1 = 1972）"
+    }
+  },
+  "known_limitations": [
+    "仍无像素级『这是不是游戏』判定（需真实素材，属 F）",
+    "还没有标注人/标注依据字段（等 F 的标注环节）",
+    "轮次审计的失败轮次仍是 2（round11 的合法漂移，未掩盖）",
+    "阈值冻结口径仍待用户确认"
+  ],
+  "safety": {
+    "mode": "learning_first_read_only",
+    "real_input_authorized": false,
+    "keyboard_mouse_input_sent": false,
+    "game_window_connected": false,
+    "note": "本轮只改字段与测试，未连游戏、未采集、未发送任何输入。"
+  },
+  "github_sync": {
+    "status": "pending",
+    "pushed": false,
+    "branch": "main",
+    "last_successful_commit_sha": "97b4eee292156913ef0f3fa9b72f8382c4dc25f3",
+    "reason_not_pushed": "推送属外部可见动作，尚未取得用户确认；本地提交已就绪。"
+  },
+  "next_candidates": [
+    {
+      "id": "F",
+      "title": "真实素材采集",
+      "note": "需要用户开着游戏配合：采集链路已具备交叉校验 + 三重入库闸门 + 逐帧来源元数据，可以放心采；按 scripts/plan_real_capture.py 的清单走"
+    },
+    {
+      "id": "D",
+      "title": "四类任务接线",
+      "note": "第一屏「开始」从只读观察升级为 dry-run 跑完整任务链并判定后置条件"
+    },
+    {
+      "id": "G6",
+      "title": "标注环节元数据",
+      "note": "标注人/标注依据写进 manifest，为 F 的标注流预留字段"
+    }
+  ],
+  "resume": {
+    "command": "/goal resume",
+    "first_action": "读 data/reports/round12/round12_state.json 与 data/reports/round04/freeze_proposal.json；先确认阈值口径，再选 F/D/G6。"
+  }
+}
