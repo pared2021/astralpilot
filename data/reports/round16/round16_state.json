@@ -44,7 +44,12 @@
     "new_anchors": {
       "real/mail/title_real": {
         "text": "邮箱",
-        "rect": [101, 39, 45, 26],
+        "rect": [
+          101,
+          39,
+          45,
+          26
+        ],
         "own_min": 0.9993,
         "own_max": 1.0,
         "labeled_negative_max": 0.5288,
@@ -53,7 +58,12 @@
       },
       "real/daily_training/title_real": {
         "text": "每日实训",
-        "rect": [101, 63, 103, 34],
+        "rect": [
+          101,
+          63,
+          103,
+          34
+        ],
         "own_min": 1.0,
         "own_max": 1.0,
         "labeled_negative_max": 0.3524,
@@ -62,7 +72,12 @@
       },
       "real/daily_reward/title_real": {
         "text": "获得物品",
-        "rect": [909, 159, 101, 31],
+        "rect": [
+          909,
+          159,
+          101,
+          31
+        ],
         "own_min": 0.9995,
         "own_max": 1.0,
         "labeled_negative_max": 0.358,
@@ -95,16 +110,16 @@
       "note": "daily 11/11、main_story 5/5、chest 3/3、farming 3/3，与 round15 同口径"
     },
     "full_regression": {
-      "tests": null,
-      "passed": null,
-      "skipped": null,
-      "failed": null,
-      "errors": null,
-      "seconds": null,
-      "exit_code": null,
+      "tests": 1991,
+      "passed": 1983,
+      "skipped": 8,
+      "failed": 0,
+      "errors": 0,
+      "seconds": 353.8,
+      "exit_code": 0,
       "log": "data/reports/round16/full_regression.log",
       "junit": "data/reports/round16/full_regression.junit.xml",
-      "note": "待回填（round15 为 1987 条，本轮新增 4 条标题锚点测试）"
+      "note": "round15 的 1987 + 本轮新增 4 条标题锚点测试"
     }
   },
   "known_limitations": [

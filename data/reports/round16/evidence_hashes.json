@@ -1,0 +1,24 @@
+{
+  "generated_at": "2026-12-10T15:47:41.014668+00:00",
+  "algorithm": "SHA-256",
+  "files": {
+    "scripts/cut_real_title_anchor.py": "4371e4eec448309fc5ac51c0141f81da78be6bfa75886f0fd4535a5df4ea691f",
+    "scripts/build_screen_graph.py": "90ea3a3ca29bb547e2892493b0a17e7868aaca9b93162fe5ad8e0fc76f47a53c",
+    "assets/screens/screens.yaml": "8101a2b9973dd8e846e6e81b78d2bc0ec3376ea689c6d102784478b62a2ca8ba",
+    "assets/templates/thresholds.yaml": "e451deafdb99c3a9b687e7f0dbf04e7a15b154f7feba6c06ffa7f9ef583d2b74",
+    "tests/test_real_title_anchors.py": "4b4f8ec6db8e9819a7e5ad6d311c4e351b97e20e68ec607a15806e3dac7a3d93",
+    "data/reports/round16/plan.md": "81cba2c00939d0af382047c19e62395a304c2cdb6946de1d06496d3c1d01ea08",
+    "data/reports/round16/report.md": "f09565c39c7e74c9c8e515bcaefe27cbcee0373b963cf7555cf9bb9b7e48df0b",
+    "data/reports/round16/round16_state.json": "6dc7ac930820e0be2fb1f4d793a3cd188d60609b1a47c0a1082e3bd403cc7c2b",
+    "data/reports/round16/_probe_title_ocr.json": "17d472c01d7a9426dca9e45d6cdb939e0a8d477ccacc4402cee5ba7df1f90a50",
+    "data/reports/round16/_probe_stable_texts.json": "2ce5becfeb0f9e9f58cfebfd7f1da5cd3730b0176ab3d87920ad8b28c14d4077",
+    "data/reports/round16/_probe_title_templates.json": "fa14535bb4d236beda3459e7506dc128da180898b53470ef031e40dfa5fb651e",
+    "data/reports/round16/anchor_mail_title.json": "46b02899255f271a0825bc828353cbc51277dd3702d00e09cba94ba7aa1a9e89",
+    "data/reports/round16/anchor_daily_training_title.json": "08225601b6432582df6730c2a7d8113f10b4a6d1297ce6a7df14fa838dd78d2b",
+    "data/reports/round16/anchor_daily_reward_title.json": "21b4da0171cdd64a18068275be1362641573ee9dc0746e858769bdb19827d6a3",
+    "data/reports/round16/eval_clean_v2_after_titles.json": "861ea8fc295296b3caa5964d4247f4c8b26d39ba64ea52b691fcbee3dd7f925a",
+    "data/reports/round16/eval_full_after_titles.json": "76f3664f2d528d7eb31a22a3f7f7831b034d1249a90c75f185388b08901eab1f",
+    "data/reports/round16/full_regression.log": "441aa69619f2790e56c0ac138fc41a0c36932b7da2a8ed82224bfb9af80f9fe2",
+    "data/reports/round16/full_regression.junit.xml": "b0bd8fe4099a1205d11a1c31c90933fe31e68e7b9f25fab718158614416b5b9a"
+  }
+}
