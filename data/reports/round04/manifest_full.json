@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "mode": "frozen_real_test_set_manifest",
-  "generated_at": "2026-12-10T11:20:08.036310+00:00",
+  "generated_at": "2026-12-10T11:28:58.763406+00:00",
   "frames": [
     {
       "label": "daily_reward",

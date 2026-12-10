@@ -1,0 +1,6 @@
+round04(frozen-test-set): fix the contamination index to use content hashes, add negative-control tests, and correct the baseline interpretation after visual review
+
+- scripts/build_frozen_real_test_set.py: index every training image by its CONTENT sha256 (the synthetic dataset uses arbitrary filenames, so the old stem-based index silently missed them) and tolerate manifests outside the repo root
+- tests/test_frozen_real_test_set.py: negative-control tests - an exact copy of a training frame must be flagged, a lightly perturbed copy must still be flagged via perceptual near-duplicate, and an unrelated frame must stay clean
+- data/reports/round04/report.md + round04_state.json + freeze_proposal.json: correct the interpretation after visual review of the clean frames - the 12 "login" frames are the real title screen, which has no node in the screen graph (its login node describes a different mock page), and the 2 "daily_reward" frames are a generic reward popup that overlaps chest_reward; the honest reading is a corpus/ontology gap first, with the ontology-consistent subset at 60% top-1
+- split itself is unchanged (clean 17 / contaminated 12), so the earlier evaluation results remain valid

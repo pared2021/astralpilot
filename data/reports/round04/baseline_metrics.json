@@ -99,6 +99,23 @@
       },
       "real_anchor_recall": null,
       "real_anchor_frames": 0,
+      "label_self_consistent_subset": {
+        "frames": 5,
+        "top1": 3,
+        "top1_rate": 0.6,
+        "labels": [
+          "daily_reward",
+          "daily_training"
+        ]
+      },
+      "label_ontology_mismatch_subset": {
+        "frames": 12,
+        "top1": 0,
+        "labels": [
+          "login"
+        ],
+        "note": "标签的关键词没出现在该帧 OCR 文本里 → 标签与界面图定义对不上（目视复核：这些帧是真实标题屏，图里没有对应节点）"
+      },
       "nn_supported_samples": 5,
       "nn_top1_accuracy": 0.0,
       "nn_open_set_rejection_rate": 0.0,
@@ -209,6 +226,27 @@
       },
       "real_anchor_recall": 0.0,
       "real_anchor_frames": 8,
+      "label_self_consistent_subset": {
+        "frames": 11,
+        "top1": 9,
+        "top1_rate": 0.818182,
+        "labels": [
+          "daily_reward",
+          "daily_training",
+          "mail",
+          "map"
+        ]
+      },
+      "label_ontology_mismatch_subset": {
+        "frames": 18,
+        "top1": 6,
+        "labels": [
+          "login",
+          "main_menu",
+          "world"
+        ],
+        "note": "标签的关键词没出现在该帧 OCR 文本里 → 标签与界面图定义对不上（目视复核：这些帧是真实标题屏，图里没有对应节点）"
+      },
       "nn_supported_samples": 17,
       "nn_top1_accuracy": 0.352941,
       "nn_open_set_rejection_rate": 0.0,

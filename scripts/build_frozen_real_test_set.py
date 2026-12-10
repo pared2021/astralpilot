@@ -74,7 +74,13 @@ def hamming(left: int, right: int) -> int:
 
 
 def load_training_index() -> tuple[dict[str, list[str]], list[tuple[str, Path]]]:
-    """训练语料索引：sha256 -> 出现位置；以及用于近重复比较的真实训练图片。"""
+    """训练语料索引：sha256 -> 出现位置；以及用于近重复比较的真实训练图片。
+
+    索引键必须是**内容哈希**：真实语料（data/jsonl_*）的文件名恰好就是 sha256，
+    但合成集（data/dataset/images）的文件名是 screen_xxx 这类任意名，
+    直接拿文件名当哈希会漏判"与合成训练图完全相同"的污染，
+    所以文件名不是 64 位十六进制时按内容重算（约 25 秒，只在冻结时跑一次）。
+    """
     index: dict[str, list[str]] = defaultdict(list)
     real_images: list[tuple[str, Path]] = []
     for raw_dir in TRAIN_IMAGE_DIRS:
@@ -85,10 +91,20 @@ def load_training_index() -> tuple[dict[str, list[str]], list[tuple[str, Path]]]
             if not path.is_file() or path.suffix.lower() not in {".png", ".jpg", ".jpeg", ".bmp"}:
                 continue
             digest = path.stem.lower()
+            if not (len(digest) == 64 and all(char in "0123456789abcdef" for char in digest)):
+                digest = sha256_file(path)
             index[digest].append(raw_dir)
             if raw_dir != "data/dataset/images":  # 合成集不参与近重复比较（绘制图与真实截图无意义）
                 real_images.append((digest, path))
     return dict(index), real_images
+
+
+def _relative_or_absolute(path: Path) -> str:
+    """仓库内的清单给相对路径，仓库外的给绝对路径（不要因为 relative_to 崩掉）。"""
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return str(path)
 
 
 def collect_frames(manifest_paths: list[Path]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
@@ -125,7 +141,7 @@ def collect_frames(manifest_paths: list[Path]) -> tuple[list[dict[str, Any]], li
                 "sha256_matches_declared": (not declared) or declared == digest,
                 "source_kind": source_kind,
                 "session": session,
-                "manifest": str(manifest_path.relative_to(ROOT)),
+                "manifest": _relative_or_absolute(manifest_path),
                 "width": frame.get("width"),
                 "height": frame.get("height"),
             })

@@ -120,9 +120,28 @@
       "real_anchors": 8,
       "mock_only_screens": 20,
       "mock_only_ratio": 0.7692
+    },
+    "label_self_consistent_subset": {
+      "frames": 5,
+      "top1": 3,
+      "top1_rate": 0.6,
+      "labels": [
+        "daily_training",
+        "daily_reward"
+      ],
+      "note": "标签关键词出现在该帧 OCR 文本里 → 标签与界面图定义自洽；这才是当前真实识别能力"
+    },
+    "label_ontology_mismatch_subset": {
+      "frames": 12,
+      "top1": 0,
+      "labels": [
+        "login"
+      ],
+      "note": "目视复核：这些帧是游戏真实标题/启动屏（公告/更新/设置/登出/退出 + 点击进入），界面图里没有对应节点（login 节点描述的是另一个 mock 登录页）→ 系统判 unknown 是安全行为，不是识别错误"
     }
   },
   "root_causes": [
+    "R0 本体/语料缺口（第一瓶颈）：界面图由 mock 生成，26 界面 20 个（76.9%）锚点是 mock 合成模板；真实标题屏等高频画面在图里没有节点；干净集 17 帧里 12 帧（70%）的类别在本体里不存在 → 标签与像素对不上，top-1 指标本身不可信",
     "R1 真实模板几乎为空：123 个锚点只有 8 个 real/（4 个界面），76.9% 的界面锚点是 mock 合成模板；真实匹配器只加载 real 命名空间 → 模板匹配对真实画面基本无效",
     "R2 OCR 是当前唯一可用证据：关键词召回 29.4%，且每帧全屏 OCR 约 1.6 s（占总耗时 96%，是 200ms 预算的 8 倍）",
     "R3 NN 只记住训练帧：干净集 top-1=0%、开集拒识=0%（12 帧未见界面全判 known）、ECE 0.547；标签集 21 个里没有 login",
@@ -131,10 +150,10 @@
   "freeze_proposal": {
     "path": "data/reports/round04/freeze_proposal.json",
     "status": "awaiting_user_confirmation",
-    "recommendation": "不建议现在冻结目标提示词的建议值；先冻结测量协议 + 冻结测试集 + 实测基线，过渡阈值分三档待确认"
+    "recommendation": "不建议冻结目标提示词的建议值：先冻结测量协议 + 冻结测试集 + 实测基线（含本体自洽子集 60%），并把「本体缺口」列为第一阻塞"
   },
   "known_limitations": [
-    "干净集只有 17 帧 / 3 个标签，样本量不足以支撑泛化结论，只能作为「当前做不到」的存在性证据",
+    "干净集只有 17 帧 / 3 个标签，且其中 12 帧的类别在界面图里不存在；样本量与本体一致性都不足以支撑任何泛化能力结论",
     "data/frames/unknown（586 帧）是系统自己判 unknown 后落盘的，用它测拒识是自我循环，本轮未用",
     "关键按钮召回需要按钮级标注 + 真实模板，现有语料两者皆无 → 该指标阻塞",
     "首帧 1.2 s 是 NN 预热，不是稳态延迟"
@@ -173,5 +192,30 @@
   "resume": {
     "command": "/goal resume",
     "first_action": "读 data/reports/round04/round04_state.json 与 freeze_proposal.json；先确认阈值口径（冻结三档过渡值 / 冻结建议值 / 暂不冻结），再选 F/G/D。"
+  },
+  "visual_verification": {
+    "method": "逐帧目视复核（读取 PNG）",
+    "checked": [
+      {
+        "path": "data/real_frames/login_live_20261129/frame_00_initial.png",
+        "label": "login",
+        "observed": "游戏真实标题/启动屏：右侧公告/更新/设置/登出/退出，底部「点击进入」"
+      },
+      {
+        "path": "data/real_frames/login_live_20261129/frame_01_before_enter.png",
+        "label": "login",
+        "observed": "同上"
+      },
+      {
+        "path": "data/real_frames/login_live_20261129/frame_02_after_enter.png",
+        "label": "login",
+        "observed": "同上（文件名 after_enter 但画面仍是标题屏）"
+      },
+      {
+        "path": "data/real_frames/daily_reward_live_20261130/dr_popup_100.png",
+        "label": "daily_reward",
+        "observed": "通用「获得物品」弹窗（星琼/里程/信用点 + 点击空白处关闭），与 chest_reward/reward_popup 语义重叠"
+      }
+    ]
   }
 }

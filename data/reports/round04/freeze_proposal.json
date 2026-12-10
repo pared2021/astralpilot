@@ -30,15 +30,26 @@
       "p50": 1622.29,
       "p90": 2038.24
     },
-    "screen_top1_product_policy_no_ocr": 0
+    "screen_top1_product_policy_no_ocr": 0,
+    "label_self_consistent_subset": {
+      "frames": 5,
+      "top1_rate": 0.6,
+      "note": "本体自洽子集：daily_training 3/3 对、daily_reward 0/2（被 chest_reward 抢走）"
+    },
+    "label_ontology_mismatch_subset": {
+      "frames": 12,
+      "top1_rate": 0,
+      "note": "12 帧是真实标题屏，界面图里没有这个类别（目视复核）"
+    }
   },
   "proposed_thresholds": {
     "note": "分三档：当前实测基线（守护回归）/ 过渡目标（一轮可达）/ 目标值（目标提示词建议值）",
     "screen_top1": {
       "baseline": 0.176,
+      "baseline_ontology_consistent": 0.6,
       "transition": 0.6,
       "target": 0.95,
-      "gate": "过渡目标；达到 0.95 需要真实模板与按钮级语料补齐"
+      "gate": "过渡目标 0.60 取自本体自洽子集的实测值；要到 0.95 必须先补真实锚点与缺失类别节点（本体），并解决 daily_reward 与 chest_reward 的语义重叠"
     },
     "key_anchor_recall": {
       "baseline": null,
@@ -60,7 +71,8 @@
     }
   },
   "blocking_inputs_needing_user": [
-    "真实模板/按钮级标注：需要开着《崩坏：星穹铁道》按 capture_real_checklist 采集（干净集涉及的 login、daily_reward、daily_training 三个界面都没有 real 锚点）",
-    "阈值冻结确认：本建议是否采纳、过渡目标定在哪一档"
+    "真实模板/按钮级标注与缺失类别节点：需要开着《崩坏：星穹铁道》按 capture_real_checklist 采集；先补真实标题屏这类没有节点的类别",
+    "标签本体一致性复核：daily_reward 与 chest_reward/reward_popup 的语义重叠需要人来定「哪些像素算哪个类别」",
+    "阈值冻结确认：是否采纳三档过渡阈值（过渡目标 top-1 0.60 / 拒识 0.90 / 延迟 100ms）"
   ]
 }

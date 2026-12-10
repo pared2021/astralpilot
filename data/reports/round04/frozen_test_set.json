@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "mode": "frozen_real_test_set",
-  "generated_at": "2026-12-10T11:20:08.036310+00:00",
+  "generated_at": "2026-12-10T11:28:58.763406+00:00",
   "policy": {
     "split_rule": "按会话划分 + 精确 sha256 去重 + 感知近重复组（汉明距离 <= 8）标记污染",
     "near_duplicate_distance": 8,
@@ -12,7 +12,7 @@
       "data/jsonl_finetune_prod/images",
       "data/jsonl_finetune_mm/images"
     ],
-    "train_index_size": 2190,
+    "train_index_size": 2086,
     "note": "clean = 从未出现在任何训练语料、且与真实训练图片无近重复；contaminated = 进过训练或有近重复"
   },
   "counts": {
