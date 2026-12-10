@@ -1,6 +1,17 @@
 # AstralPilot / Marvis 当前执行状态
 
 
+## 2026-12-12 round15 状态（最新）
+
+- 本轮：**G9 真实模板阈值按实测标定**（让已验证的真实锚点在无 OCR 快路径下真正生效）。状态文件：`data/reports/round15/round15_state.json`；六节报告：`data/reports/round15/report.md`；方案：`data/reports/round15/plan.md`。
+- **关键口径纠正**：判别力必须按**运行时 ROI 口径**（只在登记 rect ± search_pad 内搜，与 match_many 一致）算，不能用全帧最大分。round13 报的负对照 0.358/0.5488 是全帧口径 → **低估了真实余量**（map 模板全帧负样本 0.7997，ROI 口径只有 0.3894）。
+- **修掉真缺陷**：`real/map/title_real` 阈值 0.9 高于实测正样本最高分 0.8286 → 真实 map 帧一帧都命不中（模板形同虚设）。按 (negative_max, hit_min] 窗口标定到 **0.80**（正样本余量 +0.0121、负样本余量 +0.4106），并新增 `tests/test_real_template_thresholds.py`（3 条守卫测试）防止再被改虚。
+- **实测**：无 OCR 快路径 29 张真实帧 **19/29 → 22/29**（map 1/4 → 4/4）；OCR 路径不退化（v2 干净集 top-1 0.875、全量 29 帧 0.931034 均不变）；合成四类任务链仍 **4/4、0 条未达成**；全量回归见状态文件。
+- **被实测否掉的一条路**：`23 个标题 ROI 一帧要 ~20 秒`（每次 OCR 调用约 870ms 固定开销，成本由调用次数决定）→ **多 ROI OCR 兜底不可行**，无真实锚点的界面只能靠 F 补素材。
+- **仍未解决**：mail / daily_training / daily_reward 零真实锚点（快路径 0 命中）；world 缺排他锚点（phone 图标在 85 帧命中 ROI，是 world/guide/daily 共用 HUD，阈值不能再降）；索引里 4 个带时间戳的垃圾模板条目待清理。
+- 安全口径不变：只读，0 次真实键鼠输入，未连游戏，未推 GitHub。
+- 下一轮候选：**G11 清理垃圾条目 + world 排他锚点** / **G10 按钮级召回评测器** / **F 跨会话真实素材采集（需用户配合）**。
+
 ## 2026-12-10 round14 状态（最新）
 
 - 本轮：**收口 round13 独立复核的 9 条发现**（能力未变，证据口径收口）。状态文件：`data/reports/round14/round14_state.json`；六节报告：`data/reports/round14/report.md`；方案：`data/reports/round14/plan.md`。

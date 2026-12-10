@@ -1,0 +1,21 @@
+{
+  "generated_at": "2026-12-10T15:33:16.318376+00:00",
+  "algorithm": "SHA-256",
+  "files": {
+    "assets/templates/thresholds.yaml": "a4ec08702fe993d9202e3212bd672084d23c884507dd26aa0fef668959161505",
+    "tests/test_real_template_thresholds.py": "f869a486189ef39556e97c40d3ea5ffc4e42ad6b633e98df6a4f702d13a33ac4",
+    "data/reports/round15/plan.md": "72e017e0663a7d123dbb03598784b7cad02825cc366b6c1d2c34792e0cbb69e1",
+    "data/reports/round15/report.md": "00398d06589c3ea9b110047d1833af7aec0c3c1b5cf9cb7661056146dc2b6ffd",
+    "data/reports/round15/round15_state.json": "70c7d139fffebf6150445eabe79f9b2922db62cf93aea41fa7be727eab0d9dd3",
+    "data/reports/round15/_probe_no_ocr_matrix.json": "bce2a0dafde1937cc3528247882effab9875c8696859903ae2873ab2e38510b0",
+    "data/reports/round15/_probe_roi_ocr.json": "95268cc5967338ccf3ae5bdc359b3b0a3c2933a05a08c93f38fcc5636908cba0",
+    "data/reports/round15/_probe_template_calibration.json": "fbfba9109f6da034ba97ad028d5a2cf46d9bed21c828a1eeccca83fb839c8b0a",
+    "data/reports/round15/_probe_roi_calibration.json": "a29623a4c7ed2f485c83dfdceb2678667248d3a2072540abcb09c437d2889133",
+    "data/reports/round15/_probe_map_title_hits.json": "0a6abb96972b606a69571b03529dc1e8452b2a125cfbc51cc1634403da399931",
+    "data/reports/round15/_probe_map_title_roi.json": "7222ab80078e4f8584275aa8415e5cefecbe255b81e8ac4a6575feed1855a5fa",
+    "data/reports/round15/eval_clean_v2_after_calib.json": "42a3500dd6fe651b8d80f34b9ef1ed6955f25f3b9c90c2819395dc92d15da4c9",
+    "data/reports/round15/eval_full_after_calib.json": "381e1de48d47d6ac832cfe513e907be5e49876ef0d2619b5f57e31ce21ad0b60",
+    "data/reports/round15/full_regression.log": "70e46e6f2540aae8328e251ad37c13ad959a3d8a9dbe0f0059a0bca5dc2438f9",
+    "data/reports/round15/full_regression.junit.xml": "9df51fb431a2e99f7c348debe3559fb67dc127fcdd60f8664dbda9b60c3d7175"
+  }
+}

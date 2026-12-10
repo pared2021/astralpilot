@@ -80,7 +80,11 @@
     "discrimination_table": {
       "evidence": "data/reports/round15/_probe_roi_calibration.json",
       "templates": 27,
-      "threshold_too_high": ["real/map/title_real", "real/task_menu/title_real", "real/world/btn_phone_real"],
+      "threshold_too_high": [
+        "real/map/title_real",
+        "real/task_menu/title_real",
+        "real/world/btn_phone_real"
+      ],
       "threshold_too_high_note": "只标定了 map/title_real；world/btn_phone_real 的 85 个命中帧是 world/guide/daily 共用 HUD，降阈值会让 world 抢走别的界面；task_menu/title_real 窗口只有 [0.763, 0.858]，不够宽",
       "junk_entries": 4,
       "junk_entries_note": "索引里有带时间戳的 template_id（无 screen_id/阈值/锚点），每帧白匹配一次，待清理"
@@ -95,16 +99,16 @@
       "unmet_total": 0
     },
     "full_regression": {
-      "tests": null,
-      "passed": null,
-      "skipped": null,
-      "failed": null,
-      "errors": null,
-      "seconds": null,
-      "exit_code": null,
+      "tests": 1987,
+      "passed": 1979,
+      "skipped": 8,
+      "failed": 0,
+      "errors": 0,
+      "seconds": 618.96,
+      "exit_code": 0,
       "log": "data/reports/round15/full_regression.log",
       "junit": "data/reports/round15/full_regression.junit.xml",
-      "note": "待回填"
+      "note": "round14 的 1984 + 本轮新增 3 条阈值守卫测试"
     }
   },
   "known_limitations": [
