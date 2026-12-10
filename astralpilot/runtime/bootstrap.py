@@ -110,6 +110,8 @@ def build_perception(cfg: Config, store: AssetStore, graph: ScreenGraph) -> Perc
         input_w=int(n.get("input_width", 448)),
         threshold=float(n.get("threshold", 0.55)),
         ood_threshold=(float(n["ood_threshold"]) if n.get("ood_threshold") else None),
+        reject_on_unknown_class=bool(n.get("reject_on_unknown_class", True)),
+        unknown_class=str(n.get("unknown_class", "unknown")),
         prefer_onnx=bool(n.get("prefer_onnx", False)),
     ))
     return PerceptionEngine(store, graph, matcher, ocr, nn, PerceptionConfig(

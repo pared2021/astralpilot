@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "mode": "astralpilot_round_state",
+  "round_id": "round05",
+  "generated_at": "2026-12-10T20:58:00+08:00",
+  "root": "D:\\xiix",
+  "status": "ood_rejection_fixed_baseline_updated",
+  "phase": "complete_local_commit_only",
+  "plan_gate": {
+    "passed": true,
+    "auto_selected": false,
+    "user_confirmed": false,
+    "selected": "G OOD 拒识修复（round04 收尾给出的候选里唯一不依赖用户材料的一条）",
+    "evidence": "data/reports/round05/plan.md"
+  },
+  "hypothesis": "NN 自己学出来的 unknown 类是一个已经在用、但没接到拒识上的信号；接上它就能在不动模型、不需要新材料的前提下把真实帧的开集拒识率从 0% 拉起来。",
+  "minimal_function": "推理层：top-1 == 拒识类 ⇒ known=False（可配置、可关），并在同一冻结集上量出改前/改后差异。",
+  "raw_materials": [
+    "assets/models/uinet.onnx, assets/models/uinet.pt, assets/models/uinet_ood.npz",
+    "astralpilot/perception/uinet/infer.py",
+    "astralpilot/runtime/bootstrap.py",
+    "astralpilot/core/config.py",
+    "data/reports/round04/manifest_clean.json, data/reports/round04/eval_clean.json"
+  ],
+  "success_criteria": [
+    "根因可验证（不是猜测）",
+    "开集拒识显著上升且支持集接受率不下降",
+    "规则可配置可关、有回归测试",
+    "top-1 与融合层不退化",
+    "全量回归退出码 0"
+  ],
+  "failure_criteria": [
+    "靠调阈值硬压",
+    "支持集接受率下降",
+    "合成端到端回归被搞坏"
+  ],
+  "implementation_files": [
+    "astralpilot/perception/uinet/infer.py",
+    "astralpilot/runtime/bootstrap.py",
+    "astralpilot/core/config.py",
+    "tests/test_unknown_class_rejection.py",
+    "data/reports/round04/_ood_threshold_sweep.py",
+    "data/reports/round04/_compare_before_after_ood.py"
+  ],
+  "root_cause": [
+    "OOD 产物里的 threshold=0.72（默认值）与 config 注释声称的标定值 0.2863 不一致 → 门禁实际从未按标定值工作",
+    "OOD 分数在真实帧上没有可分性：标题屏 0.4611~0.4737 vs daily_training 0.4719~0.4768 重叠；阈值<=0.45 能 100% 拒识但支持集接受率掉到 0%（假指标）",
+    "NN 的 top-1 标签在 11/12 帧真实标题屏上就是 unknown（置信 0.738~0.805），但 known 只看 OOD 分数与 top_prob，这个信号被丢掉"
+  ],
+  "measured_results": {
+    "nn_open_set_rejection_before": 0,
+    "nn_open_set_rejection_after": 0.916667,
+    "nn_supported_acceptance_before": 0.6,
+    "nn_supported_acceptance_after": 0.6,
+    "screen_top1_clean_before": 0.176471,
+    "screen_top1_clean_after": 0.176471,
+    "fusion_unknown_rate_before": 0.647059,
+    "fusion_unknown_rate_after": 0.647059,
+    "ood_threshold_sweep": "data/reports/round04/ood_threshold_sweep.json",
+    "before_after_comparison": "data/reports/round04/ood_fix_comparison.json",
+    "new_tests": "tests/test_unknown_class_rejection.py 4 passed",
+    "full_regression": {
+      "tests": 1951,
+      "passed": 1943,
+      "skipped": 8,
+      "failed": 0,
+      "errors": 0,
+      "seconds": 407.593,
+      "exit_code": 0,
+      "log": "data/reports/round05/full_regression.log",
+      "junit": "data/reports/round05/full_regression.junit.xml",
+      "note": "含 4 条新增拒识回归；合成端到端（daily_flow/world_recognition/core/chest_odometry/graph_conformance 73 条）单独复跑也全过"
+    }
+  },
+  "known_limitations": [
+    "拒识 91.67% < 99% 目标：剩余 1/12 帧 NN 判成 world，只能靠真实帧进 OOD 库或重训（需用户材料）",
+    "支持集只有 5 帧，『零误拒代价』的结论样本量很小",
+    "OOD 库仍是合成的，真实帧入库属 F",
+    "NN 在真实帧上 top-1 常错（daily_training→main_menu、map→main_menu）→ top-1 提升仍要靠 F",
+    "阈值冻结口径仍待用户确认（round04/freeze_proposal.json）"
+  ],
+  "safety": {
+    "mode": "learning_first_read_only",
+    "real_input_authorized": false,
+    "keyboard_mouse_input_sent": false,
+    "game_window_connected": false,
+    "note": "只读离线评测与单元测试，未连游戏、未发送任何键鼠输入。"
+  },
+  "github_sync": {
+    "status": "pending",
+    "pushed": false,
+    "branch": "main",
+    "last_successful_commit_sha": "97b4eee292156913ef0f3fa9b72f8382c4dc25f3",
+    "reason_not_pushed": "推送属外部可见动作，尚未取得用户确认；本地提交已就绪。"
+  },
+  "next_candidates": [
+    {
+      "id": "F",
+      "title": "真实模板与按钮级语料采集",
+      "note": "需要用户开着游戏配合：补缺失界面节点、real/ 锚点、按钮级标注，并把真实帧喂进 OOD 库（拒识到 99% 的正解）"
+    },
+    {
+      "id": "D",
+      "title": "四类任务接线",
+      "note": "第一屏「开始」从只读观察升级为 dry-run 跑完整任务链并判定后置条件"
+    },
+    {
+      "id": "G2",
+      "title": "拒识证据链",
+      "note": "把拒识原因（分类器拒识类/OOD/证据不足）透传到界面与审计，让『为什么拒识』可复核"
+    }
+  ],
+  "resume": {
+    "command": "/goal resume",
+    "first_action": "读 data/reports/round05/round05_state.json 与 data/reports/round04/freeze_proposal.json；先确认阈值口径，再选 F/D/G2。"
+  }
+}

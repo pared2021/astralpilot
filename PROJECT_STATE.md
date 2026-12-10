@@ -1,5 +1,15 @@
 # AstralPilot / Marvis 当前执行状态
 
+## 2026-12-10 round05 状态（最新）
+
+- 本轮：**G OOD 拒识修复**（round04 候选里唯一不依赖用户材料的一条）。状态文件：`data/reports/round05/round05_state.json`；六节报告：`data/reports/round05/report.md`；方案：`data/reports/round05/plan.md`。
+- 根因（三条，都实测）：① `uinet_ood.npz` 里存的 threshold 是 **0.72**（默认值），与配置注释声称的标定值 0.2863 不一致，门禁实际从未按标定值工作；② **OOD 分数在真实帧上没有可分性**——标题屏 0.461~0.474 与 daily_training 0.472~0.477 重叠，阈值 ≤0.45 能 100% 拒识但支持集接受率掉到 0%（假指标）；③ **被丢掉的信号**：NN 的 top-1 在 11/12 帧真实标题屏上就是 `unknown`（置信 0.74~0.81），但 `known` 只看 OOD 分数与 top_prob，这个信号没接上。
+- 修复：推理层"top-1 == 拒识类 ⇒ known=False"，可配置（`perception.nn.reject_on_unknown_class` / `unknown_class`）、可关；新增 `tests/test_unknown_class_rejection.py` 4 条（含真实标题屏集成检查）。
+- 同集前后对照：NN 开集拒识 **0% → 91.67%**；支持集接受率 **60% → 60%（零误拒代价）**；融合层 top-1 与 unknown 率均不退化。
+- 仍未达标：拒识 91.67% < 99%（剩余 1/12 帧 NN 判成 world），**阈值仍不能冻结**（口径待用户确认）。
+- 安全口径不变：只读离线评测，0 次真实键鼠输入，未连游戏，未推 GitHub。
+- 下一轮候选：**F 真实模板与按钮级语料采集（需用户开着游戏配合，同时把真实帧喂进 OOD 库）** / **D 四类任务接线** / **G2 拒识证据链**。
+
 ## 2026-12-10 round04 状态（最新）
 
 - 本轮：**C 模板/OCR 基线实测**（round03 收尾给出的候选）。状态文件：`data/reports/round04/round04_state.json`；六节报告：`data/reports/round04/report.md`；方案：`data/reports/round04/plan.md`；冻结建议：`data/reports/round04/freeze_proposal.json`。

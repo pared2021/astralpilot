@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-12-10T20:58:00+08:00",
+  "algorithm": "SHA-256",
+  "files": {
+    "astralpilot/perception/uinet/infer.py": "3ee0ecaa6949e082be5eb586790059045387447fcc5ee62ec3727bafd2053367",
+    "astralpilot/runtime/bootstrap.py": "e212b960aa98427ed46c275a18c8b7e09fe1daa07c33e865dd1fa261593e05bc",
+    "astralpilot/core/config.py": "aa437a4f5a4e8bf7d1d2d3fc050995fc49344257599b3a6ffe93c36db6951e3c",
+    "tests/test_unknown_class_rejection.py": "6de48c4640752f19c1eed11a31daaba21cc715e5bdf67e80aa8151c5f53049cf",
+    "data/reports/round04/_ood_threshold_sweep.py": "c0768372a0d187a4563e61042af85cc809e382b6892657d2cc683c127d4f210b",
+    "data/reports/round04/_compare_before_after_ood.py": "92a83bd2e1db11c65846ce2b58aed618ede6438a4210d4bd65e31b89dbbfdd15",
+    "data/reports/round04/ood_threshold_sweep.json": "344811461e3be5d3b07307aebb6215d66e91bfdeca3260c5e0cb5c79f6876e7f",
+    "data/reports/round04/ood_fix_comparison.json": "d138be2bf2bbcae40bbfa728962705a6654b8ce3eaefde3ba09995442d742f32",
+    "data/reports/round04/eval_clean_after_ood.json": "14d2f588fe559c7a77c089ba6d821f5e03d0e726f7420b0462c548c6fd62258a",
+    "data/reports/round05/plan.md": "6339dfc4e1af993f55f65f4aec42c740788cef5e742de9b716a640ecbd55c351",
+    "data/reports/round05/report.md": "2b4adb1fe0d831913827ae6bed78c0213a463d141e488b20ea37d152666b7ff0",
+    "data/reports/round05/round05_state.json": "c9a05495fad239a13eaca0d0e17c13abdde101c20643ae64ce2ea4423839341d",
+    "data/reports/round05/full_regression.log": "7f660c9f9522d25ab86d606b34ba1755ca8cf7c2be7185ee2d5207a2c22651f8",
+    "data/reports/round05/full_regression.junit.xml": "d7d5158d3e244eccea49fe25de5255ede12b8b58cff6e597c3b7c56169738feb"
+  }
+}

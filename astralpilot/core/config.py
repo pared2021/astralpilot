@@ -80,7 +80,13 @@ DEFAULTS: dict[str, Any] = {
             "device": "auto",  # auto | cuda | cpu
             "threshold": 0.55,  # 主标签最低置信度
             # None=用训练标定值（当前 0.2863）。切勿无条件覆盖：曾设 0.72 使留出类无法拒识（轮次1）。
+            # 注意：随包发布的 uinet_ood.npz 里存的 threshold 实为默认值 0.72（不是 0.2863），
+            # 且实测 OOD 分数在真实帧上分不开开集与支持集（round04 冻结集），
+            # 因此真实帧的拒识主要靠下面这个"unknown 类"规则，而不是 OOD 分数。
             "ood_threshold": None,
+            # NN top-1 是自己学出来的拒识类时，一律判拒识（known=False）
+            "reject_on_unknown_class": True,
+            "unknown_class": "unknown",
             "embed_dim": 128,
             "min_interval": 0.0,
         },

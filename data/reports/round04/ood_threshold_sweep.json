@@ -1,0 +1,1101 @@
+{
+  "note": "阈值扫描基于已冻结评测输出；支持集判定=人工标签在 NN 21 类标签集内",
+  "clean": {
+    "split": "clean",
+    "supported_frames": 5,
+    "open_set_frames": 12,
+    "supported_ood_scores": [
+      0.4719,
+      0.4741,
+      0.4768,
+      0.6103,
+      0.6363
+    ],
+    "open_set_ood_scores": [
+      0.4611,
+      0.4615,
+      0.4623,
+      0.4627,
+      0.4646,
+      0.4649,
+      0.4649,
+      0.4657,
+      0.4666,
+      0.4686,
+      0.4723,
+      0.4737
+    ],
+    "current_threshold_in_artifact": 0.72,
+    "current_known_flag_open_set_accepted": 12,
+    "curve": [
+      {
+        "threshold": 0.2,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 0,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.0
+      },
+      {
+        "threshold": 0.21,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 0,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.0
+      },
+      {
+        "threshold": 0.22,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 0,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.0
+      },
+      {
+        "threshold": 0.23,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 0,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.0
+      },
+      {
+        "threshold": 0.24,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 0,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.0
+      },
+      {
+        "threshold": 0.25,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 0,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.0
+      },
+      {
+        "threshold": 0.26,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 0,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.0
+      },
+      {
+        "threshold": 0.27,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 0,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.0
+      },
+      {
+        "threshold": 0.28,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 0,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.0
+      },
+      {
+        "threshold": 0.29,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 0,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.0
+      },
+      {
+        "threshold": 0.3,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 0,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.0
+      },
+      {
+        "threshold": 0.31,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 0,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.0
+      },
+      {
+        "threshold": 0.32,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 0,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.0
+      },
+      {
+        "threshold": 0.33,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 0,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.0
+      },
+      {
+        "threshold": 0.34,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 0,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.0
+      },
+      {
+        "threshold": 0.35,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 0,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.0
+      },
+      {
+        "threshold": 0.36,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 0,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.0
+      },
+      {
+        "threshold": 0.37,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 0,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.0
+      },
+      {
+        "threshold": 0.38,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 0,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.0
+      },
+      {
+        "threshold": 0.39,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 0,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.0
+      },
+      {
+        "threshold": 0.4,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 0,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.0
+      },
+      {
+        "threshold": 0.41,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 0,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.0
+      },
+      {
+        "threshold": 0.42,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 0,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.0
+      },
+      {
+        "threshold": 0.43,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 0,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.0
+      },
+      {
+        "threshold": 0.44,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 0,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.0
+      },
+      {
+        "threshold": 0.45,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 0,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.0
+      },
+      {
+        "threshold": 0.46,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 0,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.0
+      },
+      {
+        "threshold": 0.47,
+        "open_set_rejected": 2,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.1667,
+        "supported_accepted": 0,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.0
+      },
+      {
+        "threshold": 0.48,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 3,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.6
+      },
+      {
+        "threshold": 0.49,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 3,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.6
+      },
+      {
+        "threshold": 0.5,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 3,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.6
+      },
+      {
+        "threshold": 0.51,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 3,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.6
+      },
+      {
+        "threshold": 0.52,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 3,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.6
+      },
+      {
+        "threshold": 0.53,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 3,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.6
+      },
+      {
+        "threshold": 0.54,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 3,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.6
+      },
+      {
+        "threshold": 0.55,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 3,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.6
+      },
+      {
+        "threshold": 0.56,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 3,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.6
+      },
+      {
+        "threshold": 0.57,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 3,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.6
+      },
+      {
+        "threshold": 0.58,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 3,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.6
+      },
+      {
+        "threshold": 0.59,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 3,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.6
+      },
+      {
+        "threshold": 0.6,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 3,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.6
+      },
+      {
+        "threshold": 0.61,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 3,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.6
+      },
+      {
+        "threshold": 0.62,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 4,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.8
+      },
+      {
+        "threshold": 0.63,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 4,
+        "supported_total": 5,
+        "supported_acceptance_rate": 0.8
+      },
+      {
+        "threshold": 0.64,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 5,
+        "supported_total": 5,
+        "supported_acceptance_rate": 1.0
+      },
+      {
+        "threshold": 0.65,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 5,
+        "supported_total": 5,
+        "supported_acceptance_rate": 1.0
+      },
+      {
+        "threshold": 0.66,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 5,
+        "supported_total": 5,
+        "supported_acceptance_rate": 1.0
+      },
+      {
+        "threshold": 0.67,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 5,
+        "supported_total": 5,
+        "supported_acceptance_rate": 1.0
+      },
+      {
+        "threshold": 0.68,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 5,
+        "supported_total": 5,
+        "supported_acceptance_rate": 1.0
+      },
+      {
+        "threshold": 0.69,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 5,
+        "supported_total": 5,
+        "supported_acceptance_rate": 1.0
+      },
+      {
+        "threshold": 0.7,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 5,
+        "supported_total": 5,
+        "supported_acceptance_rate": 1.0
+      },
+      {
+        "threshold": 0.71,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 5,
+        "supported_total": 5,
+        "supported_acceptance_rate": 1.0
+      },
+      {
+        "threshold": 0.72,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 5,
+        "supported_total": 5,
+        "supported_acceptance_rate": 1.0
+      },
+      {
+        "threshold": 0.73,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 5,
+        "supported_total": 5,
+        "supported_acceptance_rate": 1.0
+      },
+      {
+        "threshold": 0.74,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 5,
+        "supported_total": 5,
+        "supported_acceptance_rate": 1.0
+      },
+      {
+        "threshold": 0.75,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 5,
+        "supported_total": 5,
+        "supported_acceptance_rate": 1.0
+      }
+    ],
+    "best_by_open_set_then_accept": {
+      "threshold": 0.2,
+      "open_set_rejected": 12,
+      "open_set_total": 12,
+      "open_set_rejection_rate": 1.0,
+      "supported_accepted": 0,
+      "supported_total": 5,
+      "supported_acceptance_rate": 0.0
+    }
+  },
+  "full": {
+    "split": "full",
+    "supported_frames": 17,
+    "open_set_frames": 12,
+    "supported_ood_scores": [
+      0.0399,
+      0.0411,
+      0.0444,
+      0.1262,
+      0.4502,
+      0.4502,
+      0.4529,
+      0.4573,
+      0.4599,
+      0.4719,
+      0.4741,
+      0.4768,
+      0.4839,
+      0.5441,
+      0.5575,
+      0.6103,
+      0.6363
+    ],
+    "open_set_ood_scores": [
+      0.4611,
+      0.4615,
+      0.4623,
+      0.4627,
+      0.4646,
+      0.4649,
+      0.4649,
+      0.4657,
+      0.4666,
+      0.4686,
+      0.4723,
+      0.4737
+    ],
+    "current_threshold_in_artifact": 0.72,
+    "current_known_flag_open_set_accepted": 12,
+    "curve": [
+      {
+        "threshold": 0.2,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 4,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.2353
+      },
+      {
+        "threshold": 0.21,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 4,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.2353
+      },
+      {
+        "threshold": 0.22,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 4,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.2353
+      },
+      {
+        "threshold": 0.23,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 4,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.2353
+      },
+      {
+        "threshold": 0.24,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 4,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.2353
+      },
+      {
+        "threshold": 0.25,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 4,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.2353
+      },
+      {
+        "threshold": 0.26,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 4,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.2353
+      },
+      {
+        "threshold": 0.27,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 4,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.2353
+      },
+      {
+        "threshold": 0.28,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 4,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.2353
+      },
+      {
+        "threshold": 0.29,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 4,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.2353
+      },
+      {
+        "threshold": 0.3,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 4,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.2353
+      },
+      {
+        "threshold": 0.31,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 4,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.2353
+      },
+      {
+        "threshold": 0.32,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 4,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.2353
+      },
+      {
+        "threshold": 0.33,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 4,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.2353
+      },
+      {
+        "threshold": 0.34,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 4,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.2353
+      },
+      {
+        "threshold": 0.35,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 4,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.2353
+      },
+      {
+        "threshold": 0.36,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 4,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.2353
+      },
+      {
+        "threshold": 0.37,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 4,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.2353
+      },
+      {
+        "threshold": 0.38,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 4,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.2353
+      },
+      {
+        "threshold": 0.39,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 4,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.2353
+      },
+      {
+        "threshold": 0.4,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 4,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.2353
+      },
+      {
+        "threshold": 0.41,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 4,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.2353
+      },
+      {
+        "threshold": 0.42,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 4,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.2353
+      },
+      {
+        "threshold": 0.43,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 4,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.2353
+      },
+      {
+        "threshold": 0.44,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 4,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.2353
+      },
+      {
+        "threshold": 0.45,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 4,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.2353
+      },
+      {
+        "threshold": 0.46,
+        "open_set_rejected": 12,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 1.0,
+        "supported_accepted": 9,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.5294
+      },
+      {
+        "threshold": 0.47,
+        "open_set_rejected": 2,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.1667,
+        "supported_accepted": 9,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.5294
+      },
+      {
+        "threshold": 0.48,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 12,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.7059
+      },
+      {
+        "threshold": 0.49,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 13,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.7647
+      },
+      {
+        "threshold": 0.5,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 13,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.7647
+      },
+      {
+        "threshold": 0.51,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 13,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.7647
+      },
+      {
+        "threshold": 0.52,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 13,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.7647
+      },
+      {
+        "threshold": 0.53,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 13,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.7647
+      },
+      {
+        "threshold": 0.54,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 13,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.7647
+      },
+      {
+        "threshold": 0.55,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 14,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.8235
+      },
+      {
+        "threshold": 0.56,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 15,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.8824
+      },
+      {
+        "threshold": 0.57,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 15,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.8824
+      },
+      {
+        "threshold": 0.58,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 15,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.8824
+      },
+      {
+        "threshold": 0.59,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 15,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.8824
+      },
+      {
+        "threshold": 0.6,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 15,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.8824
+      },
+      {
+        "threshold": 0.61,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 15,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.8824
+      },
+      {
+        "threshold": 0.62,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 16,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.9412
+      },
+      {
+        "threshold": 0.63,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 16,
+        "supported_total": 17,
+        "supported_acceptance_rate": 0.9412
+      },
+      {
+        "threshold": 0.64,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 17,
+        "supported_total": 17,
+        "supported_acceptance_rate": 1.0
+      },
+      {
+        "threshold": 0.65,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 17,
+        "supported_total": 17,
+        "supported_acceptance_rate": 1.0
+      },
+      {
+        "threshold": 0.66,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 17,
+        "supported_total": 17,
+        "supported_acceptance_rate": 1.0
+      },
+      {
+        "threshold": 0.67,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 17,
+        "supported_total": 17,
+        "supported_acceptance_rate": 1.0
+      },
+      {
+        "threshold": 0.68,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 17,
+        "supported_total": 17,
+        "supported_acceptance_rate": 1.0
+      },
+      {
+        "threshold": 0.69,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 17,
+        "supported_total": 17,
+        "supported_acceptance_rate": 1.0
+      },
+      {
+        "threshold": 0.7,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 17,
+        "supported_total": 17,
+        "supported_acceptance_rate": 1.0
+      },
+      {
+        "threshold": 0.71,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 17,
+        "supported_total": 17,
+        "supported_acceptance_rate": 1.0
+      },
+      {
+        "threshold": 0.72,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 17,
+        "supported_total": 17,
+        "supported_acceptance_rate": 1.0
+      },
+      {
+        "threshold": 0.73,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 17,
+        "supported_total": 17,
+        "supported_acceptance_rate": 1.0
+      },
+      {
+        "threshold": 0.74,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 17,
+        "supported_total": 17,
+        "supported_acceptance_rate": 1.0
+      },
+      {
+        "threshold": 0.75,
+        "open_set_rejected": 0,
+        "open_set_total": 12,
+        "open_set_rejection_rate": 0.0,
+        "supported_accepted": 17,
+        "supported_total": 17,
+        "supported_acceptance_rate": 1.0
+      }
+    ],
+    "best_by_open_set_then_accept": {
+      "threshold": 0.46,
+      "open_set_rejected": 12,
+      "open_set_total": 12,
+      "open_set_rejection_rate": 1.0,
+      "supported_accepted": 9,
+      "supported_total": 17,
+      "supported_acceptance_rate": 0.5294
+    }
+  }
+}

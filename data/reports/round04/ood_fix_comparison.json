@@ -1,0 +1,34 @@
+{
+  "before": {
+    "file": "eval_clean.json",
+    "samples": 17,
+    "screen_top1": 3,
+    "screen_top1_rate": 0.176471,
+    "nn_open_set_frames": 12,
+    "nn_open_set_rejected": 0,
+    "nn_open_set_rejection_rate": 0.0,
+    "nn_supported_frames": 5,
+    "nn_supported_rejected": 2,
+    "nn_supported_acceptance_rate": 0.6,
+    "fusion_unknown_count": 11,
+    "fusion_unknown_rate": 0.647059
+  },
+  "after": {
+    "file": "eval_clean_after_ood.json",
+    "samples": 17,
+    "screen_top1": 3,
+    "screen_top1_rate": 0.176471,
+    "nn_open_set_frames": 12,
+    "nn_open_set_rejected": 11,
+    "nn_open_set_rejection_rate": 0.916667,
+    "nn_supported_frames": 5,
+    "nn_supported_rejected": 2,
+    "nn_supported_acceptance_rate": 0.6,
+    "fusion_unknown_count": 11,
+    "fusion_unknown_rate": 0.647059
+  },
+  "delta": {
+    "nn_open_set_rejection_rate": 0.916667,
+    "screen_top1_rate": 0.0
+  }
+}

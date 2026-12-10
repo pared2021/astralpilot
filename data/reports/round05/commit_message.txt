@@ -1,0 +1,27 @@
+round05(ood-rejection): treat the model's own "unknown" class as a rejection and record why
+
+Round04's frozen baseline measured NN open-set rejection at 0% (12 unseen real frames all accepted as known).
+Root causes, all measured:
+- assets/models/uinet_ood.npz stores threshold=0.72 (the default), not the calibrated 0.2863 the config
+  comment claims, so the OOD gate never ran at its calibrated value
+- the OOD score cannot separate real frames anyway: the real title screen scores 0.461~0.474 while
+  daily_training scores 0.472~0.477 (overlapping); any threshold low enough to reject 12/12 also drops
+  supported-frame acceptance to 0/5
+- the usable signal was being discarded: the NN's own top-1 label is "unknown" on 11/12 real title-screen
+  frames (confidence 0.74~0.81), but known was computed only from the OOD score and top_prob
+
+Fix: in the inference layer, top-1 == the reserved rejection class now forces known=False
+(configurable via perception.nn.reject_on_unknown_class / perception.nn.unknown_class, can be disabled).
+
+Same frozen set, before vs after:
+- NN open-set rejection 0% (0/12) -> 91.67% (11/12)
+- NN supported-frame acceptance 60% -> 60% (no false-reject cost)
+- fused top-1 17.65% and fused unknown rate 64.71% unchanged (no degradation)
+
+Still short of the 99% target: the remaining frame is classified "world" by the NN, which only a real-frame
+OOD bank or a retrain can fix (needs user material). Thresholds therefore remain unfrozen.
+
+- astralpilot/perception/uinet/infer.py, astralpilot/runtime/bootstrap.py, astralpilot/core/config.py
+- tests/test_unknown_class_rejection.py (4 tests incl. a real title-screen integration check)
+- data/reports/round04/{ood_threshold_sweep.json,ood_fix_comparison.json,eval_clean_after_ood.json}
+- data/reports/round05/{plan.md,report.md,round05_state.json}

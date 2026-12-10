@@ -45,6 +45,13 @@ class InferConfig:
     #: 分类概率高于此值时，允许推翻 kNN 的"陌生感"判定为已知。
     #: 理由：Deep kNN 对像素级偏移敏感，而语义极明确的帧不该被误拒。
     override_ood_prob: float = 0.93
+    #: 模型自己学出来的拒识类名：top-1 是它时，一律判为拒识（known=False）。
+    #: 实测（round04 冻结集）：OOD 分数在真实帧上**分不开**开集与支持集
+    #: （真实标题屏 0.461~0.474 vs daily_training 0.472~0.477，几乎重叠），
+    #: 但 NN 的 top-1 标签在 11/12 帧标题屏上就是 "unknown"（置信 0.74~0.81）——
+    #: 模型已经说了"我不认识"，必须把它当拒识，不能只看 OOD 分数。
+    reject_on_unknown_class: bool = True
+    unknown_class: str = "unknown"
     top_k: int = 6
     prefer_onnx: bool = True
 
@@ -468,6 +475,15 @@ class UiNetPredictor:
                 known = top_prob >= self.cfg.threshold
             if top_prob < self.cfg.threshold:
                 known = False
+            # "unknown" 是模型自己学出来的拒识类：说"我不认识"就当拒识处理。
+            rejected_by = ""
+            if (
+                self.cfg.reject_on_unknown_class
+                and pairs
+                and pairs[0][0] == self.cfg.unknown_class
+            ):
+                known = False
+                rejected_by = "unknown_class"
 
             ms = (time.perf_counter() - t0) * 1000
             self.stats["calls"] += 1
@@ -487,6 +503,7 @@ class UiNetPredictor:
             pred.top_prob = top_prob  # type: ignore[attr-defined]
             pred.game_frame = bool(pairs and pairs[0][0] != "unknown")  # type: ignore[attr-defined]
             pred.ood_overridden = bool(ood_rep is not None and not ood_rep.known and known)  # type: ignore[attr-defined]
+            pred.rejected_by = rejected_by  # type: ignore[attr-defined]
             pred.ood_error = self._ood_error  # type: ignore[attr-defined]
             if ood_rep is not None:
                 pred.ood_detail = ood_rep.__dict__  # type: ignore[attr-defined]
