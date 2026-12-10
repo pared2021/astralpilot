@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "mode": "astralpilot_round_state",
+  "round_id": "round20",
+  "generated_at": "2026-12-13T05:00:00+08:00",
+  "root": "D:\\xiix",
+  "status": "control_disambiguated",
+  "phase": "complete_local_commit_only",
+  "plan_gate": {
+    "passed": true,
+    "auto_selected": false,
+    "user_confirmed": false,
+    "selected": "G16 动作层位置约束——同名控件按期望位置消歧",
+    "evidence": "data/reports/round20/plan.md"
+  },
+  "hypothesis": "模板索引登记的期望位置（rect）是\"这个控件该长在哪\"的先验，而分数不区分位置；同名候选应先按位置消歧、再看分数。",
+  "minimal_function": "find_control 模板路加期望位置优先键、OCR 路收集全部同名候选并按期望位置消歧（region 约束优先）。",
+  "raw_materials": [
+    "astralpilot/tasks/common.py（find_control）",
+    "素材索引的 rect 登记",
+    "round19 的同形副本统计（2 处）"
+  ],
+  "success_criteria": [
+    "同名候选按期望位置消歧",
+    "合成任务链仍 4/4（不能点不到按钮）",
+    "region 约束不被绕过",
+    "全量回归退出码 0"
+  ],
+  "failure_criteria": [
+    "消歧让任务点不到按钮（卡步数）",
+    "绕过调用方给的 region 约束"
+  ],
+  "implementation_files": [
+    "astralpilot/tasks/common.py",
+    "tests/test_control_disambiguation.py",
+    "data/reports/round20/"
+  ],
+  "measured_results": {
+    "new_tests": {
+      "file": "tests/test_control_disambiguation.py",
+      "cases": 4,
+      "passed": 4,
+      "cases_detail": [
+        "OCR 同名消歧：两个\"前往\"只取落在期望位置的那个",
+        "单候选行为不变",
+        "模板路：分数更高的错位命中不能压过期望位置上的命中",
+        "region 约束不被自动消歧绕过"
+      ]
+    },
+    "synthetic_task_chain": {
+      "environment": "synthetic",
+      "daily": "11/11（44.93s，改前 85.04s）",
+      "main_story": "5/5（13.61s，改前 26.29s）",
+      "chest": "3/3（58.38s，改前 105.05s）",
+      "farming": "3/3（102.62s）",
+      "passed": 4,
+      "unmet_total": 0,
+      "note": "明显更快：此前有一部分步数花在\"点错实例→没反应→重试\"上"
+    },
+    "full_regression": {
+      "tests": 2002,
+      "passed": 1994,
+      "skipped": 8,
+      "failed": 0,
+      "errors": 0,
+      "seconds": 408.28,
+      "exit_code": 0,
+      "log": "data/reports/round20/full_regression.log",
+      "junit": "data/reports/round20/full_regression.junit.xml",
+      "note": "round19 的 1998 + 本轮新增 4 条消歧测试"
+    }
+  },
+  "known_limitations": [
+    "期望位置先验来自素材索引的 rect 登记：真实按钮类模板还没进正式库（round18/19 刻意只作评测资产）",
+    "无法消歧时仍取第一个（保持旧行为），只是日志可查——\"歧义即拦\"留给下一轮",
+    "跨界面同形按钮仍需模板层消歧，位置约束解决不了跨界面",
+    "真实环境未验证：本轮全部在合成环境与单测层面，真机需当轮授权",
+    "阈值冻结口径仍待用户确认（freeze_proposal_v2.json）"
+  ],
+  "safety": {
+    "mode": "learning_first_read_only",
+    "real_input_authorized": false,
+    "keyboard_mouse_input_sent": false,
+    "game_window_connected": false,
+    "note": "本轮只改取点逻辑 + 单测：未连游戏、未采集、未发送任何输入。"
+  },
+  "github_sync": {
+    "status": "pending",
+    "pushed": false,
+    "branch": "main",
+    "reason_not_pushed": "推送属外部可见动作，尚未取得用户确认；本地提交已就绪。"
+  },
+  "next_candidates": [
+    {
+      "id": "G17",
+      "title": "不可逆动作硬拦",
+      "note": "同名候选无法消歧时，领取/删除/消耗类动作直接拒绝执行（不取第一个）"
+    },
+    {
+      "id": "F",
+      "title": "跨会话真实素材采集（需用户配合）",
+      "note": "补按钮类真实模板的 rect 登记，让位置约束在真机上也成立"
+    },
+    {
+      "id": "G14",
+      "title": "阈值冻结口径定档",
+      "note": "四个阈值都有实测：top-1 0.845（快路径 0.718）/ 按钮召回 1.0（含乐观偏差说明）/ 拒识 0.909 / p50 19.81ms"
+    }
+  ],
+  "resume": {
+    "command": "/goal resume",
+    "first_action": "读 data/reports/round20/round20_state.json 与 data/reports/round13/freeze_proposal_v2.json；先确认阈值口径，再选 G17 / F。"
+  }
+}

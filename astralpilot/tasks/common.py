@@ -20,6 +20,26 @@ log = get_logger("tasks.common")
 _NUM = re.compile(r"-?\d+")
 
 
+def _expected_rects(store: AssetStore | None, keywords: Sequence[str]) -> list[Rect]:
+    """登记了这些语义词的模板，其"期望出现位置"（用于同形控件消歧）。
+
+    同一个界面上可能有多��同形按钮（每日实训页有三个"前往"），只看文字会点错实例；
+    模板索引里登记过期望位置，就用它把候选收敛到正确的那一个。
+    """
+    if store is None or not keywords:
+        return []
+    out: list[Rect] = []
+    for tid in store.template_ids():
+        try:
+            asset = store.get(tid)
+        except Exception:  # noqa: BLE001
+            continue
+        blob = f"{asset.label} {asset.text} {tid}".lower()
+        if asset.rect is not None and any(k.lower() in blob for k in keywords):
+            out.append(asset.rect)
+    return out
+
+
 def find_control(
     ctx: TaskContext,
     keywords: Sequence[str],
@@ -42,15 +62,19 @@ def find_control(
     KIND_PRIORITY = {"button": 0, "icon": 1, "text": 2, "title": 3}
 
     # 1) 模板锚点
-    cands: list[tuple[int, float, tuple[int, int]]] = []
+    cands: list[tuple[int, int, float, tuple[int, int]]] = []
     for hit in perc.templates:
         if region and not region.contains(*hit.rect.center):
             continue
         label = text = kind = ""
+        off_position = 0
         if store is not None:
             try:
                 a = store.get(hit.template_id)
                 label, text, kind = a.label, a.text, a.kind
+                # 同形模板可能在别处也命中：优先"落在登记的期望位置"上的那个
+                if a.rect is not None and not a.rect.inset(8, 8).contains(*hit.rect.center):
+                    off_position = 1
             except Exception:  # noqa: BLE001
                 label, text, kind = "", "", "icon"
         else:
@@ -62,12 +86,13 @@ def find_control(
         if kinds and kind not in kinds and "button" not in kinds:
             continue
         if any(k.lower() in blob for k in kws):
-            cands.append((KIND_PRIORITY.get(kind, 4), -hit.score, hit.rect.center))
+            cands.append((KIND_PRIORITY.get(kind, 4), off_position, -hit.score, hit.rect.center))
     if cands:
-        cands.sort(key=lambda z: (z[0], z[1]))
-        return cands[0][2]
+        cands.sort(key=lambda z: (z[0], z[1], z[2]))
+        return cands[0][3]
 
-    # 2) OCR 文本
+    # 2) OCR 文本（同名控件可能有多个实例：按"期望位置"消歧，别点错实例）
+    ocr_cands: list[tuple[Rect, str]] = []
     for hit in perc.texts:
         if region and not region.contains(*hit.rect.center):
             continue
@@ -75,7 +100,19 @@ def find_control(
         if exc and any(e in t for e in exc):
             continue
         if any(k in t for k in kws):
-            return hit.rect.center
+            ocr_cands.append((hit.rect, t))
+    if ocr_cands:
+        if len(ocr_cands) == 1 or region is not None:
+            return ocr_cands[0][0].center
+        expected = _expected_rects(store, kws)
+        if expected:
+            picked = [c for c in ocr_cands
+                      if any(r.inset(8, 8).contains(*c[0].center) for r in expected)]
+            if picked:
+                log.debug("同形控件消歧：%s 命中 %d 个，按期望位置取 %s", kws, len(ocr_cands), picked[0][1])
+                return picked[0][0].center
+        log.debug("同形控件歧义：%s 命中 %d 个且无期望位置可用，取第一个", kws, len(ocr_cands))
+        return ocr_cands[0][0].center
     return None
 
 
