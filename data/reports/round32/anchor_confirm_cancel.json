@@ -1,0 +1,19 @@
+{
+  "template_id": "real/confirm_dialog/btn_cancel_real",
+  "screen_id": "confirm_dialog",
+  "rect": [
+    735,
+    648,
+    70,
+    46
+  ],
+  "kind": "button",
+  "label": "取消",
+  "text": "取消",
+  "threshold": 0.9,
+  "search": 30,
+  "path": "D:\\xiix\\assets\\templates\\real\\confirm_dialog\\btn_cancel_real_1796954086693305400.png",
+  "sha256": "9c1f95a07f143643dd6116f6c642e75c11a087da0a59e69408ac40b3495f0c9e",
+  "source_image": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\m2_01_confirm.png",
+  "source_sha256": "57e115d8a6a25960ce950cad34ed58c39ef9f5cebc8a4a2873a0804ba01bc4c9"
+}

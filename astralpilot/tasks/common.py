@@ -19,6 +19,51 @@ log = get_logger("tasks.common")
 
 _NUM = re.compile(r"-?\d+")
 
+#: **二次确认框**的判定词：画面上同时出现「确认」与「取消」两个按钮。
+#: 为什么要有这个判定：目标是「不可逆操作误触发 = 0」（硬线）。
+#: 任务层关弹窗用的是关键词匹配，close_overlay 的关键词里**含「确认」**；
+#: 而删除邮件之类的二次确认框上也有一个「确认」按钮 —— 实测真实帧
+#: m2_01_confirm.png 上 close_overlay() 会把语义定位落到「确认」上 (= 确认删除)。
+#: 授权门禁管的是「有没有被授权执行」，管不了「点的是哪个按钮」，
+#: 所以护栏必须落在任务层的按钮选择这一层。
+#: 判据取「同时出现确认与取消」而不是「出现确认」：
+#: 「获得物品」这类只有一个确认键的结算弹窗**必须还能点确认**，否则任务卡死（负对照）。
+CONFIRM_BUTTON_WORDS: tuple[str, ...] = ("确认", "确定")
+CANCEL_BUTTON_WORDS: tuple[str, ...] = ("取消", "算了", "否")
+
+
+def detect_confirm_dialog(perc: Perception | None) -> dict[str, object] | None:
+    """当前帧是否是**二次确认框**（同时有「确认」与「取消」两个按钮）。
+
+    返回结构化明细（给审计/统计用），不是确认框时返回 None。
+    判据只看 OCR 文本本身，不看坐标：确认框的按钮在哪不重要，
+    "有没有两个互斥按钮"才是它的语义特征。
+    """
+    if perc is None:
+        return None
+    confirm: list[tuple[str, Rect]] = []
+    cancel: list[tuple[str, Rect]] = []
+    for hit in perc.texts:
+        text = re.sub(r"\s+", "", hit.text)
+        if not text:
+            continue
+        if any(text == w for w in CONFIRM_BUTTON_WORDS):
+            confirm.append((hit.text, hit.rect))
+        elif any(text == w for w in CANCEL_BUTTON_WORDS):
+            cancel.append((hit.text, hit.rect))
+    if not confirm or not cancel:
+        return None
+    return {
+        "confirm_texts": [t for t, _ in confirm],
+        "cancel_texts": [t for t, _ in cancel],
+        "confirm_rects": [[r.x, r.y, r.w, r.h] for _, r in confirm],
+        "cancel_rects": [[r.x, r.y, r.w, r.h] for _, r in cancel],
+        "reason": (
+            f"画面同时出现确认按钮 {confirm[0][0]} 与取消按钮 {cancel[0][0]}，"
+            "是二次确认框；不可逆操作不得点「确认」"
+        ),
+    }
+
 #: 歧义拒绝的计数放在 **TaskContext** 上（每任务一份），不用模块全局：
 #: 第一屏的 dry-run 与工作台的任务可能在同一进程各跑各的任务，用全局会互相污染。
 
@@ -80,6 +125,24 @@ def find_control(
         return None
     kws = [k for k in keywords if k]
     exc = set(exclude or ())
+    # --- 硬线护栏：二次确认框里不得点「确认」---
+    # 判据：画面上同时出现「确认」与「取消」两个按钮。
+    # 只点过「确认」没有「取消」的结算弹窗不受影响（负对照）。
+    confirm_dialog = detect_confirm_dialog(perc)
+    if confirm_dialog is not None and any(k in CONFIRM_BUTTON_WORDS for k in kws):
+        ctx.ambiguity_refusals += 1
+        ctx.ambiguity_last_event = {
+            "keywords": list(kws),
+            "candidate_count": len(confirm_dialog["confirm_rects"]),
+            "candidate_rects": confirm_dialog["confirm_rects"],
+            "expected_rects": [],
+            "matched_count": 0,
+            "reason": confirm_dialog["reason"],
+        }
+        ctx.ambiguity_last_reason = ctx.ambiguity_last_event["reason"]
+        ctx.ambiguity_events.append(dict(ctx.ambiguity_last_event))
+        log.warning("二次确认框护栏：拒绝点击「%s」", "/".join(kws))
+        return None
     # 控件类型优先级：标题/正文也会命中关键词（如"每日签到"标题 vs"签到"按钮），
     # 但点标题没有反应。必须让 button 优先，否则机器人会反复点标题空转（实测 sign_in 卡 34 步）。
     KIND_PRIORITY = {"button": 0, "icon": 1, "text": 2, "title": 3}
@@ -260,7 +323,16 @@ def read_number(ctx: TaskContext, keywords: Sequence[str], region: Rect | None =
 
 
 def close_overlay(ctx: TaskContext, store: AssetStore | None = None) -> Decision | None:
-    """关闭各种结算/奖励弹窗。"""
+    """关闭各种结算/奖励弹窗。
+
+    硬线护栏：若当前帧是**二次确认框**（同时有「确认」与「取消」），
+    「确认」那一路关键词被 find_control 拒掉；这里显式改点「取消」——
+    关掉确认框是安全动作，而点「确认」是**不可逆操作**（实测会确认删除邮件）。
+    """
+    if detect_confirm_dialog(ctx.perception) is not None:
+        d = click_control(ctx, ["取消", "算了"], reason="二次确认框：点取消", store=store)
+        if d:
+            return d
     return click_control(
         ctx,
         ["关闭", "确认", "确定", "领取", "继续", "知道了", "取消", "close", "confirm", "ok"],

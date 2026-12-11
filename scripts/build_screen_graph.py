@@ -381,6 +381,36 @@ def real_screen_nodes() -> dict[str, dict[str, Any]]:
             "meta": {"real_only": True, "capture_only": True, "entry_verified": False},
             "exclude_templates": [],
         },
+        # 二次确认框（硬线相关）：画面上同时有「确认」与「取消」两个按钮时，
+        # 它是**不可逆操作**的最后一道关（例：删除邮件确认框）。
+        # 识别成独立界面，任务层才能明确地「点取消」而不是误点确认。
+        "confirm_dialog": {
+            "cn_name": "二次确认框",
+            "anchors": {
+                "real/confirm_dialog/title_real": 1.0,
+                "real/confirm_dialog/btn_cancel_real": 1.0,
+            },
+            "keywords": ["提示", "确定要删除", "确认", "取消"],
+            # 位置受限：取消/确认两个键都必须落在弹窗按钮区。
+            "ocr_scoped_groups": [["取消", "确认"]],
+            "min_anchors": 1,
+            "overlay": True,
+            "dismiss": True,
+            "actionable": True,
+            "tags": ["confirm_dialog"],
+            "edges": {
+                "click_btn_cancel_real": {
+                    "target": "mail",
+                    "kind": "click_template",
+                    "template_id": "real/confirm_dialog/btn_cancel_real",
+                    "cost": 0.4,
+                },
+            },
+            "ocr_regions": [[700, 630, 560, 90]],
+            "needs_ocr": True,
+            "meta": {"real_only": True, "capture_only": True, "entry_verified": False},
+            "exclude_templates": [],
+        },
         "task_menu": {
             "cn_name": "任务",
             "anchors": {

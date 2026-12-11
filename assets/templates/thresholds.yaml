@@ -53,3 +53,5 @@ thresholds:
   real/daily_reward/title_real: 0.9
   real/esc_menu/title_real: 0.9
   real/assign/title_real: 0.9
+  real/confirm_dialog/title_real: 0.9
+  real/confirm_dialog/btn_cancel_real: 0.9

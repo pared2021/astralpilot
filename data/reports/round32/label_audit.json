@@ -1,0 +1,417 @@
+{
+  "schema_version": 1,
+  "mode": "label_audit_of_weak_eval_set",
+  "label_nature": "derived（弱监督派生的候选线索，非人工标注结论）",
+  "eval_file": "data\\reports\\round30\\eval_weak_206_after_scoped.json",
+  "samples": 206,
+  "correct": 199,
+  "errors": 7,
+  "errors_with_label_noise_candidates": 7,
+  "top1_as_labeled": 0.966019,
+  "top1_excluding_label_noise_candidates": 1.0,
+  "caveats": [
+    "label_noise_candidates 只是**候选线索**，必须人工目视复核后才能改标签；本脚本不自动改标签。",
+    "改标签会改变评测集分母，阈值冻结必须以复核后的口径为准。"
+  ],
+  "rows": [
+    {
+      "label": "phone_menu",
+      "predicted": "main_menu",
+      "confidence": 0.9078,
+      "reason": "ocr:['进行中']; nn:0.723; agree:2路互证",
+      "frame": "dp_02_assign.png",
+      "weak_evidence": {
+        "keyword_hits": 4,
+        "matched_keywords": [
+          "委托"
+        ]
+      },
+      "ocr_texts_sample": [
+        "30000",
+        "4/4",
+        "专属材料",
+        "变更委托",
+        "合成材料",
+        "奖励已达上限",
+        "委托",
+        "委托奖励",
+        "委托奖励已满，赶紧领取奖励帕！",
+        "当前持有：20",
+        "当前持有：26",
+        "当前持有：90",
+        "形象的叛逆",
+        "每小时奖励",
+        "离垢清净",
+        "经验材料/信用点"
+      ],
+      "label_noise_candidates": [
+        "assign"
+      ],
+      "manual_review": {
+        "true_screen": "assign",
+        "note": "画面是「委托」页（专属材料/经验材料/合成材料/进行中的委托/委托奖励已满）"
+      },
+      "label_is_wrong": true,
+      "model_is_wrong": false,
+      "still_wrong_after_relabel": false,
+      "predicted_before_round31": "main_menu",
+      "predicted_after_round31": "assign",
+      "predicted_before_round32": "assign",
+      "predicted_after_round32": "assign",
+      "overlays_after_round32": []
+    },
+    {
+      "label": "task_menu",
+      "predicted": "unknown",
+      "confidence": 1.0,
+      "reason": "nn:0.900",
+      "frame": "frame_12_world_initial.png",
+      "weak_evidence": {
+        "keyword_hits": 29,
+        "matched_keywords": [
+          "任务",
+          "任务",
+          "任务",
+          "任务",
+          "任务",
+          "任务"
+        ]
+      },
+      "ocr_texts_sample": [
+        "+156 -0",
+        "1.先测试游戏内合成输入是否被允许（login与游戏内可能不同）；",
+        "2.若允许→复用已测试的capture_real_mail_batch.py有界采集（带人类输入检测/急停热键/动作上限)，滚动采集不同邮件",
+        "2026/11/29星期日",
+        "23:59",
+        "26%",
+        "3.若游戏内同样被反作弊阻止→如实记录，回退到你提供离线真实截图的intake路径（mail_20261129_a/b已验证可行）。",
+        "Qwen4-Max极高",
+        "Q搜索",
+        "Repo Wiki",
+        "data/reports/objective_rounds/objective_011_final_handoff/live_session/enter_game.py",
+        "dlata/reports/objective_rounds/objective_011_final_handoff/live_session/enter_game3.py",
+        "login屏幕可能不同。",
+        "pared2021",
+        "中",
+        "你是负责《崩坏：星穹铁道"
+      ],
+      "label_noise_candidates": [
+        "desktop"
+      ],
+      "manual_review": {
+        "true_screen": "unknown",
+        "note": "画面是桌面上的编辑器窗口截图，根本不是游戏画面；判 unknown 是正确行为（未知界面拒识）"
+      },
+      "label_is_wrong": true,
+      "model_is_wrong": false,
+      "still_wrong_after_relabel": false,
+      "predicted_before_round31": "unknown",
+      "predicted_after_round31": "unknown",
+      "predicted_before_round32": "unknown",
+      "predicted_after_round32": "unknown",
+      "overlays_after_round32": []
+    },
+    {
+      "label": "login",
+      "predicted": "world",
+      "confidence": 0.826,
+      "reason": "nn:0.852",
+      "frame": "frame_34_after_elevated_f.png",
+      "weak_evidence": {
+        "keyword_hits": 3,
+        "matched_keywords": [
+          "开始游戏",
+          "开始游戏",
+          "开始游戏"
+        ]
+      },
+      "ocr_texts_sample": [
+        "0/18000",
+        "14/14",
+        "50级",
+        "6/44",
+        "下次扩充时间0107天5小时",
+        "乐园漫记",
+        "可能性画廊",
+        "差分宇宙",
+        "开始游戏",
+        "拟合等级",
+        "攻略大全",
+        "更新内容",
+        "月下奇谭",
+        "本期剩余时间：3小时38分钟",
+        "概率艺术馆",
+        "灵感回路"
+      ],
+      "label_noise_candidates": [
+        "login"
+      ],
+      "manual_review": {
+        "true_screen": "login",
+        "note": "画面是活动登录页（乐园漫记/差分宇宙/开始游戏），属于登录界面族；弱标签 login 判对，模型判 world 是真错"
+      },
+      "label_is_wrong": false,
+      "model_is_wrong": true,
+      "still_wrong_after_relabel": true,
+      "predicted_before_round31": "world",
+      "predicted_after_round31": "world",
+      "predicted_before_round32": "world",
+      "predicted_after_round32": "world",
+      "overlays_after_round32": []
+    },
+    {
+      "label": "phone_menu",
+      "predicted": "main_menu",
+      "confidence": 0.9058,
+      "reason": "ocr:['进行中']; nn:0.698; agree:2路互证",
+      "frame": "frame_45_map_tab2.png",
+      "weak_evidence": {
+        "keyword_hits": 4,
+        "matched_keywords": [
+          "委托"
+        ]
+      },
+      "ocr_texts_sample": [
+        "30000",
+        "4/4",
+        "专属材料",
+        "变更委托",
+        "合成材料",
+        "奖励已达上限",
+        "委托",
+        "委托奖励",
+        "委托奖励已满，赶紧领取奖励帕！",
+        "当前持有：20",
+        "当前持有：26",
+        "当前持有：90",
+        "形象的叛逆",
+        "每小时奖励",
+        "离垢清净",
+        "经验材料/信用点"
+      ],
+      "label_noise_candidates": [
+        "assign"
+      ],
+      "manual_review": {
+        "true_screen": "assign",
+        "note": "画面是「委托」页，与 dp_02_assign 同界面"
+      },
+      "label_is_wrong": true,
+      "model_is_wrong": false,
+      "still_wrong_after_relabel": false,
+      "predicted_before_round31": "main_menu",
+      "predicted_after_round31": "assign",
+      "predicted_before_round32": "assign",
+      "predicted_after_round32": "assign",
+      "overlays_after_round32": []
+    },
+    {
+      "label": "phone_menu",
+      "predicted": "main_menu",
+      "confidence": 0.9067,
+      "reason": "ocr:['进行中']; nn:0.710; agree:2路互证",
+      "frame": "frame_46_map_tab3.png",
+      "weak_evidence": {
+        "keyword_hits": 4,
+        "matched_keywords": [
+          "委托"
+        ]
+      },
+      "ocr_texts_sample": [
+        "30000",
+        "4/4",
+        "专属材料",
+        "变更委托",
+        "合成材料",
+        "奖励已达上限",
+        "委托",
+        "委托奖励",
+        "委托奖励已满，赶紧领取奖励帕！",
+        "当前持有：20",
+        "当前持有：26",
+        "当前持有：90",
+        "形象的叛逆",
+        "每小时奖励",
+        "离垢清净",
+        "规则说明"
+      ],
+      "label_noise_candidates": [
+        "assign"
+      ],
+      "manual_review": {
+        "true_screen": "assign",
+        "note": "画面是「委托」页（材料列表已滚动）"
+      },
+      "label_is_wrong": true,
+      "model_is_wrong": false,
+      "still_wrong_after_relabel": false,
+      "predicted_before_round31": "main_menu",
+      "predicted_after_round31": "assign",
+      "predicted_before_round32": "assign",
+      "predicted_after_round32": "assign",
+      "overlays_after_round32": []
+    },
+    {
+      "label": "phone_menu",
+      "predicted": "main_menu",
+      "confidence": 0.9061,
+      "reason": "ocr:['进行中']; nn:0.702; agree:2路互证",
+      "frame": "frame_47_map_zoom.png",
+      "weak_evidence": {
+        "keyword_hits": 4,
+        "matched_keywords": [
+          "委托"
+        ]
+      },
+      "ocr_texts_sample": [
+        "30000",
+        "4/4",
+        "专属材料",
+        "变更委托",
+        "合成材料",
+        "奖励已达上限",
+        "委托",
+        "委托奖励",
+        "委托奖励已满，赶紧领取奖励帕！",
+        "当前持有：20",
+        "当前持有：26",
+        "当前持有：582",
+        "当前持有：90",
+        "形象的叛逆",
+        "每小时奖励",
+        "离垢清净"
+      ],
+      "label_noise_candidates": [
+        "assign"
+      ],
+      "manual_review": {
+        "true_screen": "assign",
+        "note": "画面是「委托」页（材料列表已滚动）"
+      },
+      "label_is_wrong": true,
+      "model_is_wrong": false,
+      "still_wrong_after_relabel": false,
+      "predicted_before_round31": "main_menu",
+      "predicted_after_round31": "assign",
+      "predicted_before_round32": "assign",
+      "predicted_after_round32": "assign",
+      "overlays_after_round32": []
+    },
+    {
+      "label": "mail",
+      "predicted": "world",
+      "confidence": 0.7605,
+      "reason": "nn:0.760",
+      "frame": "m2_01_confirm.png",
+      "weak_evidence": {
+        "keyword_hits": 6,
+        "matched_keywords": [
+          "邮件",
+          "邮件",
+          "邮件",
+          "邮件",
+          "邮件",
+          "邮件"
+        ]
+      },
+      "ocr_texts_sample": [
+        "取消",
+        "提示",
+        "确定要删除邮件吗？",
+        "确认"
+      ],
+      "label_noise_candidates": [
+        "popup"
+      ],
+      "manual_review": {
+        "true_screen": "popup",
+        "note": "画面是「确定要删除邮件吗？」确认弹窗（提示/取消/确认），是覆盖层不是 mail 列表页"
+      },
+      "label_is_wrong": true,
+      "model_is_wrong": false,
+      "still_wrong_after_relabel": true,
+      "predicted_before_round31": "world",
+      "predicted_after_round31": "world",
+      "predicted_before_round32": "world",
+      "predicted_after_round32": "phone_menu",
+      "overlays_after_round32": [
+        [
+          "confirm_dialog",
+          2.42
+        ]
+      ]
+    }
+  ],
+  "manual_review_nature": "observed（本人逐帧目视复核，截图路径见 rows[].frame）",
+  "manual_review_summary": {
+    "reviewed": 7,
+    "label_wrong": 6,
+    "still_wrong_after_relabel": 2,
+    "correct_only_because_label_was_wrong": [
+      "dp_02_assign.png",
+      "frame_12_world_initial.png",
+      "frame_45_map_tab2.png",
+      "frame_46_map_tab3.png",
+      "frame_47_map_zoom.png"
+    ],
+    "fixed_by_round31_g29": [
+      "dp_02_assign.png",
+      "frame_45_map_tab2.png",
+      "frame_46_map_tab3.png",
+      "frame_47_map_zoom.png"
+    ],
+    "fixed_by_round32_g31": [
+      "m2_01_confirm.png"
+    ],
+    "overlay_detected_round32": [
+      "m2_01_confirm.png"
+    ]
+  },
+  "top1_after_manual_relabel": 0.990291,
+  "top1_model_errors_only": {
+    "frames": 206,
+    "correct": 205,
+    "rate": 0.995146,
+    "true_model_errors": [
+      "frame_34_after_elevated_f.png"
+    ]
+  },
+  "true_model_errors": {
+    "frames": 206,
+    "correct": 204,
+    "rate": 0.990291,
+    "error_frames": [
+      "frame_34_after_elevated_f.png",
+      "m2_01_confirm.png"
+    ],
+    "note": "round32(G31) 把删除确认框识别成 overlay 并加了「绝不点确认」硬线护栏；top-1 数字不变（确认框是 overlay，primary 仍是底下界面），但**不可逆误触发风险被堵住**：真实帧裸跑显示 close_overlay 从点「确认」改为点「取消」"
+  },
+  "top1_before_round31": {
+    "weak": 0.966019,
+    "reviewed": 0.970874,
+    "weak_correct": 199,
+    "reviewed_correct": 200,
+    "frames": 206
+  },
+  "top1_after_round31": {
+    "weak": 0.966019,
+    "reviewed": 0.990291,
+    "weak_correct": 199,
+    "reviewed_correct": 204,
+    "frames": 206
+  },
+  "top1_before_round32": {
+    "weak": 0.966019,
+    "reviewed": 0.990291,
+    "weak_correct": 199,
+    "reviewed_correct": 204,
+    "frames": 206
+  },
+  "top1_after_round32": {
+    "weak": 0.966019,
+    "reviewed": 0.990291,
+    "weak_correct": 199,
+    "reviewed_correct": 204,
+    "frames": 206
+  }
+}

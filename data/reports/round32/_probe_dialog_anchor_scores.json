@@ -1,0 +1,162 @@
+{
+ "title_prompt": {
+  "rect": [
+   920,
+   388,
+   80,
+   50
+  ],
+  "tpl_std": 78.52,
+  "pos": [
+   [
+    1.0,
+    "m2_01_confirm.png"
+   ]
+  ],
+  "neg_max": 0.4184,
+  "margin": 0.5816,
+  "usable": true,
+  "neg_top5": [
+   [
+    "mapscan_04.png",
+    0.4184
+   ],
+   [
+    "mapscan_01.png",
+    0.4184
+   ],
+   [
+    "dv_05_daily_c.png",
+    0.3657
+   ],
+   [
+    "dr_claim_300.png",
+    0.3637
+   ],
+   [
+    "d2_04.png",
+    0.3517
+   ]
+  ]
+ },
+ "btn_cancel": {
+  "rect": [
+   735,
+   648,
+   70,
+   46
+  ],
+  "tpl_std": 66.23,
+  "pos": [
+   [
+    1.0,
+    "m2_01_confirm.png"
+   ]
+  ],
+  "neg_max": 0.3399,
+  "margin": 0.6601,
+  "usable": true,
+  "neg_top5": [
+   [
+    "frame_08_after_direct.png",
+    0.3399
+   ],
+   [
+    "wp_map_selected.png",
+    0.3252
+   ],
+   [
+    "tnav_0.png",
+    0.3252
+   ],
+   [
+    "mapscan_07.png",
+    0.3252
+   ],
+   [
+    "mapscan_06.png",
+    0.3252
+   ]
+  ]
+ },
+ "btn_confirm": {
+  "rect": [
+   1152,
+   648,
+   70,
+   46
+  ],
+  "tpl_std": 65.21,
+  "pos": [
+   [
+    1.0,
+    "m2_01_confirm.png"
+   ]
+  ],
+  "neg_max": 0.5101,
+  "margin": 0.4899,
+  "usable": true,
+  "neg_top5": [
+   [
+    "frame_44_map_default.png",
+    0.5101
+   ],
+   [
+    "frame_50_world_burst.png",
+    0.5098
+   ],
+   [
+    "frame_52_world_burst.png",
+    0.5095
+   ],
+   [
+    "frame_55_world_burst.png",
+    0.5094
+   ],
+   [
+    "frame_53_world_burst.png",
+    0.5092
+   ]
+  ]
+ },
+ "msg_delete": {
+  "rect": [
+   845,
+   505,
+   220,
+   40
+  ],
+  "tpl_std": 77.23,
+  "pos": [
+   [
+    1.0,
+    "m2_01_confirm.png"
+   ]
+  ],
+  "neg_max": 0.3611,
+  "margin": 0.6389,
+  "usable": true,
+  "neg_top5": [
+   [
+    "dr_claim_200.png",
+    0.3611
+   ],
+   [
+    "frame.png",
+    0.26
+   ],
+   [
+    "frame.png",
+    0.26
+   ],
+   [
+    "frame.png",
+    0.26
+   ],
+   [
+    "frame.png",
+    0.26
+   ]
+  ]
+ }
+}
