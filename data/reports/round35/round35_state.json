@@ -242,6 +242,24 @@
       "live_source_drift": 0,
       "violations": 0,
       "unrecoverable_downgraded": 2
+    },
+    "github_sync": {
+      "status": "synced",
+      "pushed_range": "97b4eee..4df13e2",
+      "commits_pushed": 56,
+      "push_exit_code": 0,
+      "head_equals_remote_ref": true,
+      "first_attempt_failure": "本地代理 127.0.0.1:7897 未监听（Failed to connect over proxy）；绕过代理直连被重置（Recv failure: Connection was reset）；代理恢复后推送成功",
+      "global_git_config_untouched": true,
+      "state_file": "github_sync.json"
+    },
+    "push_privacy_scan": {
+      "scanned_images": 42,
+      "image_uid_hits": 0,
+      "largest_pushed_file_mb": 2.03,
+      "lfs_threshold_mb": 10,
+      "model_weights_or_datasets_pushed": false,
+      "uid_exposure_note": "UID 字符串在本次推送之前已存在于 origin/main 基线（handoff.json 等）；本轮新增同类出现在评测产物的 OCR 明细里；入库图片 0 处；真实帧原图未入库；因禁止改写共享历史，未做追溯清理"
     }
   },
   "known_limitations": [
@@ -250,7 +268,9 @@
     "拒识率 >= 99% 仍不能由现有证据支撑：可用域外真实帧只有 2 帧（frame_12 错窗、frame_34 差分宇宙），样本不足以支撑比例结论",
     "本轮未改账本：objective_001~004 的 34 条历史 gap 仍未清零（需要按 round34 同法物化不可变快照）",
     "G38 让「背景不可读 + 有确认框」的帧不再宣称已知底层界面：引擎会停下来而不是在 0.34 置信上动作；这会让该状态下无法自动点「取消」关掉弹窗（更保守方向，护栏不受影响）",
-    "真机未验证；本轮只读，未发送任何键鼠输入"
+    "真机未验证；本轮只读，未发送任何键鼠输入",
+    "账号 UID 字符串在本次推送之前已存在于 origin/main 基线（handoff.json 等文本产物），本轮推送又带入同类内容（评测产物的 OCR 明细）；42 张入库图片 OCR 全扫 0 处 UID，真实帧原图未入库；因禁止强推/重写共享历史，未做追溯清理 —— **下一轮建议：给评测产物的 OCR 明细加脱敏（UID:<redacted>）**，避免继续扩散",
+    "推送依赖用户本机代理（127.0.0.1:7897）；代理未运行时直连 github.com 会被重置，推送不可完成（round35 实测两次失败路径）"
   ],
   "safety": {
     "mode": "learning_first_read_only",
@@ -266,6 +286,11 @@
     "reason_not_pushed": "推送属外部可见动作，尚未取得用户确认。"
   },
   "next_candidates": [
+    {
+      "id": "G39b",
+      "title": "评测产物 OCR 明细脱敏（UID:<redacted>）",
+      "note": "阻止账号 UID 继续随评测 JSON 扩散；需同步处理既有产物的哈希链（证据清单会变）"
+    },
     {
       "id": "F",
       "title": "跨会话真实素材采集（需用户配合）",
@@ -302,7 +327,8 @@
       "decided_at": "2026-12-11",
       "decision": "推送到 origin/main",
       "effect": "本轮提交在审计链刷新后推送；github_sync 状态随推送转 synced",
-      "scope": "只推本轮相关文件；继承状态文件保持不提交"
+      "scope": "只推本轮相关文件；继承状态文件保持不提交",
+      "result": "已推送：97b4eee..4df13e2，56 个提交，退出码 0；github_sync 迁移到 synced"
     }
   }
 }

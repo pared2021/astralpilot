@@ -108,6 +108,22 @@ python -m pytest tests/test_confidence_known_gate.py -q
   **都通过、都 287 步、都奖励 251.52、都出现一次 GameStuckError 并自恢复**
   -> G38 对合成链**零行为影响**；那次卡顿是合成环境既有行为，不是本轮改动引起的。
 - **守卫测试**：`tests/test_confidence_known_gate.py` 6 条全通过（含真实帧用例与负对照）。
+- **GitHub 同步（已获用户授权并完成）**：推送 `97b4eee..4df13e2 main -> main`，**56 个提交**，
+  退出码 0；推送后 `git rev-parse HEAD` 与 `refs/remotes/origin/main` 均为 `4df13e2`。
+  第一次尝试失败：全局 git 配置把 github.com 指向 `http://127.0.0.1:7897`，该端口当时未监听
+  （`Failed to connect ... over proxy 127.0.0.1`）；绕过代理直连被重置
+  （`Recv failure: Connection was reset`）。**没有盲目重试**，而是先定位代理端口状态，
+  确认代理恢复后再推，**未改动用户的全局 git 配置**。
+  `github_sync.json` 随之迁移到 `status=synced`（含 pushed_range、退出码与可核验锚点）。
+- **推送内容自查**：无模型权重/数据集/压缩包（`assets/models`、`data/real_frames`、
+  `assets/templates/real` 均按 .gitignore 不入库）；最大入库文件 2.03MB（评测 JSON），
+  远低于 10MB 的 Git LFS 门槛；**42 张入库图片经 OCR 全扫，0 处账号 UID**
+  （`data/reports/round35/_probe_image_uid_scan.py`）。
+  **需要如实记下的既有暴露**：账号 UID 字符串（174052567）在**本次推送之前**就已存在于
+  origin/main 基线的 `handoff.json` 等文本产物中；本轮新增的同类出现在评测产物的 OCR 明细里
+  （评测 JSON、`corpus_titles.json`）。因「不得强推/重写共享历史」，未做追溯清理；
+  真实帧原图本身**不在仓库里**。
+
 - **全量回归**：**2063 条 / 0 失败 / 0 错误 / 8 跳过 / 401.21s**（计数取自 junit XML：data/reports/round35/full_regression.junit.xml；round34 的 2057 条 + 本轮净增 6 条守卫测试）。注：PowerShell 重定向写出的 .log 是 UTF-16，且后台 shell 收尾截断了最后一行，所以计数以 junit 为准；完整退出码证据见完成审计重跑全量后的 data/reports/objective_completion_audit/pytest.log。
 - **轮次账本审计**：status=partial，37 passed / 5 partial / 0 failed / 0 errors（本轮未改账本，
   与 round34 一致；36 条 gap 仍是 objective_001~004 的 34 条历史遗留 + objective_034 的 2 条）。
@@ -156,6 +172,11 @@ python -m pytest tests/test_confidence_known_gate.py -q
 4. **首次实现时没注意 reason 覆盖、也没预期到合成链可能受影响**：两处都是靠**实际跑**发现的，
    不是靠读代码推断出来的；下一次涉及 `_finalize` 返回值的改动，仍要先把 evidence 写入路径看清楚。
 
+5. **推送第一次失败**：不是代码问题，是本地代理 127.0.0.1:7897 未监听。**没有反复重试**，
+   而是先做端口探测与直连对照（直连被重置 -> 确认必须走代理），等代理恢复后一次推成功。
+   顺带发现账号 UID 已存在于既有公开历史里，遂补做「入库图片 OCR 全扫」并把结论写进
+   `github_sync.json` 的 `push_privacy_scan`，而不是当作没看见。
+
 未淘汰本轮的方案：G38 与 G39 都是「更保守地拒识 + 更可复算的口径」，方向与硬线一致。
 已淘汰的路径：靠调低阈值来「让指标好看」。
 
@@ -170,11 +191,13 @@ python -m pytest tests/test_confidence_known_gate.py -q
   域外真实帧只有 2 帧，拒识率 ≥ 99% 仍不能由现有证据支撑；
   背景不可读且有确认框的状态现在会停下来问人（更保守，不再自动点「取消」）；
   账本 objective_001~004 的 34 条历史 gap 仍未清零；真机未验证。
-- 安全：只读，0 次真实键鼠输入，未连游戏，未推 GitHub；改动方向是**弱证据更保守**，
-  未放宽任何授权门禁，未改评测集标签。
-- 待用户决策：①阈值冻结口径（弱标签 0.966019 还是人工复核 1.000000，提案见
-  `data/reports/round13/freeze_proposal_v2.json`）；②GitHub 推送确认（本地待推送提交）；
-  ③F 跨会话真实素材采集配合；④E 授权执行端到端（任务/窗口/时段/输入范围/停止条件）。
+- 安全：只读，0 次真实键鼠输入，未连游戏；改动方向是**弱证据更保守**，
+  未放宽任何授权门禁，未改评测集标签。GitHub 已按用户授权推送（56 个提交，退出码 0）。
+- 用户决定（2026-12-11）：①阈值口径**暂不冻结**，等跨会话真实素材（F）补齐再定
+  （提案 status 已改为 deferred_by_user_awaiting_cross_session_corpus）；
+  ②GitHub 推送**已授权并完成**（97b4eee..4df13e2，56 个提交）。
+  仍待用户配合：③F 跨会话真实素材采集（开着游戏采 mail / daily_training / daily_reward
+  真实锚点与按钮级真值）；④E 授权执行端到端（任务/窗口/时段/输入范围/停止条件）。
 - 下一轮最小动作：**G36** objective_001~004 历史 gap 清零（按 round34 同法物化不可变快照、哈希不变）；
   或 **G38b** 把错窗采集帧从评测集里剔除（需保留本轮复核记录）；或等用户回 F/E。
 - 恢复方式：`/goal resume`；恢复后先读 `data/reports/round35/round35_state.json` 与本报告，
