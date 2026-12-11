@@ -127,7 +127,11 @@ python -m pytest tests/test_confidence_known_gate.py -q
 - **全量回归**：**2063 条 / 0 失败 / 0 错误 / 8 跳过 / 401.21s**（计数取自 junit XML：data/reports/round35/full_regression.junit.xml；round34 的 2057 条 + 本轮净增 6 条守卫测试）。注：PowerShell 重定向写出的 .log 是 UTF-16，且后台 shell 收尾截断了最后一行，所以计数以 junit 为准；完整退出码证据见完成审计重跑全量后的 data/reports/objective_completion_audit/pytest.log。
 - **轮次账本审计**：status=partial，37 passed / 5 partial / 0 failed / 0 errors（本轮未改账本，
   与 round34 一致；36 条 gap 仍是 objective_001~004 的 34 条历史遗留 + objective_034 的 2 条）。
-- **账本证据绑定硬检查**：passed=true、live_source_drift=0、violations=0、unrecoverable_downgraded=2。
+- **账本证据绑定硬检查**：passed=true、live_source_drift=0、violations=0、unrecoverable_downgraded=2。- **完成审计（刷新后）**：状态 `not_complete`；18 项里 passed 12 / partial 3 / failed 2 / blocked 1 / unverified 0。
+  - `github_sync`：**passed**（用户已授权并完成推送：97b4eee..306460c）。
+  - `full_regression`：**passed**（2055 passed, 8 skipped, 5 warnings in 474.76s (0:07:54)，退出码 0）。
+  - 仍未过的三项：`real_independent_corpus`（需 F 真实素材）、`real_model_evaluation`（依赖前者）、`real_task_closure`（blocked，需当轮授权）。
+
 - **延迟 A/B**：**同口径 A/B 对照**（16 帧 round13 v2 干净集，产品真实策略、不强制 OCR，与 round34 同一口径）：闸门开 p50 **25.10ms** / p90 28.28ms / max 549.57ms；闸门关 p50 **24.77ms** / p90 28.04ms；**p50 差值 +0.33ms**（同机同帧噪声范围内）-> **无延迟回退**。本轮改动是纯判定分支（无 IO、无模型调用），且该 16 帧在闸门开/关下**行为完全一致**（changed_frames 为空）。200ms 预算：p50 25.10ms 达标。
 
 环境：Windows 11 10.0.26340、Python 3.12.10；未连游戏、未发送任何键鼠输入。

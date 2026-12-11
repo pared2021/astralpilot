@@ -3,9 +3,17 @@
   "mode": "astralpilot_round_evidence_hashes",
   "note": "清单自身不列入（不自指）；核对命令见本文件同目录 _probe_hash_list.py --check",
   "artifacts": {
+    "data/reports/round35/_commit_msg_hygiene_fix.txt": {
+      "sha256": "8ca64c1c95d08b673fd85346d143423d5f39227488af002bd23b5c20b86e5ff8",
+      "bytes": 973
+    },
     "data/reports/round35/_make_mini_manifest.py": {
       "sha256": "4f72e812844198212705624e814e52ed3c0d00d2420664a8259bcb87df526ae9",
       "bytes": 1327
+    },
+    "data/reports/round35/_patch_agents_rule.py": {
+      "sha256": "a4114fdce70e57e3be976cc77649d046d622330df1ed7290819f4e8a40f534c4",
+      "bytes": 1529
     },
     "data/reports/round35/_patch_builder.py": {
       "sha256": "836c6bed8aade6e020e8d6dbdf4915e25758013b165a8059f1b9c9afd1f7e2f5",
@@ -28,8 +36,8 @@
       "bytes": 1685
     },
     "data/reports/round35/_patch_github_sync.py": {
-      "sha256": "458c1e6ca49032af3645546dd7e0edf7343ffb430248cbeff180cfdd6618e3af",
-      "bytes": 4646
+      "sha256": "1952a5789f04f4135ccecca8fb8a6e17b35f6c5b528de9f3d65cce6d6eb94d0a",
+      "bytes": 4948
     },
     "data/reports/round35/_patch_project_state.py": {
       "sha256": "e7c6ccf44d675ba706f6f8e699062eb0977ed3c2c0a461fa742270839948db44",
@@ -38,6 +46,14 @@
     "data/reports/round35/_patch_push_report.py": {
       "sha256": "6c06d0a991f43653ab845a596f13376ecc35d66ff561f0389a685dc184327080",
       "bytes": 6844
+    },
+    "data/reports/round35/_patch_test_guard.py": {
+      "sha256": "2c12f3bb739dfa13e53957909c4da12ae5d11666ebd2b6fe59bf525c26fa2827",
+      "bytes": 1404
+    },
+    "data/reports/round35/_patch_test_hygiene.py": {
+      "sha256": "e296dbbe286c2609104f8b0330c2a18a33c8e8f807471a22de4a3b4aa05b1728",
+      "bytes": 3302
     },
     "data/reports/round35/_patch_uid_scan.py": {
       "sha256": "7de05bf8a5512bcb3b33e8380f6ab301222e008b641ee4ac2923c5266a77dade",
@@ -50,6 +66,18 @@
     "data/reports/round35/_probe_artifact_history.py": {
       "sha256": "6f91986cf50dc419445ab9b460c741d902ef067a25f9fc7ac9cffcfa4bf6ebc1",
       "bytes": 3910
+    },
+    "data/reports/round35/_probe_audit_report.py": {
+      "sha256": "add5ab4432d4c63cbcf698a56fb4e8ba702fad00e587217e6680354d6679d64e",
+      "bytes": 521
+    },
+    "data/reports/round35/_probe_audit_report2.py": {
+      "sha256": "e48fce46b3d5c0ee81439e24dbc18413a96cea4637a4d8319e9d5c15fb658a34",
+      "bytes": 572
+    },
+    "data/reports/round35/_probe_audit_report3.py": {
+      "sha256": "be1c4fa78ca14a4b08a7093175b928f2d9c0ff95a7ab37e566615e07fadefb86",
+      "bytes": 531
     },
     "data/reports/round35/_probe_build_state.py": {
       "sha256": "a10a9c6fa22067040b2b57ba894a71a133835db38ea4b1e4dd8a4dc5d6e677d3",
@@ -176,8 +204,8 @@
       "bytes": 10094
     },
     "data/reports/round35/report.md": {
-      "sha256": "2a5f61d33dd73b7606867d300085823e0fd84fa6e67ea580b6ea22041c00741e",
-      "bytes": 16768
+      "sha256": "93ee61ae5caa718ed3c73d2b887d9078722a402d5beaafdb27b50cd782aff061",
+      "bytes": 17282
     },
     "data/reports/round35/reviewed_caliber_scores.json": {
       "sha256": "73542ba2669830e781eb038e74041817026d9d8d9e584940298fc714e25a3b43",
@@ -188,8 +216,8 @@
       "bytes": 5164
     },
     "data/reports/round35/round35_state.json": {
-      "sha256": "d733908620be9056f08196c3d70220e98214e765f824018a25d9bfa1660a3037",
-      "bytes": 15564
+      "sha256": "219eeb9e6d3620f5d00147fd93e9e88bb80129757265650f7f02486faff734bf",
+      "bytes": 16807
     },
     "data/reports/round35/task_dryrun_results.json": {
       "sha256": "67c9942206081f4b75253f7ded2e96333e146ff4abdbf0dd72848737d1a74e84",

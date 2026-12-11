@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "mode": "objective_completion_audit_run",
-  "generated_at": "2026-12-11T07:43:34.464046+00:00",
+  "generated_at": "2026-12-11T12:00:19.227133+00:00",
   "command": [
     "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
     "scripts/audit_objective_completion.py",
@@ -14,11 +14,11 @@
   "exit_code": 1,
   "status": "not_complete",
   "report_path": "D:\\xiix\\data\\reports\\objective_completion_audit\\report.json",
-  "report_sha256": "f5d06dcdff5036d644b97638476d8cb90c15824557b0ed154079fba2fc7c55a0",
+  "report_sha256": "60d1970b1582e53950b1eb5ab3dfb037979100b24f3548758146ec13887e8b34",
   "pytest_log": {
     "path": "D:\\xiix\\data\\reports\\objective_completion_audit\\pytest.log",
     "exists": true,
-    "bytes": 3127,
-    "sha256": "c7874099dd43ea4536e7b65412ab66adc77fbda9d8787843394028372c514266"
+    "bytes": 3305,
+    "sha256": "d1c86362ff90acfe63914de7cdb0cde18bbbdd8f384c770fe0d72a1a11287b82"
   }
 }

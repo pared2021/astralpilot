@@ -251,7 +251,8 @@
       "head_equals_remote_ref": true,
       "first_attempt_failure": "本地代理 127.0.0.1:7897 未监听（Failed to connect over proxy）；绕过代理直连被重置（Recv failure: Connection was reset）；代理恢复后推送成功",
       "global_git_config_untouched": true,
-      "state_file": "github_sync.json"
+      "state_file": "github_sync.json",
+      "audit_check_status": "passed"
     },
     "push_privacy_scan": {
       "scanned_images": 42,
@@ -260,6 +261,36 @@
       "lfs_threshold_mb": 10,
       "model_weights_or_datasets_pushed": false,
       "uid_exposure_note": "UID 字符串在本次推送之前已存在于 origin/main 基线（handoff.json 等）；本轮新增同类出现在评测产物的 OCR 明细里；入库图片 0 处；真实帧原图未入库；因禁止改写共享历史，未做追溯清理"
+    },
+    "completion_audit": {
+      "status": "not_complete",
+      "summary": {
+        "checks_total": 18,
+        "passed": 12,
+        "partial": 3,
+        "failed": 2,
+        "blocked": 1,
+        "unverified": 0
+      },
+      "blocking_items": [
+        "runnable_round_delivery",
+        "measured_error_closure",
+        "six_section_reports",
+        "real_independent_corpus",
+        "real_model_evaluation",
+        "real_task_closure"
+      ],
+      "github_sync_check": "passed",
+      "full_regression_check": "passed",
+      "full_regression_detail": {
+        "command": "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -m pytest --basetemp=C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\astralpilot_pytest_basetemp",
+        "basetemp": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\astralpilot_pytest_basetemp",
+        "exit_code": 0,
+        "summary": "2055 passed, 8 skipped, 5 warnings in 474.76s (0:07:54)",
+        "wall_seconds": 477.828
+      },
+      "report_path": "data/reports/objective_completion_audit/report.json",
+      "report_sha256": "6c308d2d4537a8a5587f56b8638f3c385ff8e2b6b5593eade214ed209a27e297"
     }
   },
   "known_limitations": [
