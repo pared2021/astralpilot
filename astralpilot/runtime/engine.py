@@ -7,6 +7,7 @@ GUI 只订阅不回写，避免跨线程操作控件导致的崩溃。
 from __future__ import annotations
 
 import json
+import re
 import threading
 import time
 from collections import deque
@@ -36,6 +37,7 @@ from astralpilot.core.exceptions import (
 from astralpilot.core.logger import GLOBAL_BUS, Ev, EventBus, get_logger
 from astralpilot.core.types import (
     Action,
+    ActionKind,
     Decision,
     Frame,
     Perception,
@@ -342,6 +344,18 @@ class Engine:
             if self.state.paused or self._pause_generation != pause_generation:
                 # 恢复后重新截图与规划，不发送暂停前的旧动作。
                 continue
+            # --- 硬线总闸：所有点击在**真正下发前**统一过一遍不可逆护栏 ---
+            # 为什么放在这里：任务层/规划层有多条能产生点击的路径
+            # （find_control、advance_dialog、planner 的叠加层关闭、脱困阶梯…），
+            # 逐条加护栏必然漏（round32 只加了 find_control，round33 才发现
+            # advance_dialog 与 planner 两条路径没覆盖）。
+            # 这里是**所有点击的汇聚点**，在这里再兜一次底，
+            # 保证「二次确认框里不点确认」不依赖调用方自觉。
+            blocked_action = self._guard_irreversible_click(decision, perc, ctx)
+            if blocked_action is not None:
+                decision = blocked_action
+                result = self.controller.send(decision.action)
+                break
             result = self.controller.send(decision.action)
             break
         blocked = yielded or unknown_blocked
@@ -506,6 +520,76 @@ class Engine:
             meta={"nn": est.sources.get("nn", 0.0), "template": est.sources.get("template", 0.0),
                   "ocr": est.sources.get("ocr", 0.0), "step": self.state.steps},
         ))
+
+    def _guard_irreversible_click(self, decision: Decision, perc: Perception,
+                               ctx: TaskContext | None = None) -> Decision | None:
+        """**所有点击的总闸**：二次确认框里不得下发「确认」按钮的点击。
+
+        为什么要有这一层（铁律 5.5：同一根因第二次出现必须封成硬检查）：
+        任务层与规划层有多条能产生点击的路径（find_control、advance_dialog、
+        planner 的叠加层关闭、脱困阶梯…）。round32 只在 find_control 加了护栏，
+        round33 才发现 advance_dialog 与 planner 两条路径没覆盖 —— 逐条加必然漏。
+        这里是**所有点击下发前的汇聚点**，兜一次底，
+        让「不可逆操作误触发 = 0」不依赖每个调用方自觉。
+
+        返回被替换成的安全决策（等待），没有被拦截时返回 None。
+        """
+        from astralpilot.tasks.common import (  # 局部导入避免循环依赖
+            CANCEL_BUTTON_WORDS,
+            CONFIRM_BUTTON_WORDS,
+            detect_confirm_dialog,
+        )
+
+        action = decision.action
+        if action is None or action.kind != ActionKind.CLICK:
+            return None
+        dialog = detect_confirm_dialog(perc)
+        if dialog is None:
+            return None
+        confirm = [h for h in perc.texts
+                   if re.sub(r"\s+", "", h.text) in CONFIRM_BUTTON_WORDS]
+        cancel = [h for h in perc.texts
+                  if re.sub(r"\s+", "", h.text) in CANCEL_BUTTON_WORDS]
+        if not confirm or not cancel:
+            return None
+        for hit in confirm:
+            if not hit.rect.contains(action.x, action.y):
+                continue
+            reason = (
+                f"{dialog['reason']}；下发前拦截：点击落在「{hit.text}」按钮 "
+                f"({action.x}, {action.y}) 上，已阻断该次真实输入"
+            )
+            log.warning("不可逆点击总闸：%s", reason)
+            if ctx is not None:
+                ctx.ambiguity_refusals += 1
+                ctx.ambiguity_last_reason = reason
+                ctx.ambiguity_last_event = {
+                    "keywords": list(CONFIRM_BUTTON_WORDS),
+                    "candidate_count": len(dialog["confirm_rects"]),
+                    "candidate_rects": dialog["confirm_rects"],
+                    "expected_rects": dialog["cancel_rects"],
+                    "matched_count": 0,
+                    "reason": reason,
+                }
+                ctx.ambiguity_events.append(dict(ctx.ambiguity_last_event))
+            self.bus.publish(
+                Ev.CONTROL_REFUSED, level="warn",
+                refusals=int(getattr(ctx, "ambiguity_refusals", 0) or 0),
+                last_reason=reason,
+                keywords=list(CONFIRM_BUTTON_WORDS),
+                candidate_count=len(dialog["confirm_rects"]),
+                candidate_rects=list(dialog["confirm_rects"]),
+                expected_rects=list(dialog["cancel_rects"]),
+                screen_id=decision.screen_id,
+                task_id=getattr(ctx, "task_id", "") or "",
+            )
+            return Decision(
+                action=Action.wait_for(0.4, reason="不可逆确认按钮：已阻断点击，等待人工复核"),
+                screen_id=decision.screen_id, confidence=decision.confidence,
+                reason=reason, source="guard",
+                task_id=getattr(ctx, "task_id", "") or "",
+            )
+        return None
 
     def _publish_control_refusal(self, before: int, screen_id: str, task_id: str,
                                    ctx: TaskContext | None = None) -> int:

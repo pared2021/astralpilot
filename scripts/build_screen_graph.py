@@ -399,7 +399,7 @@ def real_screen_nodes() -> dict[str, dict[str, Any]]:
             "actionable": True,
             "tags": ["confirm_dialog"],
             "edges": {
-                "click_btn_cancel_real": {
+                "close_btn_cancel_real": {
                     "target": "mail",
                     "kind": "click_template",
                     "template_id": "real/confirm_dialog/btn_cancel_real",

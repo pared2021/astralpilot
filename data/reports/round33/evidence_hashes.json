@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "round_id": "round33",
+  "hash_algorithm": "sha256",
+  "artifacts": {
+    "plan.md": {
+      "sha256": "3789277b6dc76f20de3cebdc4022ed6cd85675bb641a0850030d141d78bee817",
+      "bytes": 3143
+    },
+    "report.md": {
+      "sha256": "404e6de739c00e435135a4a1f026910c15bb27099d8f5bc40d51c7d55713c033",
+      "bytes": 7026
+    },
+    "round33_state.json": {
+      "sha256": "04aa6d44b384a727f4c3e636988f256b7ccc0de429ef4f0b1f518f34cc2f327c",
+      "bytes": 7501
+    },
+    "_probe_three_paths.py": {
+      "sha256": "e0101d5edfa5ac179b0f932a4da5a3fd8286e7901f08b0db124b11519b95917e",
+      "bytes": 2488
+    },
+    "_probe_tamper.py": {
+      "sha256": "2ffbb4f26c81aaf8b3ee2a9f9c77b02253fdc32ed314033c4582012114a802d6",
+      "bytes": 1707
+    },
+    "_probe_engine_guard.py": {
+      "sha256": "ca0b9b02a9e0ab7e70e03d1cb360b40dbdef28f98fea7ab39e70ee3f3e40169a",
+      "bytes": 2108
+    },
+    "_probe_final33.py": {
+      "sha256": "39e22bf2cd16884417ef420334bed12205a89799f0acf82dd779e5ff77c0b6ba",
+      "bytes": 2252
+    },
+    "_probe_fixed_clicks.py": {
+      "sha256": "229d43a033cb807ab877a5b6f85e0d6ee156c6fbe5b74dd4d4bad516adfde547",
+      "bytes": 1458
+    },
+    "_probe_advance_risk.py": {
+      "sha256": "fff09e02f2eb7174c374ea86f9de4c70e69c1a1e42ad97238353f0c2c44d4b84",
+      "bytes": 1795
+    },
+    "_probe_planner_action.py": {
+      "sha256": "9d817380430a8e46f3e3c1cc12a89ff41052ab92ec9c5d7f3079a60d4721ce46",
+      "bytes": 1425
+    },
+    "_probe_planner_path.py": {
+      "sha256": "f44377fb163a46f571579fdbd96468e5d81bd114ed0ea091e9674ad0dd922e64",
+      "bytes": 1383
+    },
+    "_probe_guard_regression.py": {
+      "sha256": "9940ac5cb8ae0b938c59b96c13e01ce983e04df56670b131f169434d63f7e4fc",
+      "bytes": 1158
+    },
+    "_probe_login_node.py": {
+      "sha256": "c76bf906ae2dcbe6a08f6f92e8ba04d0366cf28a4831170d4e6d79823bd6968e",
+      "bytes": 1038
+    },
+    "_probe_login_variants.py": {
+      "sha256": "370a433d9b40748350ecf350e82d31fb5cbd4cb3facb4c454d122066e7b14b15",
+      "bytes": 1668
+    },
+    "_probe_audit.py": {
+      "sha256": "7bed1cb3c8633c785d4a35d21fb8ea70389dc707e597281382d6d2b6d745bb70",
+      "bytes": 520
+    },
+    "task_dryruns.log": {
+      "sha256": "a51d79f1d0fd399d83c404b164709f7eb4dc576a518ba736dca1f989810977d2",
+      "bytes": 8292
+    },
+    "full_regression.log": {
+      "sha256": "1f68657f1b67cf82bed42273138740870bdea3fe0e75dab94bfd215668ec5e50",
+      "bytes": 6142
+    },
+    "full_regression.junit.xml": {
+      "sha256": "4fec144a3c8773f46f44aeb9709017536e7be87762ed5794f11430488289578d",
+      "bytes": 264326
+    }
+  },
+  "sources": {
+    "astralpilot/tasks/common.py": {
+      "sha256": "fc8de7ce13352221f96dc3fcc43eec14407907c2229e319eb0610bf089bd03a2",
+      "bytes": 20998
+    },
+    "astralpilot/cognition/planner.py": {
+      "sha256": "a8710341bfedb1bd4277b3c68cb673f4f7f96a3200d0fae7ac697e69aea30ae5",
+      "bytes": 22171
+    },
+    "astralpilot/runtime/engine.py": {
+      "sha256": "d9007a7192e9a2796fd36985fd8bce967d677e5ddabe217a9bb221f2ee82fde3",
+      "bytes": 44910
+    },
+    "assets/screens/screens.yaml": {
+      "sha256": "2c1b1a318d301ed3ff0d5d9a2ddc238c86f8612c318f43e607db71f32997cd92",
+      "bytes": 44505
+    },
+    "scripts/build_screen_graph.py": {
+      "sha256": "938f5e892d35fc1fbc993931fa53c151ceb384c7e3ab458a82e10b35f3e918da",
+      "bytes": 50174
+    },
+    "tests/test_irreversible_click_guard.py": {
+      "sha256": "0aedad598d2e1e894159319a79ec6e5fc77f76dc28556b35259cb093a91a4ab7",
+      "bytes": 6009
+    },
+    "tests/test_confirm_dialog_guard.py": {
+      "sha256": "c956499895871335ad32da2c17f65bd9b8240054490cee14b62be4d15f79f3b6",
+      "bytes": 4713
+    },
+    "data/reports/round13/freeze_proposal_v2.json": {
+      "sha256": "3125830ce6d8ba07713ba4212bffc48d7c037d7bc5184af532a6f667583716e9",
+      "bytes": 12868
+    }
+  }
+}

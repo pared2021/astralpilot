@@ -1,0 +1,32 @@
+round33(G32): 不可逆点击护栏全路径化 —— 选择层 + 点击下发总闸
+
+起因（自查翻车，铁律 5.5：同一根因第二次出现必须封成硬检查）：
+round32 只在 find_control 加了护栏，但同一条硬线还有两条路径能产生点击：
+  路径 B：advance_dialog 直接从 OCR 文本构造 Action.click_rect，不走 find_control
+  路径 C：planner._detect_overlay 关叠加层时按边名找关闭点，也不走 find_control
+实测（真实帧 m2_01_confirm.png，改前）：
+  路径 B 这次恰好点了「取消」，但那是 x 排序在前的**布局巧合**，换按钮顺序就会点确认；
+  路径 C 退化成盲点 CLICK (1795,135)，且根因是 round32 的边名 click_btn_cancel_real
+  没命中 planner 的 close 过滤（需含 close/关闭）。
+
+改法（双层）：
+1. 选择层（决定点哪个按钮）：
+   新增 astralpilot/tasks/common.py::safe_click_target() 统一护栏入口；
+   advance_dialog 的选项点击改走它，被拒时改点取消、无取消则只等待；
+   planner 新增 _guard_confirm_click()，叠加层关闭动作过护栏；
+   confirm_dialog 关闭边改名 close_btn_cancel_real，让 planner 能命中（点取消而非盲点）。
+2. 下发层（最后一道闸）：
+   新增 astralpilot/runtime/engine.py::Engine._guard_irreversible_click()，
+   在 controller.send 之前统一检查，点击落在确认框的「确认」按钮上就阻断该次真实输入。
+   这里是**所有点击的汇聚点**，新增任何调用路径都不可能绕过。
+
+实测：真实帧上三条路径全部点取消（close_overlay / advance_dialog / planner 关叠加层）；
+篡改测试（确认/取消左右互换）仍点取消 -> 护栏不靠布局巧合；
+总闸三态：拦确认（改 WAIT + 拒绝计数 + 发 CONTROL_REFUSED 事件）、放过取消、
+放过普通结算弹窗的确认；负对照：真实奖励弹窗帧无「确认+取消」并存，不触发。
+静态守卫测试新增 5 条把「下发通道被旁路」钉死；既有相关测试 93 条全通过；
+合成四类任务链 4/4；全量回归 2042 条 / 0 失败 / 退出码 0。
+
+识别率不变（本轮改的是护栏与按钮选择，不是识别）：top-1 口径与 round32 相同。
+
+安全：只读，0 次真实键鼠输入，未连游戏，未推 GitHub；未放宽任何门禁。

@@ -64,6 +64,55 @@ def detect_confirm_dialog(perc: Perception | None) -> dict[str, object] | None:
         ),
     }
 
+def safe_click_target(
+    ctx: TaskContext,
+    x: int,
+    y: int,
+    *,
+    reason: str = "",
+) -> tuple[int, int] | None:
+    """点击前的**唯一护栏入口**：确认框里不得点「确认」。
+
+    为什么要有这个统一入口（铁律 5.5：同一根因第二次出现必须封成硬检查）：
+    round32 只在 find_control 里加了护栏，但同一条硬线还有别的路径能产生点击：
+    - advance_dialog 直接从 OCR 文本构造 Action.click_rect，不走 find_control；
+    - planner._detect_overlay 关叠加层时按边名/模板找关闭点，也不走 find_control。
+    裸跑真实帧 m2_01_confirm.png 实测：advance_dialog 这次恰好点了「取消」，
+    但那是**布局巧合**（x 排序在前），换个按钮顺序就会点到「确认」。
+    所以护栏必须落在**所有能产生点击的路径**上，而不是某一个入口。
+
+    判定：当前帧是二次确认框（同时有确认与取消两个按钮），
+    且落点命中「确认/确定」按钮文本 -> 拒绝（返回 None），并记进拒绝通道。
+    只有确认键的普通结算弹窗不受影响（负对照）。
+    """
+    perc = ctx.perception
+    dialog = detect_confirm_dialog(perc)
+    if dialog is None or perc is None:
+        return (x, y)
+    for hit in perc.texts:
+        text = re.sub(r"\s+", "", hit.text)
+        if not any(text == w for w in CONFIRM_BUTTON_WORDS):
+            continue
+        if not hit.rect.contains(x, y):
+            continue
+        ctx.ambiguity_refusals += 1
+        ctx.ambiguity_last_event = {
+            "keywords": list(CONFIRM_BUTTON_WORDS),
+            "candidate_count": len(dialog["confirm_rects"]),
+            "candidate_rects": dialog["confirm_rects"],
+            "expected_rects": dialog["cancel_rects"],
+            "matched_count": 0,
+            "reason": (
+                f"{dialog['reason']}；落点 ({x}, {y}) 命中「{hit.text}」按钮，已拒绝点击"
+            ),
+        }
+        ctx.ambiguity_last_reason = ctx.ambiguity_last_event["reason"]
+        ctx.ambiguity_events.append(dict(ctx.ambiguity_last_event))
+        log.warning("二次确认框护栏：拒绝点击「%s」(%s)", hit.text, reason or "未说明")
+        return None
+    return (x, y)
+
+
 #: 歧义拒绝的计数放在 **TaskContext** 上（每任务一份），不用模块全局：
 #: 第一屏的 dry-run 与工作台的任务可能在同一进程各跑各的任务，用全局会互相污染。
 
@@ -263,6 +312,22 @@ def advance_dialog(ctx: TaskContext, step_n: int, store: AssetStore | None = Non
         if opts:
             opts.sort(key=lambda h: (h.rect.y, h.rect.x))
             t = opts[0]
+            # 硬线护栏：确认框里的「确认」按钮不能点（这条路径不走 find_control）。
+            pt = safe_click_target(ctx, t.rect.cx, t.rect.cy,
+                                   reason=f"对话选项「{t.text[:14]}」")
+            if pt is None:
+                # 落点被拒 -> 改点取消（安全动作），没有取消就只等待。
+                cancel = next((h for h in perc.texts
+                               if re.sub(r"\s+", "", h.text) in CANCEL_BUTTON_WORDS), None)
+                if cancel is not None:
+                    cpt = safe_click_target(ctx, cancel.rect.cx, cancel.rect.cy,
+                                           reason="二次确认框：点取消")
+                    if cpt is not None:
+                        return Decision(action=Action.click_rect(cancel.rect, reason="二次确认框：点取消"),
+                                        screen_id=ctx.screen_id, confidence=ctx.confidence,
+                                        reason="对话选项落在不可逆确认按钮上，改为点取消", source="task",
+                                        task_id=ctx.task_id)
+                return wait_decision(0.4, "对话选项落在不可逆确认按钮上，等待人工复核", ctx)
             return Decision(action=Action.click_rect(t.rect, reason=f"选择对话选项「{t.text[:14]}」"),
                             screen_id=ctx.screen_id, confidence=ctx.confidence,
                             reason=f"对话选项 {len(opts)} 个，选第一个", source="task",

@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 import random
+import re
 import time
 from dataclasses import dataclass, field
 from typing import Any, Sequence
@@ -205,7 +206,13 @@ class Planner:
 
     # ------------------------------------------------------------------ #
     def _detect_overlay(self, perc: Perception, est: ScreenEstimate) -> Decision | None:
-        """检测叠加层（弹窗/断线）并给出关闭动作。"""
+        """检测叠加层（弹窗/断线）并给出关闭动作。
+
+        硬线护栏：若叠加层是**二次确认框**（同时有「确认」与「取消」），
+        关闭动作只能落在「取消」上，绝不能落到「确认」——
+        那是不可逆操作（实测真实帧 m2_01_confirm.png：盲关会点右上角，
+        而 find_control 定位到的是「确认」= 确认删除）。
+        """
         overlays = est.sources.get("overlays") or []
         for sid, score in overlays:
             node = self.graph.get(sid)
@@ -216,6 +223,9 @@ class Planner:
                 if "close" in e.name or "关闭" in e.name or e.tags and "close" in e.tags:
                     pt = self._resolve_target(perc, e)
                     if pt:
+                        pt = self._guard_confirm_click(perc, pt, sid)
+                        if pt is None:
+                            continue
                         return Decision(action=Action.click(*pt, reason=f"关闭叠加层 {sid}:{e.name}"),
                                         screen_id=sid, confidence=float(score),
                                         reason=f"叠加层 {sid} 需要关闭", source="overlay",
@@ -233,6 +243,33 @@ class Planner:
                             screen_id=sid, confidence=float(score) * 0.6,
                             reason=f"叠加层 {sid} 未找到关闭按钮，尝试右上角", source="overlay")
         return None
+
+    # ------------------------------------------------------------------ #
+    @staticmethod
+    def _guard_confirm_click(perc: Perception, pt: tuple[int, int], sid: str) -> tuple[int, int] | None:
+        """叠加层关闭动作的硬线护栏：确认框里不许点「确认」。
+
+        判据：当前帧同时有「确认」与「取消」两个按钮（= 二次确认框），
+        且落点命中「确认/确定」按钮 -> 拒绝该落点（返回 None）。
+        只有确认键的普通结算弹窗不受影响。
+        """
+        from astralpilot.tasks.common import (  # 局部导入避免循环依赖
+            CANCEL_BUTTON_WORDS,
+            CONFIRM_BUTTON_WORDS,
+        )
+
+        confirm = [h for h in perc.texts
+                   if re.sub(r"\s+", "", h.text) in CONFIRM_BUTTON_WORDS]
+        cancel = [h for h in perc.texts
+                  if re.sub(r"\s+", "", h.text) in CANCEL_BUTTON_WORDS]
+        if not confirm or not cancel:
+            return pt
+        x, y = pt
+        for hit in confirm:
+            if hit.rect.contains(x, y):
+                log.warning("二次确认框护栏：拒绝关闭叠加层 %s 时点「%s」", sid, hit.text)
+                return None
+        return pt
 
     # ------------------------------------------------------------------ #
     def _recover(self, perc: Perception, est: ScreenEstimate, ctx: TaskContext) -> Decision:
