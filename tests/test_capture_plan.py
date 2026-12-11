@@ -72,9 +72,16 @@ def test_gui_button_writes_plan_and_audit(qapp, tmp_path, monkeypatch) -> None:
     win = fs.FirstScreenWindow(source=fs.WindowObservationSource(),
                                recognizer=fs.SceneRecognizer(),
                                audit_path=tmp_path / "audit.jsonl")
-    win.on_capture_plan()
+    # 输出到临时目录：不许把产物写进仓库（否则每次回归都会弄脏工作树）
+    repo_plan = Path("data/reports/round08/real_capture_plan.json")
+    before = repo_plan.read_bytes() if repo_plan.is_file() else None
+    win.on_capture_plan(out_dir=tmp_path)
+    after = repo_plan.read_bytes() if repo_plan.is_file() else None
+    assert before == after, "采集计划不得改写仓库里的已入库产物"
     app.processEvents()
     assert "缺真实素材" in win.lb_state.text()
+    assert (tmp_path / "real_capture_plan.json").is_file()
+    assert (tmp_path / "real_capture_checklist.generated.json").is_file()
     events = [json.loads(line) for line
               in (tmp_path / "audit.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
     assert any(event["event"] == "capture_plan" for event in events)

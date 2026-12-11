@@ -784,7 +784,7 @@ class FirstScreenWindow(QMainWindow):
             real_input=False,
         )
 
-    def on_capture_plan(self) -> None:
+    def on_capture_plan(self, out_dir: str | Path | None = None) -> None:
         """算出真实素材缺口并给出采集命令（只读分析，不连游戏、不发输入）。
 
         这是把"补语料"这件需要用户配合的事变成一条命令的关键：
@@ -797,7 +797,12 @@ class FirstScreenWindow(QMainWindow):
         except Exception as exc:  # noqa: BLE001
             self._set_state(f"采集计划失败：{type(exc).__name__}: {exc}")
             return
-        out_dir = Path("data/reports/round08")
+        # 输出目录可指定：默认仍是仓库内的 round08 目录（GUI 按钮行为不变），
+        # 但测试必须写到临时目录 —— 否则跑一次全量回归就会改写**已入库**的
+        # real_capture_plan.json / real_capture_checklist.generated.json
+        # （只差 generated_at），把工作树弄脏，让同步契约的“推送后工作树干净”
+        # 在结构上无法满足。
+        out_dir = Path(out_dir) if out_dir is not None else Path("data/reports/round08")
         out_dir.mkdir(parents=True, exist_ok=True)
         plan_path = out_dir / "real_capture_plan.json"
         checklist_path = out_dir / "real_capture_checklist.generated.json"

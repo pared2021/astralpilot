@@ -1,0 +1,15 @@
+fix(test-hygiene): 采集计划产物不再写进仓库目录 —— 让「推送后工作树干净」可满足
+
+根因（round35 实测）：tests/test_capture_plan.py 调用 GUI 的 on_capture_plan()，
+而该方法把 out_dir 硬编码为 "data/reports/round08"（仓库内已入库路径）——
+跑一次全量回归就改写两个**已入库**文件（只差 generated_at），
+把工作树弄脏；而完成审计的 github_sync 检查要求推送后工作树除生命周期文件外干净，
+于是该要求在结构上无法满足（本轮审计因此把 github_sync 判为 failed）。
+
+改法：
+- on_capture_plan 增加可选 out_dir 参数（默认仍是 data/reports/round08，GUI 按钮行为不变）；
+- 测试改用 tmp_path，并加守卫断言：调用前后**仓库里的**计划文件必须一字未变。
+
+验证：
+- tests/test_capture_plan.py 4 条通过；
+- 测试跑完后 data/reports/round08/real_capture_plan.json 的 mtime 不再变化。
