@@ -8,6 +8,16 @@
   "results": [
     {
       "task_id": "daily",
+      "ambiguity_refusals": 0,
+      "ambiguity_last_reason": "",
+      "ambiguity_last_event": {},
+      "ambiguity_events": [],
+      "ambiguity_summary": {
+        "total": 0,
+        "by_keyword": {},
+        "candidate_count_histogram": {},
+        "max_candidates": 0
+      },
       "task_name": "每日任务",
       "environment": "synthetic",
       "environment_note": "合成环境（合成画面 + mock 控制器）；验证任务链逻辑与判定口径，不是真实游戏结果",
@@ -16,7 +26,7 @@
       "message": "完成 11/11 个子目标",
       "steps_done": 9,
       "steps_total": 11,
-      "elapsed_ms": 92219.2,
+      "elapsed_ms": 53138.6,
       "conditions": [
         {
           "key": "signed_in",
@@ -53,16 +63,28 @@
       "verdict": "通过",
       "verdict_ok": true,
       "metrics": {
-        "steps": 49,
-        "reward_total": 69.48,
-        "unknown_rate": 0.0,
-        "q_updates": 48,
-        "oracle_reward": 22.8
+        "steps": 50,
+        "reward_total": 70.28,
+        "unknown_rate": 0.0196,
+        "q_updates": 49,
+        "ambiguity_refusals": 0,
+        "ambiguity_last_reason": "",
+        "oracle_reward": 22.6
       },
-      "wall_seconds": 92.58
+      "wall_seconds": 53.32
     },
     {
       "task_id": "main_story",
+      "ambiguity_refusals": 0,
+      "ambiguity_last_reason": "",
+      "ambiguity_last_event": {},
+      "ambiguity_events": [],
+      "ambiguity_summary": {
+        "total": 0,
+        "by_keyword": {},
+        "candidate_count_histogram": {},
+        "max_candidates": 0
+      },
       "task_name": "主线推进",
       "environment": "synthetic",
       "environment_note": "合成环境（合成画面 + mock 控制器）；验证任务链逻辑与判定口径，不是真实游戏结果",
@@ -71,7 +93,7 @@
       "message": "完成 5/5 个子目标",
       "steps_done": 3,
       "steps_total": 5,
-      "elapsed_ms": 29347.7,
+      "elapsed_ms": 14634.3,
       "conditions": [
         {
           "key": "dialog_steps",
@@ -98,12 +120,24 @@
         "reward_total": 66.0,
         "unknown_rate": 0.0,
         "q_updates": 86,
+        "ambiguity_refusals": 0,
+        "ambiguity_last_reason": "",
         "oracle_reward": 63.2
       },
-      "wall_seconds": 29.65
+      "wall_seconds": 14.77
     },
     {
       "task_id": "chest",
+      "ambiguity_refusals": 0,
+      "ambiguity_last_reason": "",
+      "ambiguity_last_event": {},
+      "ambiguity_events": [],
+      "ambiguity_summary": {
+        "total": 0,
+        "by_keyword": {},
+        "candidate_count_histogram": {},
+        "max_candidates": 0
+      },
       "task_name": "宝箱开启",
       "environment": "synthetic",
       "environment_note": "合成环境（合成画面 + mock 控制器）；验证任务链逻辑与判定口径，不是真实游戏结果",
@@ -112,7 +146,7 @@
       "message": "完成 3/3 个子目标",
       "steps_done": 1,
       "steps_total": 3,
-      "elapsed_ms": 54650.9,
+      "elapsed_ms": 58604.9,
       "conditions": [
         {
           "key": "chests_opened",
@@ -134,12 +168,24 @@
         "reward_total": 251.52,
         "unknown_rate": 0.0,
         "q_updates": 286,
+        "ambiguity_refusals": 0,
+        "ambiguity_last_reason": "",
         "oracle_reward": 119.2
       },
-      "wall_seconds": 55.02
+      "wall_seconds": 58.78
     },
     {
       "task_id": "farming",
+      "ambiguity_refusals": 0,
+      "ambiguity_last_reason": "",
+      "ambiguity_last_event": {},
+      "ambiguity_events": [],
+      "ambiguity_summary": {
+        "total": 0,
+        "by_keyword": {},
+        "candidate_count_histogram": {},
+        "max_candidates": 0
+      },
       "task_name": "锄大地",
       "environment": "synthetic",
       "environment_note": "合成环境（合成画面 + mock 控制器）；验证任务链逻辑与判定口径，不是真实游戏结果",
@@ -148,7 +194,7 @@
       "message": "完成 3/3 个子目标",
       "steps_done": 1,
       "steps_total": 3,
-      "elapsed_ms": 69011.0,
+      "elapsed_ms": 114129.4,
       "conditions": [
         {
           "key": "kills",
@@ -167,7 +213,7 @@
       "verdict": "通过",
       "verdict_ok": true,
       "metrics": {
-        "minutes": 1.15,
+        "minutes": 1.9,
         "battles": 45,
         "kills": 6,
         "harvests": 9,
@@ -176,9 +222,11 @@
         "reward_total": 333.08,
         "unknown_rate": 0.0,
         "q_updates": 363,
+        "ambiguity_refusals": 0,
+        "ambiguity_last_reason": "",
         "oracle_reward": 39.4
       },
-      "wall_seconds": 69.11
+      "wall_seconds": 114.24
     }
   ],
   "summary": {

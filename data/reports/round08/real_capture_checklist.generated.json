@@ -22,14 +22,6 @@
       "note": "过场动画｜需要真实锚点与帧（建议 5 帧）｜参考槽位：cutscene/btn_skip、cutscene/bar_black_top、cutscene/bar_black_bottom"
     },
     {
-      "label": "daily_reward",
-      "note": "实训奖励结算｜需要真实锚点与帧（建议 5 帧）｜参考槽位：daily_reward/title、daily_reward/btn_confirm"
-    },
-    {
-      "label": "daily_training",
-      "note": "每日实训｜需要真实锚点与帧（建议 5 帧）｜参考槽位：daily_training/bar_activity、daily_training/text_points、daily_training/text_task1、daily_training/text_task2、daily_training/text_task3、daily_training/text_task4"
-    },
-    {
       "label": "dialog",
       "note": "对话｜需要真实锚点与帧（建议 5 帧）｜参考槽位：dialog/box_main、dialog/text_speaker、dialog/btn_option1、dialog/btn_option2、dialog/btn_auto、dialog/btn_speed"
     },
@@ -40,10 +32,6 @@
     {
       "label": "loading",
       "note": "加载界面｜需要真实锚点与帧（建议 5 帧）｜参考槽位：loading/icon_spinner、loading/bar_progress、loading/text_tip"
-    },
-    {
-      "label": "mail",
-      "note": "邮件｜需要真实锚点与帧（建议 5 帧）｜参考槽位：mail/list_item1、mail/list_item2、mail/list_item3、mail/list_item4、mail/list_item5、mail/text_content"
     },
     {
       "label": "main_menu",
@@ -74,6 +62,10 @@
       "note": "任务｜需要真实锚点与帧（建议 5 帧）｜参考槽位：无"
     },
     {
+      "label": "confirm_dialog",
+      "note": "二次确认框｜需要真实锚点与帧（建议 5 帧）｜参考槽位：无"
+    },
+    {
       "label": "esc_menu",
       "note": "ESC菜单｜需要真实锚点与帧（建议 5 帧）｜参考槽位：esc_menu/item_settings、esc_menu/item_gallery、esc_menu/item_exit、esc_menu/panel_char、esc_menu/text_char、esc_menu/btn_back"
     },
@@ -92,6 +84,10 @@
     {
       "label": "stamina_farm",
       "note": "体力刷本｜需要真实锚点与帧（建议 5 帧）｜参考槽位：stamina_farm/text_dungeon、stamina_farm/text_stamina、stamina_farm/text_count、stamina_farm/icon_dungeon、stamina_farm/btn_challenge"
+    },
+    {
+      "label": "travel_stories",
+      "note": "旅情事记｜需要真实锚点与帧（建议 5 帧）｜参考槽位：无"
     },
     {
       "label": "unknown",
