@@ -1,0 +1,1345 @@
+{
+  "ledger_history": [
+    "1e4f905076d28649ccc9a847d405287ecbb39455 2026-12-11T18:52:29+08:00 round34(G33/G34): 未知场景拒识加固 + 轮次账本证据绑定根因修复",
+    "97b4eee292156913ef0f3fa9b72f8382c4dc25f3 2026-12-08T13:30:30+08:00 round42(handoff-validation-isolation): bind verify_handoff output to the verified root with cross-root fail-closed; add regression tests and round evidence (status: passed)",
+    "774383b81b4edb4165045e03ccca5d3af7412f6a 2026-12-05T10:00:36+08:00 round41(clean-clone-verification): add read-only direct clean-clone verification with worktree baseline, redaction and tests; fix save_capture filename collision; add round evidence (status: passed)",
+    "7c5272bbd215034e63df47dde8fb6b8be4015f61 2026-12-05T09:16:32+08:00 round40(chain-anchor-reproducibility): add read-only clean-clone reproducibility preflight for audit chain anchors with redacted output, tests and round evidence (status: passed)",
+    "9f0891b964df27dcb3e2a289777f42c22c36e6a3 2026-12-05T02:51:22+08:00 round39(intake-readiness): add read-only evidence intake and privacy preflight with redacted output mode, tests and round evidence (status: passed)",
+    "d5b47c91188a7339ffd4a092ee722b04d1862458 2026-12-05T02:15:15+08:00 round38(policy-impact): add read-only eol/ignore policy impact assessor, tests and round evidence (status: passed)",
+    "c46839b9172823f54a59ecaee157aa018b8f0cff 2026-12-05T01:59:55+08:00 round37(clean-clone-reproducibility): add read-only clean-clone reproducibility preflight, tests and round evidence (status: passed)",
+    "b68155259022238afafcb9877517430dd9fa1b9e 2026-12-05T01:39:25+08:00 round36(evidence-recoverability): add read-only evidence drift recoverability auditor, tests and round evidence (status: passed)",
+    "d3c15769d2b8a45a5ee39175a4e826a304962fdf 2026-12-05T00:42:16+08:00 round35(resume-audit): add read-only resume state drift auditor, tests and round evidence (status: passed)",
+    "16ee467bfa2466413587f883b4fe7ca4e66e9c7c 2026-12-02T23:18:54+08:00 chore: initialize AstralPilot repository"
+  ],
+  "rounds": [
+    {
+      "round_id": "objective_001_controlled_handoff",
+      "sequence": 1,
+      "report_path": "data/reports/handoff/round_summary.md",
+      "artifacts": [
+        {
+          "path": "scripts/handoff.py",
+          "role": "code",
+          "registered_sha256": null,
+          "commit_count": 2,
+          "distinct_versions": 2,
+          "versions": [
+            {
+              "sha256": "8fd7fc145cca6c0bace5b02f95d645d908204d7f15b3cb34e1d6810d532b80b5",
+              "first_commit": "97b4eee292156913ef0f3fa9b72f8382c4dc25f3",
+              "first_date": "2026-12-08T13:30:30+08:00",
+              "subject": "round42(handoff-validation-isolation): bind verify_handoff output to the verified root with cross-root fail-closed; add regression tests and round evidence (status: passed)",
+              "bytes": null
+            },
+            {
+              "sha256": "257fe8d3b7bf1e993bd5fcbe9f64c7a111f2a054afdd219793716a12b2faad08",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "97b4eee292156913ef0f3fa9b72f8382c4dc25f3",
+              "date": "2026-12-08T13:30:30+08:00",
+              "subject": "round42(handoff-validation-isolation): bind verify_handoff output to the verified root with cross-root fail-closed; add regression tests and round evidence (status: passed)",
+              "sha256": "8fd7fc145cca6c0bace5b02f95d645d908204d7f15b3cb34e1d6810d532b80b5"
+            },
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "257fe8d3b7bf1e993bd5fcbe9f64c7a111f2a054afdd219793716a12b2faad08"
+            }
+          ]
+        },
+        {
+          "path": "scripts/audit_objective_completion.py",
+          "role": "code",
+          "registered_sha256": null,
+          "commit_count": 2,
+          "distinct_versions": 2,
+          "versions": [
+            {
+              "sha256": "775d09d7e90e413ecfe04fad3e6e7d561ee3e0c086bedcfa3d6db6d76cc715e0",
+              "first_commit": "457ad24c7439e501358b0fd746dfd51f555acba7",
+              "first_date": "2026-12-03T00:51:51+08:00",
+              "subject": "fix(audit): stop binding lifecycle state files to round artifact hashes",
+              "bytes": null
+            },
+            {
+              "sha256": "1c6d1f5586bd2e3368fe476e6e71776bac81f47fb26f75febca365a6bc2a0849",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "457ad24c7439e501358b0fd746dfd51f555acba7",
+              "date": "2026-12-03T00:51:51+08:00",
+              "subject": "fix(audit): stop binding lifecycle state files to round artifact hashes",
+              "sha256": "775d09d7e90e413ecfe04fad3e6e7d561ee3e0c086bedcfa3d6db6d76cc715e0"
+            },
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "1c6d1f5586bd2e3368fe476e6e71776bac81f47fb26f75febca365a6bc2a0849"
+            }
+          ]
+        },
+        {
+          "path": "astralpilot/cli.py",
+          "role": "code",
+          "registered_sha256": null,
+          "commit_count": 2,
+          "distinct_versions": 2,
+          "versions": [
+            {
+              "sha256": "ef035a976bd122fd18614bf0901110794230b8d3a8a1d189e7f0d8218ae6b731",
+              "first_commit": "c1a66e438dea22c6a2144d6b039b571987bc68f8",
+              "first_date": "2026-12-10T19:17:37+08:00",
+              "subject": "round03(first-screen+authorization-gate-hardening): deliver the first-screen GUI (4 task entries / status + last recognition screenshot / exactly 3 bottom buttons) wired into start_astralpilot.bat, and harden the authorization gate; status: first_screen_delivered_total_goal_not_complete",
+              "bytes": null
+            },
+            {
+              "sha256": "af0c58f4039f329983cf1f72adf4084281fc24a130377aaa261a47c90193f27b",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "c1a66e438dea22c6a2144d6b039b571987bc68f8",
+              "date": "2026-12-10T19:17:37+08:00",
+              "subject": "round03(first-screen+authorization-gate-hardening): deliver the first-screen GUI (4 task entries / status + last recognition screenshot / exactly 3 bottom buttons) wired into start_astralpilot.bat, and harden the authorization gate; status: first_screen_delivered_total_goal_not_complete",
+              "sha256": "ef035a976bd122fd18614bf0901110794230b8d3a8a1d189e7f0d8218ae6b731"
+            },
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "af0c58f4039f329983cf1f72adf4084281fc24a130377aaa261a47c90193f27b"
+            }
+          ]
+        },
+        {
+          "path": "astralpilot/capture/window.py",
+          "role": "code",
+          "registered_sha256": null,
+          "commit_count": 3,
+          "distinct_versions": 3,
+          "versions": [
+            {
+              "sha256": "dfc71311f1d6f83fd8b9820414a400bcf5c39599eb462040b66cdd9f36258327",
+              "first_commit": "377f3b552a96b761f160b162bdf1ab71d5aad0ad",
+              "first_date": "2026-12-10T21:29:24+08:00",
+              "subject": "round12(corpus-provenance): record per-frame capture provenance in the corpus manifest",
+              "bytes": null
+            },
+            {
+              "sha256": "39463e72079074fc61cb018f8234e8e220c2e765389f6f25f930d36cbd0b46cb",
+              "first_commit": "f7dde8dec9f3334915f48c16f638b48a151fadfd",
+              "first_date": "2026-12-10T21:20:45+08:00",
+              "subject": "round11(capture-guard): stop wrong-window frames from entering the corpus",
+              "bytes": null
+            },
+            {
+              "sha256": "aac5d29d5ad661be1c5ddcbc9ccf8e4da99a9fce65075dd892802047830251c4",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "377f3b552a96b761f160b162bdf1ab71d5aad0ad",
+              "date": "2026-12-10T21:29:24+08:00",
+              "subject": "round12(corpus-provenance): record per-frame capture provenance in the corpus manifest",
+              "sha256": "dfc71311f1d6f83fd8b9820414a400bcf5c39599eb462040b66cdd9f36258327"
+            },
+            {
+              "commit": "f7dde8dec9f3334915f48c16f638b48a151fadfd",
+              "date": "2026-12-10T21:20:45+08:00",
+              "subject": "round11(capture-guard): stop wrong-window frames from entering the corpus",
+              "sha256": "39463e72079074fc61cb018f8234e8e220c2e765389f6f25f930d36cbd0b46cb"
+            },
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "aac5d29d5ad661be1c5ddcbc9ccf8e4da99a9fce65075dd892802047830251c4"
+            }
+          ]
+        },
+        {
+          "path": "astralpilot/memory/experience.py",
+          "role": "code",
+          "registered_sha256": null,
+          "commit_count": 1,
+          "distinct_versions": 1,
+          "versions": [
+            {
+              "sha256": "a000574536597625b9ac034d07ede200fbba7aea7279dac2b1fab016af16dc04",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "a000574536597625b9ac034d07ede200fbba7aea7279dac2b1fab016af16dc04"
+            }
+          ]
+        },
+        {
+          "path": "tests/test_handoff.py",
+          "role": "test",
+          "registered_sha256": null,
+          "commit_count": 2,
+          "distinct_versions": 2,
+          "versions": [
+            {
+              "sha256": "62f9e4deb03ad6347c4a28c9be395b5ae98c4fa08abdda2effe3b366e5b16ba0",
+              "first_commit": "97b4eee292156913ef0f3fa9b72f8382c4dc25f3",
+              "first_date": "2026-12-08T13:30:30+08:00",
+              "subject": "round42(handoff-validation-isolation): bind verify_handoff output to the verified root with cross-root fail-closed; add regression tests and round evidence (status: passed)",
+              "bytes": null
+            },
+            {
+              "sha256": "02496c1fc69ca85e22d6c850492f3f617399e41c939962356cf01db2337750e4",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "97b4eee292156913ef0f3fa9b72f8382c4dc25f3",
+              "date": "2026-12-08T13:30:30+08:00",
+              "subject": "round42(handoff-validation-isolation): bind verify_handoff output to the verified root with cross-root fail-closed; add regression tests and round evidence (status: passed)",
+              "sha256": "62f9e4deb03ad6347c4a28c9be395b5ae98c4fa08abdda2effe3b366e5b16ba0"
+            },
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "02496c1fc69ca85e22d6c850492f3f617399e41c939962356cf01db2337750e4"
+            }
+          ]
+        },
+        {
+          "path": "tests/test_cli_info.py",
+          "role": "test",
+          "registered_sha256": null,
+          "commit_count": 1,
+          "distinct_versions": 1,
+          "versions": [
+            {
+              "sha256": "3e383ba1d96058dbc2d425ddc5d83300e7cb5f501b997ab61042aecae2797e2d",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "3e383ba1d96058dbc2d425ddc5d83300e7cb5f501b997ab61042aecae2797e2d"
+            }
+          ]
+        },
+        {
+          "path": "tests/test_window_matching.py",
+          "role": "test",
+          "registered_sha256": null,
+          "commit_count": 1,
+          "distinct_versions": 1,
+          "versions": [
+            {
+              "sha256": "c321659b807bc9da19dacf4ff4093a34c321231221ecc09f2f35172f512cb8d1",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "c321659b807bc9da19dacf4ff4093a34c321231221ecc09f2f35172f512cb8d1"
+            }
+          ]
+        },
+        {
+          "path": "tests/test_experience_readonly.py",
+          "role": "test",
+          "registered_sha256": null,
+          "commit_count": 1,
+          "distinct_versions": 1,
+          "versions": [
+            {
+              "sha256": "bee121ce16dc51b05ad1c498f08a933a0b2e0a883466728ad2f27fc510bf5dae",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "bee121ce16dc51b05ad1c498f08a933a0b2e0a883466728ad2f27fc510bf5dae"
+            }
+          ]
+        },
+        {
+          "path": "tests/test_objective_completion_audit.py",
+          "role": "test",
+          "registered_sha256": null,
+          "commit_count": 2,
+          "distinct_versions": 2,
+          "versions": [
+            {
+              "sha256": "45c925f317a216fd7ba180dca7322f05eae11896f1c532cd130aa9d5aa082a9c",
+              "first_commit": "1e4f905076d28649ccc9a847d405287ecbb39455",
+              "first_date": "2026-12-11T18:52:29+08:00",
+              "subject": "round34(G33/G34): 未知场景拒识加固 + 轮次账本证据绑定根因修复",
+              "bytes": null
+            },
+            {
+              "sha256": "c98d855a86751fe38f06ac25fb77f9ab2cab03eba5e351f45003138714f9c378",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "1e4f905076d28649ccc9a847d405287ecbb39455",
+              "date": "2026-12-11T18:52:29+08:00",
+              "subject": "round34(G33/G34): 未知场景拒识加固 + 轮次账本证据绑定根因修复",
+              "sha256": "45c925f317a216fd7ba180dca7322f05eae11896f1c532cd130aa9d5aa082a9c"
+            },
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "c98d855a86751fe38f06ac25fb77f9ab2cab03eba5e351f45003138714f9c378"
+            }
+          ]
+        },
+        {
+          "path": "data/reports/handoff/smoke_after_readonly_window_fix.log",
+          "role": "log",
+          "registered_sha256": "78245bae2d52ea71c56d38e98fe70efb8d732ed774b2ab5405a9cd8ff70eb80e",
+          "commit_count": 1,
+          "distinct_versions": 1,
+          "versions": [
+            {
+              "sha256": "f83e478791da0cbc7865fd3cc9fa22acf1837e56a02f0b307b87e3898c569e50",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "f83e478791da0cbc7865fd3cc9fa22acf1837e56a02f0b307b87e3898c569e50"
+            }
+          ]
+        },
+        {
+          "path": "data/reports/handoff/independent_validation_final.md",
+          "role": "log",
+          "registered_sha256": "4538ee83763c067da9c07c83a44ccf173afed8e1444d82171b720fbeec5ac5ce",
+          "commit_count": 1,
+          "distinct_versions": 1,
+          "versions": [
+            {
+              "sha256": "4538ee83763c067da9c07c83a44ccf173afed8e1444d82171b720fbeec5ac5ce",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "4538ee83763c067da9c07c83a44ccf173afed8e1444d82171b720fbeec5ac5ce"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round_id": "objective_002_peer_evolution",
+      "sequence": 2,
+      "report_path": "data/reports/handoff/round_summary_peer_evolution.md",
+      "artifacts": [
+        {
+          "path": "scripts/research_peer_evolution.py",
+          "role": "code",
+          "registered_sha256": null,
+          "commit_count": 1,
+          "distinct_versions": 1,
+          "versions": [
+            {
+              "sha256": "62c3e26abfdf8287f5ae6bcc25a545a53d349373ef515a6f6af2da45227b389a",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "62c3e26abfdf8287f5ae6bcc25a545a53d349373ef515a6f6af2da45227b389a"
+            }
+          ]
+        },
+        {
+          "path": "scripts/validate_peer_scheduling.py",
+          "role": "code",
+          "registered_sha256": null,
+          "commit_count": 1,
+          "distinct_versions": 1,
+          "versions": [
+            {
+              "sha256": "679d1ef336b37601eca3ca40e36edc72397e11dbb08bdfa19a1bed02ac179a5c",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "679d1ef336b37601eca3ca40e36edc72397e11dbb08bdfa19a1bed02ac179a5c"
+            }
+          ]
+        },
+        {
+          "path": "scripts/validate_peer_config_refresh.py",
+          "role": "code",
+          "registered_sha256": null,
+          "commit_count": 1,
+          "distinct_versions": 1,
+          "versions": [
+            {
+              "sha256": "99b9db41b680a8ef5d7dab728531af8ea51d2d5542e908fe8536765b0022b7a0",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "99b9db41b680a8ef5d7dab728531af8ea51d2d5542e908fe8536765b0022b7a0"
+            }
+          ]
+        },
+        {
+          "path": "docs/RESEARCH.md",
+          "role": "code",
+          "registered_sha256": null,
+          "commit_count": 1,
+          "distinct_versions": 1,
+          "versions": [
+            {
+              "sha256": "79d230410ae7593bd32f3f9cc4c3bb2f6f822c5aeedcad6b33d55f7d895d9934",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "79d230410ae7593bd32f3f9cc4c3bb2f6f822c5aeedcad6b33d55f7d895d9934"
+            }
+          ]
+        },
+        {
+          "path": "tests/test_research_peer_evolution.py",
+          "role": "test",
+          "registered_sha256": null,
+          "commit_count": 1,
+          "distinct_versions": 1,
+          "versions": [
+            {
+              "sha256": "663f4c4fb3517e38c78564e0f50a02460f1cc4bb57d680e58add02b9ecbb248c",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "663f4c4fb3517e38c78564e0f50a02460f1cc4bb57d680e58add02b9ecbb248c"
+            }
+          ]
+        },
+        {
+          "path": "tests/test_peer_scheduling_validation.py",
+          "role": "test",
+          "registered_sha256": null,
+          "commit_count": 1,
+          "distinct_versions": 1,
+          "versions": [
+            {
+              "sha256": "97b1669557389224b819bec8a49699aeda5c47edf85b00344232e13ee73c301b",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "97b1669557389224b819bec8a49699aeda5c47edf85b00344232e13ee73c301b"
+            }
+          ]
+        },
+        {
+          "path": "tests/test_peer_config_refresh.py",
+          "role": "test",
+          "registered_sha256": null,
+          "commit_count": 1,
+          "distinct_versions": 1,
+          "versions": [
+            {
+              "sha256": "92c514e949c5032f936d05f92a56a1e25cbe1f35210ddea7f725436f135608a3",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "92c514e949c5032f936d05f92a56a1e25cbe1f35210ddea7f725436f135608a3"
+            }
+          ]
+        },
+        {
+          "path": "tests/test_real_mode_tools.py",
+          "role": "test",
+          "registered_sha256": null,
+          "commit_count": 1,
+          "distinct_versions": 1,
+          "versions": [
+            {
+              "sha256": "55a9af7167c45ab2b182893d4953d421fa7c4434c2a8c05f2f518c09137270d7",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "55a9af7167c45ab2b182893d4953d421fa7c4434c2a8c05f2f518c09137270d7"
+            }
+          ]
+        },
+        {
+          "path": "data/reports/handoff/focused_pytest.log",
+          "role": "log",
+          "registered_sha256": "3833adcbec29e6fc3ba05401d9ffa921159c26e2b47365a157b6aa9c189f0be2",
+          "commit_count": 1,
+          "distinct_versions": 1,
+          "versions": [
+            {
+              "sha256": "5cba8a0d336f6301764b9e7cb54d2168880bd1238a4afa7c45b0666fad715409",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "5cba8a0d336f6301764b9e7cb54d2168880bd1238a4afa7c45b0666fad715409"
+            }
+          ]
+        },
+        {
+          "path": "data/reports/handoff/ruff.log",
+          "role": "log",
+          "registered_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+          "commit_count": 1,
+          "distinct_versions": 1,
+          "versions": [
+            {
+              "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+            }
+          ]
+        },
+        {
+          "path": "data/reports/iteration203_peer_evolution/audit.log",
+          "role": "log",
+          "registered_sha256": "3269757ad003ece64ecaef04f9d462df84b5547db43bd72a8b85b58c867f8076",
+          "commit_count": 0,
+          "distinct_versions": 0,
+          "versions": [],
+          "history": []
+        }
+      ]
+    },
+    {
+      "round_id": "objective_003_real_batch_preflight",
+      "sequence": 3,
+      "report_path": "data/reports/handoff/round_summary_preflight.md",
+      "artifacts": [
+        {
+          "path": "scripts/preflight_user_screenshot_batch.py",
+          "role": "code",
+          "registered_sha256": null,
+          "commit_count": 1,
+          "distinct_versions": 1,
+          "versions": [
+            {
+              "sha256": "44e8504c77a9ea878ccbdf2ce29e1344333de8086c3f3b9e719856ae2ad86794",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "44e8504c77a9ea878ccbdf2ce29e1344333de8086c3f3b9e719856ae2ad86794"
+            }
+          ]
+        },
+        {
+          "path": "scripts/import_user_screenshots.py",
+          "role": "code",
+          "registered_sha256": null,
+          "commit_count": 1,
+          "distinct_versions": 1,
+          "versions": [
+            {
+              "sha256": "49836befbac0074dcca1b43e15a715f8995e75ea5218589bcc79b04dd18623cf",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "49836befbac0074dcca1b43e15a715f8995e75ea5218589bcc79b04dd18623cf"
+            }
+          ]
+        },
+        {
+          "path": "scripts/audit_objective_completion.py",
+          "role": "code",
+          "registered_sha256": null,
+          "commit_count": 2,
+          "distinct_versions": 2,
+          "versions": [
+            {
+              "sha256": "775d09d7e90e413ecfe04fad3e6e7d561ee3e0c086bedcfa3d6db6d76cc715e0",
+              "first_commit": "457ad24c7439e501358b0fd746dfd51f555acba7",
+              "first_date": "2026-12-03T00:51:51+08:00",
+              "subject": "fix(audit): stop binding lifecycle state files to round artifact hashes",
+              "bytes": null
+            },
+            {
+              "sha256": "1c6d1f5586bd2e3368fe476e6e71776bac81f47fb26f75febca365a6bc2a0849",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "457ad24c7439e501358b0fd746dfd51f555acba7",
+              "date": "2026-12-03T00:51:51+08:00",
+              "subject": "fix(audit): stop binding lifecycle state files to round artifact hashes",
+              "sha256": "775d09d7e90e413ecfe04fad3e6e7d561ee3e0c086bedcfa3d6db6d76cc715e0"
+            },
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "1c6d1f5586bd2e3368fe476e6e71776bac81f47fb26f75febca365a6bc2a0849"
+            }
+          ]
+        },
+        {
+          "path": "assets/real_batch_manifest.example.json",
+          "role": "code",
+          "registered_sha256": null,
+          "commit_count": 1,
+          "distinct_versions": 1,
+          "versions": [
+            {
+              "sha256": "fcf6eb7d5cbec8ec80f33713a8370352a479a3bc249155614d8e55898f1194cf",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "fcf6eb7d5cbec8ec80f33713a8370352a479a3bc249155614d8e55898f1194cf"
+            }
+          ]
+        },
+        {
+          "path": "tests/test_preflight_user_screenshot_batch.py",
+          "role": "test",
+          "registered_sha256": null,
+          "commit_count": 1,
+          "distinct_versions": 1,
+          "versions": [
+            {
+              "sha256": "04f7b4dd1aec4548031c6d351b797a394cd9b2256fabbd2cc922f3515ea5135a",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "04f7b4dd1aec4548031c6d351b797a394cd9b2256fabbd2cc922f3515ea5135a"
+            }
+          ]
+        },
+        {
+          "path": "tests/test_import_user_screenshots.py",
+          "role": "test",
+          "registered_sha256": null,
+          "commit_count": 1,
+          "distinct_versions": 1,
+          "versions": [
+            {
+              "sha256": "976e1bbb86c801755c57bea50ae6eb0d3405b44fdc9d43338a9d4518fd45647d",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "976e1bbb86c801755c57bea50ae6eb0d3405b44fdc9d43338a9d4518fd45647d"
+            }
+          ]
+        },
+        {
+          "path": "tests/test_build_user_screenshot_dataset.py",
+          "role": "test",
+          "registered_sha256": null,
+          "commit_count": 1,
+          "distinct_versions": 1,
+          "versions": [
+            {
+              "sha256": "02170a18569ffa15d70cd23b46fade488d236cf78a7447ea550df5b57805f9fb",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "02170a18569ffa15d70cd23b46fade488d236cf78a7447ea550df5b57805f9fb"
+            }
+          ]
+        },
+        {
+          "path": "tests/test_evaluate_user_screenshot_imports.py",
+          "role": "test",
+          "registered_sha256": null,
+          "commit_count": 1,
+          "distinct_versions": 1,
+          "versions": [
+            {
+              "sha256": "a66c55a6c41fe913e4a7e7312ae346f7f6a8454bbc5e19ab2611297c7402f119",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "a66c55a6c41fe913e4a7e7312ae346f7f6a8454bbc5e19ab2611297c7402f119"
+            }
+          ]
+        },
+        {
+          "path": "tests/test_preflight_user_screenshot_training.py",
+          "role": "test",
+          "registered_sha256": null,
+          "commit_count": 1,
+          "distinct_versions": 1,
+          "versions": [
+            {
+              "sha256": "98956a6cdd6b5294fe3f3c336fa4b97ca001c7f6d31f0320f26fbc174c69b518",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "98956a6cdd6b5294fe3f3c336fa4b97ca001c7f6d31f0320f26fbc174c69b518"
+            }
+          ]
+        },
+        {
+          "path": "tests/test_objective_completion_audit.py",
+          "role": "test",
+          "registered_sha256": null,
+          "commit_count": 2,
+          "distinct_versions": 2,
+          "versions": [
+            {
+              "sha256": "45c925f317a216fd7ba180dca7322f05eae11896f1c532cd130aa9d5aa082a9c",
+              "first_commit": "1e4f905076d28649ccc9a847d405287ecbb39455",
+              "first_date": "2026-12-11T18:52:29+08:00",
+              "subject": "round34(G33/G34): 未知场景拒识加固 + 轮次账本证据绑定根因修复",
+              "bytes": null
+            },
+            {
+              "sha256": "c98d855a86751fe38f06ac25fb77f9ab2cab03eba5e351f45003138714f9c378",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "1e4f905076d28649ccc9a847d405287ecbb39455",
+              "date": "2026-12-11T18:52:29+08:00",
+              "subject": "round34(G33/G34): 未知场景拒识加固 + 轮次账本证据绑定根因修复",
+              "sha256": "45c925f317a216fd7ba180dca7322f05eae11896f1c532cd130aa9d5aa082a9c"
+            },
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "c98d855a86751fe38f06ac25fb77f9ab2cab03eba5e351f45003138714f9c378"
+            }
+          ]
+        },
+        {
+          "path": "data/reports/handoff/preflight_pytest.log",
+          "role": "log",
+          "registered_sha256": "90c0ebf067686c6a4cabbd16666698d081853df443396b9b1c2035358f0d19c1",
+          "commit_count": 1,
+          "distinct_versions": 1,
+          "versions": [
+            {
+              "sha256": "f422d45962443a5a380784d12ede08a931dafcde6088f426887b1edad84238f5",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "f422d45962443a5a380784d12ede08a931dafcde6088f426887b1edad84238f5"
+            }
+          ]
+        },
+        {
+          "path": "data/reports/handoff/preflight_integration_pytest.log",
+          "role": "log",
+          "registered_sha256": "5959160afe531f9eb6772b445b93d8679b922e82b68576222b2b48b7d66a8ce6",
+          "commit_count": 1,
+          "distinct_versions": 1,
+          "versions": [
+            {
+              "sha256": "22883d28868fbc94dc226a7d0f19a6a631a13c2a10971faf5ace43110053226b",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "22883d28868fbc94dc226a7d0f19a6a631a13c2a10971faf5ace43110053226b"
+            }
+          ]
+        },
+        {
+          "path": "data/reports/handoff/preflight_ruff.log",
+          "role": "log",
+          "registered_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+          "commit_count": 1,
+          "distinct_versions": 1,
+          "versions": [
+            {
+              "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round_id": "objective_004_round_evidence_ledger",
+      "sequence": 4,
+      "report_path": "data/reports/handoff/round_summary_round_ledger.md",
+      "artifacts": [
+        {
+          "path": "scripts/audit_objective_rounds.py",
+          "role": "code",
+          "registered_sha256": null,
+          "commit_count": 4,
+          "distinct_versions": 4,
+          "versions": [
+            {
+              "sha256": "da8eac96c07872643fd9d73a049b8611c9bbce82b6082b4aace0e31cfb713a31",
+              "first_commit": "1e4f905076d28649ccc9a847d405287ecbb39455",
+              "first_date": "2026-12-11T18:52:29+08:00",
+              "subject": "round34(G33/G34): 未知场景拒识加固 + 轮次账本证据绑定根因修复",
+              "bytes": null
+            },
+            {
+              "sha256": "ddf8eed9cad9ef6bf955943c70daca1f3e2a41b5ae9d842e3565e0fe95499852",
+              "first_commit": "b5edb2a1e1dfdef0976a87a0cd7ee3d3e37fb991",
+              "first_date": "2026-12-04T01:07:30+08:00",
+              "subject": "chore(repo): anchor credential ignore rules, ignore local artifacts, exempt .gitignore hash",
+              "bytes": null
+            },
+            {
+              "sha256": "280e06acd27333ba89208bdb33afd715deb0ea4fca735bd846bd7d0bd62cbc26",
+              "first_commit": "457ad24c7439e501358b0fd746dfd51f555acba7",
+              "first_date": "2026-12-03T00:51:51+08:00",
+              "subject": "fix(audit): stop binding lifecycle state files to round artifact hashes",
+              "bytes": null
+            },
+            {
+              "sha256": "5d2207ed23c5dbb3ed47a04d8816cf7c1165231cfb18055eb4ba50ca3bfe832c",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "1e4f905076d28649ccc9a847d405287ecbb39455",
+              "date": "2026-12-11T18:52:29+08:00",
+              "subject": "round34(G33/G34): 未知场景拒识加固 + 轮次账本证据绑定根因修复",
+              "sha256": "da8eac96c07872643fd9d73a049b8611c9bbce82b6082b4aace0e31cfb713a31"
+            },
+            {
+              "commit": "b5edb2a1e1dfdef0976a87a0cd7ee3d3e37fb991",
+              "date": "2026-12-04T01:07:30+08:00",
+              "subject": "chore(repo): anchor credential ignore rules, ignore local artifacts, exempt .gitignore hash",
+              "sha256": "ddf8eed9cad9ef6bf955943c70daca1f3e2a41b5ae9d842e3565e0fe95499852"
+            },
+            {
+              "commit": "457ad24c7439e501358b0fd746dfd51f555acba7",
+              "date": "2026-12-03T00:51:51+08:00",
+              "subject": "fix(audit): stop binding lifecycle state files to round artifact hashes",
+              "sha256": "280e06acd27333ba89208bdb33afd715deb0ea4fca735bd846bd7d0bd62cbc26"
+            },
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "5d2207ed23c5dbb3ed47a04d8816cf7c1165231cfb18055eb4ba50ca3bfe832c"
+            }
+          ]
+        },
+        {
+          "path": "scripts/audit_objective_completion.py",
+          "role": "code",
+          "registered_sha256": null,
+          "commit_count": 2,
+          "distinct_versions": 2,
+          "versions": [
+            {
+              "sha256": "775d09d7e90e413ecfe04fad3e6e7d561ee3e0c086bedcfa3d6db6d76cc715e0",
+              "first_commit": "457ad24c7439e501358b0fd746dfd51f555acba7",
+              "first_date": "2026-12-03T00:51:51+08:00",
+              "subject": "fix(audit): stop binding lifecycle state files to round artifact hashes",
+              "bytes": null
+            },
+            {
+              "sha256": "1c6d1f5586bd2e3368fe476e6e71776bac81f47fb26f75febca365a6bc2a0849",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "457ad24c7439e501358b0fd746dfd51f555acba7",
+              "date": "2026-12-03T00:51:51+08:00",
+              "subject": "fix(audit): stop binding lifecycle state files to round artifact hashes",
+              "sha256": "775d09d7e90e413ecfe04fad3e6e7d561ee3e0c086bedcfa3d6db6d76cc715e0"
+            },
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "1c6d1f5586bd2e3368fe476e6e71776bac81f47fb26f75febca365a6bc2a0849"
+            }
+          ]
+        },
+        {
+          "path": "scripts/handoff.py",
+          "role": "code",
+          "registered_sha256": null,
+          "commit_count": 2,
+          "distinct_versions": 2,
+          "versions": [
+            {
+              "sha256": "8fd7fc145cca6c0bace5b02f95d645d908204d7f15b3cb34e1d6810d532b80b5",
+              "first_commit": "97b4eee292156913ef0f3fa9b72f8382c4dc25f3",
+              "first_date": "2026-12-08T13:30:30+08:00",
+              "subject": "round42(handoff-validation-isolation): bind verify_handoff output to the verified root with cross-root fail-closed; add regression tests and round evidence (status: passed)",
+              "bytes": null
+            },
+            {
+              "sha256": "257fe8d3b7bf1e993bd5fcbe9f64c7a111f2a054afdd219793716a12b2faad08",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "97b4eee292156913ef0f3fa9b72f8382c4dc25f3",
+              "date": "2026-12-08T13:30:30+08:00",
+              "subject": "round42(handoff-validation-isolation): bind verify_handoff output to the verified root with cross-root fail-closed; add regression tests and round evidence (status: passed)",
+              "sha256": "8fd7fc145cca6c0bace5b02f95d645d908204d7f15b3cb34e1d6810d532b80b5"
+            },
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "257fe8d3b7bf1e993bd5fcbe9f64c7a111f2a054afdd219793716a12b2faad08"
+            }
+          ]
+        },
+        {
+          "path": "tests/test_audit_objective_rounds.py",
+          "role": "test",
+          "registered_sha256": null,
+          "commit_count": 5,
+          "distinct_versions": 5,
+          "versions": [
+            {
+              "sha256": "f18c3dee0b5d5cca58f2bc53487ef37bc92a213383cd8b9c5fe930ea9b3d0b00",
+              "first_commit": "1e4f905076d28649ccc9a847d405287ecbb39455",
+              "first_date": "2026-12-11T18:52:29+08:00",
+              "subject": "round34(G33/G34): 未知场景拒识加固 + 轮次账本证据绑定根因修复",
+              "bytes": null
+            },
+            {
+              "sha256": "24d11d93abe302fb5bf49da023923d9337abd91523d71b28ce13c5e4b35c203f",
+              "first_commit": "f7dde8dec9f3334915f48c16f638b48a151fadfd",
+              "first_date": "2026-12-10T21:20:45+08:00",
+              "subject": "round11(capture-guard): stop wrong-window frames from entering the corpus",
+              "bytes": null
+            },
+            {
+              "sha256": "90c9690fb0e218568e79aafef7157b7a6280669edd65edf2ce723b421a3caa9d",
+              "first_commit": "b5edb2a1e1dfdef0976a87a0cd7ee3d3e37fb991",
+              "first_date": "2026-12-04T01:07:30+08:00",
+              "subject": "chore(repo): anchor credential ignore rules, ignore local artifacts, exempt .gitignore hash",
+              "bytes": null
+            },
+            {
+              "sha256": "5f7274a6b666a8631179974da7f77a6d71efc69da11801f5a4f3eac438d322fa",
+              "first_commit": "457ad24c7439e501358b0fd746dfd51f555acba7",
+              "first_date": "2026-12-03T00:51:51+08:00",
+              "subject": "fix(audit): stop binding lifecycle state files to round artifact hashes",
+              "bytes": null
+            },
+            {
+              "sha256": "bb138d64a0099c1a585b135270290b4c57ce9641187da4ea57b68f681a406507",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "1e4f905076d28649ccc9a847d405287ecbb39455",
+              "date": "2026-12-11T18:52:29+08:00",
+              "subject": "round34(G33/G34): 未知场景拒识加固 + 轮次账本证据绑定根因修复",
+              "sha256": "f18c3dee0b5d5cca58f2bc53487ef37bc92a213383cd8b9c5fe930ea9b3d0b00"
+            },
+            {
+              "commit": "f7dde8dec9f3334915f48c16f638b48a151fadfd",
+              "date": "2026-12-10T21:20:45+08:00",
+              "subject": "round11(capture-guard): stop wrong-window frames from entering the corpus",
+              "sha256": "24d11d93abe302fb5bf49da023923d9337abd91523d71b28ce13c5e4b35c203f"
+            },
+            {
+              "commit": "b5edb2a1e1dfdef0976a87a0cd7ee3d3e37fb991",
+              "date": "2026-12-04T01:07:30+08:00",
+              "subject": "chore(repo): anchor credential ignore rules, ignore local artifacts, exempt .gitignore hash",
+              "sha256": "90c9690fb0e218568e79aafef7157b7a6280669edd65edf2ce723b421a3caa9d"
+            },
+            {
+              "commit": "457ad24c7439e501358b0fd746dfd51f555acba7",
+              "date": "2026-12-03T00:51:51+08:00",
+              "subject": "fix(audit): stop binding lifecycle state files to round artifact hashes",
+              "sha256": "5f7274a6b666a8631179974da7f77a6d71efc69da11801f5a4f3eac438d322fa"
+            },
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "bb138d64a0099c1a585b135270290b4c57ce9641187da4ea57b68f681a406507"
+            }
+          ]
+        },
+        {
+          "path": "tests/test_objective_completion_audit.py",
+          "role": "test",
+          "registered_sha256": null,
+          "commit_count": 2,
+          "distinct_versions": 2,
+          "versions": [
+            {
+              "sha256": "45c925f317a216fd7ba180dca7322f05eae11896f1c532cd130aa9d5aa082a9c",
+              "first_commit": "1e4f905076d28649ccc9a847d405287ecbb39455",
+              "first_date": "2026-12-11T18:52:29+08:00",
+              "subject": "round34(G33/G34): 未知场景拒识加固 + 轮次账本证据绑定根因修复",
+              "bytes": null
+            },
+            {
+              "sha256": "c98d855a86751fe38f06ac25fb77f9ab2cab03eba5e351f45003138714f9c378",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "1e4f905076d28649ccc9a847d405287ecbb39455",
+              "date": "2026-12-11T18:52:29+08:00",
+              "subject": "round34(G33/G34): 未知场景拒识加固 + 轮次账本证据绑定根因修复",
+              "sha256": "45c925f317a216fd7ba180dca7322f05eae11896f1c532cd130aa9d5aa082a9c"
+            },
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "c98d855a86751fe38f06ac25fb77f9ab2cab03eba5e351f45003138714f9c378"
+            }
+          ]
+        },
+        {
+          "path": "tests/test_handoff.py",
+          "role": "test",
+          "registered_sha256": null,
+          "commit_count": 2,
+          "distinct_versions": 2,
+          "versions": [
+            {
+              "sha256": "62f9e4deb03ad6347c4a28c9be395b5ae98c4fa08abdda2effe3b366e5b16ba0",
+              "first_commit": "97b4eee292156913ef0f3fa9b72f8382c4dc25f3",
+              "first_date": "2026-12-08T13:30:30+08:00",
+              "subject": "round42(handoff-validation-isolation): bind verify_handoff output to the verified root with cross-root fail-closed; add regression tests and round evidence (status: passed)",
+              "bytes": null
+            },
+            {
+              "sha256": "02496c1fc69ca85e22d6c850492f3f617399e41c939962356cf01db2337750e4",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "97b4eee292156913ef0f3fa9b72f8382c4dc25f3",
+              "date": "2026-12-08T13:30:30+08:00",
+              "subject": "round42(handoff-validation-isolation): bind verify_handoff output to the verified root with cross-root fail-closed; add regression tests and round evidence (status: passed)",
+              "sha256": "62f9e4deb03ad6347c4a28c9be395b5ae98c4fa08abdda2effe3b366e5b16ba0"
+            },
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "02496c1fc69ca85e22d6c850492f3f617399e41c939962356cf01db2337750e4"
+            }
+          ]
+        },
+        {
+          "path": "data/reports/handoff/independent_validation_round_ledger.md",
+          "role": "log",
+          "registered_sha256": "4aee21ef8ce553b87501b4d133c95f63ab1efc17162279a04a9088e4ed522709",
+          "commit_count": 1,
+          "distinct_versions": 1,
+          "versions": [
+            {
+              "sha256": "4aee21ef8ce553b87501b4d133c95f63ab1efc17162279a04a9088e4ed522709",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "4aee21ef8ce553b87501b4d133c95f63ab1efc17162279a04a9088e4ed522709"
+            }
+          ]
+        },
+        {
+          "path": "data/reports/handoff/round_ledger_ruff.log",
+          "role": "log",
+          "registered_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+          "commit_count": 1,
+          "distinct_versions": 1,
+          "versions": [
+            {
+              "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+              "first_commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "first_date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "bytes": null
+            }
+          ],
+          "history": [
+            {
+              "commit": "16ee467bfa2466413587f883b4fe7ca4e66e9c7c",
+              "date": "2026-12-02T23:18:54+08:00",
+              "subject": "chore: initialize AstralPilot repository",
+              "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

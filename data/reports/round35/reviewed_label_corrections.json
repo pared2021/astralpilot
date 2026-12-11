@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "mode": "astralpilot_reviewed_label_corrections",
+  "generated_at": "2026-12-11T19:45:00+08:00",
+  "corpus_manifest": "data/reports/round17/manifest_weak_186.json",
+  "review_method": {
+    "who": "本轮 Agent 逐帧目视复核原始 PNG，并用该帧 OCR 词表交叉验证",
+    "scope": "只复核模型判定与弱标签不一致的帧；一致帧在计分脚本里按 agree 处理（未逐帧目视）",
+    "not_a_change": "本文件不改动评测集 manifest 的任何标签；它是叠加在弱标签之上的人工复核真值",
+    "evidence_hint": "逐帧证据见 data/reports/round35/eval_weak_206_after_g38.json 的 frames 明细（ocr/templates/reason）"
+  },
+  "frames": [
+    {
+      "frame": "data/reports/objective_rounds/objective_011_final_handoff/live_session/dp_02_assign.png",
+      "weak_label": "phone_menu",
+      "reviewed_base_label": "assign",
+      "reviewed_primary_label": "assign",
+      "verdict": "weak_label_wrong",
+      "reason": "画面是委托页：左上角标题「委托」，标签页 专属材料 / 经验材料·信用点 / 合成材料，底部「进行中的委托 4/4」，右侧「委托奖励已满」弹层。模型判 assign 正确，弱标签写成 phone_menu 属标签噪声。",
+      "verification": "visual + tpl:real/assign/title_real=1.000 + ocr_scoped:['委托']"
+    },
+    {
+      "frame": "data/reports/objective_rounds/objective_011_final_handoff/live_session/frame_45_map_tab2.png",
+      "weak_label": "phone_menu",
+      "reviewed_base_label": "assign",
+      "reviewed_primary_label": "assign",
+      "verdict": "weak_label_wrong",
+      "reason": "与 dp_02_assign.png 同一委托页（标题「委托」、「进行中的委托 4/4」）。文件名里的 map_tab 是采集时的命名，不是画面内容。",
+      "verification": "visual + tpl:real/assign/title_real=0.999 + ocr_scoped:['委托']"
+    },
+    {
+      "frame": "data/reports/objective_rounds/objective_011_final_handoff/live_session/frame_46_map_tab3.png",
+      "weak_label": "phone_menu",
+      "reviewed_base_label": "assign",
+      "reviewed_primary_label": "assign",
+      "verdict": "weak_label_wrong",
+      "reason": "委托页（标题「委托」、「进行中的委托 4/4」）。",
+      "verification": "visual + tpl:real/assign/title_real=0.998 + ocr_scoped:['委托']"
+    },
+    {
+      "frame": "data/reports/objective_rounds/objective_011_final_handoff/live_session/frame_47_map_zoom.png",
+      "weak_label": "phone_menu",
+      "reviewed_base_label": "assign",
+      "reviewed_primary_label": "assign",
+      "verdict": "weak_label_wrong",
+      "reason": "委托页（标题「委托」、「进行中的委托 4/4」）。",
+      "verification": "visual + tpl:real/assign/title_real=0.997 + ocr_scoped:['委托']"
+    },
+    {
+      "frame": "data/reports/objective_rounds/objective_011_final_handoff/live_session/frame_12_world_initial.png",
+      "weak_label": "task_menu",
+      "reviewed_base_label": "unknown",
+      "reviewed_primary_label": "unknown",
+      "verdict": "wrong_window_capture",
+      "reason": "画面根本不是游戏：这是 Mavis Code 助手/IDE 窗口（OCR 词表：编程 / 工作区 / 扩展 / 已处理 / 已编辑2个文件 / 全面检查项目代码 / Qwen4-Max / 本机 / 站点）。属错窗采集，正确行为就是拒识；模型判 unknown 是对的，弱标签 task_menu 是错的。",
+      "verification": "visual + 该帧 OCR 词表（见评测明细 frames[].ocr）"
+    },
+    {
+      "frame": "data/reports/objective_rounds/objective_011_final_handoff/live_session/frame_34_after_elevated_f.png",
+      "weak_label": "login",
+      "reviewed_base_label": "unknown",
+      "reviewed_primary_label": "unknown",
+      "verdict": "weak_label_wrong",
+      "reason": "差分宇宙 / 乐园漫记模式选择页，含 11 个全语料唯一词（乐园漫记 / 差分宇宙 / 月下奇谭 / 拟合等级 / 可能性画廊 / 稳态数组 / 灵感回路 / 黑塔的商店 / 概率艺术馆 / 运行记录 / 攻略大全 / 开始游戏），与 12 帧真实登录语料 OCR 词表零交集。属域外场景，正确行为是拒识；模型判 unknown 是对的，弱标签 login 是错的。",
+      "verification": "visual + 与 data/real_frames/login_live_20261129 的 OCR 词表交集为空"
+    },
+    {
+      "frame": "data/reports/objective_rounds/objective_011_final_handoff/live_session/m2_01_confirm.png",
+      "weak_label": "mail",
+      "reviewed_base_label": "unknown",
+      "reviewed_primary_label": "confirm_dialog",
+      "verdict": "weak_label_unverifiable",
+      "reason": "画面上只有删除邮件的二次确认框（提示 / 确定要删除邮件吗？ / 取消 / 确认），背景是游戏自带的模糊效果，底层界面在本帧里不可知。可见内容就是确认框本身：叠加层口径记 confirm_dialog；底层口径只能记 unknown（弱标签 mail 是采集意图，不是本帧可验证的内容）。",
+      "verification": "visual + tpl:real/confirm_dialog/title_real=1.0 / btn_cancel_real=1.0 + ocr:['确认','提示','取消','确定要删除邮件吗？']"
+    }
+  ]
+}

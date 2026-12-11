@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "mode": "astralpilot_round_verify_brief",
+  "round": "round35",
+  "subject": "G38 已知判定与对外报告置信同口径 + G39 人工复核口径落地",
+  "repo_root": "D:/xiix",
+  "note": "请只用仓库当前工作树的**出货代码**重跑数字，不要引用本轮存档里的结论；每条给出你实际跑的命令与输出。",
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "真实帧 m2_01_confirm.png（删除邮件二次确认框）在当前出货代码下：底层界面 unknown、known=false、primary 仍是 confirm_dialog、理由含「置信不足」且数值 < 0.45。",
+      "how": "用 scripts/evaluate_real_samples.py 对单帧清单跑（清单可用 data/reports/round35/_probe_mini_m2.json），或直接读 data/reports/round35/_probe_m2_after.json 并用当前代码复核。",
+      "failure_if": "任一字段不符，或底层界面仍被判成已知界面（phone_menu/mail 且 known=true）"
+    },
+    {
+      "id": "C2",
+      "claim": "206 帧 OCR 路径用当前代码重跑：弱标签口径 199/206 不变，逐帧只有 1 帧判定变化，新增错误 0，且不存在 known=true 且 confidence<0.45 的帧。",
+      "how": "python scripts/evaluate_real_samples.py --manifest data/reports/round17/manifest_weak_186.json --out <你的临时文件>；再用 data/reports/round35/_probe_compare.py 对比 data/reports/round34/eval_weak_206_after_reject_nn_only.json。",
+      "failure_if": "弱标签口径掉到 198 以下，或新增错误 > 0，或仍存在 known=true 且置信<0.45 的帧"
+    },
+    {
+      "id": "C3",
+      "claim": "快路径 206 帧逐帧零变化，仍为 163/206。",
+      "how": "python scripts/measure_real_fast_path.py --manifest data/reports/round17/manifest_weak_186.json --out <临时> --skip-template-matrix --no-ocr，再与 data/reports/round34/_probe_weak_fast_path_r34.json 对比。",
+      "failure_if": "出现任何逐帧变化，或快路径掉分"
+    },
+    {
+      "id": "C4",
+      "claim": "双口径计分脚本可复跑：弱标签 199/206=0.966019，人工复核口径 206/206=1.000000。",
+      "how": "python scripts/score_reviewed_labels.py --eval <你的重跑结果> --out <临时>",
+      "failure_if": "脚本跑不通、数字与本轮存档不一致，或人工复核口径 < 1.0"
+    },
+    {
+      "id": "C5",
+      "claim": "人工复核真值的 7 条修正与画面一致（特别是：frame_12 是 IDE/助手窗口而非游戏、frame_34 是差分宇宙模式选择页而非登录、m2_01 背景被游戏模糊故底层不可知、4 帧是委托页）。",
+      "how": "自行打开 data/reports/objective_rounds/objective_011_final_handoff/live_session/ 下的对应 PNG 目视核对，并核对 data/reports/round35/reviewed_label_corrections.json 的理由。",
+      "failure_if": "任何一条与画面不符"
+    },
+    {
+      "id": "C6",
+      "claim": "合成四类任务链 4/4，且 G38 闸门对合成链**零行为影响**：chest 在闸门开(0.45)/关(0.0)下都是 287 步、奖励 251.52、都出现一次 GameStuckError 并自恢复。",
+      "how": "跑 data/reports/round35/_probe_run_task_dryruns.py（结果写到 round35 目录，勿改 round09 的继承文件）与 data/reports/round35/_probe_chest_ab.py。",
+      "failure_if": "任务链不是 4/4，或闸门开关导致步数/奖励不同"
+    },
+    {
+      "id": "C7",
+      "claim": "新增守卫测试用的是**真实数据**（真实帧 m2_01_confirm.png + 入库的 assets/screens/screens.yaml），不是自造夹具；且负对照证明强证据不会被误拒。",
+      "how": "读 tests/test_confidence_known_gate.py，并自行构造一个「自造图 + 无 required_anchors 的假 screens.yaml」看它能否复现该失效。",
+      "failure_if": "守卫用自造数据、或测试结构上测不到真实失效"
+    },
+    {
+      "id": "C8",
+      "claim": "评测集 manifest 的标签未被改动（本轮只加叠加层复核真值）。",
+      "how": "git diff -- data/reports/round17/manifest_weak_186.json 应当为空；data/reports/round35/reviewed_label_corrections.json 是新增文件。",
+      "failure_if": "manifest 出现改动"
+    },
+    {
+      "id": "C9",
+      "claim": "本轮未发送任何真实键鼠输入、未连游戏、未改安全门禁；改动方向是「弱证据更保守」。",
+      "how": "审查 git diff（只应有 astralpilot/cognition/state.py、core/config.py、runtime/bootstrap.py、gui/workers.py、gui/pages/tasks.py、tests/、scripts/ 与报告产物）；确认没有真实输入路径被放宽。",
+      "failure_if": "出现任何放宽授权门禁或发送真实输入的改动"
+    }
+  ],
+  "out_of_scope": [
+    "不要修改任何文件（只读复核）；临时产物请写到 D:/xiix/data/reports/round35/_verify_tmp/ 下。",
+    "不要推送 GitHub。",
+    "不要因为 Token Plan 额度中断就只报「已完成」——如实报告已跑/未跑的项。"
+  ]
+}

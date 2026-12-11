@@ -1,0 +1,447 @@
+{
+  "schema_version": 1,
+  "mode": "astralpilot_latency_ab",
+  "manifest": "data/reports/round13/manifest_clean_v2.json",
+  "policy": "产品真实策略（不强制 OCR）",
+  "gate_on": {
+    "samples": 16,
+    "p50": 25.1,
+    "p90": 28.28,
+    "max": 549.57,
+    "mean": 57.87,
+    "ocr_frames": 0
+  },
+  "gate_off": {
+    "samples": 16,
+    "p50": 24.77,
+    "p90": 28.04,
+    "max": 3367.97,
+    "mean": 233.44,
+    "ocr_frames": 1
+  },
+  "delta_p50_ms": 0.33,
+  "verdict": "本轮改动是纯判定分支（无 IO、无模型调用），差值应落在同机噪声范围内",
+  "changed_frames": [],
+  "frames_on": [
+    {
+      "name": "dr_popup_100.png",
+      "wall_ms": 549.569,
+      "screen_id": "daily_reward",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 520.1,
+        "template": 29.0,
+        "total": 549.14
+      }
+    },
+    {
+      "name": "dp_04_popup.png",
+      "wall_ms": 23.753,
+      "screen_id": "daily_reward",
+      "known": true,
+      "confidence": 0.9997,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 10.5,
+        "template": 12.42,
+        "total": 22.94
+      }
+    },
+    {
+      "name": "dv_03_daily_a.png",
+      "wall_ms": 26.498,
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 11.9,
+        "template": 13.93,
+        "total": 25.85
+      }
+    },
+    {
+      "name": "hs_03_base.png",
+      "wall_ms": 23.163,
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 9.88,
+        "template": 12.57,
+        "total": 22.46
+      }
+    },
+    {
+      "name": "hs_04_scroll1.png",
+      "wall_ms": 25.521,
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 9.83,
+        "template": 14.22,
+        "total": 24.07
+      }
+    },
+    {
+      "name": "frame_01_before_enter.png",
+      "wall_ms": 29.789,
+      "screen_id": "login",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 13.87,
+        "template": 15.24,
+        "total": 29.12
+      }
+    },
+    {
+      "name": "frame_02_after_enter.png",
+      "wall_ms": 24.765,
+      "screen_id": "login",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 12.11,
+        "template": 11.81,
+        "total": 23.94
+      }
+    },
+    {
+      "name": "frame_03_before_enter2.png",
+      "wall_ms": 25.433,
+      "screen_id": "login",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 12.13,
+        "template": 12.63,
+        "total": 24.78
+      }
+    },
+    {
+      "name": "frame_04_after_enter2.png",
+      "wall_ms": 23.9,
+      "screen_id": "login",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 11.61,
+        "template": 11.61,
+        "total": 23.23
+      }
+    },
+    {
+      "name": "frame_05_before_enter3.png",
+      "wall_ms": 23.35,
+      "screen_id": "login",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 10.85,
+        "template": 11.75,
+        "total": 22.61
+      }
+    },
+    {
+      "name": "frame_06_after_enter3.png",
+      "wall_ms": 25.982,
+      "screen_id": "login",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 10.74,
+        "template": 14.58,
+        "total": 25.33
+      }
+    },
+    {
+      "name": "frame_07_before_direct.png",
+      "wall_ms": 23.405,
+      "screen_id": "login",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 11.17,
+        "template": 11.47,
+        "total": 22.65
+      }
+    },
+    {
+      "name": "frame_08_after_direct.png",
+      "wall_ms": 24.627,
+      "screen_id": "login",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 10.33,
+        "template": 13.62,
+        "total": 23.96
+      }
+    },
+    {
+      "name": "frame_09_after_center_enter.png",
+      "wall_ms": 28.284,
+      "screen_id": "login",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 11.63,
+        "template": 15.72,
+        "total": 27.37
+      }
+    },
+    {
+      "name": "frame_10_before_bg.png",
+      "wall_ms": 21.78,
+      "screen_id": "login",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 9.46,
+        "template": 11.61,
+        "total": 21.09
+      }
+    },
+    {
+      "name": "frame_11_after_bg.png",
+      "wall_ms": 26.065,
+      "screen_id": "login",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 11.56,
+        "template": 13.8,
+        "total": 25.38
+      }
+    }
+  ],
+  "frames_off": [
+    {
+      "name": "dr_popup_100.png",
+      "wall_ms": 28.037,
+      "screen_id": "daily_reward",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 13.06,
+        "template": 14.45,
+        "total": 27.52
+      }
+    },
+    {
+      "name": "dp_04_popup.png",
+      "wall_ms": 25.158,
+      "screen_id": "daily_reward",
+      "known": true,
+      "confidence": 0.9997,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 10.71,
+        "template": 13.77,
+        "total": 24.49
+      }
+    },
+    {
+      "name": "dv_03_daily_a.png",
+      "wall_ms": 22.47,
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 9.54,
+        "template": 12.27,
+        "total": 21.82
+      }
+    },
+    {
+      "name": "hs_03_base.png",
+      "wall_ms": 22.245,
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 9.23,
+        "template": 12.31,
+        "total": 21.56
+      }
+    },
+    {
+      "name": "hs_04_scroll1.png",
+      "wall_ms": 22.134,
+      "screen_id": "daily_training",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 8.5,
+        "template": 12.67,
+        "total": 21.18
+      }
+    },
+    {
+      "name": "frame_01_before_enter.png",
+      "wall_ms": 25.564,
+      "screen_id": "login",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 12.96,
+        "template": 11.95,
+        "total": 24.93
+      }
+    },
+    {
+      "name": "frame_02_after_enter.png",
+      "wall_ms": 21.637,
+      "screen_id": "login",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 8.87,
+        "template": 12.11,
+        "total": 20.99
+      }
+    },
+    {
+      "name": "frame_03_before_enter2.png",
+      "wall_ms": 22.166,
+      "screen_id": "login",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 9.24,
+        "template": 12.22,
+        "total": 21.47
+      }
+    },
+    {
+      "name": "frame_04_after_enter2.png",
+      "wall_ms": 3367.972,
+      "screen_id": "login",
+      "known": true,
+      "confidence": 0.9097,
+      "ocr_ran": true,
+      "elapsed_ms": {
+        "nn": 13.66,
+        "template": 20.9,
+        "ocr": 3332.43,
+        "ocr_full": 1.0,
+        "total": 3367.01
+      }
+    },
+    {
+      "name": "frame_05_before_enter3.png",
+      "wall_ms": 24.508,
+      "screen_id": "login",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 10.64,
+        "template": 13.02,
+        "total": 23.67
+      }
+    },
+    {
+      "name": "frame_06_after_enter3.png",
+      "wall_ms": 25.501,
+      "screen_id": "login",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 11.16,
+        "template": 13.42,
+        "total": 24.59
+      }
+    },
+    {
+      "name": "frame_07_before_direct.png",
+      "wall_ms": 24.089,
+      "screen_id": "login",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 10.52,
+        "template": 12.73,
+        "total": 23.27
+      }
+    },
+    {
+      "name": "frame_08_after_direct.png",
+      "wall_ms": 25.673,
+      "screen_id": "login",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 11.11,
+        "template": 13.69,
+        "total": 24.81
+      }
+    },
+    {
+      "name": "frame_09_after_center_enter.png",
+      "wall_ms": 23.271,
+      "screen_id": "login",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 10.01,
+        "template": 12.31,
+        "total": 22.34
+      }
+    },
+    {
+      "name": "frame_10_before_bg.png",
+      "wall_ms": 29.651,
+      "screen_id": "login",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 12.11,
+        "template": 16.56,
+        "total": 28.69
+      }
+    },
+    {
+      "name": "frame_11_after_bg.png",
+      "wall_ms": 25.041,
+      "screen_id": "login",
+      "known": true,
+      "confidence": 1.0,
+      "ocr_ran": false,
+      "elapsed_ms": {
+        "nn": 12.43,
+        "template": 11.96,
+        "total": 24.41
+      }
+    }
+  ]
+}

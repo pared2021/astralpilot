@@ -1158,6 +1158,8 @@ class OfflinePerceptionWorker(QThread):
                 weights=dict(fusion.get("weights", {"template": 1.0, "ocr": 0.85, "nn": 1.15})),
                 nn_bonus_when_agree=float(fusion.get("nn_bonus_when_agree", 0.12)),
                 unknown_threshold=float(fusion.get("unknown_threshold", 0.45)),
+                min_known_confidence=float(fusion.get("min_known_confidence",
+                                                    fusion.get("unknown_threshold", 0.45))),
             ))
             estimate = estimator.estimate(perc)
             wall_ms = (time.perf_counter() - started) * 1000

@@ -1,0 +1,708 @@
+{
+  "rounds": [
+    {
+      "round_id": "objective_001_controlled_handoff",
+      "sequence": 1,
+      "artifacts": [
+        {
+          "path": "scripts/handoff.py",
+          "role": "code",
+          "registered_sha256": null,
+          "current_sha256": "8fd7fc145cca6c0bace5b02f95d645d908204d7f15b3cb34e1d6810d532b80b5",
+          "git_versions": 2,
+          "mentioning_rounds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            10,
+            11,
+            13,
+            17,
+            20,
+            21,
+            22,
+            25,
+            27,
+            29,
+            32,
+            40,
+            41,
+            42
+          ],
+          "latest_mention_round": 42,
+          "provable_same_round": false
+        },
+        {
+          "path": "scripts/audit_objective_completion.py",
+          "role": "code",
+          "registered_sha256": null,
+          "current_sha256": "775d09d7e90e413ecfe04fad3e6e7d561ee3e0c086bedcfa3d6db6d76cc715e0",
+          "git_versions": 2,
+          "mentioning_rounds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            9,
+            11,
+            12,
+            13,
+            21,
+            22,
+            23,
+            25,
+            26,
+            32,
+            36,
+            39
+          ],
+          "latest_mention_round": 39,
+          "provable_same_round": false
+        },
+        {
+          "path": "astralpilot/cli.py",
+          "role": "code",
+          "registered_sha256": null,
+          "current_sha256": "ef035a976bd122fd18614bf0901110794230b8d3a8a1d189e7f0d8218ae6b731",
+          "git_versions": 2,
+          "mentioning_rounds": [
+            1
+          ],
+          "latest_mention_round": 1,
+          "provable_same_round": false
+        },
+        {
+          "path": "astralpilot/capture/window.py",
+          "role": "code",
+          "registered_sha256": null,
+          "current_sha256": "baa790afc862266d8ecd239e88a8d65719dfbd43b53cd368a5730bbcb1bd8707",
+          "git_versions": 3,
+          "mentioning_rounds": [
+            1
+          ],
+          "latest_mention_round": 1,
+          "provable_same_round": false
+        },
+        {
+          "path": "astralpilot/memory/experience.py",
+          "role": "code",
+          "registered_sha256": null,
+          "current_sha256": "a000574536597625b9ac034d07ede200fbba7aea7279dac2b1fab016af16dc04",
+          "git_versions": 1,
+          "mentioning_rounds": [
+            1
+          ],
+          "latest_mention_round": 1,
+          "provable_same_round": true
+        },
+        {
+          "path": "tests/test_handoff.py",
+          "role": "test",
+          "registered_sha256": null,
+          "current_sha256": "62f9e4deb03ad6347c4a28c9be395b5ae98c4fa08abdda2effe3b366e5b16ba0",
+          "git_versions": 2,
+          "mentioning_rounds": [
+            1,
+            2,
+            4,
+            5,
+            7,
+            10,
+            11,
+            13,
+            17,
+            20,
+            27,
+            29,
+            32,
+            42
+          ],
+          "latest_mention_round": 42,
+          "provable_same_round": false
+        },
+        {
+          "path": "tests/test_cli_info.py",
+          "role": "test",
+          "registered_sha256": null,
+          "current_sha256": "3e383ba1d96058dbc2d425ddc5d83300e7cb5f501b997ab61042aecae2797e2d",
+          "git_versions": 1,
+          "mentioning_rounds": [
+            1
+          ],
+          "latest_mention_round": 1,
+          "provable_same_round": true
+        },
+        {
+          "path": "tests/test_window_matching.py",
+          "role": "test",
+          "registered_sha256": null,
+          "current_sha256": "c321659b807bc9da19dacf4ff4093a34c321231221ecc09f2f35172f512cb8d1",
+          "git_versions": 1,
+          "mentioning_rounds": [
+            1
+          ],
+          "latest_mention_round": 1,
+          "provable_same_round": true
+        },
+        {
+          "path": "tests/test_experience_readonly.py",
+          "role": "test",
+          "registered_sha256": null,
+          "current_sha256": "bee121ce16dc51b05ad1c498f08a933a0b2e0a883466728ad2f27fc510bf5dae",
+          "git_versions": 1,
+          "mentioning_rounds": [
+            1
+          ],
+          "latest_mention_round": 1,
+          "provable_same_round": true
+        },
+        {
+          "path": "tests/test_objective_completion_audit.py",
+          "role": "test",
+          "registered_sha256": null,
+          "current_sha256": "5d6f5e042fd9ee8f0ded21eb143ed194afb6f401c73253d8172f1d6d57804c6b",
+          "git_versions": 2,
+          "mentioning_rounds": [
+            1,
+            3,
+            4,
+            5,
+            9,
+            11,
+            12,
+            22,
+            25,
+            26,
+            32,
+            33,
+            39
+          ],
+          "latest_mention_round": 39,
+          "provable_same_round": false
+        },
+        {
+          "path": "data/reports/handoff/smoke_after_readonly_window_fix.log",
+          "role": "log",
+          "registered_sha256": "78245bae2d52ea71c56d38e98fe70efb8d732ed774b2ab5405a9cd8ff70eb80e",
+          "current_sha256": "78245bae2d52ea71c56d38e98fe70efb8d732ed774b2ab5405a9cd8ff70eb80e",
+          "git_versions": 1,
+          "mentioning_rounds": [
+            1
+          ],
+          "latest_mention_round": 1,
+          "provable_same_round": false
+        },
+        {
+          "path": "data/reports/handoff/independent_validation_final.md",
+          "role": "log",
+          "registered_sha256": "4538ee83763c067da9c07c83a44ccf173afed8e1444d82171b720fbeec5ac5ce",
+          "current_sha256": "4538ee83763c067da9c07c83a44ccf173afed8e1444d82171b720fbeec5ac5ce",
+          "git_versions": 1,
+          "mentioning_rounds": [
+            1
+          ],
+          "latest_mention_round": 1,
+          "provable_same_round": false
+        }
+      ]
+    },
+    {
+      "round_id": "objective_002_peer_evolution",
+      "sequence": 2,
+      "artifacts": [
+        {
+          "path": "scripts/research_peer_evolution.py",
+          "role": "code",
+          "registered_sha256": null,
+          "current_sha256": "62c3e26abfdf8287f5ae6bcc25a545a53d349373ef515a6f6af2da45227b389a",
+          "git_versions": 1,
+          "mentioning_rounds": [
+            2
+          ],
+          "latest_mention_round": 2,
+          "provable_same_round": true
+        },
+        {
+          "path": "scripts/validate_peer_scheduling.py",
+          "role": "code",
+          "registered_sha256": null,
+          "current_sha256": "679d1ef336b37601eca3ca40e36edc72397e11dbb08bdfa19a1bed02ac179a5c",
+          "git_versions": 1,
+          "mentioning_rounds": [
+            2
+          ],
+          "latest_mention_round": 2,
+          "provable_same_round": true
+        },
+        {
+          "path": "scripts/validate_peer_config_refresh.py",
+          "role": "code",
+          "registered_sha256": null,
+          "current_sha256": "99b9db41b680a8ef5d7dab728531af8ea51d2d5542e908fe8536765b0022b7a0",
+          "git_versions": 1,
+          "mentioning_rounds": [
+            2
+          ],
+          "latest_mention_round": 2,
+          "provable_same_round": true
+        },
+        {
+          "path": "docs/RESEARCH.md",
+          "role": "code",
+          "registered_sha256": null,
+          "current_sha256": "79d230410ae7593bd32f3f9cc4c3bb2f6f822c5aeedcad6b33d55f7d895d9934",
+          "git_versions": 1,
+          "mentioning_rounds": [
+            2
+          ],
+          "latest_mention_round": 2,
+          "provable_same_round": true
+        },
+        {
+          "path": "tests/test_research_peer_evolution.py",
+          "role": "test",
+          "registered_sha256": null,
+          "current_sha256": "663f4c4fb3517e38c78564e0f50a02460f1cc4bb57d680e58add02b9ecbb248c",
+          "git_versions": 1,
+          "mentioning_rounds": [
+            2
+          ],
+          "latest_mention_round": 2,
+          "provable_same_round": true
+        },
+        {
+          "path": "tests/test_peer_scheduling_validation.py",
+          "role": "test",
+          "registered_sha256": null,
+          "current_sha256": "97b1669557389224b819bec8a49699aeda5c47edf85b00344232e13ee73c301b",
+          "git_versions": 1,
+          "mentioning_rounds": [
+            2
+          ],
+          "latest_mention_round": 2,
+          "provable_same_round": true
+        },
+        {
+          "path": "tests/test_peer_config_refresh.py",
+          "role": "test",
+          "registered_sha256": null,
+          "current_sha256": "92c514e949c5032f936d05f92a56a1e25cbe1f35210ddea7f725436f135608a3",
+          "git_versions": 1,
+          "mentioning_rounds": [
+            2
+          ],
+          "latest_mention_round": 2,
+          "provable_same_round": true
+        },
+        {
+          "path": "tests/test_real_mode_tools.py",
+          "role": "test",
+          "registered_sha256": null,
+          "current_sha256": "55a9af7167c45ab2b182893d4953d421fa7c4434c2a8c05f2f518c09137270d7",
+          "git_versions": 1,
+          "mentioning_rounds": [
+            2
+          ],
+          "latest_mention_round": 2,
+          "provable_same_round": true
+        },
+        {
+          "path": "data/reports/handoff/focused_pytest.log",
+          "role": "log",
+          "registered_sha256": "3833adcbec29e6fc3ba05401d9ffa921159c26e2b47365a157b6aa9c189f0be2",
+          "current_sha256": "3833adcbec29e6fc3ba05401d9ffa921159c26e2b47365a157b6aa9c189f0be2",
+          "git_versions": 1,
+          "mentioning_rounds": [
+            2
+          ],
+          "latest_mention_round": 2,
+          "provable_same_round": false
+        },
+        {
+          "path": "data/reports/handoff/ruff.log",
+          "role": "log",
+          "registered_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+          "current_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+          "git_versions": 1,
+          "mentioning_rounds": [
+            2
+          ],
+          "latest_mention_round": 2,
+          "provable_same_round": false
+        },
+        {
+          "path": "data/reports/iteration203_peer_evolution/audit.log",
+          "role": "log",
+          "registered_sha256": "3269757ad003ece64ecaef04f9d462df84b5547db43bd72a8b85b58c867f8076",
+          "current_sha256": "3269757ad003ece64ecaef04f9d462df84b5547db43bd72a8b85b58c867f8076",
+          "git_versions": 0,
+          "mentioning_rounds": [
+            2
+          ],
+          "latest_mention_round": 2,
+          "provable_same_round": false
+        }
+      ]
+    },
+    {
+      "round_id": "objective_003_real_batch_preflight",
+      "sequence": 3,
+      "artifacts": [
+        {
+          "path": "scripts/preflight_user_screenshot_batch.py",
+          "role": "code",
+          "registered_sha256": null,
+          "current_sha256": "44e8504c77a9ea878ccbdf2ce29e1344333de8086c3f3b9e719856ae2ad86794",
+          "git_versions": 1,
+          "mentioning_rounds": [
+            3
+          ],
+          "latest_mention_round": 3,
+          "provable_same_round": true
+        },
+        {
+          "path": "scripts/import_user_screenshots.py",
+          "role": "code",
+          "registered_sha256": null,
+          "current_sha256": "49836befbac0074dcca1b43e15a715f8995e75ea5218589bcc79b04dd18623cf",
+          "git_versions": 1,
+          "mentioning_rounds": [
+            3
+          ],
+          "latest_mention_round": 3,
+          "provable_same_round": true
+        },
+        {
+          "path": "scripts/audit_objective_completion.py",
+          "role": "code",
+          "registered_sha256": null,
+          "current_sha256": "775d09d7e90e413ecfe04fad3e6e7d561ee3e0c086bedcfa3d6db6d76cc715e0",
+          "git_versions": 2,
+          "mentioning_rounds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            9,
+            11,
+            12,
+            13,
+            21,
+            22,
+            23,
+            25,
+            26,
+            32,
+            36,
+            39
+          ],
+          "latest_mention_round": 39,
+          "provable_same_round": false
+        },
+        {
+          "path": "assets/real_batch_manifest.example.json",
+          "role": "code",
+          "registered_sha256": null,
+          "current_sha256": "fcf6eb7d5cbec8ec80f33713a8370352a479a3bc249155614d8e55898f1194cf",
+          "git_versions": 1,
+          "mentioning_rounds": [
+            3
+          ],
+          "latest_mention_round": 3,
+          "provable_same_round": true
+        },
+        {
+          "path": "tests/test_preflight_user_screenshot_batch.py",
+          "role": "test",
+          "registered_sha256": null,
+          "current_sha256": "04f7b4dd1aec4548031c6d351b797a394cd9b2256fabbd2cc922f3515ea5135a",
+          "git_versions": 1,
+          "mentioning_rounds": [
+            3
+          ],
+          "latest_mention_round": 3,
+          "provable_same_round": true
+        },
+        {
+          "path": "tests/test_import_user_screenshots.py",
+          "role": "test",
+          "registered_sha256": null,
+          "current_sha256": "976e1bbb86c801755c57bea50ae6eb0d3405b44fdc9d43338a9d4518fd45647d",
+          "git_versions": 1,
+          "mentioning_rounds": [
+            3
+          ],
+          "latest_mention_round": 3,
+          "provable_same_round": true
+        },
+        {
+          "path": "tests/test_build_user_screenshot_dataset.py",
+          "role": "test",
+          "registered_sha256": null,
+          "current_sha256": "02170a18569ffa15d70cd23b46fade488d236cf78a7447ea550df5b57805f9fb",
+          "git_versions": 1,
+          "mentioning_rounds": [
+            3
+          ],
+          "latest_mention_round": 3,
+          "provable_same_round": true
+        },
+        {
+          "path": "tests/test_evaluate_user_screenshot_imports.py",
+          "role": "test",
+          "registered_sha256": null,
+          "current_sha256": "a66c55a6c41fe913e4a7e7312ae346f7f6a8454bbc5e19ab2611297c7402f119",
+          "git_versions": 1,
+          "mentioning_rounds": [
+            3,
+            5
+          ],
+          "latest_mention_round": 5,
+          "provable_same_round": false
+        },
+        {
+          "path": "tests/test_preflight_user_screenshot_training.py",
+          "role": "test",
+          "registered_sha256": null,
+          "current_sha256": "98956a6cdd6b5294fe3f3c336fa4b97ca001c7f6d31f0320f26fbc174c69b518",
+          "git_versions": 1,
+          "mentioning_rounds": [
+            3
+          ],
+          "latest_mention_round": 3,
+          "provable_same_round": true
+        },
+        {
+          "path": "tests/test_objective_completion_audit.py",
+          "role": "test",
+          "registered_sha256": null,
+          "current_sha256": "5d6f5e042fd9ee8f0ded21eb143ed194afb6f401c73253d8172f1d6d57804c6b",
+          "git_versions": 2,
+          "mentioning_rounds": [
+            1,
+            3,
+            4,
+            5,
+            9,
+            11,
+            12,
+            22,
+            25,
+            26,
+            32,
+            33,
+            39
+          ],
+          "latest_mention_round": 39,
+          "provable_same_round": false
+        },
+        {
+          "path": "data/reports/handoff/preflight_pytest.log",
+          "role": "log",
+          "registered_sha256": "90c0ebf067686c6a4cabbd16666698d081853df443396b9b1c2035358f0d19c1",
+          "current_sha256": "90c0ebf067686c6a4cabbd16666698d081853df443396b9b1c2035358f0d19c1",
+          "git_versions": 1,
+          "mentioning_rounds": [
+            3
+          ],
+          "latest_mention_round": 3,
+          "provable_same_round": false
+        },
+        {
+          "path": "data/reports/handoff/preflight_integration_pytest.log",
+          "role": "log",
+          "registered_sha256": "5959160afe531f9eb6772b445b93d8679b922e82b68576222b2b48b7d66a8ce6",
+          "current_sha256": "5959160afe531f9eb6772b445b93d8679b922e82b68576222b2b48b7d66a8ce6",
+          "git_versions": 1,
+          "mentioning_rounds": [],
+          "latest_mention_round": null,
+          "provable_same_round": false
+        },
+        {
+          "path": "data/reports/handoff/preflight_ruff.log",
+          "role": "log",
+          "registered_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+          "current_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+          "git_versions": 1,
+          "mentioning_rounds": [],
+          "latest_mention_round": null,
+          "provable_same_round": false
+        }
+      ]
+    },
+    {
+      "round_id": "objective_004_round_evidence_ledger",
+      "sequence": 4,
+      "artifacts": [
+        {
+          "path": "scripts/audit_objective_rounds.py",
+          "role": "code",
+          "registered_sha256": null,
+          "current_sha256": "da8eac96c07872643fd9d73a049b8611c9bbce82b6082b4aace0e31cfb713a31",
+          "git_versions": 4,
+          "mentioning_rounds": [
+            4,
+            5,
+            6,
+            8,
+            41
+          ],
+          "latest_mention_round": 41,
+          "provable_same_round": false
+        },
+        {
+          "path": "scripts/audit_objective_completion.py",
+          "role": "code",
+          "registered_sha256": null,
+          "current_sha256": "775d09d7e90e413ecfe04fad3e6e7d561ee3e0c086bedcfa3d6db6d76cc715e0",
+          "git_versions": 2,
+          "mentioning_rounds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            9,
+            11,
+            12,
+            13,
+            21,
+            22,
+            23,
+            25,
+            26,
+            32,
+            36,
+            39
+          ],
+          "latest_mention_round": 39,
+          "provable_same_round": false
+        },
+        {
+          "path": "scripts/handoff.py",
+          "role": "code",
+          "registered_sha256": null,
+          "current_sha256": "8fd7fc145cca6c0bace5b02f95d645d908204d7f15b3cb34e1d6810d532b80b5",
+          "git_versions": 2,
+          "mentioning_rounds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            10,
+            11,
+            13,
+            17,
+            20,
+            21,
+            22,
+            25,
+            27,
+            29,
+            32,
+            40,
+            41,
+            42
+          ],
+          "latest_mention_round": 42,
+          "provable_same_round": false
+        },
+        {
+          "path": "tests/test_audit_objective_rounds.py",
+          "role": "test",
+          "registered_sha256": null,
+          "current_sha256": "4131a9d148268fd164b72fad394d1fa277a7687c248fc0c12dd02a982ebebd4d",
+          "git_versions": 5,
+          "mentioning_rounds": [
+            4,
+            8,
+            37,
+            38
+          ],
+          "latest_mention_round": 38,
+          "provable_same_round": false
+        },
+        {
+          "path": "tests/test_objective_completion_audit.py",
+          "role": "test",
+          "registered_sha256": null,
+          "current_sha256": "5d6f5e042fd9ee8f0ded21eb143ed194afb6f401c73253d8172f1d6d57804c6b",
+          "git_versions": 2,
+          "mentioning_rounds": [
+            1,
+            3,
+            4,
+            5,
+            9,
+            11,
+            12,
+            22,
+            25,
+            26,
+            32,
+            33,
+            39
+          ],
+          "latest_mention_round": 39,
+          "provable_same_round": false
+        },
+        {
+          "path": "tests/test_handoff.py",
+          "role": "test",
+          "registered_sha256": null,
+          "current_sha256": "62f9e4deb03ad6347c4a28c9be395b5ae98c4fa08abdda2effe3b366e5b16ba0",
+          "git_versions": 2,
+          "mentioning_rounds": [
+            1,
+            2,
+            4,
+            5,
+            7,
+            10,
+            11,
+            13,
+            17,
+            20,
+            27,
+            29,
+            32,
+            42
+          ],
+          "latest_mention_round": 42,
+          "provable_same_round": false
+        },
+        {
+          "path": "data/reports/handoff/independent_validation_round_ledger.md",
+          "role": "log",
+          "registered_sha256": "4aee21ef8ce553b87501b4d133c95f63ab1efc17162279a04a9088e4ed522709",
+          "current_sha256": "4aee21ef8ce553b87501b4d133c95f63ab1efc17162279a04a9088e4ed522709",
+          "git_versions": 1,
+          "mentioning_rounds": [
+            4
+          ],
+          "latest_mention_round": 4,
+          "provable_same_round": false
+        },
+        {
+          "path": "data/reports/handoff/round_ledger_ruff.log",
+          "role": "log",
+          "registered_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+          "current_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+          "git_versions": 1,
+          "mentioning_rounds": [
+            4
+          ],
+          "latest_mention_round": 4,
+          "provable_same_round": false
+        }
+      ]
+    }
+  ]
+}

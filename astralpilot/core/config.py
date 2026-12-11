@@ -95,6 +95,8 @@ DEFAULTS: dict[str, Any] = {
             "weights": {"template": 1.0, "ocr": 0.85, "nn": 1.15},
             "nn_bonus_when_agree": 0.12,
             "unknown_threshold": 0.45,
+            # 宣称“已知”的最低最终置信度（与对外报告的 confidence 同口径，round35 G38）
+            "min_known_confidence": 0.45,
             # 排斥锚点的否决门槛：弱误命中（<0.9）不足以推翻本界面的强锚点证据
             "exclude_min_score": 0.90,
         },

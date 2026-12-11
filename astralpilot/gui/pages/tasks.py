@@ -546,7 +546,13 @@ class TasksPage(PageBase):
         if str(result.get("image_path", "")) != str(self.preflight_report.get("path", "")):
             self._reset_diagnostic_gate("识别检查：结果与当前画面不匹配")
             return
-        threshold = float(self.ctx.cfg.get("perception.fusion.unknown_threshold", 0.45))
+        # 识别检查必须与融合层同口径（round35 G38）：融合层现在要求
+        # 「最终置信 >= min_known_confidence」才宣称已知，这里读同一个键，
+        # 避免 GUI 与融合层各判各的（原来这里读 unknown_threshold，融合层不读它）。
+        threshold = float(self.ctx.cfg.get(
+            "perception.fusion.min_known_confidence",
+            self.ctx.cfg.get("perception.fusion.unknown_threshold", 0.45),
+        ))
         confidence = float(result.get("confidence", 0.0))
         known = bool(result.get("known", False))
         primary = str(result.get("primary", "unknown"))

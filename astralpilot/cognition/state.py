@@ -34,6 +34,15 @@ class FusionConfig:
     weights: dict[str, float] = field(default_factory=lambda: {"template": 1.0, "ocr": 0.85, "nn": 1.15})
     nn_bonus_when_agree: float = 0.12
     unknown_threshold: float = 0.45
+    #: 宣称“已知”所需的最低**最终置信度**（与对外报告的 confidence 同口径）。
+    #: 根因（round35 实测）：原来的拒识闸门只作用在**原始加权总分** best.total 上，
+    #: 而报告出去的 confidence 是扣掉区分度（margin）之后的值 —— 两个候选打平时
+    #: margin=0、conf 塌到 0.72*total，于是出现「known=true 但置信 0.34 < unknown_threshold 0.45」
+    #: 的自相矛盾判定（真实帧 m2_01_confirm.png：删除邮件二次确认框，背景被游戏模糊，
+    #: phone_menu 与 mail 打平 -> known=true、confidence=0.3356）。
+    #: GUI 的识别检查闸门（gui/pages/tasks.py）本来就要求 confidence >= 阈值，
+    #: 融合层却没有 -> 两层口径不一致。默认与 unknown_threshold 同值。
+    min_known_confidence: float = 0.45
     #: 单个锚点命中给该界面加的分 = score * anchor_weight
     anchor_score_cap: float = 1.0
     #: OCR 关键词命中的基础分
@@ -461,6 +470,23 @@ class StateEstimator:
             gap = best.total - main_pool[1].total
             margin = min(1.0, max(0.0, gap) / max(best.total, 1e-6))
             conf = min(1.0, round(0.72 * conf + 0.28 * margin, 4))
+        # --- 已知判定必须与对外报告的置信同口径（round35 G38）---
+        # 上面情况 3 的闸门量的是**原始加权总分** best.total，而这里报告出去的是
+        # **最终置信** conf（扣掉区分度之后）。两个候选打平时 margin=0，conf 塌到
+        # 0.72*total，于是出现「过了总分闸门、但置信低于阈值」的矛盾判定：
+        # known=true 而 confidence < unknown_threshold（实测 0.3356 < 0.45）。
+        # 融合层的 known 会让引擎把这张弱猜测当已知界面继续规划动作，所以这里补一道
+        # 与报告置信同口径的闸门：最终置信不过线就不宣称已知（强证据除外）。
+        if known and conf < self.cfg.min_known_confidence and not strong:
+            message = (f"置信不足({conf:.3f}<{self.cfg.min_known_confidence}):"
+                       "候选打平/证据弱，不判已知界面")
+            # estimate() 收尾会用 best.evidence 覆盖 est.reason，所以说明必须
+            # 写进 evidence；插到最前面，保证不会被 [:6] 截掉。
+            best.evidence.insert(0, message)
+            return ScreenEstimate(
+                UNKNOWN, round(min(1.0, max(0.0, conf)), 4), known=False,
+                candidates=candidates, labels=labels, reason=message,
+            )
         return ScreenEstimate(best.screen_id, conf, known=known, candidates=candidates,
                               labels=labels, reason="; ".join(best.evidence[:6]))
 

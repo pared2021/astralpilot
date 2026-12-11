@@ -146,6 +146,8 @@ def build_engine(
         weights=dict(f.get("weights", {"template": 1.0, "ocr": 0.85, "nn": 1.15})),
         nn_bonus_when_agree=float(f.get("nn_bonus_when_agree", 0.12)),
         unknown_threshold=float(f.get("unknown_threshold", 0.45)),
+        min_known_confidence=float(f.get("min_known_confidence",
+                                        f.get("unknown_threshold", 0.45))),
     ))
     nav = build_navigator(cfg)
     lp = cfg.section("learning.policy")

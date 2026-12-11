@@ -1,0 +1,25 @@
+{
+  "task": "chest",
+  "runs": [
+    {
+      "min_known_confidence": 0.45,
+      "verdict": "通过",
+      "verdict_ok": true,
+      "message": "完成 3/3 个子目标",
+      "unmet": [],
+      "wall_seconds": null,
+      "steps": null,
+      "error": null
+    },
+    {
+      "min_known_confidence": 0.0,
+      "verdict": "通过",
+      "verdict_ok": true,
+      "message": "完成 3/3 个子目标",
+      "unmet": [],
+      "wall_seconds": null,
+      "steps": null,
+      "error": null
+    }
+  ]
+}
