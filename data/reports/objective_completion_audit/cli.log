@@ -1,0 +1,23 @@
+{
+  "status": "not_complete",
+  "summary": {
+    "checks_total": 18,
+    "passed": 10,
+    "partial": 0,
+    "failed": 7,
+    "blocked": 1,
+    "unverified": 0
+  },
+  "blocking_items": [
+    "runnable_round_delivery",
+    "measured_error_closure",
+    "six_section_reports",
+    "path_elimination",
+    "real_independent_corpus",
+    "real_model_evaluation",
+    "real_task_closure",
+    "github_sync"
+  ],
+  "report_path": "D:\\xiix\\data\\reports\\objective_completion_audit\\report.json",
+  "wall_ms": 346078.149
+}
