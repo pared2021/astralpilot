@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "mode": "ledger_evidence_binding_check",
+  "root": "D:\\xiix",
+  "ledger": "data/reports/objective_rounds.jsonl",
+  "rounds_scanned": 42,
+  "live_source_drift": [],
+  "unrecoverable_downgraded": [
+    {
+      "round_id": "objective_034_independent_reverify",
+      "path": "data/reports/handoff/round_summary_independent_reverify.md",
+      "registered_sha256": "f90cc4418a26dfeb0c1c8115290588bc175120377ea931c43101629a75f325e1"
+    },
+    {
+      "round_id": "objective_034_independent_reverify",
+      "path": "data/reports/objective_rounds/objective_034_independent_reverify/regression_gate_blocked.md",
+      "registered_sha256": "b639536f9e9a864b3ed3da48354dd3029f4cadbaa5e488747ec43a20efaad5d3"
+    }
+  ],
+  "violations": [],
+  "checks": [
+    {
+      "id": "ledger_present",
+      "passed": true,
+      "detail": "账本存在: data/reports/objective_rounds.jsonl"
+    },
+    {
+      "id": "no_live_source_binding_drift",
+      "passed": true,
+      "detail": "存在指向可变活文件且哈希失配的工件绑定: 0 条"
+    },
+    {
+      "id": "all_drift_justified",
+      "passed": true,
+      "detail": "存在无正当理由的哈希失配: 0 条"
+    }
+  ],
+  "passed": true
+}

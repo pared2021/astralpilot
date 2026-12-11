@@ -1,0 +1,63 @@
+{
+ "schema_version": 1,
+ "mode": "weakly_labeled_real_frames",
+ "policy": {
+  "label_source": "OCR 文本命中界面图关键词（>=2 命中且唯一胜出）",
+  "label_nature": "derived（弱监督），非人工标注",
+  "manual_spot_check": "guide_page / dialog 各 1 张已目视复核正确",
+  "caveat": "与已裁模板同属一个采集会话 → 不算跨会话泛化证据"
+ },
+ "counts": {
+  "total": 281,
+  "labeled": 206
+ },
+ "by_label": {
+  "esc_menu": 15,
+  "map": 22,
+  "travel_stories": 30,
+  "daily_training": 35,
+  "phone_menu": 51,
+  "task_menu": 12,
+  "dialog": 26,
+  "login": 1,
+  "mail": 14
+ },
+ "frames": [
+  {
+   "label": "login",
+   "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_34_after_elevated_f.png",
+   "sha256": "532df86e34c27a6be2e8f47c325383ea08254e2b645e3cf607d6d3c33a4eadd1",
+   "source_kind": "window_capture",
+   "width": 1920,
+   "height": 1080,
+   "weak_label": true,
+   "label_evidence": {
+    "keyword_hits": 3,
+    "matched_keywords": [
+     "开始游戏",
+     "开始游戏",
+     "开始游戏"
+    ]
+   }
+  }
+ ],
+ "items": [
+  {
+   "label": "login",
+   "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_34_after_elevated_f.png",
+   "sha256": "532df86e34c27a6be2e8f47c325383ea08254e2b645e3cf607d6d3c33a4eadd1",
+   "source_kind": "window_capture",
+   "width": 1920,
+   "height": 1080,
+   "weak_label": true,
+   "label_evidence": {
+    "keyword_hits": 3,
+    "matched_keywords": [
+     "开始游戏",
+     "开始游戏",
+     "开始游戏"
+    ]
+   }
+  }
+ ]
+}

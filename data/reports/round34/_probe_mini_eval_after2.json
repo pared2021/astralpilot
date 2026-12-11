@@ -1,0 +1,699 @@
+{
+  "schema_version": 1,
+  "mode": "offline_real_sample_evaluation",
+  "manifests": [
+    "D:\\xiix\\data\\reports\\round34\\_probe_mini_manifest.json"
+  ],
+  "assets_root": "D:\\xiix\\assets\\templates",
+  "nn_device": "auto",
+  "samples_loaded": 1,
+  "excluded": [],
+  "conflicts": [],
+  "frames": [
+    {
+      "label": "login",
+      "path": "D:\\xiix\\data\\reports\\objective_rounds\\objective_011_final_handoff\\live_session\\frame_34_after_elevated_f.png",
+      "sha256": "532df86e34c27a6be2e8f47c325383ea08254e2b645e3cf607d6d3c33a4eadd1",
+      "source_kind": "window_capture",
+      "source_path": "",
+      "manifest": "D:\\xiix\\data\\reports\\round34\\_probe_mini_manifest.json",
+      "manifest_index": 0,
+      "width": 1920,
+      "height": 1080,
+      "seq": 1,
+      "actual_width": 1920,
+      "actual_height": 1080,
+      "screen_id": "unknown",
+      "primary": "unknown",
+      "known": false,
+      "confidence": 0.0,
+      "reason": "nn:0.852; 零外部证据(无模板/OCR命中):NN独断不采信->拒识",
+      "sources": {
+        "template": 0.0,
+        "ocr": 0.0,
+        "ocr_semantic": false,
+        "nn": 0.8522,
+        "agree": 0.0,
+        "overlays": []
+      },
+      "candidates": [
+        [
+          "world",
+          0.98
+        ],
+        [
+          "main_menu",
+          0.5586
+        ],
+        [
+          "interact_prompt",
+          0.2898
+        ],
+        [
+          "daily_training",
+          0.0
+        ],
+        [
+          "light_cone_detail",
+          0.0
+        ]
+      ],
+      "templates": [],
+      "ocr": [
+        {
+          "text": "更新内容",
+          "score": 0.99962,
+          "rect": [
+            1698,
+            52,
+            90,
+            27
+          ]
+        },
+        {
+          "text": "开始游戏",
+          "score": 0.99961,
+          "rect": [
+            1522,
+            945,
+            132,
+            38
+          ]
+        },
+        {
+          "text": "可能性画廊",
+          "score": 0.99956,
+          "rect": [
+            1452,
+            628,
+            129,
+            30
+          ]
+        },
+        {
+          "text": "稳态数组",
+          "score": 0.99931,
+          "rect": [
+            1767,
+            628,
+            105,
+            31
+          ]
+        },
+        {
+          "text": "灵感回路",
+          "score": 0.99925,
+          "rect": [
+            143,
+            363,
+            98,
+            27
+          ]
+        },
+        {
+          "text": "黑塔的商店",
+          "score": 0.9991,
+          "rect": [
+            130,
+            291,
+            124,
+            33
+          ]
+        },
+        {
+          "text": "50级",
+          "score": 0.99904,
+          "rect": [
+            1593,
+            566,
+            55,
+            29
+          ]
+        },
+        {
+          "text": "运行记录",
+          "score": 0.99898,
+          "rect": [
+            142,
+            501,
+            101,
+            31
+          ]
+        },
+        {
+          "text": "本期剩余时间：3小时38分钟",
+          "score": 0.99895,
+          "rect": [
+            67,
+            927,
+            272,
+            26
+          ]
+        },
+        {
+          "text": "月下奇谭",
+          "score": 0.99867,
+          "rect": [
+            1602,
+            336,
+            102,
+            27
+          ]
+        },
+        {
+          "text": "差分宇宙",
+          "score": 0.99849,
+          "rect": [
+            80,
+            63,
+            115,
+            30
+          ]
+        },
+        {
+          "text": "拟合等级",
+          "score": 0.99796,
+          "rect": [
+            1757,
+            469,
+            107,
+            33
+          ]
+        },
+        {
+          "text": "攻略大全",
+          "score": 0.9961,
+          "rect": [
+            143,
+            572,
+            99,
+            28
+          ]
+        },
+        {
+          "text": "乐园漫记",
+          "score": 0.99606,
+          "rect": [
+            79,
+            84,
+            253,
+            75
+          ]
+        },
+        {
+          "text": "概率艺术馆",
+          "score": 0.99528,
+          "rect": [
+            130,
+            432,
+            124,
+            30
+          ]
+        },
+        {
+          "text": "UID:174052567",
+          "score": 0.9943,
+          "rect": [
+            36,
+            1041,
+            125,
+            23
+          ]
+        },
+        {
+          "text": "14/14",
+          "score": 0.99394,
+          "rect": [
+            1752,
+            408,
+            99,
+            31
+          ]
+        },
+        {
+          "text": "0/18000",
+          "score": 0.9932,
+          "rect": [
+            292,
+            980,
+            105,
+            46
+          ]
+        },
+        {
+          "text": "6/44",
+          "score": 0.9895,
+          "rect": [
+            1753,
+            671,
+            121,
+            38
+          ]
+        },
+        {
+          "text": "下次扩充时间0107天5小时",
+          "score": 0.95623,
+          "rect": [
+            89,
+            156,
+            270,
+            26
+          ]
+        },
+        {
+          "text": "*47",
+          "score": 0.92165,
+          "rect": [
+            1746,
+            493,
+            118,
+            68
+          ]
+        },
+        {
+          "text": "*24/24",
+          "score": 0.8886,
+          "rect": [
+            1555,
+            374,
+            151,
+            41
+          ]
+        },
+        {
+          "text": "x1",
+          "score": 0.85025,
+          "rect": [
+            1826,
+            574,
+            24,
+            18
+          ]
+        },
+        {
+          "text": "58%",
+          "score": 0.79109,
+          "rect": [
+            1468,
+            670,
+            114,
+            39
+          ]
+        }
+      ],
+      "nn": {
+        "labels": {
+          "world": 0.85218,
+          "main_menu": 0.48571,
+          "interact_prompt": 0.25201,
+          "battle": 0.19781,
+          "network_error": 0.17547,
+          "popup": 0.16603
+        },
+        "known": true,
+        "ood_score": 0.2679,
+        "model_version": "onnx:uinet.onnx:bfe4437854fb93302a8615367d421861a1bdce1415dca6024db4304c9cdf8901:labels=66ad47ee486975e232ffef1ab4a6ececeebdb72627f0dd8645158959f95db15b"
+      },
+      "model": {
+        "ready": true,
+        "backend": "onnx",
+        "device": "cuda",
+        "model_version": "onnx:uinet.onnx:bfe4437854fb93302a8615367d421861a1bdce1415dca6024db4304c9cdf8901:labels=66ad47ee486975e232ffef1ab4a6ececeebdb72627f0dd8645158959f95db15b",
+        "artifact": "D:\\xiix\\assets\\models\\uinet.onnx",
+        "artifact_sha256": "bfe4437854fb93302a8615367d421861a1bdce1415dca6024db4304c9cdf8901",
+        "labels_source": "torch_checkpoint",
+        "labels_artifact": "D:\\xiix\\assets\\models\\uinet.pt",
+        "labels_artifact_sha256": "66ad47ee486975e232ffef1ab4a6ececeebdb72627f0dd8645158959f95db15b",
+        "checkpoint_aligned": true,
+        "embedding_dim": 128,
+        "embedding_head_sha256": "d9526760cb947d5906b06a78feb5df9a973852d41732c8d0e1d9937eaaeab601",
+        "source_checkpoint_sha256": "66ad47ee486975e232ffef1ab4a6ececeebdb72627f0dd8645158959f95db15b",
+        "ood_artifact": "D:\\xiix\\assets\\models\\uinet_ood.npz",
+        "ood_sha256": "3003bf73c6229553515046e15ffcc8f5a26d395eb716f5aa9585a34ed1b2836d",
+        "num_labels": 21,
+        "labels": [
+          "assign",
+          "battle",
+          "battle_victory",
+          "chest_reward",
+          "cutscene",
+          "daily_reward",
+          "daily_training",
+          "dialog",
+          "esc_menu",
+          "interact_prompt",
+          "mail",
+          "main_menu",
+          "map",
+          "network_error",
+          "phone_menu",
+          "popup",
+          "reward_popup",
+          "sign_in",
+          "stamina_farm",
+          "unknown",
+          "world"
+        ],
+        "input": "448x256",
+        "ood": true,
+        "ood_error": "",
+        "ood_threshold": 0.7200000286102295,
+        "ood_bank": 1657,
+        "temperature": 0.5,
+        "params": {
+          "num_labels": 21,
+          "embed_dim": 128,
+          "base_channels": 32,
+          "input_h": 256,
+          "input_w": 448,
+          "dropout": 0.25,
+          "labels": [
+            "assign",
+            "battle",
+            "battle_victory",
+            "chest_reward",
+            "cutscene",
+            "daily_reward",
+            "daily_training",
+            "dialog",
+            "esc_menu",
+            "interact_prompt",
+            "mail",
+            "main_menu",
+            "map",
+            "network_error",
+            "phone_menu",
+            "popup",
+            "reward_popup",
+            "sign_in",
+            "stamina_farm",
+            "unknown",
+            "world"
+          ]
+        },
+        "avg_ms": 625.11,
+        "stats": {
+          "calls": 1,
+          "total_ms": 625.110000022687,
+          "last_ms": 625.110000022687,
+          "unknown": 0,
+          "errors": 0
+        }
+      },
+      "elapsed_ms": {
+        "nn": 625.26,
+        "template": 39.84,
+        "ocr": 3033.3,
+        "ocr_full": 1.0,
+        "total": 3698.41
+      },
+      "wall_ms": 3699.16,
+      "engine": {
+        "frames": 1,
+        "avg_total_ms": 3698.41,
+        "avg_template_ms": 39.84,
+        "avg_ocr_ms": 3033.3,
+        "avg_nn_ms": 625.26,
+        "ocr_runs": 1,
+        "ocr_full_runs": 1,
+        "ocr_rate": 1.0,
+        "avg_template_candidates": 36.0,
+        "avg_hits": 0.0,
+        "nn_ready": true,
+        "nn_avg_ms": 625.11,
+        "matcher_avg_ms": 39.81
+      },
+      "error": null
+    }
+  ],
+  "summary": {
+    "samples": 1,
+    "screen_match": 0,
+    "screen_match_rate": 0.0,
+    "known_match": 0,
+    "known_match_rate": 0.0,
+    "mean_confidence": 0.0,
+    "mean_wall_ms": 3699.16,
+    "predictions": {
+      "unknown": 1
+    },
+    "labels": {
+      "login": {
+        "samples": 1,
+        "screen_match": 0,
+        "screen_match_rate": 0.0,
+        "known_match": 0,
+        "known_match_rate": 0.0,
+        "mean_confidence": 0.0,
+        "mean_wall_ms": 3699.16,
+        "predictions": {
+          "unknown": 1
+        }
+      }
+    },
+    "limitation": "Rates describe only the supplied real frames; small per-label counts do not establish generalization."
+  },
+  "nn_summary": {
+    "model_labels": [
+      "assign",
+      "battle",
+      "battle_victory",
+      "chest_reward",
+      "cutscene",
+      "daily_reward",
+      "daily_training",
+      "dialog",
+      "esc_menu",
+      "interact_prompt",
+      "mail",
+      "main_menu",
+      "map",
+      "network_error",
+      "phone_menu",
+      "popup",
+      "reward_popup",
+      "sign_in",
+      "stamina_farm",
+      "unknown",
+      "world"
+    ],
+    "model_labels_source": "model_metadata",
+    "metrics_available": true,
+    "samples": 1,
+    "valid_prediction_samples": 1,
+    "invalid_prediction_samples": 0,
+    "metadata_unavailable_samples": 0,
+    "supported_samples": 0,
+    "unsupported_samples": 1,
+    "supported_top1_correct": 0,
+    "supported_top1_accuracy": null,
+    "supported_known_match": 0,
+    "supported_known_match_rate": null,
+    "per_class": {
+      "assign": {
+        "samples": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null
+      },
+      "battle": {
+        "samples": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null
+      },
+      "battle_victory": {
+        "samples": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null
+      },
+      "chest_reward": {
+        "samples": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null
+      },
+      "cutscene": {
+        "samples": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null
+      },
+      "daily_reward": {
+        "samples": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null
+      },
+      "daily_training": {
+        "samples": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null
+      },
+      "dialog": {
+        "samples": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null
+      },
+      "esc_menu": {
+        "samples": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null
+      },
+      "interact_prompt": {
+        "samples": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null
+      },
+      "mail": {
+        "samples": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null
+      },
+      "main_menu": {
+        "samples": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null
+      },
+      "map": {
+        "samples": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null
+      },
+      "network_error": {
+        "samples": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null
+      },
+      "phone_menu": {
+        "samples": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null
+      },
+      "popup": {
+        "samples": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null
+      },
+      "reward_popup": {
+        "samples": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null
+      },
+      "sign_in": {
+        "samples": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null
+      },
+      "stamina_farm": {
+        "samples": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null
+      },
+      "unknown": {
+        "samples": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null
+      },
+      "world": {
+        "samples": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null
+      }
+    },
+    "confusion_matrix": {},
+    "calibration": {
+      "method": "top_label_brier_and_10_bin_ece_on_valid_supported_samples",
+      "top_label_brier": null,
+      "ece": null,
+      "bins": {}
+    },
+    "ood": {
+      "supported_known_accept_rate": null,
+      "supported_rejected": 0,
+      "open_set_rejection_rate": 0.0,
+      "open_set_false_accepts": 1
+    },
+    "frames": [
+      {
+        "label": "login",
+        "predicted": "world",
+        "confidence": 0.85218,
+        "known": true,
+        "ood_score": 0.2679,
+        "supported": false,
+        "top1_correct": false,
+        "prediction_error": null
+      }
+    ],
+    "limitation": "NN metrics use only supplied real frames and valid top-k output probabilities; unsupported true labels are excluded from classification metrics and reported as open-set. Invalid predictions are excluded from all rate denominators. Missing or inconsistent model metadata makes support-set metrics unavailable. Small per-label counts do not establish generalization."
+  },
+  "error_count": 0,
+  "min_known_rate": null,
+  "gate_passed": null,
+  "input_controller_created": false,
+  "keyboard_mouse_input_sent": false,
+  "game_window_connected": false,
+  "model_trained": false,
+  "coverage_counted": false,
+  "dataset_imported": false,
+  "corpus_created": false
+}

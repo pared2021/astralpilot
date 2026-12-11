@@ -29,7 +29,12 @@ HEADINGS = (
     "【本轮最终结果】",
 )
 ARTIFACT_ROLES = {"code", "test", "log"}
-HASH_POLICIES = {"required", "legacy_unverified"}
+#: legacy_unverified：登记哈希**缺失**（该轮早于逐文件哈希契约），降级为 gap。
+#: legacy_unrecoverable：登记哈希**有值但登记字节已不可获得**（例如文件被外部工具
+#: 改写、且 git 历史与任何确定性归一化都无法还原），同样降级为 gap 而不是 error。
+#: 区别在于后者必须给出独立的可恢复性判定证据（recoverability_evidence_path），
+#: 证明"确实找不回来"这一事实，避免把"找不到"当成"不需要找"。
+HASH_POLICIES = {"required", "legacy_unverified", "legacy_unrecoverable"}
 # 生命周期状态文件：按 MARVIS_PROMPT 第十二节，这类文件必须在状态迁移时改写
 # （例如 GitHub 仓库创建/推送后 github_sync.json 必须从 not_configured 变为 synced；
 # 例如 2026-12-03 用户决定把本地运行产物移出 git 可见状态后 .gitignore 必须新增锚定忽略规则）。
@@ -124,6 +129,35 @@ def _validate_report(root: Path, record: dict[str, Any]) -> dict[str, Any]:
     round_id = str(record.get("round_id") or "")
     errors: list[str] = []
     gaps: list[str] = []
+    # 先定策略与"已证明不可恢复"的路径集合，再校验哈希：
+    # 报告哈希与工件哈希共用同一套降级口径，必须在报告校验之前就位。
+    hash_policy = record.get("artifact_hash_policy")
+    unrecoverable_paths: set[str] = set()
+    if hash_policy not in HASH_POLICIES:
+        errors.append(f"invalid artifact_hash_policy: {hash_policy}")
+    if hash_policy in {"legacy_unverified", "legacy_unrecoverable"}:
+        legacy_path = record.get("legacy_evidence_path")
+        legacy_reason = record.get("legacy_reason")
+        if not isinstance(legacy_path, str) or not legacy_path:
+            errors.append("legacy hash policy requires legacy_evidence_path")
+        elif not _safe_path(root, legacy_path).is_file():
+            errors.append("legacy evidence path missing")
+        elif hash_policy == "legacy_unrecoverable":
+            # 证据文件必须**逐路径**确认该绑定不可恢复，不能只凭一句声明。
+            try:
+                verdict = _read_json(_safe_path(root, legacy_path))
+            except Exception as exc:  # noqa: BLE001
+                errors.append(f"legacy evidence unreadable: {exc}")
+            else:
+                unrecoverable_paths = {
+                    str(item) for item in (verdict.get("unrecoverable_paths") or [])
+                    if isinstance(item, str)
+                }
+                if not unrecoverable_paths:
+                    errors.append("legacy evidence declares no unrecoverable paths")
+        if not isinstance(legacy_reason, str) or not legacy_reason:
+            errors.append("legacy hash policy requires legacy_reason")
+
     report_path = _safe_path(root, str(record.get("report_path") or ""))
     report_hash_ok = False
     if not report_path.is_file():
@@ -134,7 +168,10 @@ def _validate_report(root: Path, record: dict[str, Any]) -> dict[str, Any]:
         actual_hash = _sha256(report_path)
         report_hash_ok = re.fullmatch(r"[0-9a-f]{64}", expected_hash) is not None and expected_hash == actual_hash
         if not report_hash_ok:
-            errors.append("round report hash mismatch")
+            if hash_policy == "legacy_unrecoverable" and str(record.get("report_path")) in unrecoverable_paths:
+                gaps.append(f"legacy report bytes unrecoverable: {record.get('report_path')}")
+            else:
+                errors.append("round report hash mismatch")
         text = report_path.read_text(encoding="utf-8")
 
     sections = {
@@ -175,19 +212,6 @@ def _validate_report(root: Path, record: dict[str, Any]) -> dict[str, Any]:
     final = sections["【本轮最终结果】"]
     if "本轮" not in final or "总目标" not in final:
         errors.append("final section lacks round and objective status")
-
-    hash_policy = record.get("artifact_hash_policy")
-    if hash_policy not in HASH_POLICIES:
-        errors.append(f"invalid artifact_hash_policy: {hash_policy}")
-    if hash_policy == "legacy_unverified":
-        legacy_path = record.get("legacy_evidence_path")
-        legacy_reason = record.get("legacy_reason")
-        if not isinstance(legacy_path, str) or not legacy_path:
-            errors.append("legacy hash policy requires legacy_evidence_path")
-        elif not _safe_path(root, legacy_path).is_file():
-            errors.append("legacy evidence path missing")
-        if not isinstance(legacy_reason, str) or not legacy_reason:
-            errors.append("legacy hash policy requires legacy_reason")
 
     artifacts = record.get("artifacts")
     if not isinstance(artifacts, list) or not artifacts:
@@ -244,6 +268,14 @@ def _validate_report(root: Path, record: dict[str, Any]) -> dict[str, Any]:
                     item["registered_sha256"] = expected
                     state_artifact_drift.append(
                         f"{artifact.get('path')}: registered {expected[:12]}... now {actual[:12]}..."
+                    )
+                elif hash_policy == "legacy_unrecoverable" and str(artifact.get("path")) in unrecoverable_paths:
+                    # 独立可恢复性判定已逐路径确认：登记字节确实找不回来 -> 降级为 gap。
+                    item["hash_verified"] = False
+                    item["hash_unrecoverable"] = True
+                    item["registered_sha256"] = expected
+                    gaps.append(
+                        f"legacy artifact bytes unrecoverable: {artifact.get('path')}"
                     )
                 else:
                     errors.append(f"artifact hash mismatch: {artifact.get('path')}")

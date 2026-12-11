@@ -52,6 +52,12 @@ class FusionConfig:
     nn_top_n: int = 3
     #: 无模板证据时，NN 单独判定所需的最小概率
     nn_only_threshold: float = 0.80
+    #: 零外部证据（无模板命中、无 OCR 关键词/语义组）时是否强制拒识。
+    #: True（默认）：NN 独断不算证据 -> screen_id=unknown，引擎不执行任何动作。
+    #: False：退回旧行为（NN 自信就接受），只用于对照实验。
+    #: 依据：round34 实测差分宇宙模式选择页（模板 0 命中、OCR 语义 0 命中）
+    #: 被 NN 以 p=0.852 认成 world，硬线"未知场景必须判 unknown"被破。
+    reject_nn_only: bool = True
     #: 模板证据达到这个分数才算"强证据"（NN 不能推翻它）。
     #: 旧口径写死 0.85，那是按 mock 模板定的；真实模板按实测标定在 0.80~0.90，
     #: 在自己的真实画面上通常只打 0.80~0.83（例：real/map/title_real 实测 0.8121~0.8286），
@@ -72,6 +78,11 @@ class ScoreBreakdown:
     nn: float = 0.0
     agree_bonus: float = 0.0
     veto: bool = False
+    #: 该否决是否来自**排斥证据**（排斥词 / 排斥锚点 / OCR 排斥组）。
+    #: 与 veto:必需锚点缺失 这类**结构性否决**必须区分开：
+    #: 真实界面图里 8 个界面带 required_anchors，几乎每帧都会产生结构性否决，
+    #: 若把它当成"外部证据"，零证据拒识闸门在真实图上就永远不会触发（round34 独立复核实测）。
+    exclusion_veto: bool = False
     total: float = 0.0
     evidence: list[str] = field(default_factory=list)
 
@@ -165,6 +176,7 @@ class StateEstimator:
                 hit_ex = [k for k in node.exclude_keywords if k in text_blob]
                 if hit_ex:
                     b.veto = True
+                    b.exclusion_veto = True
                     b.evidence.append(f"veto:排斥词{hit_ex}")
                     breakdowns.append(b)
                     continue
@@ -174,6 +186,7 @@ class StateEstimator:
                 hit_xt = [t for t, sc in hit_xt if sc >= self.cfg.exclude_min_score]
                 if hit_xt:
                     b.veto = True
+                    b.exclusion_veto = True
                     b.evidence.append(f"veto:排斥锚点{[x.split('/')[-1] for x in hit_xt]}")
                     breakdowns.append(b)
                     continue
@@ -187,6 +200,7 @@ class StateEstimator:
                     ]
                     if all(score >= self.cfg.ocr_semantic_min_score for score in scores):
                         b.veto = True
+                        b.exclusion_veto = True
                         b.evidence.append(f"veto:OCR排斥组{group}")
                         breakdowns.append(b)
                         break
@@ -312,7 +326,39 @@ class StateEstimator:
 
         best = main_pool[0] if main_pool else None
         vetoed_labels = {b.screen_id for b in breakdowns if b.veto}
-        est = self._finalize(best, main_pool, overlays, nn, nn_known, vetoed_labels, perc)
+
+        # --- 零外部证据必须拒识（NN 独断不算证据）---
+        # 根因（round34 实测）：差分宇宙/乐园漫记模式选择页被判成 world（known=true，置信 0.826），
+        # 但该帧**模板命中 0 个、OCR 语义组命中 0 个** —— 唯一支撑是 NN 的 p=0.852。
+        # 原来那道 nn_only_threshold 闸门写在"完全无证据"分支里（best.total <= 0），
+        # 而 NN 加权（1.15*p）必然把 total 抬到 > 0，所以**那道闸门数学上不可达**：
+        # 零外部证据的帧只要 NN 自信就会被接受成已知界面。
+        # 这违反硬线"未知场景必须判 unknown、拒识 >= 99%"：模型没见过的场景
+        # （这里是模式选择页，不是 world）被自信地认成 world。
+        # 闸门判据：整张界面图里**有没有任何外部证据**（任一未被排斥否决的界面的
+        # 模板命中 / OCR 关键词 / OCR 语义组）。没有 -> 直接拒识，不给 NN 独断的余地。
+        zero_evidence_reject = False
+        if self.cfg.reject_nn_only and best is not None:
+            # 「有界面被**排斥证据**否决」本身就是外部证据（排斥词 / 排斥锚点 / OCR 排斥组），
+            # 此时该走排斥分支给出"被排斥证据否决"的理由，不能被零证据闸门抢走。
+            # 注意：**只认 exclusion_veto**（排斥证据），不认「必需锚点缺失」这类结构性否决 ——
+            # 真实界面图里 8 个界面带 required_anchors，几乎每帧都产生结构性否决；
+            # 若把它当成外部证据，零证据闸门在真实图上就永远不触发（round34 独立复核实测发现）。
+            has_exclusion_evidence = any(b.exclusion_veto for b in breakdowns)
+            has_external_evidence = any(
+                not b.veto and (b.template > 0.0 or b.ocr > 0.0 or b.ocr_semantic)
+                for b in breakdowns
+            )
+            zero_evidence_reject = (not has_external_evidence) and (not has_exclusion_evidence)
+            if zero_evidence_reject:
+                # 写进 evidence：下面收尾会用 best.evidence 覆盖 est.reason，
+                # 不留标记的话 GUI/日志看不到"为什么不动手"。
+                best.evidence.append("零外部证据(无模板/OCR命中):NN独断不采信->拒识")
+
+        est = self._finalize(
+            best, main_pool, overlays, nn, nn_known, vetoed_labels, perc,
+            zero_evidence_reject=zero_evidence_reject,
+        )
         est.sources = {
             "template": round(best.template, 4) if best else 0.0,
             "ocr": round(best.ocr, 4) if best else 0.0,
@@ -349,6 +395,7 @@ class StateEstimator:
         nn_known: bool,
         vetoed_labels: set[str],
         perc: Perception,
+        zero_evidence_reject: bool = False,
     ) -> ScreenEstimate:
         candidates = [(b.screen_id, round(b.total, 4)) for b in main_pool[:5]]
         labels: dict[str, float] = {}
@@ -356,6 +403,18 @@ class StateEstimator:
             labels[best.screen_id] = round(min(1.0, best.total), 4)
         for sid, sc in overlays:
             labels[sid] = sc
+
+        # 情况 0：零外部证据 -> 必须拒识（NN 独断不算证据）
+        # 放在"情况 1"之前：那一分支里的 nn_only_threshold 闸门在 best.total > 0 时不可达
+        # （NN 加权 1.15*p 必然把 total 抬过 unknown_threshold），零证据帧会从它旁边绕过去。
+        if zero_evidence_reject and best is not None:
+            # 置信度给 0：这是"证据不足所以拒识"，不是"有把握地拒识"。
+            # 沿用 best.total 会得到 0.98 这种数字，GUI/日志会被误导成高置信的已知判断。
+            return ScreenEstimate(
+                UNKNOWN, 0.0, known=False,
+                candidates=candidates, labels=labels,
+                reason="零外部证据（无模板/OCR命中），NN 独断不采信 -> 拒识",
+            )
 
         # 情况 1：完全无证据
         if best is None or best.total <= 0:

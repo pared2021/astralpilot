@@ -65,20 +65,30 @@ def test_process_requirements_use_objective_round_ledger() -> None:
     checks = {item["id"]: item for item in auditor.audit_process_requirements(root)}
 
     assert set(auditor.PROCESS_CHECK_IDS) <= set(checks)
-    assert all(checks[check_id]["status"] == "failed" for check_id in auditor.PROCESS_CHECK_IDS)
+    # round34：账本审计从 failed 收敛为 partial（0 error、仍有 gap）：
+    #   - objective_041 的活文件绑定改成不可变快照（哈希不变）；
+    #   - objective_034 的两处字节经独立可恢复性判定确认不可恢复，按 legacy_unrecoverable 降级为 gap。
+    # 过程检查必须跟着反映这个状态：**不能再有 error**，且 gap 必须仍然可见。
     assert all(
-        checks[check_id]["details"]["round_audit_status"] == "failed"
+        checks[check_id]["details"]["round_audit_status"] == "partial"
         for check_id in auditor.PROCESS_CHECK_IDS
     )
     assert all(
-        any("objective_034_independent_reverify" in error for error in checks[check_id]["details"]["errors"])
+        checks[check_id]["details"]["errors"] == []
+        for check_id in auditor.PROCESS_CHECK_IDS
+    )
+    # 降级后的 gap 必须仍然可见（不得被当成"全部通过"）。
+    assert all(
+        any("objective_034_independent_reverify" in gap for gap in checks[check_id]["details"]["gaps"])
         for check_id in auditor.PROCESS_CHECK_IDS
     )
     assert checks["six_section_reports"]["details"]["scope"] == "rounds_started_after_objective_registration"
     assert checks["six_section_reports"]["details"]["historical_iteration_summaries_excluded"] == 56
     assert checks["path_elimination"]["details"]["not_applicable"] is False
+    # round34：账本不再有 failed 轮 -> 淘汰路径要求已被满足（所有适用路径都有淘汰记录）。
+    assert checks["path_elimination"]["details"]["all_applicable_paths_proven"] is True
+    assert checks["path_elimination"]["status"] == "passed"
     assert checks["path_elimination"]["details"]["records_required"] == 1
-    assert checks["path_elimination"]["details"]["all_applicable_paths_proven"] is False
 
 
 def test_process_requirements_fail_closed_without_ledger(tmp_path: Path) -> None:
